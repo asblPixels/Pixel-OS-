@@ -48,11 +48,25 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 
 **Au démarrage**, Pix vous salue (en haut de cette page). À l'extinction, il vous dit « À bientôt ! ».
 
+**L'écran de connexion** suit, sur le même fond noir.
+
+<img src="docs/connexion.png" width="600" alt="Écran de connexion : l'heure, le mot Bonjour, un champ pour le nom, un champ pour le mot de passe et le bouton Entrer">
+
+**Le bureau** : une barre avec les tâches de tous les jours, et rien d'autre.
+
+<img src="docs/bureau.png" width="600" alt="Bureau noir avec le carré turquoise de Pixel's et une barre en bas : Menu, Fichiers, Internet, Courriel, Plume, Photos, Musique, Vidéos, Logithèque et Réglages">
+
+**Le menu** : des noms simples, en français.
+
+<img src="docs/menu.png" width="600" alt="Menu ouvert avec les favoris : Fichiers, Internet, Courriel, Plume, Photos, Musique, Vidéos, Calculatrice, Imprimantes, Logithèque, Aide et à propos">
+
+**Vos fichiers** : les dossiers habituels, toujours à gauche.
+
+<img src="docs/fichiers.png" width="600" alt="Fenêtre Fichiers avec les dossiers Bureau, Documents, Images, Musique, Téléchargements et Vidéos">
+
 **À propos de Pixel OS** : l'aide et les mentions légales au même endroit.
 
 <img src="docs/a-propos.png" width="600" alt="Page À propos de Pixel OS avec le téléphone, WhatsApp, l'e-mail, le site et les mentions légales de l'ASBL Pixel's">
-
-Les captures du bureau arrivent avec lui.
 
 ## Où en est le projet
 
@@ -62,14 +76,14 @@ Les captures du bureau arrivent avec lui.
 | VLC, pilotes, mises à jour, mémoire | `systeme/` | Installation testée sur Debian 13, matériel réel à vérifier |
 | Aide et mentions légales | `infos/` | Page prête |
 | Plume d'office | `plume/` | Installation et ouverture de documents testées sur Debian 13 |
-| Bureau aux couleurs de Pixel's | `bureau/` | En cours |
+| Bureau aux couleurs de Pixel's | `bureau/` | Testé sur écran virtuel, matériel réel à vérifier |
 | Clé USB prête à installer | | Pas commencée |
 
 Le code se construit dans la branche [`claude/boot-pix`](https://github.com/asblPixels/Pixel-OS-/tree/claude/boot-pix).
 
 ## Installer
 
-L'installation complète s'ouvrira quand Plume et le bureau seront prêts. Il faudra une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande :
+L'installation complète s'ouvrira quand elle aura été testée d'un bout à l'autre. Il faudra une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande :
 
 ```sh
 sudo ./installer.sh
