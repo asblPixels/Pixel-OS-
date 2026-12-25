@@ -65,6 +65,8 @@ Les captures du bureau arrivent avec lui.
 | Bureau aux couleurs de Pixel's | `bureau/` | En cours |
 | Clé USB prête à installer | | Pas commencée |
 
+Le code se construit dans la branche [`claude/boot-pix`](https://github.com/asblPixels/Pixel-OS-/tree/claude/boot-pix).
+
 ## Installer
 
 L'installation complète s'ouvrira quand Plume et le bureau seront prêts. Il faudra une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande :
