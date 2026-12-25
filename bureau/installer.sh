@@ -47,14 +47,6 @@ if [ "${1:-}" = --retirer ]; then
   exit 0
 fi
 
-# Langue, clavier, fuseau et règles des navigateurs d'origine, gardés une seule fois.
-if [ ! -d "$sauvegarde" ]; then
-  for f in $systeme; do
-    mkdir -p "$sauvegarde/${f%/*}"
-    if [ -e "/$f" ] || [ -L "/$f" ]; then cp -a "/$f" "$sauvegarde/$f"; fi
-  done
-fi
-
 apt-get update
 # Sans les paquets « recommandés » : ils ajoutent un second bureau et des doublons.
 apt-get install -y --no-install-recommends \
@@ -69,6 +61,15 @@ apt-get install -y --no-install-recommends \
   lxqt-archiver-l10n lxqt-about-l10n lxqt-notificationd-l10n lxqt-policykit-l10n lxqt-runner-l10n \
   lxqt-globalkeys-l10n liblxqt-l10n libfm-qt-l10n pcmanfm-qt-l10n lximage-qt-l10n nm-tray-l10n \
   pavucontrol-qt-l10n
+
+# Langue, clavier, fuseau et règles des navigateurs d'origine, gardés une seule fois.
+# Après les paquets : certains de ces fichiers viennent d'eux, --retirer doit les rendre.
+if [ ! -d "$sauvegarde" ]; then
+  for f in $systeme; do
+    mkdir -p "$sauvegarde/${f%/*}"
+    if [ -e "/$f" ] || [ -L "/$f" ]; then cp -a "/$f" "$sauvegarde/$f"; fi
+  done
+fi
 
 # Français de Belgique, clavier belge, heure de Bruxelles
 sed -i 's/^# *\(fr_BE.UTF-8 UTF-8\)/\1/' /etc/locale.gen

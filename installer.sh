@@ -13,4 +13,4 @@ for m in $modules; do
   echo "== Pixel OS : $m =="
   "./$m/installer.sh" "$@" || { echo "Arrêt pendant « $m ». Corrigez puis relancez : les étapes faites peuvent être refaites sans risque." >&2; exit 1; }
 done
-echo "Pixel OS est prêt. Redémarrez l'ordinateur."
+[ "${1:-}" = --retirer ] && echo "Pixel OS est retiré. Redémarrez l'ordinateur." || echo "Pixel OS est prêt. Redémarrez l'ordinateur."
