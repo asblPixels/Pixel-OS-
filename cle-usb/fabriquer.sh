@@ -32,7 +32,7 @@ mkdir -p "$tmp/sus/$theme" "$tmp/sus/usr/share/graphics"
 cp cle-usb/bandeau.png "$tmp/sus/usr/share/graphics/logo_debian.png"
 zcat "$tmp/initrd.gz" | cpio -i --quiet --to-stdout $theme/gtkrc > "$tmp/gtkrc"
 sed -e 's/#275e7e/#00e0bb/; s/#26475b/#00e0bb/; s/#ede9e3/#f3f6f5/; s/#efebe5/#f3f6f5/' \
-  -e '/^\t\(fg\[SELECTED\]\|text\[ACTIVE\]\|text\[SELECTED\]\)/s/#ffffff/#000000/' "$tmp/gtkrc" > "$tmp/sus/$theme/gtkrc"
+  -e '/^\t\(fg\|text\)\[/s/#ffffff/#000000/' "$tmp/gtkrc" > "$tmp/sus/$theme/gtkrc"
 grep -q '#00e0bb' "$tmp/sus/$theme/gtkrc" || { echo "Le thème de l'installateur Debian a changé." >&2; exit 1; }
 (cd "$tmp/sus" && find . | cpio -o -H newc --quiet | gzip) >> "$tmp/initrd.gz"
 
@@ -79,7 +79,7 @@ FIN
 
 rm -f pixel-os.iso
 xorriso -indev "$debian" -outdev pixel-os.iso -volid PIXEL_OS \
-  -map "$tmp/pixel-os" /pixel-os -map cle-usb/preseed.cfg /preseed.cfg \
+  -map "$tmp/pixel-os" /pixel-os -map cle-usb/preseed.cfg /preseed.cfg -map cle-usb/fin.sh /fin.sh \
   -map "$tmp/initrd.gz" /install.amd/gtk/initrd.gz -map "$tmp/pixel-os.txt" /boot/grub/pixel-os.txt \
   -map "$tmp/grub.cfg" /boot/grub/grub.cfg -map "$tmp/isolinux.cfg" /isolinux/isolinux.cfg \
   -boot_image any replay
