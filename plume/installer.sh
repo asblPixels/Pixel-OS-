@@ -8,7 +8,7 @@ export DEBIAN_FRONTEND=noninteractive
 
 # Pour changer de version : ces deux lignes (somme dans SHA256SUMS.txt de la release).
 version=10.2.1
-somme=107ba906f545b6c41138f6ae1fad1c3512a13482e34463283da00581519757a6
+somme=c4d6d25d8dc6bea95f67a579858eef82942430e3c2ee8f66c0f27191ac8506e9
 
 deb=plume_${version}_amd64.deb
 # Lu avant mimeapps.list dans une session LXQt ; aucun paquet Debian ne le fournit,
