@@ -77,13 +77,33 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 | Aide et mentions légales | `infos/` | Page prête |
 | Plume d'office | `plume/` | Installation et ouverture de documents testées sur Debian 13 |
 | Bureau aux couleurs de Pixel's | `bureau/` | Testé sur écran virtuel, matériel réel à vérifier |
-| Clé USB prête à installer | | Pas commencée |
+| Clé USB qui installe tout | `cle-usb/` | En test sur PC virtuel |
 
 Le code se construit dans la branche [`claude/boot-pix`](https://github.com/asblPixels/Pixel-OS-/tree/claude/boot-pix).
 
 ## Installer
 
-Il faut une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande, lancée depuis le dossier de Pixel OS. L'installation, le retrait et la réinstallation ont été testés dans un environnement virtuel, pas encore sur un vrai PC. Réservez-la donc à un ordinateur d'essai :
+Réservez Pixel OS à un ordinateur d'essai pour l'instant : il n'a pas encore été testé sur un vrai PC.
+
+### Avec une clé USB
+
+> **L'installation efface tout le disque choisi.** Sauvegardez d'abord vos fichiers.
+
+1. Sur un PC Debian ou Ubuntu, dans le dossier de Pixel OS, fabriquez l'image :
+   ```sh
+   sudo apt install xorriso cpio curl
+   ./cle-usb/fabriquer.sh
+   ```
+2. Écrivez `pixel-os.iso` sur une clé USB de 2 Go ou plus, par exemple avec [balenaEtcher](https://etcher.balena.io). La clé est effacée.
+3. Démarrez l'ordinateur sur la clé et appuyez sur Enter.
+
+L'installateur demande le Wi-Fi s'il n'y a pas de câble réseau, votre nom, un mot de passe, le disque s'il y en a plusieurs, puis la confirmation avant d'effacer. Le reste se fait seul. Internet est nécessaire pendant toute l'installation.
+
+Chaque étape est détaillée dans [L'installation, étape par étape](docs/installation.md).
+
+### Sur une Debian 13 déjà installée
+
+Il faut une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande, lancée depuis le dossier de Pixel OS :
 
 ```sh
 sudo ./installer.sh
