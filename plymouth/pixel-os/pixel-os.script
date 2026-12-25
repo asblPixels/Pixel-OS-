@@ -18,8 +18,8 @@ fun place(s, i, y) {
 # Le salut : image, durée en 1/50 s. Le bras se lève, salue trois fois, redescend.
 n = 0;
 fun pas(nom, duree) {
-  if (!images[nom]) images[nom] = charge(nom);
-  for (k = 0; k < duree; k++) { film[n] = images[nom]; n++; }
+  if (!global.images[nom]) global.images[nom] = charge(nom);
+  for (k = 0; k < duree; k++) { global.film[n] = global.images[nom]; global.n++; }
 }
 pas("repos", 20);
 pas("leve", 5);
@@ -70,11 +70,11 @@ Plymouth.SetRefreshFunction(anime);
 fun mot_de_passe(invite, nb) {
   global.saisie = 1;
   place(ligne, charge("passe"), 795);
-  for (p = 0; p < nb || puces[p]; p++) {
-    if (!puces[p]) puces[p] = Sprite(carre);
-    puces[p].SetPosition(Window.GetX() + Window.GetWidth() / 2 + (p * 22 - nb * 11) * ech,
+  for (p = 0; p < nb || global.puces[p]; p++) {
+    if (!global.puces[p]) global.puces[p] = Sprite(carre);
+    global.puces[p].SetPosition(Window.GetX() + Window.GetWidth() / 2 + (p * 22 - nb * 11) * ech,
                          Window.GetY() + (Window.GetHeight() - 900 * ech) / 2 + 745 * ech, 10);
-    puces[p].SetOpacity(p < nb);
+    global.puces[p].SetOpacity(p < nb);
   }
 }
 Plymouth.SetDisplayPasswordFunction(mot_de_passe);
@@ -88,7 +88,7 @@ Plymouth.SetDisplayQuestionFunction(question);
 
 fun normal() {
   global.saisie = 0;
-  for (p = 0; puces[p]; p++) puces[p].SetOpacity(0);
+  for (p = 0; global.puces[p]; p++) global.puces[p].SetOpacity(0);
   place(ligne, phrase, 795);
 }
 Plymouth.SetDisplayNormalFunction(normal);

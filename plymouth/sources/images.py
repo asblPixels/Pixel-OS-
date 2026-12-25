@@ -18,7 +18,9 @@ img[..., :3] *= img[..., 3:]  # alpha prémultiplié : pas de liseré après rot
 def pose(dx):
     """Cadre une pose ; dx = décalage horizontal qui superpose les pieds."""
     x, y, l, h = CADRE
-    return cv2.warpAffine(img, np.float32([[1, 0, -x - dx], [0, 1, -y]]), (l, h))
+    p = cv2.warpAffine(img, np.float32([[1, 0, -x - dx], [0, 1, -y]]), (l, h))
+    p[:, :536 - x] = p[:, 1040 - x:] = 0  # efface les bouts des poses voisines
+    return p
 
 
 def masque(points, dx):
