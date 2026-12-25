@@ -73,7 +73,7 @@ apt-get install -y --no-install-recommends \
   lxqt-session-l10n lxqt-panel-l10n lxqt-config-l10n lxqt-powermanagement-l10n lxqt-sudo-l10n \
   lxqt-archiver-l10n lxqt-about-l10n lxqt-notificationd-l10n lxqt-policykit-l10n lxqt-runner-l10n \
   lxqt-globalkeys-l10n liblxqt-l10n libfm-qt-l10n pcmanfm-qt-l10n lximage-qt-l10n nm-tray-l10n \
-  pavucontrol-qt-l10n
+  pavucontrol-qt-l10n qterminal-l10n
 
 # Langue, clavier, fuseau et règles des navigateurs d'origine, gardés une seule fois.
 # Après les paquets : certains de ces fichiers viennent d'eux, --retirer doit les rendre.
@@ -178,6 +178,12 @@ for n in lxqt-config preferences-desktop; do ln -s /usr/share/icons/Papirus/64x6
 # La barre est sombre : mêmes applications, symboles clairs
 cp -r "$icones/apps" "$icones/places" "$icones-barre/"
 theme_icones "$icones-barre" "Pixel OS (barre)" Papirus-Dark
+# Son, réseau, batterie : LXQt les reteinte en sombre s'ils gardent leur classe de couleur, donc invisibles ici
+cd /usr/share/icons/Papirus/22x22/panel
+for f in audio-volume*.svg network*.svg nm-*.svg battery*.svg bluetooth*.svg blueman*.svg; do
+  sed -E '/class="ColorScheme-Text"/{s/fill:currentColor/fill:#E9EDF1/;s/class="ColorScheme-Text"//}' "$f" > "$icones-barre/apps/$f"
+done
+cd "$ici"
 
 # Menu : des noms simples, et les outils techniques masqués (toujours lançables).
 # On travaille sur des copies prioritaires, jamais sur les fichiers des paquets.
