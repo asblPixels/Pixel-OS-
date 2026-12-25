@@ -83,7 +83,7 @@ Le code se construit dans la branche [`claude/boot-pix`](https://github.com/asbl
 
 ## Installer
 
-L'installation complète s'ouvrira quand elle aura été testée d'un bout à l'autre. Il faudra une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande :
+Il faut une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande, lancée depuis le dossier de Pixel OS. L'installation, le retrait et la réinstallation ont été testés dans un environnement virtuel, pas encore sur un vrai PC. Réservez-la donc à un ordinateur d'essai :
 
 ```sh
 sudo ./installer.sh
