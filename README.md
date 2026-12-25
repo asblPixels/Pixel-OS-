@@ -77,8 +77,8 @@ sudo ./installer.sh
 
 ## Aide et contact
 
-**ASBL Pixel's**, Rue Alfred Dendal (B) 56, 7300 Boussu, Belgique
-Numéro d'entreprise : BE 1013.334.947
+**ASBL Pixel's**, Rue Alfred Dendal (B) 56, 7300 Boussu, Belgique<br>
+Numéro d'entreprise : BE 1013.334.947<br>
 [+32 456 96 03 28](tel:+32456960328) · [infos@asblpixels.be](mailto:infos@asblpixels.be) · [www.asblpixels.be](https://www.asblpixels.be)
 
 Prenez rendez-vous avant d'apporter un appareil.
