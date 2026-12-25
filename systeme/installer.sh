@@ -57,6 +57,7 @@ cat > "$maj" <<'FIN'
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
+Unattended-Upgrade::Origins-Pattern:: "site=brave-browser-apt-release.s3.brave.com";
 Unattended-Upgrade::Automatic-Reboot "false";
 Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
 FIN

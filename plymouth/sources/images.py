@@ -99,7 +99,50 @@ for nom, mots in {
     "demarre": "Bonjour ! Votre ordinateur démarre",
     "arret": "À bientôt !",
     "maj": "Mise à jour en cours, n’éteignez pas l’ordinateur",
+    "installe": "Installation de Pixel OS, n’éteignez pas l’ordinateur",
     "passe": "Mot de passe du disque, puis Entrée",
 }.items():
-    texte(nom, mots, "manrope-latin-500-normal.woff2", 26, "#9AA7A4")
+    texte(nom, mots, "manrope-latin-500-normal.woff2", 26, "#C3CCD5")
 Image.new("RGB", (14, 14), "#FFFFFF").save(SORTIE / "point.png")
+Image.new("RGB", (14, 14), "#2FD3B8").save(SORTIE / "jauge.png")
+
+def degrade(l, h, haut=(69, 82, 97), bas=(33, 40, 48)):
+    y = np.linspace(0, 1, h)[:, None, None]
+    bruit = np.random.default_rng(1).uniform(-0.5, 0.5, (h, l, 1))  # évite les bandes visibles
+    return Image.fromarray((np.float32(haut) * (1 - y) + np.float32(bas) * y + bruit).round().clip(0, 255).astype(np.uint8))
+
+
+# Menu de la clé USB : Pix, le nom, l'avertissement. La ligne du menu s'affiche entre les deux.
+menu = degrade(800, 600)
+for nom, y, taille in (("coucou3", 20, 0.72), ("titre", 385, 0.75)):
+    i = Image.open(SORTIE / f"{nom}.png").convert("RGBA")
+    i = i.resize((round(i.width * taille), round(i.height * taille)), Image.LANCZOS)
+    menu.paste(i, ((800 - i.width) // 2, y), i)
+ecrit = ImageDraw.Draw(menu)
+police = ImageFont.truetype(str(ICI / "manrope-latin-500-normal.woff2"), 18)
+ecrit.text((400, 515), "Appuyez sur Enter, Pix s’occupe du reste.", font=police, fill="#F3F6F5", anchor="mm")
+ecrit.text((400, 545), "Tout le contenu de cet ordinateur sera effacé.", font=police, fill="#C3CCD5", anchor="mm")
+menu.save(ICI.parents[1] / "cle-usb/menu.png", optimize=True)
+
+# Fond d'écran et de connexion : dégradé ardoise, quelques pixels arrondis, Pix dans un coin.
+k = 2
+fond = degrade(1920, 1080).resize((1920 * k, 1080 * k)).convert("RGBA")
+pixels = Image.new("RGBA", fond.size)
+d = ImageDraw.Draw(pixels)
+for x, y, c, couleur in ((150, 560, 250, "#FFFFFF0D"), (530, 438, 92, "#2FD3B8E6"), (430, 560, 120, "#FFFFFF14"), (300, 330, 200, "#FFFFFF08"),
+                         (650, 360, 46, "#2FD3B866"), (150, 840, 90, "#FFFFFF08"), (590, 700, 60, "#FFFFFF0F")):
+    d.rounded_rectangle([v * k for v in (x, y, x + c, y + c)], radius=c * k // 5, fill=couleur)
+fond = Image.alpha_composite(fond, pixels).resize((1920, 1080), Image.LANCZOS)
+pix = Image.open(SORTIE / "coucou3.png").convert("RGBA")
+fond.paste(pix, (1290, 470), pix)
+partage = ICI.parents[1] / "bureau/partage/pixel-os"
+fond.convert("RGB").save(partage / "fond.png", optimize=True)
+
+verrou = Image.new("RGB", (700, 330), "#2B333D")
+pix = pix.resize((round(pix.width * 0.4), round(pix.height * 0.4)), Image.LANCZOS)
+verrou.paste(pix, ((700 - pix.width) // 2, 0), pix)
+d = ImageDraw.Draw(verrou)
+sora = ImageFont.truetype(str(ICI / "sora-latin-600-normal.woff2"), 40)
+d.text((350, 240), "Écran verrouillé", font=sora, fill="#E9EDF1", anchor="mm")
+d.text((350, 295), "Tapez votre mot de passe, puis Enter", font=police, fill="#C3CCD5", anchor="mm")
+verrou.save(partage / "verrou.png", optimize=True)

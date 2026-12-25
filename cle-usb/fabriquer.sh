@@ -1,17 +1,22 @@
 #!/bin/sh
-# Fabrique pixel-os.iso, l'image à écrire sur une clé USB : ./cle-usb/fabriquer.sh
-# C'est l'installateur officiel de Debian, avec nos réponses et Pixel OS à bord.
+# Fabrique pixel-os.iso, l'image à écrire sur une clé USB : sudo ./cle-usb/fabriquer.sh
+# La clé contient Pixel OS déjà installé : elle le copie tel quel, sans Internet ni question.
+# À lancer sur une Debian ou Ubuntu, avec 15 Go libres. Le dossier travail/ peut être supprimé ensuite.
 set -eu
 cd "$(dirname "$0")/.."
+[ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
+for outil in debootstrap mksquashfs xorriso curl; do
+  command -v $outil >/dev/null || { echo "Il manque $outil : sudo apt install debootstrap squashfs-tools xorriso curl" >&2; exit 1; }
+done
+[ ! -e travail ] || { echo "Le dossier travail/ existe déjà : supprimez-le puis relancez." >&2; exit 1; }
+# Montages privés : ils disparaissent avec ce script, même s'il est interrompu.
+[ -n "${PIXEL_OS_ISOLE:-}" ] || PIXEL_OS_ISOLE=1 exec unshare -m "./cle-usb/$(basename "$0")"
 
+# L'image officielle de Debian fournit le démarrage signé (Secure Boot).
 # Pour changer de version : ces deux lignes (somme dans le SHA256SUMS de Debian).
 version=13.8.0
 somme=3770c7a54890f7574a68a8b402e553806a81d6bccfb379554caad3a9a857931e
-
 debian=debian-$version-amd64-netinst.iso
-for outil in xorriso cpio curl; do
-  command -v $outil >/dev/null || { echo "Il manque $outil : sudo apt install $outil" >&2; exit 1; }
-done
 # Une ancienne version de Debian quitte « release » pour « archive ».
 [ -f "$debian" ] ||
   curl -fLo "$debian" "https://cdimage.debian.org/cdimage/release/$version/amd64/iso-cd/$debian" ||
@@ -19,68 +24,106 @@ done
 echo "$somme  $debian" | sha256sum -c - ||
   { echo "Image Debian abîmée : supprimez $debian puis relancez." >&2; exit 1; }
 
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-mkdir "$tmp/pixel-os"
-cp -r installer.sh LICENSE systeme bureau plume infos plymouth "$tmp/pixel-os/"
+r=travail/racine
+dans() { chroot $r /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root LC_ALL=C.UTF-8 \
+  DEBIAN_FRONTEND=noninteractive http_proxy="${http_proxy:-}" https_proxy="${https_proxy:-}" "$@"; }
 
-# Habillage : le noyau superpose cette seconde archive à celle de Debian.
-xorriso -osirrox on -indev "$debian" -extract /install.amd/gtk/initrd.gz "$tmp/initrd.gz" 2>/dev/null
-chmod u+w "$tmp/initrd.gz"
-theme=usr/share/themes/Clearlooks/gtk-2.0
-mkdir -p "$tmp/sus/$theme" "$tmp/sus/usr/share/graphics"
-cp cle-usb/bandeau.png "$tmp/sus/usr/share/graphics/logo_debian.png"
-zcat "$tmp/initrd.gz" | cpio -i --quiet --to-stdout $theme/gtkrc > "$tmp/gtkrc"
-sed -e 's/#275e7e/#00e0bb/; s/#26475b/#00e0bb/; s/#ede9e3/#f3f6f5/; s/#efebe5/#f3f6f5/' \
-  -e '/^\t\(fg\|text\)\[/s/#ffffff/#000000/' "$tmp/gtkrc" > "$tmp/sus/$theme/gtkrc"
-grep -q '#00e0bb' "$tmp/sus/$theme/gtkrc" || { echo "Le thème de l'installateur Debian a changé." >&2; exit 1; }
-(cd "$tmp/sus" && find . | cpio -o -H newc --quiet | gzip) >> "$tmp/initrd.gz"
+echo "== Debian =="
+mkdir -p travail/live
+debootstrap --include=ca-certificates trixie $r http://deb.debian.org/debian
+cat > $r/etc/apt/sources.list <<'FIN'
+deb http://deb.debian.org/debian trixie main
+deb http://deb.debian.org/debian trixie-updates main
+deb http://security.debian.org/debian-security trixie-security main
+FIN
+mount -t proc proc $r/proc
+mount -t sysfs sysfs $r/sys
+mount --rbind /dev $r/dev
+cp /etc/resolv.conf $r/etc/
+# Aucun service ne démarre pendant la fabrication.
+printf '#!/bin/sh\nexit 101\n' > $r/usr/sbin/policy-rc.d
+chmod +x $r/usr/sbin/policy-rc.d
+echo pixel-os > $r/etc/hostname
+printf '127.0.0.1 localhost\n127.0.1.1 pixel-os\n' > $r/etc/hosts
+dans apt-get update
+dans apt-get install -y --no-install-recommends linux-image-amd64 initramfs-tools live-boot sudo \
+  squashfs-tools fdisk dosfstools e2fsprogs efibootmgr
 
-options="preseed/file=/cdrom/preseed.cfg locale=fr_BE.UTF-8 keymap=be vga=788 --- quiet"
-cat > "$tmp/grub.cfg" <<FIN
+echo "== Pixel OS =="
+mkdir -p $r/opt/pixel-os
+cp -r installer.sh LICENSE systeme bureau plume infos plymouth $r/opt/pixel-os/
+dans sh /opt/pixel-os/installer.sh
+# Après nos modules : ils lanceraient update-grub, impossible sans vrai disque.
+echo 'grub-efi-amd64 grub2/force_efi_extra_removable boolean true' | dans debconf-set-selections
+dans apt-get install -y --no-install-recommends grub-efi-amd64 grub-efi-amd64-signed shim-signed grub-pc-bin
+
+# Compte de base, session ouverte d'office : identifiant pixel, mot de passe pixel.
+dans useradd -m -s /bin/bash -c "Pixel OS" -G sudo,audio,video,plugdev,netdev,lpadmin,cdrom,dip pixel
+echo pixel:pixel | dans chpasswd
+printf '[Autologin]\nUser=pixel\nSession=lxqt\n' > $r/etc/sddm.conf.d/pixel-os-session.conf
+# Chaque ordinateur recevra son propre identifiant.
+: > $r/etc/machine-id
+
+echo "== Image =="
+cp $r/boot/vmlinuz-* travail/live/vmlinuz
+cp $r/boot/initrd.img-* travail/live/initrd
+cp cle-usb/installe travail/live/
+mksquashfs $r travail/live/filesystem.squashfs -one-file-system -comp zstd -Xcompression-level 19 -no-progress \
+  -wildcards -e 'var/lib/apt/lists/*' 'var/cache/apt/*.bin' 'var/cache/apt/archives/*.deb' \
+  'opt/pixel-os/plume/*.deb' usr/sbin/policy-rc.d etc/resolv.conf 'tmp/*' 'var/tmp/*'
+
+options='boot=live quiet splash loglevel=3 vt.global_cursor_default=0 systemd.run_success_action=none systemd.run=/run/live/medium/live/installe'
+cat > travail/grub.cfg <<FIN
 if loadfont \$prefix/font.pf2; then
   set gfxmode=800x600
   set gfxpayload=keep
   insmod efi_gop
   insmod efi_uga
   insmod gfxterm
+  insmod png
   terminal_output gfxterm
   set theme=/boot/grub/pixel-os.txt
 fi
 menuentry 'Installer Pixel OS' {
-  linux /install.amd/vmlinuz $options
-  initrd /install.amd/gtk/initrd.gz
+  linux /live/vmlinuz $options
+  initrd /live/initrd
 }
 FIN
-cat > "$tmp/pixel-os.txt" <<'FIN'
+cat > travail/pixel-os.txt <<'FIN'
 title-text: ""
+desktop-image: "/isolinux/menu.png"
 desktop-color: "black"
-+ label { top = 25% left = 0 width = 100% align = "center" color = "white" text = "Pixel OS" }
-+ boot_menu { left = 38% width = 40% top = 42% height = 25% item_color = "white" selected_item_color = "#00e0bb" }
-+ label { top = 70% left = 0 width = 100% align = "center" color = "#9aa5a2" text = "Appuyez sur Enter pour commencer" }
++ boot_menu { left = 35% width = 40% top = 76% height = 10% item_color = "#00e0bb" selected_item_color = "#00e0bb" }
 FIN
-cat > "$tmp/isolinux.cfg" <<FIN
+cat > travail/isolinux.cfg <<FIN
 path
 prompt 0
 timeout 0
 default vesamenu.c32
-menu title Pixel OS
-menu background #ff000000
+menu resolution 800 600
+menu title
+menu background menu.png
 menu tabmsg
-menu color screen 37;40 #ffffffff #ff000000 none
-menu color title 1;37;40 #ffffffff #00000000 none
-menu color sel 7;30;46 #ff000000 #ff00e0bb none
+menu width 30
+menu margin 0
+menu rows 1
+menu hshift 38
+menu vshift 26
+menu color screen 37;40 #00000000 #00000000 none
+menu color border 37;40 #00000000 #00000000 none
+menu color title 37;40 #00000000 #00000000 none
+menu color sel 7;36;40 #ff00e0bb #00000000 none
 label pixel
   menu label Installer Pixel OS
   menu default
-  kernel /install.amd/vmlinuz
-  append initrd=/install.amd/gtk/initrd.gz $options
+  kernel /live/vmlinuz
+  append initrd=/live/initrd $options
 FIN
-
-rm -f pixel-os.iso
+[ ! -e pixel-os.iso ] || mv pixel-os.iso travail/ancienne.iso
 xorriso -indev "$debian" -outdev pixel-os.iso -volid PIXEL_OS \
-  -map "$tmp/pixel-os" /pixel-os -map cle-usb/preseed.cfg /preseed.cfg -map cle-usb/fin.sh /fin.sh \
-  -map "$tmp/initrd.gz" /install.amd/gtk/initrd.gz -map "$tmp/pixel-os.txt" /boot/grub/pixel-os.txt \
-  -map "$tmp/grub.cfg" /boot/grub/grub.cfg -map "$tmp/isolinux.cfg" /isolinux/isolinux.cfg \
+  -rm_r /install /install.amd /pool /dists /doc /css /pics /firmware /debian '/README*' /md5sum.txt -- \
+  -map travail/live /live -map cle-usb/menu.png /isolinux/menu.png -map LICENSE /LICENSE \
+  -map travail/pixel-os.txt /boot/grub/pixel-os.txt -map travail/grub.cfg /boot/grub/grub.cfg \
+  -map travail/isolinux.cfg /isolinux/isolinux.cfg \
   -boot_image any replay
 echo "Prêt : $(pwd)/pixel-os.iso"

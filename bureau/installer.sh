@@ -17,17 +17,18 @@ sauvegarde=/var/lib/pixel-os/bureau
 polices=/etc/fonts/conf.d/56-pixel-os.conf
 gnome=/usr/share/glib-2.0/schemas/90_pixel-os.gschema.override
 systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc/localtime \
-  etc/firefox/policies/policies.json etc/thunderbird/policies/policies.json"
+  etc/thunderbird/policies/policies.json"
 
-rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/fond.svg" \
-  "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/verrou.png" "$reglages" "$session" "$connexion" \
+rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/fond.svg" "$nous/fond.png" \
+  "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/verrou.png" /opt/brave.com/brave/initial_preferences \
+  /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about "$reglages" "$session" "$connexion" \
   "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/lxqt/themes/Pixel-OS /usr/share/themes/Pixel-OS \
   /usr/share/sddm/themes/pixel-os
 
 # Fichier partagé avec le module plume/ : on n'y touche que nos lignes.
 defauts=/etc/xdg/lxqt-mimeapps.list
 if [ -f "$defauts" ]; then
-  sed -i -E '/=(pcmanfm-qt|firefox-esr|thunderbird|lximage-qt|vlc|qpdfview)\.desktop$/d' "$defauts"
+  sed -i -E '/=(pcmanfm-qt|firefox-esr|brave-browser|thunderbird|lximage-qt|vlc|qpdfview)\.desktop$/d' "$defauts"
   if ! grep -qvxF '[Default Applications]' "$defauts"; then rm "$defauts"; fi
 fi
 
@@ -42,11 +43,20 @@ if [ "${1:-}" = --retirer ]; then
   fi
   [ ! -d "${gnome%/*}" ] || glib-compile-schemas "${gnome%/*}"
   fc-cache
+  systemctl disable pixel-os-flatpak.timer 2>/dev/null || true
+  rm -f /etc/systemd/system/pixel-os-flatpak.service /etc/systemd/system/pixel-os-flatpak.timer
   rmdir --ignore-fail-on-non-empty "$nous" /var/lib/pixel-os 2>/dev/null || true
   echo "Habillage retiré, effectif à la prochaine connexion."
   exit 0
 fi
 
+# Brave n'est pas dans Debian : sa source officielle, qui le tient aussi à jour.
+apt-get install -y ca-certificates curl
+cle=/usr/share/keyrings/brave-browser-archive-keyring.gpg
+depot=https://brave-browser-apt-release.s3.brave.com
+curl -fsSL --retry 3 -o "$cle" "$depot/brave-browser-archive-keyring.gpg"
+printf 'Types: deb\nURIs: %s\nSuites: stable\nComponents: main\nArchitectures: amd64\nSigned-By: %s\n' \
+  "$depot" "$cle" > /etc/apt/sources.list.d/brave-browser.sources
 apt-get update
 # Sans les paquets « recommandés » : ils ajoutent un second bureau et des doublons.
 apt-get install -y --no-install-recommends \
@@ -54,9 +64,11 @@ apt-get install -y --no-install-recommends \
   lximage-qt qpdfview qpdfview-translations xdg-desktop-portal-lxqt \
   xdg-user-dirs xdg-utils gvfs-backends udisks2 papirus-icon-theme \
   qt6-svg-plugins qt6-image-formats-plugins kde-style-breeze kde-style-breeze-qt5 qt5-gtk-platformtheme i3lock \
+  libreoffice-calc libreoffice-impress libreoffice-qt6 libreoffice-l10n-fr \
+  lxqt-admin simple-scan sane-airscan ipp-usb printer-driver-all hplip cheese blueman screengrab ntfs-3g exfatprogs \
   network-manager nm-tray pipewire-audio pavucontrol-qt cups system-config-printer \
-  firefox-esr firefox-esr-l10n-fr thunderbird thunderbird-l10n-fr kcalc plasma-discover \
-  fonts-sora fonts-manrope locales console-setup tzdata qt6-translations-l10n \
+  brave-browser flatpak plasma-discover-backend-flatpak thunderbird thunderbird-l10n-fr kcalc plasma-discover \
+  fonts-sora fonts-inter locales console-setup tzdata qt6-translations-l10n \
   lxqt-session-l10n lxqt-panel-l10n lxqt-config-l10n lxqt-powermanagement-l10n lxqt-sudo-l10n \
   lxqt-archiver-l10n lxqt-about-l10n lxqt-notificationd-l10n lxqt-policykit-l10n lxqt-runner-l10n \
   lxqt-globalkeys-l10n liblxqt-l10n libfm-qt-l10n pcmanfm-qt-l10n lximage-qt-l10n nm-tray-l10n \
@@ -80,7 +92,7 @@ ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
 echo Europe/Brussels > /etc/timezone
 
 mkdir -p "$reglages/openbox" "$nous/applications" "$nous/barre" "$nous/menu" "${connexion%/*}" \
-  "$icones/apps" "$icones/places" "$icones-barre/etat"
+  "$icones/apps" "$icones/places" "$icones-barre"
 cp -r "$ici"/xdg/. "$reglages"/
 cp -r "$ici"/partage/. /usr/share/
 
@@ -90,11 +102,20 @@ cp "$ici/gnome.override" "$gnome"
 glib-compile-schemas "${gnome%/*}"
 fc-cache
 
-# Firefox et Thunderbird : accueil sobre. Ce sont des valeurs par défaut, tout reste modifiable.
-for f in firefox thunderbird; do
-  mkdir -p "/etc/$f/policies"
-  cp "$ici/$f.json" "/etc/$f/policies/policies.json"
-done
+# Brave et Thunderbird : accueil sobre. Ce sont des valeurs par défaut, tout reste modifiable.
+cp "$ici/brave.json" /opt/brave.com/brave/initial_preferences
+cp "$ici/libreoffice.xcd" /usr/lib/libreoffice/share/registry/pixel-os.xcd
+mkdir -p /etc/thunderbird/policies
+cp "$ici/thunderbird.json" /etc/thunderbird/policies/policies.json
+
+# Les applications Flatpak de Flathub, dans la Logithèque
+# Mises à jour quotidiennes, sans question ni redémarrage, comme pour le reste du système.
+printf '[Unit]\nDescription=Mise à jour des applications Flatpak\nWants=network-online.target\nAfter=network-online.target\n\n[Service]\nType=oneshot\nExecStart=/usr/bin/flatpak update --system -y --noninteractive\n' \
+  > /etc/systemd/system/pixel-os-flatpak.service
+printf '[Unit]\nDescription=Mise à jour quotidienne des applications Flatpak\n\n[Timer]\nOnCalendar=daily\nRandomizedDelaySec=1h\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n' \
+  > /etc/systemd/system/pixel-os-flatpak.timer
+systemctl enable pixel-os-flatpak.timer
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 grep -qxF '[Default Applications]' "$defauts" 2>/dev/null || echo '[Default Applications]' >> "$defauts"
 sed -i "/^\[Default Applications\]\$/r $ici/associations.txt" "$defauts"
@@ -103,6 +124,8 @@ cat > "$session" <<'FIN'
 # Pixel OS : nos réglages d'abord, puis ceux de Debian. ~/.config reste prioritaire.
 export XDG_CONFIG_DIRS="/etc/xdg/pixel-os:${XDG_CONFIG_DIRS:-/etc:/etc/xdg:/usr/share}"
 export XDG_DATA_DIRS="/usr/share/pixel-os:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+# LibreOffice ne reconnaît pas LXQt : sans cela, son apparence date de 1995
+export SAL_USE_VCLPLUGIN=qt6
 # Documents, Images, Musique… créés avant le bureau, avec leur nom français
 xdg-user-dirs-update || true
 # À la première connexion : ces dossiers dans le volet de Fichiers et des fenêtres « Ouvrir »
@@ -119,77 +142,38 @@ printf '[Theme]\nCurrent=pixel-os\nCursorTheme=Adwaita\n' > "$connexion"
 # Fenêtres : la configuration de Debian, avec notre thème, nos titres et un seul bureau
 sed -e 's|<name>Clearlooks</name>|<name>Pixel-OS</name>|' -e 's|<titleLayout>.*<|<titleLayout>LIMC<|' \
   -e 's|<number>4</number>|<number>1</number>|' \
-  -e '/<font place="[AI].*Window">/,/<\/font>/{s|<name>.*<|<name>Sora<|;s|<size>.*<|<size>13<|;s|<weight>.*<|<weight>Semibold<|}' \
-  -e '/<font place="[MAI].*\(Header\|Item\|Display\)">/,/<\/font>/{s|<name>.*<|<name>Manrope<|;s|<size>.*<|<size>12<|}' \
+  -e '/<font place="[AI].*Window">/,/<\/font>/{s|<name>.*<|<name>Sora<|;s|<size>.*<|<size>11<|;s|<weight>.*<|<weight>Semibold<|}' \
+  -e '/<font place="[MAI].*\(Header\|Item\|Display\)">/,/<\/font>/{s|<name>.*<|<name>Inter<|;s|<size>.*<|<size>11<|}' \
   /etc/xdg/openbox/rc.xml > "$reglages/openbox/rc.xml"
 
 # PC de bureau : sans batterie, LXQt afficherait un avertissement à chaque connexion.
 ls /sys/class/power_supply/BAT* >/dev/null 2>&1 ||
   echo 'enableBatteryWatcher=false' >> "$reglages/lxqt/lxqt-powermanagement.conf"
 
-# Icônes : les nôtres, et Papirus pour tout le reste
-trait() { # couleur, tracé, fichier
-  printf '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"><path fill="none" stroke="%s" stroke-width="1.7" d="%s"/></svg>\n' "$1" "$2" > "$3"
-}
-grep -v '^#' "$ici/icones.txt" | while IFS='|' read -r nom alias trace; do
-  trait '#000' "$trace" "$icones/apps/pixel-os-$nom.svg"
-  trait '#F3F6F5' "$trace" "$icones/apps/pixel-os-$nom-clair.svg"
-  for a in $alias; do ln -s "pixel-os-$nom.svg" "$icones/apps/$a.svg"; done
+# Icônes : Papirus, moderne et en couleurs, avec des dossiers turquoise
+papirus=/usr/share/icons/Papirus/64x64/places
+for f in "$papirus"/folder-teal*.svg; do
+  n=${f##*/folder-teal}
+  ln -s "$f" "$icones/places/folder$n"
 done
-grep -v '^#' "$ici/dossiers.txt" | while IFS='|' read -r alias motif; do
-  for a in $alias; do
-    printf '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 -4 80 80"><path d="M4 8h28l8 10h36v46H4z"/><path fill="none" stroke="#fff" stroke-width="2.5" d="%s"/></svg>\n' "$motif" > "$icones/places/$a.svg"
+for paire in inode-directory: user-home:-home folder-home:-home user-desktop:-desktop folder-images:-pictures folder-video:-videos; do
+  if [ -e "$papirus/folder-teal${paire#*:}.svg" ]; then ln -sf "$papirus/folder-teal${paire#*:}.svg" "$icones/places/${paire%%:*}.svg"; fi
+done
+[ -e "$icones/places/user-home.svg" ] || ln -s "$papirus/folder-teal.svg" "$icones/places/user-home.svg"
+ln -s /usr/share/icons/Papirus/64x64/devices/scanner.svg "$icones/apps/simple-scan.svg"
+theme_icones() { # dossier, nom, hérite de
+  printf '[Icon Theme]\nName=%s\nInherits=%s,hicolor\nDirectories=apps,places\n\n' "$2" "$3" > "$1/index.theme"
+  for d in apps:Applications places:Places; do
+    printf '[%s]\nSize=64\nMinSize=16\nMaxSize=512\nType=Scalable\nContext=%s\n\n' "${d%:*}" "${d#*:}" >> "$1/index.theme"
   done
-done
-cat > "$icones/index.theme" <<'FIN'
-[Icon Theme]
-Name=Pixel OS
-Inherits=breeze,Papirus-Light,hicolor
-Directories=apps,places
-
-[apps]
-Size=48
-MinSize=16
-MaxSize=512
-Type=Scalable
-Context=Applications
-
-[places]
-Size=48
-MinSize=16
-MaxSize=512
-Type=Scalable
-Context=Places
-FIN
-# Dans la barre, sombre : le même trait en clair, Papirus pour les cas rares
-ln -s ../Papirus-Dark/24x24/panel "$icones-barre/panel"
-grep -v '^#' "$ici/etat.txt" | while IFS='|' read -r alias trace; do
-  for a in $alias; do trait '#F3F6F5' "$trace" "$icones-barre/etat/$a.svg"; done
-done
-# « Toutes les applications », dans le menu clair
-trait '#000' "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" "$icones-barre/etat/folder.svg"
-ln -s "$nous/symbole.svg" "$icones-barre/etat/lxqt-about.svg"
-cat > "$icones-barre/index.theme" <<'FIN'
-[Icon Theme]
-Name=Pixel OS (barre)
-Inherits=Pixel-OS,Papirus-Dark,hicolor
-Directories=etat,panel
-Hidden=true
-
-[etat]
-Size=24
-MinSize=16
-MaxSize=64
-Type=Scalable
-Context=Status
-
-[panel]
-Size=24
-MinSize=16
-MaxSize=64
-Type=Scalable
-Context=Status
-FIN
+}
+theme_icones "$icones" "Pixel OS" Papirus
+# Notre logo partout où LXQt montrerait le sien
+for n in lxqt-about start-here start-here-lxqt lxqt desktop-environment-lxqt; do ln -s "$nous/symbole.svg" "$icones/apps/$n.svg"; done
+for n in lxqt-config preferences-desktop; do ln -s /usr/share/icons/Papirus/64x64/apps/preferences-system.svg "$icones/apps/$n.svg"; done
+# La barre est sombre : mêmes applications, symboles clairs
+cp -r "$icones/apps" "$icones/places" "$icones-barre/"
+theme_icones "$icones-barre" "Pixel OS (barre)" Papirus-Dark
 
 # Menu : des noms simples, et les outils techniques masqués (toujours lançables).
 # On travaille sur des copies prioritaires, jamais sur les fichiers des paquets.
@@ -204,9 +188,16 @@ renomme() {
       -e '/^GenericName/d' -e "s|@NOM@|$2|" "$nous/applications/$1.desktop"
 }
 renomme pcmanfm-qt "Fichiers"
-renomme firefox-esr "Internet (Firefox)"
+renomme brave-browser "Internet (Brave)"
 renomme thunderbird "Courriel (Thunderbird)"
 renomme lximage-qt "Photos"
+renomme qterminal "Terminal"
+renomme libreoffice-calc "Tableur (Calc)"
+renomme libreoffice-impress "Présentations (Impress)"
+renomme simple-scan "Numériser"
+renomme org.gnome.Cheese "Appareil photo"
+renomme screengrab "Capture d'écran"
+renomme blueman-manager "Bluetooth"
 renomme qpdfview "Lecteur PDF"
 renomme vlc "Musique et vidéos (VLC)"
 # VLC est en Qt 5 : il prend police et dialogues dans nos réglages GTK, comme le reste du bureau.
@@ -217,31 +208,38 @@ renomme org.kde.kcalc "Calculatrice"
 renomme system-config-printer "Imprimantes"
 renomme pavucontrol-qt "Son"
 renomme lxqt-config "Réglages"
-for f in picom nm-tray qterminal qterminal-drop lxqt-about lxqt-archiver lxqt-lockscreen lxqt-hibernate \
+for f in libreoffice-startcenter libreoffice-draw libreoffice-math libreoffice-xsltfilter hplip blueman-adapters picom nm-tray qterminal-drop lxqt-about lxqt-archiver lxqt-lockscreen lxqt-hibernate \
   lxqt-config-session lxqt-config-file-associations lxqt-config-globalkeyshortcuts lxqt-config-locale \
   openbox compton display-im7.q16 vim
 do copie "$f" "NoDisplay=true"; done
 
-# Lanceurs de la barre (icône claire) et des favoris du menu (icône foncée).
+# Le logo en bas du menu ouvre notre page « À propos », pas celle de LXQt.
+printf '#!/bin/sh\nexec xdg-open %s/a-propos.html\n' "$nous" > /usr/local/bin/lxqt-about
+chmod +x /usr/local/bin/lxqt-about
+
+# Lanceurs de la barre et des favoris du menu.
 # Un programme absent n'apparaît simplement pas (TryExec).
-lanceur() { # icône, nom, commande, programme requis, dossiers
-  for d in $5; do
-    if [ "$d" = barre ]; then i=-clair; else i=; fi
-    printf '[Desktop Entry]\nType=Application\nName=%s\nExec=%s\nTryExec=%s\nIcon=pixel-os-%s%s\n' \
-      "$2" "$3" "$4" "$1" "$i" > "$nous/$d/$1.desktop"
+lanceur() { # fichier, nom, commande, programme requis, icône, dossiers
+  for d in $6; do
+    printf '[Desktop Entry]\nType=Application\nName=%s\nExec=%s\nTryExec=%s\nIcon=%s\n' \
+      "$2" "$3" "$4" "$5" > "$nous/$d/$1.desktop"
   done
 }
-lanceur fichiers "Fichiers" pcmanfm-qt pcmanfm-qt "barre menu"
-lanceur internet "Internet" firefox-esr firefox-esr "barre menu"
-lanceur courriel "Courriel" thunderbird thunderbird "barre menu"
-lanceur plume "Plume" plume plume "barre menu"
-lanceur photos "Photos" "sh $nous/ouvre-dossier PICTURES lximage-qt" lximage-qt "barre menu"
-lanceur musique "Musique" "sh $nous/ouvre-dossier MUSIC $vlc" vlc "barre menu"
-lanceur videos "Vidéos" "sh $nous/ouvre-dossier VIDEOS $vlc" vlc "barre menu"
-lanceur logitheque "Logithèque" plasma-discover plasma-discover "barre menu"
-lanceur reglages "Réglages" lxqt-config lxqt-config barre
-lanceur calculatrice "Calculatrice" kcalc kcalc menu
-lanceur imprimante "Imprimantes" system-config-printer system-config-printer menu
-lanceur aide "Aide et à propos" "xdg-open $nous/a-propos.html" xdg-open menu
+lanceur fichiers "Fichiers" pcmanfm-qt pcmanfm-qt system-file-manager "barre menu"
+lanceur internet "Internet" brave-browser brave-browser brave-browser "barre menu"
+lanceur courriel "Courriel" thunderbird thunderbird thunderbird "barre menu"
+lanceur plume "Plume, documents" plume plume plume "barre menu"
+lanceur tableur "Tableur" "libreoffice --calc" libreoffice libreoffice-calc menu
+lanceur presentation "Présentations" "libreoffice --impress" libreoffice libreoffice-impress menu
+lanceur photos "Photos" "sh $nous/ouvre-dossier PICTURES lximage-qt" lximage-qt shotwell "barre menu"
+lanceur musique "Musique" "sh $nous/ouvre-dossier MUSIC $vlc" vlc elisa "barre menu"
+lanceur videos "Vidéos" "sh $nous/ouvre-dossier VIDEOS $vlc" vlc vlc "barre menu"
+lanceur camera "Appareil photo" cheese cheese cheese menu
+lanceur scanner "Numériser" simple-scan simple-scan scanner menu
+lanceur imprimante "Imprimantes" system-config-printer system-config-printer printer menu
+lanceur calculatrice "Calculatrice" kcalc kcalc accessories-calculator menu
+lanceur logitheque "Logithèque" plasma-discover plasma-discover plasmadiscover "barre menu"
+lanceur reglages "Réglages" lxqt-config lxqt-config preferences-system barre
+lanceur aide "Aide et contact" "xdg-open $nous/a-propos.html" xdg-open help-browser menu
 
 echo "Bureau installé. Redémarrez pour le voir."

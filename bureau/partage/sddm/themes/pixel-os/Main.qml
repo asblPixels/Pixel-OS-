@@ -2,9 +2,9 @@ import QtQuick
 import QtQuick.Controls.Basic
 
 Image {
-    source: "/usr/share/pixel-os/fond.svg"
+    source: "/usr/share/pixel-os/fond.png"
     fillMode: Image.PreserveAspectCrop
-    readonly property string blanc: "#F3F6F5"
+    readonly property string blanc: "#E9EDF1"
 
     function connecter() {
         message.erreur = ""
@@ -22,12 +22,12 @@ Image {
 
     component Champ: TextField {
         width: 360; height: 56; leftPadding: 16
-        font { family: "Manrope"; pixelSize: 20 }
-        color: "#000000"; selectionColor: "#00E0BB"; selectedTextColor: "#000000"
-        placeholderTextColor: "#55605D"
+        font { family: "Inter"; pixelSize: 20 }
+        color: "#2A323C"; selectionColor: "#8CE5D5"; selectedTextColor: "#2A323C"
+        placeholderTextColor: "#5F6B78"
         background: Rectangle {
-            radius: 6; color: "#FFFFFF"
-            border { width: parent.activeFocus ? 3 : 0; color: "#00E0BB" }
+            radius: 12; color: "#FAFBFC"
+            border { width: parent.activeFocus ? 3 : 0; color: "#8CE5D5" }
         }
         onAccepted: connecter()
     }
@@ -35,14 +35,14 @@ Image {
         id: b
         property bool plein: false
         height: 56; leftPadding: 24; rightPadding: 24
-        font { family: "Manrope"; pixelSize: 20; weight: Font.DemiBold }
+        font { family: "Inter"; pixelSize: 20; weight: Font.DemiBold }
         contentItem: Text {
-            text: b.text; font: b.font; color: b.plein ? "#000000" : blanc
+            text: b.text; font: b.font; color: b.plein ? "#2A323C" : blanc
             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
         }
         background: Rectangle {
-            radius: 6; color: b.plein ? "#00E0BB" : b.hovered ? "#1F2A28" : "#0D1312"
-            border { width: b.activeFocus ? 3 : 1; color: b.activeFocus ? blanc : "#1F2A28" }
+            radius: 12; color: b.plein ? "#2FD3B8" : b.hovered ? "#3B4550" : "#2B333D"
+            border { width: b.activeFocus ? 3 : 1; color: b.activeFocus ? blanc : "#3B4550" }
         }
         Keys.onReturnPressed: clicked()
     }
@@ -55,7 +55,7 @@ Image {
     Text {
         id: jour
         anchors { left: heure.left; top: heure.bottom }
-        color: blanc; font { family: "Manrope"; pixelSize: 24; weight: Font.Medium }
+        color: blanc; font { family: "Inter"; pixelSize: 24; weight: Font.Medium }
     }
     Timer {
         interval: 1000; running: true; repeat: true; triggeredOnStart: true
@@ -68,7 +68,7 @@ Image {
     }
 
     Column {
-        anchors { right: parent.right; rightMargin: 104; verticalCenter: parent.verticalCenter }
+        anchors.centerIn: parent // Pix est à droite
         spacing: 16
         Text { text: "Bonjour"; color: blanc; font { family: "Sora"; pixelSize: 48; weight: Font.DemiBold } }
         Champ { id: nom; placeholderText: "Votre nom"; text: userModel.lastUser; KeyNavigation.tab: passe }
@@ -77,14 +77,14 @@ Image {
         Text {
             id: message
             width: 360; height: 56; wrapMode: Text.WordWrap; color: blanc
-            font { family: "Manrope"; pixelSize: 18 }
+            font { family: "Inter"; pixelSize: 18 }
             property string erreur
             text: keyboard.capsLock ? "Les majuscules sont verrouillées." : erreur
         }
     }
 
     Row {
-        anchors { right: parent.right; bottom: parent.bottom; rightMargin: 104; bottomMargin: 40 }
+        anchors { left: heure.left; bottom: parent.bottom; bottomMargin: 40 }
         spacing: 16
         Bouton { text: "Redémarrer"; onClicked: sddm.reboot(); KeyNavigation.tab: eteindre }
         Bouton { id: eteindre; text: "Éteindre"; onClicked: sddm.powerOff(); KeyNavigation.tab: nom }

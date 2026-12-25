@@ -1,6 +1,6 @@
 [org.gnome.desktop.interface]
-font-name='Manrope 12'
-document-font-name='Manrope 12'
+font-name='Inter 11'
+document-font-name='Inter 11'
 gtk-theme='Pixel-OS'
 icon-theme='Pixel-OS'
 cursor-theme='Adwaita'

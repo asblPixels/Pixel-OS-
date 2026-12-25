@@ -1,71 +1,75 @@
 # L'installation, étape par étape
 
-> Guide en cours d'écriture : la clé est encore en test et les captures seront ajoutées après l'essai complet.
+Un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet et sans question. Le [README](../README.md#installer) explique comment fabriquer la clé USB.
 
-Ce que vous voyez, ce que vous faites, et ce que Pixel OS change à chaque étape. Le [README](../README.md#installer) explique comment fabriquer la clé USB.
-
-> **L'installation efface tout le disque choisi.** Sauvegardez d'abord vos fichiers. Branchez le secteur sur un portable, et de préférence un câble réseau : Internet est nécessaire du début à la fin.
+> **L'installation efface tout le contenu de l'ordinateur.** Sauvegardez d'abord vos fichiers. Sur un portable, branchez le secteur.
 
 ## 1. Avec la clé USB
 
 | Étape | Ce que vous faites |
 |---|---|
-| Menu de la clé | Appuyez sur Enter |
-| Recherche de la clé, chargement des composants | Rien |
-| Réseau | Rien avec un câble. Sinon, choisissez votre Wi-Fi et tapez son mot de passe |
-| Nom et mot de passe | Choisissez-les : ils serviront à ouvrir votre session |
-| Disque | Choisissez-le s'il y en a plusieurs, puis confirmez l'effacement. **C'est le dernier moment pour annuler** |
-| Système de base, logiciels, programme de démarrage | Rien |
-| Pixel OS, en cinq étapes | Rien. C'est la partie la plus longue |
-| Fin | Retirez la clé et redémarrez |
+| Allumez l'ordinateur avec la clé branchée | Si Windows démarre, éteignez, puis rallumez en appuyant sur la touche de choix du démarrage, souvent F9, F11 ou F12 |
+| Pix vous accueille | **Appuyez sur Enter.** C'est le dernier moment pour annuler : éteignez si vous hésitez |
+| Installation, avec une barre de progression | Rien |
+| « C'est prêt ! », puis l'ordinateur s'éteint | Retirez la clé et rallumez |
 
-## 2. Ce que Pixel OS installe
+Seule exception : si l'ordinateur a plusieurs disques internes, Pix demande lequel effacer. Il ne devine pas, pour ne pas effacer vos photos par erreur. Les disques USB ne sont jamais proposés.
 
-La clé lance ces cinq étapes toute seule, dans cet ordre. Sur une Debian 13 déjà installée, `sudo ./installer.sh` fait exactement la même chose. Chaque étape peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
+## 2. Premier démarrage
+
+Pix vous salue, puis le bureau s'ouvre directement. Aucun compte à créer.
+
+| | |
+|---|---|
+| Identifiant | `pixel` |
+| Mot de passe | `pixel` |
+| Langue et clavier | Français de Belgique, clavier belge |
+| Réseau par câble | Automatique |
+| Wi-Fi | Cliquez sur l'icône réseau, près de l'heure, et choisissez votre Wi-Fi |
+
+> **Changez le mot de passe.** Tout le monde peut lire celui-ci sur cette page. Ouvrez Menu, Outils système, Terminal, tapez `passwd` puis Enter. Rien ne s'affiche pendant que vous tapez un mot de passe : c'est normal.
+
+La session s'ouvre sans demander de mot de passe. C'est pratique à la maison, moins sur un portable qui voyage.
+
+## 3. Ce que Pixel OS contient
+
+La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà installée, `sudo ./installer.sh` les refait par Internet. Chacune peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
 
 ### Système (`systeme/`)
 
-- Ajoute les sources Debian des pilotes de fabricants, puis met tout le système à jour.
-- Installe VLC et les codecs (MP3, vidéo), les pilotes Wi-Fi, son et vidéo, et les correctifs des processeurs Intel et AMD.
-- Installe le pilote NVIDIA officiel **seulement** si Debian le recommande pour la carte et si Secure Boot est inactif. Sinon, le pilote libre reste en place.
-- Active les mises à jour automatiques chaque jour, sans jamais imposer de redémarrage.
-- Active la mémoire compressée et l'entretien des disques SSD, et limite les journaux à 200 Mo.
+- VLC et les codecs (MP3, vidéo), les pilotes Wi-Fi, son et vidéo, et les correctifs des processeurs Intel et AMD.
+- Les mises à jour automatiques chaque jour, sans jamais imposer de redémarrage. Celles du cœur du système servent au prochain allumage.
+- La mémoire compressée, l'entretien des disques SSD et des journaux limités à 200 Mo.
+- Le pilote NVIDIA officiel, **seulement** avec `sudo ./installer.sh`, si Debian le recommande pour la carte et si Secure Boot est inactif. La clé garde le pilote libre.
 
 ### Bureau (`bureau/`)
 
-- Installe le bureau LXQt, l'écran de connexion et les logiciels de tous les jours : Firefox, Thunderbird, photos, calculatrice, imprimantes, logithèque.
-- Règle le français de Belgique, le clavier belge et l'heure de Bruxelles.
-- Pose les couleurs, les polices, les icônes et le menu de Pixel OS, sans modifier les fichiers des paquets Debian.
-- Garde une copie des réglages de langue et de navigateur d'origine, pour pouvoir revenir en arrière.
+- Internet (Brave), courriel, tableur et présentations (LibreOffice), photos, musique, vidéos, appareil photo, scanner, imprimantes, Bluetooth et captures d'écran.
+- La Logithèque, avec les applications de Debian et de Flathub (Flatpak), mises à jour toutes seules.
+- Les couleurs, les polices, les icônes et le menu de Pixel OS, sans modifier les fichiers des paquets Debian.
 
 ### Plume (`plume/`)
 
-- Télécharge Plume depuis sa page officielle et vérifie que le fichier est intact. S'il est abîmé, rien n'est installé.
-- Ouvre d'office avec Plume les documents Word, OpenDocument, RTF, texte et PDF.
-- Sans Internet, le fichier `.deb` de Plume peut être posé dans le dossier `plume/`. Les autres étapes, elles, demandent toujours Internet.
+- Plume, vérifié avant d'être installé. S'il est abîmé, l'installation s'arrête.
+- Il ouvre d'office les documents Word, OpenDocument, RTF, texte et PDF.
 
 ### Aide (`infos/`)
 
-- Ajoute la page « Aide et à propos » au menu : coordonnées, vie privée et mentions légales.
+- La page « Aide et contact » : coordonnées, mot de passe, vie privée et mentions légales.
 
 ### Démarrage (`plymouth/`)
 
-- Installe l'écran où Pix salue, puis met à jour le programme de démarrage.
-
-## 3. Premier démarrage
-
-Pix vous salue pendant le démarrage, puis l'écran de connexion demande votre mot de passe et le bureau s'ouvre.
+- L'écran où Pix salue.
 
 ## Si l'installation s'arrête
 
 | Message | Que faire |
 |---|---|
-| « Pixel OS demande Debian 13 en 64 bits » | Rien n'a été modifié. Installez d'abord Debian 13, ou utilisez la clé |
-| « Arrêt pendant … » | Vérifiez Internet, puis relancez `sudo ./installer.sh` : les étapes déjà faites peuvent être refaites sans risque |
-| « Fichier abîmé ou modifié : Plume n'est pas installé » | Relancez : le téléchargement était incomplet |
-
-Depuis la clé, si la dernière étape échoue, Debian est déjà installée. Démarrez dessus, connectez-vous et lancez `sudo sh /opt/pixel-os/installer.sh`.
+| « Installation arrêtée (aucun disque interne trouvé) » | Pixel OS demande un disque interne d'au moins 15 Go |
+| « Installation arrêtée (…) » | Notez les mots entre parenthèses, éteignez et recommencez. Si cela se répète, appelez Pixel's |
+| « Pixel OS demande Debian 13 en 64 bits » (sans la clé) | Rien n'a été modifié. Utilisez la clé |
+| « Arrêt pendant … » (sans la clé) | Vérifiez Internet, puis relancez `sudo ./installer.sh` |
 
 ## Revenir en arrière
 
-`sudo ./installer.sh --retirer` défait les étapes dans l'ordre inverse. L'habillage et les réglages partent et Plume est désinstallé, mais vos documents et les autres logiciels restent.
+`sudo sh /opt/pixel-os/installer.sh --retirer` défait les cinq étapes. L'habillage et les réglages partent et Plume est désinstallé, mais vos documents et les autres logiciels restent.

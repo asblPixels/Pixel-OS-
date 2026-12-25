@@ -1,5 +1,5 @@
-Window.SetBackgroundTopColor(0, 0, 0);
-Window.SetBackgroundBottomColor(0, 0, 0);
+Window.SetBackgroundTopColor(0.27, 0.32, 0.38);
+Window.SetBackgroundBottomColor(0.13, 0.16, 0.19);
 
 # Tout est dessiné pour un écran de 900 px de haut, puis mis à l'échelle.
 ech = Window.GetHeight() / 900;
@@ -93,8 +93,28 @@ fun normal() {
 }
 Plymouth.SetDisplayNormalFunction(normal);
 
+# Avancement (installation par la clé, mises à jour) : une barre à la place des points.
+fun avance(pour_cent) {
+  if (!global.jauge) {
+    global.jauge = Sprite();
+    global.rail = Sprite(carre.Scale(Math.Int(420 * ech), Math.Int(8 * ech)));
+    global.rail.SetPosition(Window.GetX() + Window.GetWidth() / 2 - 210 * ech,
+                            Window.GetY() + (Window.GetHeight() - 900 * ech) / 2 + 748 * ech, 10);
+    global.rail.SetOpacity(0.2);
+    global.turquoise = charge("jauge");
+    if (mode != "updates" && mode != "system-upgrade") place(ligne, charge("installe"), 795);
+  }
+  global.saisie = 1;
+  l = Math.Int(4.2 * pour_cent * ech);
+  if (l < 1) l = 1;
+  global.jauge.SetImage(turquoise.Scale(l, Math.Int(8 * ech)));
+  global.jauge.SetPosition(Window.GetX() + Window.GetWidth() / 2 - 210 * ech,
+                           Window.GetY() + (Window.GetHeight() - 900 * ech) / 2 + 748 * ech, 11);
+}
+Plymouth.SetSystemUpdateFunction(avance);
+
 message = Sprite();
-fun affiche(m) { place(message, Image.Text(m, 0.6, 0.65, 0.64), 845); }
+fun affiche(m) { place(message, Image.Text(m, 0.75, 0.79, 0.83), 845); }
 fun cache(m) { message.SetOpacity(0); message = Sprite(); }
 Plymouth.SetDisplayMessageFunction(affiche);
 Plymouth.SetHideMessageFunction(cache);

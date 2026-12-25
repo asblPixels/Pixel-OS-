@@ -36,9 +36,12 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 | | Debian 13 seule | Avec Pixel OS |
 |---|---|---|
 | Écrire, scanner, modifier un PDF | À choisir et à installer | [Plume](https://github.com/asblPixels/Plume) d'office |
+| Tableur et présentations | Selon le bureau choisi | LibreOffice d'office |
+| Internet | Firefox | Brave, qui bloque les publicités |
 | Musique et vidéos | Selon le bureau choisi | VLC et les formats courants |
+| Autres applications | Celles de Debian | Celles de Debian et de Flathub (Flatpak) |
 | Pilotes des fabricants | En partie à ajouter soi-même | Ajoutés, selon la carte graphique |
-| Mises à jour | À régler | Automatiques |
+| Mises à jour | À régler | Automatiques, sans redémarrage imposé |
 | Mémoire pleine | Le PC peut se figer | Mémoire compressée pour l'éviter |
 | Besoin d'aide | Forums | Les coordonnées de Pixel's dans le menu |
 
@@ -48,17 +51,17 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 
 **Au démarrage**, Pix vous salue (en haut de cette page). À l'extinction, il vous dit « À bientôt ! ».
 
-**L'écran de connexion** suit, sur le même fond noir.
+**L'écran de connexion** n'apparaît que si vous fermez votre session. Au démarrage, le bureau s'ouvre tout seul.
 
-<img src="docs/connexion.png" width="600" alt="Écran de connexion : l'heure, le mot Bonjour, un champ pour le nom, un champ pour le mot de passe et le bouton Entrer">
+<img src="docs/connexion.png" width="600" alt="Écran de connexion : l'heure, le mot Bonjour, un champ pour le nom, un champ pour le mot de passe, le bouton Entrer et Pix">
 
 **Le bureau** : une barre avec les tâches de tous les jours, et rien d'autre.
 
-<img src="docs/bureau.png" width="600" alt="Bureau noir avec le carré turquoise de Pixel's et une barre en bas : Menu, Fichiers, Internet, Courriel, Plume, Photos, Musique, Vidéos, Logithèque et Réglages">
+<img src="docs/bureau.png" width="600" alt="Bureau gris ardoise avec Pix qui salue et une barre en bas, aux icônes en couleurs : Menu, Fichiers, Internet, Courriel, Plume, Photos, Musique, Vidéos, Logithèque et Réglages">
 
 **Le menu** : des noms simples, en français.
 
-<img src="docs/menu.png" width="600" alt="Menu ouvert avec les favoris : Fichiers, Internet, Courriel, Plume, Photos, Musique, Vidéos, Calculatrice, Imprimantes, Logithèque, Aide et à propos">
+<img src="docs/menu.png" width="600" alt="Menu ouvert avec les favoris : Fichiers, Internet, Courriel, Plume, Tableur, Présentations, Photos, Musique, Vidéos, Appareil photo et Numériser">
 
 **Vos fichiers** : les dossiers habituels, toujours à gauche.
 
@@ -87,17 +90,19 @@ Réservez Pixel OS à un ordinateur d'essai pour l'instant : il n'a pas encore �
 
 ### Avec une clé USB
 
-> **L'installation efface tout le disque choisi.** Sauvegardez d'abord vos fichiers.
+> **L'installation efface tout le contenu de l'ordinateur.** Sauvegardez d'abord vos fichiers.
 
-1. Sur un PC Debian ou Ubuntu, dans le dossier de Pixel OS, fabriquez l'image :
+1. Sur un PC Debian ou Ubuntu avec 15 Go libres, dans le dossier de Pixel OS, fabriquez l'image :
    ```sh
-   sudo apt install xorriso cpio curl
-   ./cle-usb/fabriquer.sh
+   sudo apt install debootstrap squashfs-tools xorriso curl
+   sudo ./cle-usb/fabriquer.sh
    ```
-2. Écrivez `pixel-os.iso` sur une clé USB de 2 Go ou plus, par exemple avec [balenaEtcher](https://etcher.balena.io). La clé est effacée.
+2. Écrivez `pixel-os.iso` sur une clé USB de 4 Go ou plus, par exemple avec [balenaEtcher](https://etcher.balena.io). La clé est effacée.
 3. Démarrez l'ordinateur sur la clé et appuyez sur Enter.
 
-L'installateur demande le Wi-Fi s'il n'y a pas de câble réseau, votre nom, un mot de passe, le disque s'il y en a plusieurs, puis la confirmation avant d'effacer. Le reste se fait seul. Internet est nécessaire pendant toute l'installation.
+C'est tout : ni question, ni compte, ni Internet. L'ordinateur s'éteint quand il est prêt. Retirez la clé et rallumez-le.
+
+L'identifiant est `pixel` et le mot de passe `pixel`. **Changez ce mot de passe** : la marche à suivre est dans Menu, « Aide et contact ».
 
 Chaque étape est détaillée dans [L'installation, étape par étape](docs/installation.md).
 
@@ -121,6 +126,6 @@ Prenez rendez-vous avant d'apporter un appareil.
 
 ## Licence
 
-Le code de Pixel OS est sous [GNU GPL version 3](LICENSE). Chaque logiciel installé garde sa propre licence. Les polices Sora et Manrope sont sous licence SIL Open Font 1.1.
+Le code de Pixel OS est sous [GNU GPL version 3](LICENSE). Chaque logiciel installé garde sa propre licence. Les polices Sora, Manrope et Inter sont sous licence SIL Open Font 1.1.
 
 Pixel OS repose sur Debian, mais n'est ni édité ni approuvé par le projet Debian. Debian est une marque de Software in the Public Interest, Inc.
