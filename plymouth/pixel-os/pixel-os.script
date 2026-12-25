@@ -104,6 +104,7 @@ fun avance(pour_cent) {
     global.turquoise = charge("jauge");
     if (mode != "updates" && mode != "system-upgrade") place(ligne, charge("installe"), 795);
   }
+  if (pour_cent >= 100 && mode != "updates" && mode != "system-upgrade") place(ligne, charge("pret"), 795);
   global.saisie = 1;
   l = Math.Int(4.2 * pour_cent * ech);
   if (l < 1) l = 1;

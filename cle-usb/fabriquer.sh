@@ -57,6 +57,9 @@ dans sh /opt/pixel-os/installer.sh
 echo 'grub-efi-amd64 grub2/force_efi_extra_removable boolean true' | dans debconf-set-selections
 dans apt-get install -y --no-install-recommends grub-efi-amd64 grub-efi-amd64-signed shim-signed grub-pc-bin
 
+# Pix tout de suite, sans menu : la clé n'installe qu'un seul système. Échap pendant 2 s le montre.
+printf 'GRUB_TIMEOUT_STYLE=hidden\nGRUB_TIMEOUT=2\n' > $r/etc/default/grub.d/pixel-os-menu.cfg
+
 # Compte de base, session ouverte d'office : identifiant pixel, mot de passe pixel.
 dans useradd -m -s /bin/bash -c "Pixel OS" -G sudo,audio,video,plugdev,netdev,lpadmin,cdrom,dip pixel
 echo pixel:pixel | dans chpasswd

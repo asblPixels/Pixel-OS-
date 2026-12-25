@@ -88,6 +88,6 @@ barre 97
 chroot $cible update-grub
 sync
 barre 100
-dis "C'est prêt ! Retirez la clé quand l'ordinateur est éteint, puis rallumez-le."
+dis " "
 sleep 15
 systemctl poweroff

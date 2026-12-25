@@ -57,7 +57,7 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 
 **Le bureau** : une barre avec les tâches de tous les jours, et rien d'autre.
 
-<img src="docs/bureau.png" width="600" alt="Bureau gris ardoise avec Pix qui salue et une barre en bas, aux icônes en couleurs : Menu, Fichiers, Internet, Courriel, Plume, Photos, Musique, Vidéos, Logithèque et Réglages">
+<img src="docs/bureau.png" width="600" alt="Bureau aux teintes bleu et sarcelle avec Pix qui salue et une barre flottante arrondie en bas, aux icônes en couleurs : Menu, Fichiers, Internet, Courriel, Plume, Photos, Musique, Vidéos, Logithèque et Réglages">
 
 **Le menu** : des noms simples, en français.
 
@@ -66,6 +66,10 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 **Vos fichiers** : les dossiers habituels, toujours à gauche.
 
 <img src="docs/fichiers.png" width="600" alt="Fenêtre Fichiers avec les dossiers Bureau, Documents, Images, Musique, Téléchargements et Vidéos">
+
+**Le tableur** : LibreOffice, avec les mêmes fenêtres que le reste.
+
+<img src="docs/tableur.png" width="600" alt="Tableur LibreOffice ouvert sur un petit budget, dans une fenêtre claire">
 
 **À propos de Pixel OS** : l'aide et les mentions légales au même endroit.
 
@@ -80,7 +84,7 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 | Aide et mentions légales | `infos/` | Page prête |
 | Plume d'office | `plume/` | Installation et ouverture de documents testées sur Debian 13 |
 | Bureau aux couleurs de Pixel's | `bureau/` | Testé sur écran virtuel, matériel réel à vérifier |
-| Clé USB qui installe tout | `cle-usb/` | En test sur PC virtuel |
+| Clé USB qui installe tout | `cle-usb/` | Installation et premier démarrage testés sur PC virtuels (BIOS et UEFI) |
 
 Le code se construit dans la branche [`claude/boot-pix`](https://github.com/asblPixels/Pixel-OS-/tree/claude/boot-pix).
 
@@ -99,6 +103,8 @@ Réservez Pixel OS à un ordinateur d'essai pour l'instant : il n'a pas encore �
    ```
 2. Écrivez `pixel-os.iso` sur une clé USB de 4 Go ou plus, par exemple avec [balenaEtcher](https://etcher.balena.io). La clé est effacée.
 3. Démarrez l'ordinateur sur la clé et appuyez sur Enter.
+
+<img src="docs/installation.png" width="800" alt="Trois temps de l'installation : Pix invite à appuyer sur Enter, la barre de progression avance, puis « C'est prêt ! Retirez la clé »">
 
 C'est tout : ni question, ni compte, ni Internet. L'ordinateur s'éteint quand il est prêt. Retirez la clé et rallumez-le.
 

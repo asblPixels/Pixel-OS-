@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fenêtres : au centre à l'ouverture, collées à une moitié d'écran quand on les pousse contre un bord. -->
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="theme" type="string" value="Pixel-OS"/>
+    <property name="title_font" type="string" value="Sora Semi-Bold 11"/>
+    <property name="title_alignment" type="string" value="center"/>
+    <property name="button_layout" type="string" value="|HMC"/>
+    <property name="use_compositing" type="bool" value="false"/>
+    <property name="workspace_count" type="int" value="1"/>
+    <property name="placement_mode" type="string" value="center"/>
+    <property name="placement_ratio" type="int" value="100"/>
+    <property name="tile_on_move" type="bool" value="true"/>
+    <property name="snap_to_border" type="bool" value="true"/>
+    <property name="wrap_windows" type="bool" value="false"/>
+    <property name="scroll_workspaces" type="bool" value="false"/>
+    <property name="mousewheel_rollup" type="bool" value="false"/>
+    <property name="double_click_action" type="string" value="maximize"/>
+  </property>
+</channel>

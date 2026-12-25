@@ -1,13 +1,13 @@
 [Colors:Selection]
-BackgroundNormal=140,229,213
-ForegroundNormal=42,50,60
+BackgroundNormal=18,131,113
+ForegroundNormal=255,255,255
 
 [Colors:View]
 DecorationFocus=140,229,213
 DecorationHover=140,229,213
 
 [Colors:Window]
-BackgroundNormal=237,240,243
+BackgroundNormal=243,245,248
 ForegroundNormal=42,50,60
 
 [Colors:Button]

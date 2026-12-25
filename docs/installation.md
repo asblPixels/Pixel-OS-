@@ -6,6 +6,8 @@ Un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet et sans ques
 
 ## 1. Avec la clé USB
 
+<img src="installation.png" width="800" alt="Trois temps de l'installation : Pix invite à appuyer sur Enter, la barre de progression avance, puis « C'est prêt ! Retirez la clé »">
+
 | Étape | Ce que vous faites |
 |---|---|
 | Allumez l'ordinateur avec la clé branchée | Si Windows démarre, éteignez, puis rallumez en appuyant sur la touche de choix du démarrage, souvent F9, F11 ou F12 |

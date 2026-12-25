@@ -1,5 +1,15 @@
 {
-  "browser": { "custom_chrome_frame": false, "check_default_browser": false },
+  "browser": {
+    "custom_chrome_frame": false,
+    "check_default_browser": false,
+    "window_placement": {
+      "left": 0,
+      "top": 0,
+      "right": 1280,
+      "bottom": 680,
+      "maximized": true
+    }
+  },
   "distribution": {
     "skip_first_run_ui": true,
     "suppress_first_run_default_browser_prompt": true,

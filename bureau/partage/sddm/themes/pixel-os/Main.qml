@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 
 Image {
-    source: "/usr/share/pixel-os/fond.png"
+    source: "/usr/share/pixel-os/fond.jpg"
     fillMode: Image.PreserveAspectCrop
     readonly property string blanc: "#E9EDF1"
 

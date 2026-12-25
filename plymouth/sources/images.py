@@ -100,6 +100,7 @@ for nom, mots in {
     "arret": "À bientôt !",
     "maj": "Mise à jour en cours, n’éteignez pas l’ordinateur",
     "installe": "Installation de Pixel OS, n’éteignez pas l’ordinateur",
+    "pret": "C’est prêt ! Retirez la clé quand l’ordinateur est éteint, puis rallumez-le",
     "passe": "Mot de passe du disque, puis Entrée",
 }.items():
     texte(nom, mots, "manrope-latin-500-normal.woff2", 26, "#C3CCD5")
@@ -124,19 +125,27 @@ ecrit.text((400, 515), "Appuyez sur Enter, Pix s’occupe du reste.", font=polic
 ecrit.text((400, 545), "Tout le contenu de cet ordinateur sera effacé.", font=police, fill="#C3CCD5", anchor="mm")
 menu.save(ICI.parents[1] / "cle-usb/menu.png", optimize=True)
 
-# Fond d'écran et de connexion : dégradé ardoise, quelques pixels arrondis, Pix dans un coin.
+# Fond d'écran et de connexion : halos de couleur, quelques pixels arrondis, Pix dans un coin.
 k = 2
-fond = degrade(1920, 1080).resize((1920 * k, 1080 * k)).convert("RGBA")
+y, x = np.mgrid[0:1080, 0:1920].astype(np.float32)
+image = np.zeros((1080, 1920, 3), np.float32) + (74, 92, 114)
+for cx, cy, rayon, force, couleur in ((1500, 760, 620, 0.80, (38, 178, 168)), (250, 1000, 760, 0.75, (74, 84, 160)),
+                                      (1900, 60, 620, 0.55, (96, 120, 196)), (520, 80, 620, 0.45, (120, 150, 172)),
+                                      (960, 1180, 520, 0.55, (34, 58, 92))):
+    halo = force * np.exp(-((x - cx) ** 2 + (y - cy) ** 2) / rayon**2)[..., None]
+    image = image * (1 - halo) + np.float32(couleur) * halo
+image += np.random.default_rng(1).uniform(-1, 1, (1080, 1920, 1))  # évite les bandes visibles
+fond = Image.fromarray(image.round().clip(0, 255).astype(np.uint8)).resize((1920 * k, 1080 * k)).convert("RGBA")
 pixels = Image.new("RGBA", fond.size)
 d = ImageDraw.Draw(pixels)
-for x, y, c, couleur in ((150, 560, 250, "#FFFFFF0D"), (530, 438, 92, "#2FD3B8E6"), (430, 560, 120, "#FFFFFF14"), (300, 330, 200, "#FFFFFF08"),
-                         (650, 360, 46, "#2FD3B866"), (150, 840, 90, "#FFFFFF08"), (590, 700, 60, "#FFFFFF0F")):
+for x, y, c, couleur in ((150, 560, 250, "#FFFFFF1C"), (530, 438, 92, "#3FE0C6E6"), (430, 560, 120, "#FFFFFF2B"), (300, 330, 200, "#FFFFFF14"),
+                         (650, 360, 46, "#3FE0C680"), (150, 840, 90, "#FFFFFF14"), (590, 700, 60, "#FFFFFF22")):
     d.rounded_rectangle([v * k for v in (x, y, x + c, y + c)], radius=c * k // 5, fill=couleur)
 fond = Image.alpha_composite(fond, pixels).resize((1920, 1080), Image.LANCZOS)
 pix = Image.open(SORTIE / "coucou3.png").convert("RGBA")
 fond.paste(pix, (1290, 470), pix)
 partage = ICI.parents[1] / "bureau/partage/pixel-os"
-fond.convert("RGB").save(partage / "fond.png", optimize=True)
+fond.convert("RGB").save(partage / "fond.jpg", quality=93, subsampling=0)
 
 verrou = Image.new("RGB", (700, 330), "#2B333D")
 pix = pix.resize((round(pix.width * 0.4), round(pix.height * 0.4)), Image.LANCZOS)

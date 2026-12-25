@@ -13,17 +13,18 @@ reglages=/etc/xdg/pixel-os
 session=/etc/X11/Xsession.d/55pixel-os
 connexion=/etc/sddm.conf.d/pixel-os.conf
 icones=/usr/share/icons/Pixel-OS
+kvantum=/usr/share/Kvantum/Pixel-OS
 sauvegarde=/var/lib/pixel-os/bureau
 polices=/etc/fonts/conf.d/56-pixel-os.conf
 gnome=/usr/share/glib-2.0/schemas/90_pixel-os.gschema.override
 systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc/localtime \
   etc/thunderbird/policies/policies.json"
 
-rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/fond.svg" "$nous/fond.png" \
+rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
   "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/verrou.png" /opt/brave.com/brave/initial_preferences \
   /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about "$reglages" "$session" "$connexion" \
   "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/lxqt/themes/Pixel-OS /usr/share/themes/Pixel-OS \
-  /usr/share/sddm/themes/pixel-os
+  /usr/share/sddm/themes/pixel-os "$kvantum"
 
 # Fichier partagé avec le module plume/ : on n'y touche que nos lignes.
 defauts=/etc/xdg/lxqt-mimeapps.list
@@ -60,10 +61,10 @@ printf 'Types: deb\nURIs: %s\nSuites: stable\nComponents: main\nArchitectures: a
 apt-get update
 # Sans les paquets « recommandés » : ils ajoutent un second bureau et des doublons.
 apt-get install -y --no-install-recommends \
-  xserver-xorg sddm lxqt-core openbox picom lxqt-powermanagement lxqt-sudo lxqt-archiver lxqt-about \
+  xserver-xorg sddm lxqt-core xfwm4 picom lxqt-powermanagement lxqt-sudo lxqt-archiver lxqt-about \
   lximage-qt qpdfview qpdfview-translations xdg-desktop-portal-lxqt \
   xdg-user-dirs xdg-utils gvfs-backends udisks2 papirus-icon-theme \
-  qt6-svg-plugins qt6-image-formats-plugins kde-style-breeze kde-style-breeze-qt5 qt5-gtk-platformtheme i3lock \
+  qt6-svg-plugins qt6-image-formats-plugins qt-style-kvantum qt-style-kvantum-themes qt5-gtk-platformtheme i3lock \
   libreoffice-calc libreoffice-impress libreoffice-qt6 libreoffice-l10n-fr \
   lxqt-admin simple-scan sane-airscan ipp-usb printer-driver-all hplip cheese blueman screengrab ntfs-3g exfatprogs \
   network-manager nm-tray pipewire-audio pavucontrol-qt cups system-config-printer \
@@ -91,7 +92,7 @@ printf 'XKBMODEL="pc105"\nXKBLAYOUT="be"\nXKBVARIANT=""\nXKBOPTIONS=""\nBACKSPAC
 ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
 echo Europe/Brussels > /etc/timezone
 
-mkdir -p "$reglages/openbox" "$nous/applications" "$nous/barre" "$nous/menu" "${connexion%/*}" \
+mkdir -p "$reglages" "$nous/applications" "$nous/barre" "$nous/menu" "${connexion%/*}" \
   "$icones/apps" "$icones/places" "$icones-barre"
 cp -r "$ici"/xdg/. "$reglages"/
 cp -r "$ici"/partage/. /usr/share/
@@ -139,12 +140,15 @@ fi
 FIN
 printf '[Theme]\nCurrent=pixel-os\nCursorTheme=Adwaita\n' > "$connexion"
 
-# Fenêtres : la configuration de Debian, avec notre thème, nos titres et un seul bureau
-sed -e 's|<name>Clearlooks</name>|<name>Pixel-OS</name>|' -e 's|<titleLayout>.*<|<titleLayout>LIMC<|' \
-  -e 's|<number>4</number>|<number>1</number>|' \
-  -e '/<font place="[AI].*Window">/,/<\/font>/{s|<name>.*<|<name>Sora<|;s|<size>.*<|<size>11<|;s|<weight>.*<|<weight>Semibold<|}' \
-  -e '/<font place="[MAI].*\(Header\|Item\|Display\)">/,/<\/font>/{s|<name>.*<|<name>Inter<|;s|<size>.*<|<size>11<|}' \
-  /etc/xdg/openbox/rc.xml > "$reglages/openbox/rc.xml"
+# Boutons, menus et ascenseurs arrondis : le thème KvYaru de Kvantum, à nos couleurs.
+# Nos teintes sont appliquées ici, pour suivre la version de Debian sans en garder une copie.
+teintes='s/#e95420/#128371/gI;s/#e4490c/#0D6B5C/gI;s/#eb6637/#1B9581/gI;s/#f07746/#2BA791/gI;s/#f57745/#2BA791/gI;s/#ca613f/#128371/gI
+s/#f7f7f7/#F3F5F8/gI;s/#f5f5f5/#EFF2F5/gI;s/#f0f0f0/#EAEEF2/gI;s/#e9e9e9/#E3E8ED/gI;s/#e7e7e7/#E1E7EC/gI;s/#dedede/#D8DFE6/gI;s/#dbdbdb/#D5DCE3/gI
+s/#d6d6d6/#D0D8E0/gI;s/#d2d2d2/#CCD4DC/gI;s/#d1d1d1/#CBD3DB/gI;s/#cecece/#C8D0D9/gI;s/#c8c8c8/#C1CAD3/gI;s/#c4c4c4/#BDC7D0/gI;s/#bababa/#B2BCC6/gI
+s/#3d3d3d/#2A323C/gI;s/#646464/#5F6B78/gI;s/#1397c3/#0A7C6A/gI'
+mkdir -p "$kvantum"
+for e in svg kvconfig; do sed "$teintes" /usr/share/Kvantum/KvYaru/KvYaru.$e > "$kvantum/Pixel-OS.$e"; done
+sed -i 's/^scroll_width=.*/scroll_width=10/;s/^layout_spacing=.*/layout_spacing=7/;s/^layout_margin=.*/layout_margin=9/' "$kvantum/Pixel-OS.kvconfig"
 
 # PC de bureau : sans batterie, LXQt afficherait un avertissement à chaque connexion.
 ls /sys/class/power_supply/BAT* >/dev/null 2>&1 ||
@@ -210,7 +214,7 @@ renomme pavucontrol-qt "Son"
 renomme lxqt-config "Réglages"
 for f in libreoffice-startcenter libreoffice-draw libreoffice-math libreoffice-xsltfilter hplip blueman-adapters picom nm-tray qterminal-drop lxqt-about lxqt-archiver lxqt-lockscreen lxqt-hibernate \
   lxqt-config-session lxqt-config-file-associations lxqt-config-globalkeyshortcuts lxqt-config-locale \
-  openbox compton display-im7.q16 vim
+  xfce-wm-settings xfce-wmtweaks-settings xfce-workspaces-settings kvantummanager compton display-im7.q16 vim
 do copie "$f" "NoDisplay=true"; done
 
 # Le logo en bas du menu ouvre notre page « À propos », pas celle de LXQt.
