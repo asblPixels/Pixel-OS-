@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Pixel OS
+Description=Écran de connexion Pixel OS
+Type=sddm-theme
+Version=1
+MainScript=Main.qml
+Theme-Id=pixel-os
+Theme-API=2.0
+QtVersion=6

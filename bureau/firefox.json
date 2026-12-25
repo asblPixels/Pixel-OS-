@@ -1,0 +1,23 @@
+{
+  "policies": {
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "DontCheckDefaultBrowser": true,
+    "NoDefaultBookmarks": true,
+    "Homepage": { "StartPage": "homepage" },
+    "FirefoxHome": {
+      "Search": true, "TopSites": true, "SponsoredTopSites": false, "Highlights": false,
+      "Pocket": false, "SponsoredPocket": false, "Snippets": false, "Locked": false
+    },
+    "UserMessaging": {
+      "ExtensionRecommendations": false, "FeatureRecommendations": false,
+      "SkipOnboarding": true, "MoreFromMozilla": false, "Locked": false
+    },
+    "Preferences": {
+      "browser.tabs.inTitlebar": { "Value": 0, "Status": "default" },
+      "browser.aboutwelcome.enabled": { "Value": false, "Status": "default" },
+      "datareporting.healthreport.uploadEnabled": { "Value": false, "Status": "default" },
+      "datareporting.policy.firstRunURL": { "Value": "", "Status": "default" }
+    }
+  }
+}

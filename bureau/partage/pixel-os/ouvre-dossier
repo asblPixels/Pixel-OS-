@@ -1,0 +1,7 @@
+#!/bin/sh
+# ouvre-dossier DOSSIER programme… : ouvre Musique, Images ou Vidéos dans le programme ;
+# le programme seul si le dossier est vide ou absent.
+d=$(xdg-user-dir "$1")
+shift
+if [ "$d" != "$HOME" ] && [ -n "$(ls "$d" 2>/dev/null)" ]; then exec "$@" "$d"; fi
+exec "$@"

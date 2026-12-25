@@ -1,0 +1,53 @@
+# Fenêtres Pixel OS : barre de titre blanche, sans relief. Boutons .xbm : trait de 2 px.
+border.width: 1
+padding.width: 12
+padding.height: 8
+window.client.padding.width: 0
+window.handle.width: 0
+window.label.text.justify: left
+menu.overlap: 0
+
+window.*.border.color: #E1E7E5
+window.*.client.color: #FFFFFF
+window.*.title.separator.color: #E1E7E5
+window.*.title.bg: flat solid
+window.*.title.bg.color: #FFFFFF
+window.*.label.bg: parentrelative
+window.active.label.text.color: #000000
+window.inactive.label.text.color: #55605D
+window.*.button.*.bg: flat solid
+window.*.button.*.bg.color: #FFFFFF
+window.active.button.*.image.color: #000000
+window.inactive.button.*.image.color: #55605D
+window.*.button.hover.bg.color: #E1E7E5
+window.*.button.hover.image.color: #000000
+window.*.button.toggled.hover.bg.color: #E1E7E5
+window.*.button.pressed.bg.color: #00E0BB
+window.*.button.pressed.image.color: #000000
+
+menu.border.width: 1
+menu.border.color: #E1E7E5
+menu.items.bg: flat solid
+menu.items.bg.color: #FFFFFF
+menu.items.text.color: #000000
+menu.items.disabled.text.color: #55605D
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #00E0BB
+menu.items.active.text.color: #000000
+menu.items.active.disabled.text.color: #000000
+menu.title.bg: flat solid
+menu.title.bg.color: #F4F7F6
+menu.title.text.color: #000000
+menu.separator.color: #E1E7E5
+
+osd.border.width: 1
+osd.border.color: #E1E7E5
+osd.bg: flat solid
+osd.bg.color: #FFFFFF
+osd.label.bg: flat solid
+osd.label.bg.color: #FFFFFF
+osd.label.text.color: #000000
+osd.hilight.bg: flat solid
+osd.hilight.bg.color: #00E0BB
+osd.unhilight.bg: flat solid
+osd.unhilight.bg.color: #E1E7E5

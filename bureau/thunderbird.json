@@ -1,0 +1,11 @@
+{
+  "policies": {
+    "Preferences": {
+      "mail.tabs.drawInTitlebar": { "Value": false, "Status": "default" },
+      "mail.rights.override": { "Value": true, "Status": "default" },
+      "mailnews.start_page.enabled": { "Value": false, "Status": "default" },
+      "datareporting.healthreport.uploadEnabled": { "Value": false, "Status": "default" },
+      "datareporting.policy.firstRunURL": { "Value": "", "Status": "default" }
+    }
+  }
+}

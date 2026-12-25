@@ -1,0 +1,40 @@
+# Tracés 24x24 de l'ébauche. Colonnes : nom | noms d'icônes standard remplacés | tracé
+fichiers|system-file-manager pcmanfm-qt|M3 5h6l2 3h10v11H3z
+internet|web-browser internet-web-browser firefox-esr applications-internet preferences-system-network|M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18
+courriel|internet-mail thunderbird thunderbird-esr|M3 5h18v14H3zM3 6l9 7 9-7
+photos|lximage-qt applications-graphics|M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M15 7h2v2h-2z
+musique|applications-multimedia|M9 16V5l11-2v11M3 16h6v5H3zM14 14h6v5h-6z
+videos|vlc|M3 5h18v14H3zM10 8.5l5.5 3.5-5.5 3.5z
+logitheque|system-software-install plasmadiscover org.kde.discover plasma-discover|M4 8h16v13H4zM8 8V3h8v5M12 10.5v7M9 14.5l3 3 3-3
+reglages|preferences-system lxqt-config preferences-desktop preferences-other preferences-desktop-personal|M3 7h10M17 7h4M13 5h4v4h-4zM3 17h4M11 17h10M7 15h4v4H7z
+plume|plume|M3 21L14 10M7 17v-6l8-8h6v6l-8 8z
+mosaik|mosaik|M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM16 16h3v3h-3z
+calendrier|office-calendar|M3 5h18v16H3zM3 10h18M8 2v5M16 2v5
+calculatrice|accessories-calculator kcalc org.kde.kcalc applications-accessories|M5 3h14v18H5zM8 6h8v4H8zM8 14h2M14 14h2M8 17.5h2M14 17.5h2
+imprimante|printer system-config-printer system-config-printer.py|M7 8V3h10v5M7 17H3V8h18v9h-4M7 13h10v8H7z
+terminal|utilities-terminal qterminal|M3 4h18v16H3zM7 9l3 3-3 3M12 15h5
+aide|help-browser help-about|M3 3h18v14h-9l-4 4v-4H3zM9.5 8V6.5h5V10H12v1.5M12 13v1.5
+corbeille|user-trash user-trash-full|M4 6h16M6 6v15h12V6M9 6V3h6v3M10 10v7M14 10v7
+document|qpdfview applications-office|M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 16h6
+ordinateur|computer video-display preferences-desktop-display|M3 4h18v13H3zM12 17v4M8 21h8
+son|multimedia-volume-control pavucontrol-qt|M3 9h4l5-4v14l-5-4H3zM15.5 9c1.5 2 1.5 4 0 6M18.5 6c3.5 4 3.5 8 0 12
+applications|applications-other|M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z
+systeme|applications-system|M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4
+jeux|applications-games|M3 8h18v9H3zM8 10.5v4M6 12.5h4M15 12.5h2
+programmation|applications-development|M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16
+education|applications-education applications-science|M12 4L2 9l10 5 10-5zM6 11v6c4 3 8 3 12 0v-6
+favoris|bookmarks|M6 3h12v18l-6-5-6 5z
+apparence|preferences-desktop-theme|M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 8h8M12 12h9M12 16h8
+luminosite|brightnesssettings|M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2
+souris|preferences-desktop-peripherals input-mouse|M7 9a5 5 0 0 1 10 0v6a5 5 0 0 1-10 0zM12 4v6
+notification|preferences-desktop-notification|M4 17l2-2v-4a6 6 0 0 1 12 0v4l2 2zM10 21h4
+energie|preferences-system-power-management|M13 2L5 14h6l-1 8 9-12h-6z
+accessibilite|preferences-desktop-accessibility|M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM4 9h16M12 9v6M12 15l-4 6M12 15l4 6
+eteindre|system-shutdown|M12 3v9M7 6a8 8 0 1 0 10 0
+deconnexion|system-log-out|M11 4H4v16h7M9 12h12M17 8l4 4-4 4
+redemarrer|system-reboot|M20 12a8 8 0 1 1-3-6l3 3M20 4v5h-5
+veille|system-suspend|M20 14a8 8 0 1 1-10-10 7 7 0 0 0 10 10z
+veille-longue|system-hibernate system-suspend-hibernate|M12 3v18M4 7.5l16 9M4 16.5l16-9
+verrou|system-lock-screen|M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3
+cle-usb|drive-removable-media drive-removable-media-usb|M7 9h10v12H7zM9 9V3h6v6M11 6h2
+disque|drive-harddisk|M3 13l3-8h12l3 8v6H3zM3 13h18M16 16h2

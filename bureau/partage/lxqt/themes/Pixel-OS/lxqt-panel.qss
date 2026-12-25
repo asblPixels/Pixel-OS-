@@ -1,0 +1,73 @@
+/* Barre Pixel OS : sombre ; menus et bulles : clairs, comme les fenêtres. */
+LXQtPanel #BackgroundWidget { background: #0D1312; border-top: 1px solid #1F2A28; }
+
+QToolTip { background: #000000; color: #FFFFFF; border: none; padding: 8px 12px; }
+
+QMenu { background: #FFFFFF; border: 1px solid #E1E7E5; padding: 8px; }
+QMenu::item { color: #000000; padding: 10px 24px 10px 12px; border-radius: 6px; }
+QMenu::item:selected { background: #00E0BB; color: #000000; }
+QMenu::item:disabled { color: #55605D; }
+QMenu::separator { height: 1px; background: #E1E7E5; margin: 6px 0; }
+
+/* Boutons de la barre : 56 x 56 px, icône de 30 px (80 - 1 de filet - 23 de marges) */
+Plugin > QToolButton, Plugin > QWidget > QToolButton,
+Plugin > QWidget > QWidget > QToolButton {
+    color: #F3F6F5; background: transparent; border: none; border-radius: 6px;
+    margin: 11px 4px 12px 4px; min-width: 56px; min-height: 56px;
+    qproperty-iconSize: 30px;
+}
+Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover,
+Plugin > QWidget > QWidget > QToolButton:hover { background: #1F2A28; }
+
+/* Applis ouvertes : icône noire sur aplat */
+#Spacer { background: url(filet.svg) center center no-repeat; }
+#TaskBar QToolButton { background: #9AA7A4; color: #000000; padding: 0 10px; min-height: 44px; max-height: 48px; margin: 15px 8px 16px 0; text-align: left; }
+#TaskBar QToolButton:on, #TaskBar QToolButton:hover { background: #00E0BB; color: #000000; }
+#TaskBar QToolButton[urgent="true"] { background: #FFFFFF; }
+#TaskBar LXQtGroupPopup { background: #0D1312; border: 1px solid #1F2A28; }
+
+/* Zone d'état */
+#StatusNotifier QToolButton, #Tray QToolButton, #VolumePlugin QToolButton, #LXQtMountPlugin QToolButton {
+    min-width: 44px; max-width: 44px; margin: 11px 0 12px 0; qproperty-iconSize: 24px;
+}
+#WorldClockContent { color: #F3F6F5; padding: 0 16px 0 8px; }
+
+/* Menu principal */
+#FancyMenu { font: 600 13pt "Sora"; padding: 0 16px 0 8px; margin-left: 16px; min-width: 128px; qproperty-iconSize: 38px; qproperty-icon: url(mainmenu.svg); }
+LXQtFancyMenuWindow { background: #FFFFFF; border: 1px solid #E1E7E5; }
+LXQtFancyMenuWindow QLineEdit {
+    background: #FFFFFF; color: #000000; border: 1px solid #55605D; border-radius: 6px; padding: 10px 14px;
+    selection-background-color: #00E0BB; selection-color: #000000;
+}
+LXQtFancyMenuWindow QListView { background: #FFFFFF; border: none; outline: none; qproperty-iconSize: 22px; }
+LXQtFancyMenuWindow #CategoryView { background: #F4F7F6; border-radius: 6px; }
+LXQtFancyMenuWindow QListView::item { color: #000000; padding: 6px 8px; border-radius: 6px; }
+LXQtFancyMenuWindow #AppView::item { padding: 4px 8px; }
+LXQtFancyMenuWindow QListView::item:hover { background: #E1E7E5; }
+LXQtFancyMenuWindow QListView::item:selected { background: #E1E7E5; color: #000000; }
+LXQtFancyMenuWindow #AppView::item:selected { background: #00E0BB; color: #000000; }
+LXQtFancyMenuWindow QLabel { color: #55605D; }
+LXQtFancyMenuWindow QToolButton {
+    background: transparent; border: none; border-radius: 6px; margin: 0;
+    min-width: 48px; min-height: 48px; qproperty-iconSize: 28px;
+}
+LXQtFancyMenuWindow QToolButton:hover { background: #E1E7E5; }
+
+QScrollBar:vertical { background: transparent; width: 12px; }
+QScrollBar::handle:vertical { background: #55605D; border-radius: 4px; min-height: 40px; margin: 2px; }
+QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page { background: transparent; border: none; height: 0; }
+
+/* Volume, clés USB, calendrier */
+#LXQtMountPopup, #WorldClockPopup { background: #FFFFFF; border: 1px solid #E1E7E5; }
+VolumePopup { background: #0D1312; border: 1px solid #1F2A28; }
+VolumePopup > QPushButton { background: transparent; border: none; border-radius: 6px; padding: 8px; color: #F3F6F5; }
+VolumePopup > QPushButton:hover { background: #1F2A28; }
+#LXQtMountPopup > MenuDiskItem:hover { background: #E1E7E5; }
+VolumePopup > QSlider { min-width: 44px; min-height: 160px; }
+VolumePopup > QSlider::groove:vertical { width: 6px; background: #55605D; border-radius: 3px; }
+VolumePopup > QSlider::add-page:vertical { background: #00E0BB; border-radius: 3px; }
+VolumePopup > QSlider::handle:vertical { height: 20px; margin: 0 -7px; background: #F3F6F5; border-radius: 10px; }
+#LXQtMountPopup #EjectButton, #LXQtMountPopup #DiskButton {
+    background: transparent; border: none; color: #000000; padding: 8px; qproperty-iconSize: 24px;
+}
+#LXQtMountPopup #NoDiskLabel { color: #000000; margin: 12px; }

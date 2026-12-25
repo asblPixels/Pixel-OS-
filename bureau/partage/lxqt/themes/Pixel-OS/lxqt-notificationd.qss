@@ -1,0 +1,8 @@
+/* Notifications : claires, comme les fenêtres (coins arrondis par picom) */
+Notification { background: #FFFFFF; border: 1px solid #E1E7E5; padding: 12px; }
+QLabel { color: #000000; }
+#appLabel, #summaryLabel { font: 600 13pt "Sora"; }
+QToolButton { background: transparent; border: none; border-radius: 6px; }
+QToolButton:hover { background: #E1E7E5; }
+QPushButton { background: #FFFFFF; color: #000000; border: 1px solid #55605D; border-radius: 6px; padding: 8px 14px; }
+QPushButton:hover { background: #00E0BB; }
