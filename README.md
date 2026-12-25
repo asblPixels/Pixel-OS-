@@ -61,7 +61,7 @@ Les captures du bureau arrivent avec lui.
 | Démarrage avec Pix | `plymouth/` | Testé sur écran virtuel |
 | VLC, pilotes, mises à jour, mémoire | `systeme/` | Installation testée sur Debian 13, matériel réel à vérifier |
 | Aide et mentions légales | `infos/` | Page prête |
-| Plume d'office | `plume/` | En cours |
+| Plume d'office | `plume/` | Installation et ouverture de documents testées sur Debian 13 |
 | Bureau aux couleurs de Pixel's | `bureau/` | En cours |
 | Clé USB prête à installer | | Pas commencée |
 
