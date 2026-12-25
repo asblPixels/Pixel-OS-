@@ -99,6 +99,8 @@ Réservez Pixel OS à un ordinateur d'essai pour l'instant : il n'a pas encore �
 
 L'installateur demande le Wi-Fi s'il n'y a pas de câble réseau, votre nom, un mot de passe, le disque s'il y en a plusieurs, puis la confirmation avant d'effacer. Le reste se fait seul. Internet est nécessaire pendant toute l'installation.
 
+Chaque étape est détaillée dans [L'installation, étape par étape](docs/installation.md).
+
 ### Sur une Debian 13 déjà installée
 
 Il faut une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande, lancée depuis le dossier de Pixel OS :
