@@ -1,0 +1,100 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+# Tout est dessiné pour un écran de 900 px de haut, puis mis à l'échelle.
+ech = Window.GetHeight() / 900;
+if (Window.GetWidth() / 1000 < ech) ech = Window.GetWidth() / 1000;
+
+fun charge(nom) {
+  i = Image(nom + ".png");
+  return i.Scale(Math.Int(i.GetWidth() * ech), Math.Int(i.GetHeight() * ech));
+}
+fun place(s, i, y) {
+  s.SetImage(i);
+  s.SetPosition(Window.GetX() + (Window.GetWidth() - i.GetWidth()) / 2,
+                Window.GetY() + (Window.GetHeight() - 900 * ech) / 2 + y * ech, 10);
+}
+
+# Le salut : image, durée en 1/50 s. Le bras se lève, salue trois fois, redescend.
+n = 0;
+fun pas(nom, duree) {
+  if (!images[nom]) images[nom] = charge(nom);
+  for (k = 0; k < duree; k++) { film[n] = images[nom]; n++; }
+}
+pas("repos", 20);
+pas("leve", 5);
+pas("bonjour1", 5);
+pas("bonjour0", 12);
+for (tour = 0; tour < 3; tour++) {
+  pas("coucou0", 4); pas("coucou1", 2); pas("coucou2", 2); pas("coucou3", 2); pas("coucou4", 2); pas("coucou5", 2);
+  pas("coucou6", 4); pas("coucou5", 2); pas("coucou4", 2); pas("coucou3", 2); pas("coucou2", 2); pas("coucou1", 2);
+}
+pas("coucou0", 4);
+pas("bonjour0", 8);
+pas("bonjour1", 5);
+pas("leve", 5);
+pas("repos", 80);
+
+pix = Sprite();
+place(pix, film[0], 90);
+titre = Sprite();
+place(titre, charge("titre"), 625);
+
+mode = Plymouth.GetMode();
+if (mode == "shutdown" || mode == "reboot") phrase = charge("arret");
+else if (mode == "updates" || mode == "system-upgrade" || mode == "firmware-upgrade") phrase = charge("maj");
+else phrase = charge("demarre");
+ligne = Sprite();
+place(ligne, phrase, 795);
+
+carre = charge("point");
+for (p = 0; p < 5; p++) {
+  points[p] = Sprite(carre);
+  points[p].SetPosition(Window.GetX() + Window.GetWidth() / 2 + (p * 30 - 67) * ech,
+                        Window.GetY() + (Window.GetHeight() - 900 * ech) / 2 + 745 * ech, 10);
+}
+
+t = 0;
+saisie = 0;
+fun anime() {
+  pix.SetImage(film[t % n]);
+  for (p = 0; p < 5; p++) {
+    if (saisie) points[p].SetOpacity(0);
+    else points[p].SetOpacity(0.6 + 0.4 * Math.Sin((t - p * 8) * 0.0785));
+  }
+  t++;
+}
+Plymouth.SetRefreshFunction(anime);
+
+# Disque chiffré : une puce par caractère, jamais le mot de passe.
+fun mot_de_passe(invite, nb) {
+  global.saisie = 1;
+  place(ligne, charge("passe"), 795);
+  for (p = 0; p < nb || puces[p]; p++) {
+    if (!puces[p]) puces[p] = Sprite(carre);
+    puces[p].SetPosition(Window.GetX() + Window.GetWidth() / 2 + (p * 22 - nb * 11) * ech,
+                         Window.GetY() + (Window.GetHeight() - 900 * ech) / 2 + 745 * ech, 10);
+    puces[p].SetOpacity(p < nb);
+  }
+}
+Plymouth.SetDisplayPasswordFunction(mot_de_passe);
+
+# Questions et messages du système (vérification du disque, etc.).
+fun question(invite, reponse) {
+  global.saisie = 1;
+  place(ligne, Image.Text(invite + " " + reponse, 1, 1, 1), 795);
+}
+Plymouth.SetDisplayQuestionFunction(question);
+
+fun normal() {
+  global.saisie = 0;
+  for (p = 0; puces[p]; p++) puces[p].SetOpacity(0);
+  place(ligne, phrase, 795);
+}
+Plymouth.SetDisplayNormalFunction(normal);
+
+message = Sprite();
+fun affiche(m) { place(message, Image.Text(m, 0.6, 0.65, 0.64), 845); }
+fun cache(m) { message.SetOpacity(0); message = Sprite(); }
+Plymouth.SetDisplayMessageFunction(affiche);
+Plymouth.SetHideMessageFunction(cache);

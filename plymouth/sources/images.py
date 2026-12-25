@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Fabrique les images du thème à partir de pix.png (4 poses).
-Besoin : pip install opencv-python-headless numpy. Usage : python3 images.py"""
+Besoin : pip install opencv-python-headless numpy pillow. Usage : python3 images.py"""
 import pathlib
 import cv2
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
 ICI = pathlib.Path(__file__).parent
 SORTIE = ICI.parent / "pixel-os"
@@ -52,9 +53,13 @@ def saluer(nom, dx, bras, coude, angles, visage):
     x, y, l, h = visage
     zone[y:y + h, x:x + l] = 255
     tete = recale(pose(-559), base, zone)
-    tete[270:] = 0  # sous la tête, derrière le bras, il n'y a que du vide
-    avant_bras, corps = base * m, base * (1 - m) + tete * m
+    tete[245:] = 0  # sous la tête, derrière le bras, il n'y a que du vide
     cx, cy = coude[0] - dx - CADRE[0], coude[1] - CADRE[1]
+    trou = cv2.dilate(m, np.ones((9, 9)))[..., None]  # emporte aussi le contour du bras
+    yy, xx = np.mgrid[:CADRE[3], :CADRE[2]]
+    pres = (np.hypot(xx - cx, yy - cy) < 32)[..., None]  # sauf au coude, qui reste en place
+    trou = np.where(pres, m, trou)
+    avant_bras, corps = base * m, base * (1 - trou) + tete * trou
     joint = np.zeros_like(base)  # rotule sombre : comble le jour ouvert par la rotation
     cv2.ellipse(joint, (cx - 5, cy), (17, 24), 40, 0, 360, (0.16, 0.09, 0.04, 1), -1, cv2.LINE_AA)
     corps = sur(corps, joint)
@@ -77,3 +82,22 @@ saluer("coucou", 582,
         (1217, 228), (1213, 215), (1207, 195), (1197, 182), (1170, 180), (1105, 230), (1105, 385),
         (1243, 368), (1258, 352), (1268, 338)],
        (1269, 348), [-7, -3, 1, 5, 9, 13, 17], (170, 20, 340, 230))
+
+
+def texte(nom, mots, police, taille, couleur):
+    f = ImageFont.truetype(str(ICI / police), taille)
+    i = Image.new("RGBA", (round(f.getlength(mots)) + 8, round(taille * 1.4)), couleur + "00")
+    ImageDraw.Draw(i).text((4, 0), mots, font=f, fill=couleur)
+    i.save(SORTIE / f"{nom}.png")
+
+
+# Textes en images : aucune police à embarquer dans le démarrage.
+texte("titre", "Pixel OS", "sora-latin-600-normal.woff2", 64, "#F3F6F5")
+for nom, mots in {
+    "demarre": "Bonjour ! Votre ordinateur démarre",
+    "arret": "À bientôt !",
+    "maj": "Mise à jour en cours, n’éteignez pas l’ordinateur",
+    "passe": "Mot de passe du disque, puis Entrée",
+}.items():
+    texte(nom, mots, "manrope-latin-500-normal.woff2", 26, "#9AA7A4")
+Image.new("RGB", (14, 14), "#FFFFFF").save(SORTIE / "point.png")
