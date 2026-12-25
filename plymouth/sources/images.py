@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Fabrique les images du thème à partir de pix.png (4 poses).
+Besoin : pip install opencv-python-headless numpy. Usage : python3 images.py"""
+import pathlib
+import cv2
+import numpy as np
+
+ICI = pathlib.Path(__file__).parent
+SORTIE = ICI.parent / "pixel-os"
+CADRE = (515, 35, 630, 615)  # x, y, largeur, hauteur autour de la pose « bras levé »
+ECHELLE = 0.8
+
+img = cv2.imread(str(ICI / "pix.png"), cv2.IMREAD_UNCHANGED).astype(np.float32) / 255
+img[..., :3] *= img[..., 3:]  # alpha prémultiplié : pas de liseré après rotation
+
+
+def pose(dx):
+    """Cadre une pose ; dx = décalage horizontal qui superpose les pieds."""
+    x, y, l, h = CADRE
+    return cv2.warpAffine(img, np.float32([[1, 0, -x - dx], [0, 1, -y]]), (l, h))
+
+
+def masque(points, dx):
+    m = np.zeros((CADRE[3] * 4, CADRE[2] * 4), np.uint8)
+    p = (np.float32(points) - (CADRE[0] + dx, CADRE[1])) * 4
+    cv2.fillPoly(m, [p.astype(np.int32)], 255)
+    return cv2.resize(m, CADRE[2:], interpolation=cv2.INTER_AREA)[..., None] / np.float32(255)
+
+
+def recale(source, cible, zone):
+    """Aligne la tête de source sur celle de cible, mesurée hors du bras."""
+    gris = lambda i: cv2.cvtColor(i[..., :3], cv2.COLOR_BGR2GRAY)
+    _, m = cv2.findTransformECC(gris(cible), gris(source), np.eye(2, 3, dtype=np.float32),
+                                cv2.MOTION_EUCLIDEAN, (3, 300, 1e-6), zone, 5)
+    return cv2.warpAffine(source, m, CADRE[2:], flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP)
+
+
+def sur(dessus, dessous):
+    return dessus + dessous * (1 - dessus[..., 3:])
+
+
+def ecrire(nom, i):
+    i = cv2.resize(i, None, fx=ECHELLE, fy=ECHELLE, interpolation=cv2.INTER_AREA).clip(0, 1)
+    i[..., :3] = (i[..., :3] / np.maximum(i[..., 3:], 1e-3)).clip(0, 1)
+    cv2.imwrite(str(SORTIE / f"{nom}.png"), (i * 255).round().astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+
+
+def saluer(nom, dx, bras, coude, angles, visage):
+    """Découpe l'avant-bras, rebouche la tête derrière, puis le fait pivoter au coude."""
+    base, m = pose(dx), masque(bras, dx)
+    zone = np.zeros(CADRE[3:1:-1], np.uint8)
+    x, y, l, h = visage
+    zone[y:y + h, x:x + l] = 255
+    tete = recale(pose(-559), base, zone)
+    tete[270:] = 0  # sous la tête, derrière le bras, il n'y a que du vide
+    avant_bras, corps = base * m, base * (1 - m) + tete * m
+    cx, cy = coude[0] - dx - CADRE[0], coude[1] - CADRE[1]
+    joint = np.zeros_like(base)  # rotule sombre : comble le jour ouvert par la rotation
+    cv2.ellipse(joint, (cx - 5, cy), (17, 24), 40, 0, 360, (0.16, 0.09, 0.04, 1), -1, cv2.LINE_AA)
+    corps = sur(corps, joint)
+    for n, a in enumerate(angles):
+        r = cv2.getRotationMatrix2D((cx, cy), a, 1)
+        ecrire(f"{nom}{n}", sur(cv2.warpAffine(avant_bras, r, CADRE[2:], flags=cv2.INTER_CUBIC).clip(0, 1), corps))
+
+
+ecrire("repos", pose(1094))
+ecrire("leve", pose(-559))
+saluer("bonjour", 0,
+       [(695, 325), (690, 300), (680, 283), (668, 270), (663, 267), (667, 252), (670, 252), (675, 240),
+        (677, 225), (677, 212), (668, 205), (658, 205), (651, 211), (647, 222), (644, 228), (638, 220),
+        (634, 206), (629, 190), (626, 176), (590, 170), (520, 190), (520, 380), (664, 366), (675, 352),
+        (685, 342), (692, 332)],
+       (689, 346), [0, 8], (170, 20, 340, 230))
+saluer("coucou", 582,
+       [(1274, 322), (1269, 300), (1259, 283), (1246, 273), (1243, 270), (1246, 258), (1251, 250),
+        (1255, 238), (1257, 225), (1253, 216), (1245, 213), (1236, 217), (1228, 228), (1224, 236),
+        (1217, 228), (1213, 215), (1207, 195), (1197, 182), (1170, 180), (1105, 230), (1105, 385),
+        (1243, 368), (1258, 352), (1268, 338)],
+       (1269, 348), [-7, -3, 1, 5, 9, 13, 17], (170, 20, 340, 230))
