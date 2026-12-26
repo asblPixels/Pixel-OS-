@@ -44,6 +44,10 @@ if ! dpkg --compare-versions "$installee" ge "$version"; then
     { echo "Fichier abîmé ou modifié : Plume n'est pas installé." >&2; exit 1; }
   apt-get install -y "$tmp/$deb"
 fi
+# Le paquet annonce « Plume », la fenêtre s'appelle « plume » : sans cela, le dock montre deux icônes.
+sed -i 's/^StartupWMClass=.*/StartupWMClass=plume/' /usr/share/applications/plume.desktop
+dpkg-trigger --by-package=plume /usr/share/applications
+dpkg --triggers-only --pending
 
 mkdir -p "${defauts%/*}"
 grep -qxF '[Default Applications]' "$defauts" 2>/dev/null || echo '[Default Applications]' >> "$defauts"
