@@ -56,6 +56,7 @@ La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà inst
 
 - Plume, vérifié avant d'être installé. S'il est abîmé, l'installation s'arrête.
 - Il ouvre d'office les documents Word, OpenDocument, RTF, texte et PDF.
+- Il fonctionne sans Internet et sans compte. LibreOffice Writer n'est pas installé : Plume le remplace.
 
 ### Aide (`infos/`)
 

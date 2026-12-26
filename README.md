@@ -65,6 +65,18 @@ La touche Windows les montre toutes, avec des noms simples. Un clic en ouvre une
 
 <img src="docs/menu.png" width="800" alt="Grille des applications en plein écran sur le fond d'écran flouté, avec une recherche en haut">
 
+### Plume, intégré d'origine
+
+[Plume](https://github.com/asblPixels/Plume) est le traitement de texte de l'ASBL Pixel's. Il est installé avec le système, comme une vraie application : rien à télécharger, pas de compte, et il fonctionne sans Internet.
+
+<img src="docs/plume.png" width="800" alt="Une invitation au format Word ouverte dans Plume, avec son ruban d'outils, sur le bureau Pixel OS">
+
+- **Un double-clic suffit.** Les documents Word, OpenDocument, RTF, texte et PDF s'ouvrent dans Plume.
+- **Toujours à portée.** Il est dans la barre du bas et dans les applications, quelle que soit l'apparence choisie.
+- **Quatre outils en un.** Écrire, dicter, scanner et modifier un PDF.
+
+LibreOffice complète Plume pour les tableaux et les présentations.
+
 ### Trois apparences
 
 Pixel OS (façon GNOME), façon Windows 10 ou façon Mac. Le changement est immédiat, sans redémarrer.
@@ -93,6 +105,8 @@ L'espace, la plage, un terril du Borinage, l'atelier, Noël…
 
 | Pour… | Faites |
 |---|---|
+| Écrire une lettre | Plume, dans la barre du bas |
+| Lire ou modifier un PDF | Double-clic sur le fichier, puis « Modifier le PDF » |
 | Voir toutes les applications | Touche Windows, ou « Activités » en haut à gauche |
 | Changer l'apparence ou le fond d'écran | « Apparence » ou « Fonds d'écran », dans les applications |
 | Se connecter au Wi-Fi | Icône réseau, près de l'heure |
@@ -142,7 +156,7 @@ sudo ./installer.sh
 | | |
 |---|---|
 | ✅ Vérifié sur PC virtuels | Fabrication de la clé, installation et premier démarrage (BIOS et UEFI), bureau, trois apparences, applications d'office |
-| ⏳ À vérifier sur de vrais PC | Wi-Fi, son, veille, batterie, luminosité, stabilité de Brave, imprimantes et scanners, pilote NVIDIA, Secure Boot |
+| ⏳ À vérifier sur de vrais PC | Wi-Fi, son, veille, batterie, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, pilote NVIDIA, Secure Boot |
 
 | Dossier | Contenu |
 |---|---|
