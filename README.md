@@ -8,7 +8,7 @@
 
 Version 0.9 · Basé sur Debian 13 « Trixie » · En français · Gratuit, code libre
 
-**[Télécharger](https://github.com/asblPixels/Pixel-OS-/releases/latest) · [Installer](docs/installation.md) · [Obtenir de l'aide](#aide-et-contact)**
+**[Télécharger](https://github.com/asblPixels/Pixel-OS-/releases/latest) · [Essayer](docs/essayer.md) · [Installer](docs/installation.md) · [Obtenir de l'aide](#aide-et-contact)**
 
 </div>
 
@@ -25,7 +25,7 @@ Version 0.9 · Basé sur Debian 13 « Trixie » · En français · Gratuit, code
 - [Crédits et remerciements](#crédits-et-remerciements)
 - [Licence](#licence)
 
-Bienvenue sur Pixel OS, nous sommes ravis de vous accueillir ! Ce guide vous aide à bien commencer : découvrir le système, l'installer, puis vous en servir chaque jour. Vous n'avez besoin d'aucune connaissance en informatique.
+Bienvenue sur Pixel OS, nous sommes ravis de vous accueillir ! Ce guide vous aide à bien commencer : essayer le système, l'installer, puis vous en servir chaque jour. Vous n'avez besoin d'aucune connaissance en informatique.
 
 > [!WARNING]
 > **En construction.** Pixel OS n'a pas encore été essayé sur un vrai PC. Ne l'installez pas sur un ordinateur dont les données ne sont pas sauvegardées.
@@ -74,7 +74,7 @@ Pixel OS est fait pour vous si :
 
 <img src="docs/bureau.png" width="800" alt="Bureau bleu et sarcelle avec Pix qui salue, une barre fine en haut avec Activités, la date et l'heure, et un dock arrondi en bas">
 
-Nous avons choisi le bureau **LXQt** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il peut ressembler à GNOME, à Windows 10 ou à un Mac, en clair ou en sombre.
+Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il peut ressembler à GNOME, à Windows 10 ou à un Mac, en clair ou en sombre.
 
 Pour les documents, nous utilisons **Plume**, le traitement de texte de l'ASBL, et **LibreOffice** pour les tableaux et les présentations. **Brave** sert à aller sur Internet, **Thunderbird** au courrier et **VLC** à la musique et aux vidéos.
 
@@ -83,12 +83,12 @@ Pour les documents, nous utilisons **Plume**, le traitement de texte de l'ASBL, 
 Lisez les chapitres dans l'ordre, ou allez droit à celui qu'il vous faut.
 
 1. **Introduction** : vous y êtes.
-2. **[Découvrir le bureau](docs/decouvrir.md)** : les captures, les trois apparences, ce que Pixel OS ajoute à Debian.
-3. **[Installer Pixel OS](docs/installation.md)** : préparer la clé, installer, garder Windows à côté.
-4. **[Utiliser Pixel OS](docs/utiliser.md)** : les gestes de tous les jours, les applications, les sauvegardes.
+2. **[Essayer Pixel OS](docs/essayer.md)** : préparer la clé USB et tester, sans rien installer.
+3. **[Installer définitivement](docs/installation.md)** : sauvegarder, installer, garder Windows à côté.
+4. **[Pixel OS au quotidien](docs/utiliser.md)** : le bureau, les applications, l'imprimante, les jeux, les sauvegardes.
 5. **[Dépannage](docs/depannage.md)** : un problème, une solution.
 
-Pour aller plus loin : [Guide technique](docs/technique.md) · [Notes de version](docs/versions.md) · [Contribuer](docs/contribuer.md) · [Licences](docs/licences.md)
+Pour aller plus loin : [Visite en images](docs/decouvrir.md) · [Guide technique](docs/technique.md) · [Notes de version](docs/versions.md) · [Contribuer](docs/contribuer.md) · [Licences](docs/licences.md)
 
 ## Installer en trois étapes
 
@@ -98,13 +98,13 @@ Pour aller plus loin : [Guide technique](docs/technique.md) · [Notes de version
 2. Écrivez-le sur une clé USB de 4 Go ou plus avec [balenaEtcher](https://etcher.balena.io).
 3. Démarrez l'ordinateur sur la clé et appuyez sur Enter.
 
-L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier démarrage. Tout est détaillé dans [Installer Pixel OS](docs/installation.md).
+L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier démarrage. Tout est détaillé dans [Installer définitivement](docs/installation.md).
 
 ## État du projet
 
 | | |
 |---|---|
-| ✅ Vérifié sur PC virtuels | Fabrication de la clé, installation et premier démarrage (BIOS, UEFI et Secure Boot), installation à côté d'un Windows simulé, bureau, trois apparences, applications d'office |
+| ✅ Vérifié sur PC virtuels | Fabrication de la clé, essai sans installer, installation et premier démarrage (BIOS, UEFI et Secure Boot), installation à côté d'un Windows simulé, bureau, trois apparences, applications d'office |
 | ⏳ À vérifier sur de vrais PC | Un vrai Windows à côté, BitLocker, Wi-Fi, son, veille, batterie et modes d'énergie, liaison avec un téléphone, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, pilote NVIDIA |
 
 ## Aide et contact
@@ -223,6 +223,6 @@ Pixel OS repose sur Debian, mais n'est ni édité ni approuvé par le projet Deb
 
 ---
 
-**[Découvrir le bureau](docs/decouvrir.md) →**
+**[Essayer Pixel OS](docs/essayer.md) →**
 
 Envie d'aider ? [Voyez comment contribuer](docs/contribuer.md).
