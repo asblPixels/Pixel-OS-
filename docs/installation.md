@@ -55,7 +55,9 @@ La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà inst
 ### Plume (`plume/`)
 
 - Plume, vérifié avant d'être installé. S'il est abîmé, l'installation s'arrête.
-- Il ouvre d'office les documents Word, OpenDocument, RTF, texte et PDF. Le détail est dans le [README](../README.md#plume-dans-pixel-os).
+- Il ouvre d'office les documents Word, OpenDocument, RTF, texte et PDF.
+- Il fonctionne sans Internet et sans compte. LibreOffice Writer n'est pas installé : Plume le remplace.
+- Le détail est dans le [README](../README.md#comment-plume-est-intégré).
 
 ### Aide (`infos/`)
 

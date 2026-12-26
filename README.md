@@ -65,6 +65,18 @@ La touche Windows les montre toutes, avec des noms simples. Un clic en ouvre une
 
 <img src="docs/menu.png" width="800" alt="Grille des applications en plein écran sur le fond d'écran flouté, avec une recherche en haut">
 
+### Plume, intégré d'origine
+
+[Plume](https://github.com/asblPixels/Plume) est le traitement de texte de l'ASBL Pixel's. Il est installé avec le système, comme une vraie application : rien à télécharger, pas de compte, et il fonctionne sans Internet.
+
+<img src="docs/plume.png" width="800" alt="Une invitation au format Word ouverte dans Plume, avec son ruban d'outils, sur le bureau Pixel OS">
+
+- **Un double-clic suffit.** Les documents Word, OpenDocument, RTF, texte et PDF s'ouvrent dans Plume.
+- **Toujours à portée.** Il est dans la barre du bas et dans les applications, quelle que soit l'apparence choisie.
+- **Quatre outils en un.** Écrire, dicter, scanner et modifier un PDF.
+
+LibreOffice complète Plume pour les tableaux et les présentations. Au premier lancement, Plume prend le thème clair ou sombre du bureau. Le détail de l'intégration est [plus bas](#comment-plume-est-intégré).
+
 ### Trois apparences
 
 Pixel OS (façon GNOME), façon Windows 10 ou façon Mac. Le changement est immédiat, sans redémarrer.
@@ -98,24 +110,15 @@ Quinze avec Pix : l'espace, la plage, un terril du Borinage, l'atelier, Noël…
 <tr><td align="center"><b>Tableur</b> : LibreOffice, prêt à servir</td><td align="center"><b>Connexion</b> : seulement si vous fermez la session</td><td align="center"><b>Aide et contact</b> : nos coordonnées et les mentions légales</td></tr>
 </table>
 
-## Plume dans Pixel OS
+## Comment Plume est intégré
 
-[Plume](https://github.com/asblPixels/Plume) est la suite bureautique libre de Pixel's. Elle réunit le traitement de texte compatible Word, les outils PDF, la numérisation et la dictée. C'est l'application de documents de Pixel OS ; LibreOffice s'occupe des tableaux et des présentations.
-
-**Pour vous**, il n'y a rien à faire :
-
-- Plume est installé d'office, dans les applications et dans la barre.
-- Un double-clic sur un document Word (`.docx`, `.doc`), OpenDocument (`.odt`), RTF, texte ou PDF l'ouvre dans Plume.
-- Vous préférez un autre logiciel pour ces fichiers ? Votre choix passe avant le nôtre.
-- Au premier lancement, Plume prend le thème clair ou sombre du bureau. Il se change ensuite dans Fichier, Options.
-
-**Pour les techniciens**, tout tient dans [`plume/installer.sh`](plume/installer.sh) :
+Pour les techniciens : tout tient dans [`plume/installer.sh`](plume/installer.sh).
 
 1. **La version est fixée** dans le script (`version`), avec l'empreinte SHA-256 du fichier (`somme`).
 2. **Le paquet** `plume_…_amd64.deb` (environ 280 Mo) vient des [versions publiées de Plume](https://github.com/asblPixels/Plume/releases). Sans Internet, déposez-le à côté du script.
 3. **L'empreinte est vérifiée.** Si le fichier est abîmé ou modifié, rien n'est installé.
 4. **`apt` l'installe** dans `/opt/Plume`, avec ce dont il a besoin. Une version égale ou plus récente déjà présente n'est pas remplacée.
-5. **Les types de fichiers** sont associés à Plume dans `/etc/xdg/lxqt-mimeapps.list`. Le script n'y touche que ses propres lignes.
+5. **Les types de fichiers** sont associés à Plume dans `/etc/xdg/lxqt-mimeapps.list`. Le script n'y touche que ses propres lignes, et le choix de l'utilisateur passe avant.
 
 La clé USB contient déjà le résultat : Plume y est installé pendant sa fabrication, et fonctionne donc sans Internet dès le premier démarrage.
 
@@ -131,10 +134,11 @@ La clé USB contient déjà le résultat : Plume y est installé pendant sa fabr
 
 | Pour… | Faites |
 |---|---|
+| Écrire une lettre | Plume, dans la barre du bas |
+| Lire ou modifier un PDF | Double-clic sur le fichier, puis « Modifier le PDF » |
 | Voir toutes les applications | Touche Windows, ou « Activités » en haut à gauche |
 | Changer l'apparence ou le fond d'écran | « Apparence » ou « Fonds d'écran », dans les applications |
 | Passer du thème clair au thème sombre | « Clair ou sombre », dans les applications |
-| Écrire une lettre ou modifier un PDF | « Plume », ou double-clic sur le document |
 | Se connecter au Wi-Fi | Icône réseau, près de l'heure |
 | Ajouter une application | « Logithèque » |
 | Faire une capture d'écran | Touche Impr. écran |
@@ -182,7 +186,7 @@ sudo ./installer.sh
 | | |
 |---|---|
 | ✅ Vérifié sur PC virtuels | Fabrication de la clé, installation et premier démarrage (BIOS et UEFI), bureau, trois apparences, applications d'office |
-| ⏳ À vérifier sur de vrais PC | Wi-Fi, son, veille, batterie, luminosité, stabilité de Brave, imprimantes et scanners, pilote NVIDIA, Secure Boot |
+| ⏳ À vérifier sur de vrais PC | Wi-Fi, son, veille, batterie, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, pilote NVIDIA, Secure Boot |
 
 | Dossier | Contenu |
 |---|---|
