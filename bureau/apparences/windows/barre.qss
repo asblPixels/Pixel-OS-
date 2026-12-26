@@ -1,0 +1,16 @@
+
+/* Façon Windows 10 : barre pleine, carrée */
+LXQtPanel #BackgroundWidget { background: rgba(27, 34, 43, 0.95); }
+Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton {
+    color: #E9EDF1; border-radius: 0px; margin: 0px 1px; min-width: 46px; min-height: 46px; padding: 0 3px; qproperty-iconSize: 26px;
+}
+Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover, Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(255, 255, 255, 0.12); }
+#FancyMenu { margin: 0; padding: 0; min-width: 50px; qproperty-iconSize: 24px; qproperty-icon: url(mainmenu.svg); }
+#FancyMenu:hover, #FancyMenu:checked { background: #128371; }
+#TaskBar QToolButton { color: #E9EDF1; padding: 0 10px; min-height: 45px; max-height: 45px; margin: 0; text-align: left; border-bottom: 3px solid rgba(47, 211, 184, 0.55); qproperty-iconSize: 24px; }
+#TaskBar QToolButton:on { background: rgba(255, 255, 255, 0.18); border-bottom: 3px solid #2FD3B8; }
+#TaskBar QToolButton[urgent="true"] { border-bottom: 3px solid #FFC96B; }
+#TaskBar LXQtGroupPopup { background: #2B333D; border: 1px solid #3B4550; }
+#StatusNotifier QToolButton, #Tray QToolButton, #VolumePlugin QToolButton, #LXQtMountPlugin QToolButton { min-width: 32px; max-width: 32px; padding: 0; qproperty-iconSize: 20px; }
+#WorldClockContent { color: #E9EDF1; font: 10pt "Inter"; padding: 0 12px 0 8px; }
+QMenu, QMenu::item, LXQtFancyMenuWindow QLineEdit, LXQtFancyMenuWindow #CategoryView, LXQtFancyMenuWindow QListView::item, LXQtFancyMenuWindow QToolButton { border-radius: 0; }

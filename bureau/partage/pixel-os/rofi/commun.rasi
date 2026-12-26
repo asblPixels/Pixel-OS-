@@ -1,0 +1,14 @@
+/* Couleurs et gestes communs : un seul clic suffit, Échap ferme. */
+configuration {
+  show-icons: true;
+  icon-theme: "Pixel-OS";
+  drun-display-format: "{name}";
+  disable-history: true;
+  hover-select: true;
+  me-select-entry: "";
+  me-accept-entry: "MousePrimary";
+  kb-cancel: "Escape";
+  click-to-exit: true;
+}
+* { font: "Inter 11"; background-color: transparent; text-color: #E9EDF1; border: 0; margin: 0; padding: 0; spacing: 0; }
+element, element-text, element-icon, entry, prompt, textbox { cursor: pointer; }

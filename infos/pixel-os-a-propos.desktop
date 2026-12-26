@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=À propos de Pixel OS
+Name=Aide et contact
 Comment=Aide, coordonnées et mentions légales de l’ASBL Pixel’s
 Exec=xdg-open /usr/share/pixel-os/a-propos.html
-Icon=help-about
+Icon=help-browser
 Categories=System;
