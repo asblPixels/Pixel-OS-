@@ -126,6 +126,14 @@ ecrit.text((400, 515), "Appuyez sur Enter, Pix s’occupe du reste.", font=polic
 ecrit.text((400, 545), "Windows présent ? Pix vous demande avant. Sinon, tout le contenu est effacé.", font=police, fill="#C3CCD5", anchor="mm")
 menu.save(ICI.parents[1] / "cle-usb/menu.png", optimize=True)
 
+# Fond du menu qui propose Pixel OS ou Windows. Les deux choix s'affichent sous le nom.
+menu = degrade(1280, 800)
+for nom, y, taille in (("coucou3", 40, 0.80), ("titre", 440, 0.85)):
+    i = Image.open(SORTIE / f"{nom}.png").convert("RGBA")
+    i = i.resize((round(i.width * taille), round(i.height * taille)), Image.LANCZOS)
+    menu.paste(i, ((1280 - i.width) // 2, y), i)
+menu.save(ICI.parents[1] / "cle-usb/choix.png", optimize=True)
+
 # Fond d'écran et de connexion : halos de couleur, quelques pixels arrondis, Pix dans un coin.
 k = 2
 y, x = np.mgrid[0:1080, 0:1920].astype(np.float32)

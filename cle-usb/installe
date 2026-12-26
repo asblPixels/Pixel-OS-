@@ -141,7 +141,7 @@ mkdir -p /run/autre
 for p in $(lsblk -nrpo NAME,PARTTYPE | awk 'tolower($2)=="c12a7328-f81f-11d2-ba4b-00a0c93ec93b" {print $1}'); do
   if [ "$p" = "$esp" ] || ! mount -o ro "$p" /run/autre 2>/dev/null; then continue; fi
   if [ -e /run/autre/EFI/Microsoft/Boot/bootmgfw.efi ]; then
-    cat > $cible/etc/grub.d/35_windows <<FIN
+    cat > $cible/etc/grub.d/11_windows <<FIN
 #!/bin/sh
 cat <<'MENU'
 menuentry 'Windows' --class windows {
@@ -152,8 +152,17 @@ menuentry 'Windows' --class windows {
 }
 MENU
 FIN
-    chmod 755 $cible/etc/grub.d/35_windows
-    printf 'GRUB_TIMEOUT_STYLE=menu\nGRUB_TIMEOUT=10\n' > $cible/etc/default/grub.d/pixel-os-menu.cfg
+    # Les entrées de Debian, à notre nom. GRUB_DISTRIBUTOR ne convient pas : il change aussi le dossier de démarrage.
+    cat > $cible/etc/grub.d/10_pixel_os <<'FIN'
+#!/bin/sh
+sh /etc/grub.d/10_linux | sed 's/Advanced options for Debian GNU\/Linux/Options avancées/; s/Debian GNU\/Linux/Pixel OS/g'
+FIN
+    chmod 755 $cible/etc/grub.d/11_windows $cible/etc/grub.d/10_pixel_os
+    chmod a-x $cible/etc/grub.d/10_linux $cible/etc/grub.d/30_uefi-firmware
+    mkdir -p $cible/boot/grub/pixel-os
+    cp /run/live/medium/live/choix.png /run/live/medium/live/choix.txt $cible/boot/grub/pixel-os/
+    printf 'GRUB_TIMEOUT_STYLE=menu\nGRUB_TIMEOUT=10\nGRUB_GFXMODE=1280x800,auto\nGRUB_THEME=/boot/grub/pixel-os/choix.txt\n' \
+      > $cible/etc/default/grub.d/pixel-os-menu.cfg
     printf '0.0 0 0.0\n0\nLOCAL\n' > $cible/etc/adjtime
   fi
   umount /run/autre
