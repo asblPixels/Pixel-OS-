@@ -207,7 +207,7 @@ La clé USB est fabriquée avec [debootstrap](https://wiki.debian.org/Debootstra
 
 ### La liste complète
 
-**[Tous les paquets installés, avec leurs auteurs et leurs licences](docs/licences.md)** : 1 591 paquets, issus de 945 projets. Sur un ordinateur Pixel OS, le texte d'origine de chaque licence se trouve dans `/usr/share/doc/`.
+**[Tous les paquets installés, avec leurs auteurs et leurs licences](docs/licences.md)** : 1 615 paquets, issus de 952 projets. Sur un ordinateur Pixel OS, le texte d'origine de chaque licence se trouve dans `/usr/share/doc/`.
 
 ### Pixel OS
 
