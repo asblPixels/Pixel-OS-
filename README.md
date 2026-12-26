@@ -182,7 +182,7 @@ sudo ./installer.sh
 | | |
 |---|---|
 | ✅ Vérifié sur PC virtuels | Fabrication de la clé, installation et premier démarrage (BIOS et UEFI), bureau, trois apparences, applications d'office |
-| ⏳ À vérifier sur de vrais PC | Wi-Fi, son, veille, batterie, luminosité, imprimantes et scanners, pilote NVIDIA, Secure Boot |
+| ⏳ À vérifier sur de vrais PC | Wi-Fi, son, veille, batterie, luminosité, stabilité de Brave, imprimantes et scanners, pilote NVIDIA, Secure Boot |
 
 | Dossier | Contenu |
 |---|---|
