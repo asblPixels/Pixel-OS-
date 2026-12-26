@@ -83,10 +83,8 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 | VLC, pilotes, mises à jour, mémoire | `systeme/` | Installation testée sur Debian 13, matériel réel à vérifier |
 | Aide et mentions légales | `infos/` | Page prête |
 | Plume d'office | `plume/` | Installation et ouverture de documents testées sur Debian 13 |
-| Bureau aux couleurs de Pixel's | `bureau/` | Testé sur écran virtuel, matériel réel à vérifier |
+| Bureau aux couleurs de Pixel's | `bureau/` | Testé sur PC virtuels, matériel réel à vérifier |
 | Clé USB qui installe tout | `cle-usb/` | Installation et premier démarrage testés sur PC virtuels (BIOS et UEFI) |
-
-Le code se construit dans la branche [`claude/boot-pix`](https://github.com/asblPixels/Pixel-OS-/tree/claude/boot-pix).
 
 ## Installer
 
