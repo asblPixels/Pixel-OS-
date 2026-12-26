@@ -1,6 +1,6 @@
 # Licences des logiciels de Pixel OS
 
-Pixel OS installe **1562 paquets**, issus de **930 projets**. Les voici tous, avec leurs auteurs et leurs licences. Merci à chacun.
+Pixel OS installe **1591 paquets**, issus de **945 projets**. Les voici tous, avec leurs auteurs et leurs licences. Merci à chacun.
 
 Cette liste est produite par `docs/licences.py` à partir des fichiers fournis avec chaque paquet. Elle les résume, elle ne les remplace pas : seul le texte d'origine fait foi. Sur un ordinateur Pixel OS, il se trouve dans `/usr/share/doc/<paquet>/copyright`, et les licences les plus courantes dans `/usr/share/common-licenses/`.
 
@@ -21,7 +21,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [alsa-ucm-conf](https://www.alsa-project.org/) | Advanced Linux Sound Architecture (ALSA) project | BSD-3-clause | alsa-ucm-conf |
 | amd64-microcode | Advanced Micro Devices, Inc. | **non libre**, Licences de redistribution binaire d’AMD | amd64-microcode |
 | [aom](https://aomedia.googlesource.com/aom/) | Alliance for Open Media | BSD-2-clause, public-domain-md5, BSD-3-clause, BSD-2-Clause, ISC, Expat | libaom3 |
-| [apparmor](https://apparmor.net/) | Novell/SuSE/Immunix, Canonical Ltd | GPL-2+, BSD-3-clause or GPL-2+, LGPL-2.1+, GPL-2, BSD-3-clause | libapparmor1 |
+| [apparmor](https://apparmor.net/) | Novell/SuSE/Immunix, Canonical Ltd | GPL-2+, BSD-3-clause or GPL-2+, LGPL-2.1+, GPL-2, BSD-3-clause | apparmor, libapparmor1 |
 | [appstream](https://www.freedesktop.org/wiki/Distributions/AppStream/) | Matthias Klumpp, Richard Hughes | GPL-2+ and LGPL-2.1+, LGPL-2.1+, GPL-2+, FSFAP, SIL-1.1 | appstream, apt-config-icons, libappstream5, libappstreamqt3 |
 | apt | Jason Gunthorpe and others, Canonical Ltd, Julian Andres Klode, Ben Gertzfield et d’autres | GPL-2+, GPL-2+ and curl, BSD-3-clause, Expat, GPL-2, curl | apt, apt-utils, libapt-pkg7.0 |
 | [argon2](https://github.com/P-H-C/phc-winner-argon2) | Daniel Dinu, Dmitry Khovratovich, Jean-Philippe Aumasson, Samuel Neves | CC0 or Apache-2.0, CC0, Apache-2.0 | libargon2-1 |
@@ -49,6 +49,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [bubblewrap](https://github.com/containers/bubblewrap) | Alexander Larsson, Simon McVittie, Collabora Ltd | LGPL-2.1+, pd-bubblewrap.jpg, LGPL-2+ and LGPL-2.1+, LGPL-2+ | bubblewrap |
 | [busybox](http://www.busybox.net) | Erik Andersen | GPL-2 | busybox |
 | [bzip2](https://sourceware.org/bzip2/) | Julian R Seward | BSD-variant, GPL-2 | bzip2, libbz2-1.0 |
+| [c2050](http://www.prato.linux.it/~mnencia/lexmark2050/) | Marco Nenciarini, Christian Kornblum | GPL-2.0+ | printer-driver-c2050 |
 | [c2esp](https://sourceforge.net/projects/cupsdriverkodak/) | Paul Newall | GPL-2+ | printer-driver-c2esp |
 | ca-certificates | Fumitoshi UKAI, Philipp Kern, Michael Shuler, Various Debian Contributors | GPL-2+, MPL-2.0 | ca-certificates |
 | [cairo](https://cairographics.org/) | Tom Tromey, University of Southern California, Information, Keith Packard, Calum Robinson et d’autres | LGPL-2.1, MIT/X11 | libcairo-gobject2, libcairo-script-interpreter2, libcairo2 |
@@ -80,7 +81,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [cron](https://ftp.isc.org/isc/cron/) | Paul Vixie, Ian Jackson, Steve Greenland, Javier Fernández-Sanguino Peña et d’autres | Paul-Vixie's-license, Paul-Vixie's-license and GPL-2+ and ISC, GPL-2+, GPL-1+ or Artistic, GPL-1+, Artistic, ISC | cron, cron-daemon-common |
 | [cryptsetup](https://gitlab.com/cryptsetup/cryptsetup) | Christophe Saout, Clemens Fruhwirth, Red Hat, Inc, Milan Broz | GPL-2+ with OpenSSL exception, GPL-2+, GPL-3+, LGPL-2.1+, LGPL-2.1+ with OpenSSL exception, CC0 or Apache-2.0, public-domain, CC-BY-SA-4.0, CC0, Apache-2.0 | libcryptsetup12 |
 | [cups](https://github.com/OpenPrinting/cups/) | by Michael R Sweet, by Apple Inc, by Easy Software Products | Apache-2.0-with-GPL2-LGPL2-Exception, FSFUL, Zlib, Apache-2.0, Apache-2.0-with-GPL2-LGPL2-Exception or BSD-2-clause, BSD-2-Clause | cups, cups-client, cups-common, cups-core-drivers, cups-daemon, cups-ipp-utils, cups-ppdc, cups-server-common, libcups2t64, libcupsimage2t64 |
-| [cups-filters](http://www.openprinting.org/) | Easy Software Products, Apple Inc, Canonical Ltd, BBR Inc et d’autres | GPL-2+, GPL-2, LGPL-2, Expat, GPL-3, GPL-3+, BSD-4-clause, LGPL-2.1+ | cups-filters, cups-filters-core-drivers, libcupsfilters1t64, libfontembed1t64 |
+| [cups-filters](http://www.openprinting.org/) | Easy Software Products, Apple Inc, Canonical Ltd, BBR Inc et d’autres | GPL-2+, GPL-2, LGPL-2, Expat, GPL-3, GPL-3+, BSD-4-clause, LGPL-2.1+ | cups-browsed, cups-filters, cups-filters-core-drivers, libcupsfilters1t64, libfontembed1t64 |
 | [cups-pk-helper](https://www.freedesktop.org/wiki/Software/cups-pk-helper) | Novell, Inc, Authors: Vincent Untz, Marek Kasik | GPL-2+ | cups-pk-helper |
 | [curl](https://curl.se/) | Daniel Stenberg, , et al | curl, OLDAP-2.8, ISC, GPL-2+ with Autoconf-data exception, GPL-3+ with Autoconf-data exception, GPL-2+ with Libtool exception, BSD-3-clause, BSD-4-Clause-UC, FSFULLR, X11, curl and ISC, BSD-3-Clause | curl, libcurl3t64-gnutls, libcurl4t64 |
 | [cyrus-sasl2](https://www.cyrusimap.org/sasl/) | Carnegie Mellon University | BSD-3-Clause-Attribution, BSD-3-clause, BSD-2-clause, GPL-3+, GPL-3, BSD-4-clause-UC, RSA-MD, BSD-3-Clause-Attribution and IBM-as-is, BSD-3-clause-JANET and BSD-3-Clause-Attribution, BSD-3-clause-PADL and MIT-OpenVision, MIT-OpenVision, OpenLDAP, FSFULLR and MIT-CMU, BSD-3-Clause-Attribution and MIT-Export, BSD-2-clause and MIT-CMU, BSD-2.2-clause, FSFULLR, MIT-Export, MIT-CMU, BSD-3-clause-JANET, BSD-3-clause-PADL, IBM-as-is | libsasl2-2, libsasl2-modules, libsasl2-modules-db |
@@ -101,6 +102,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [discount](http://www.pell.portland.or.us/~orc/Code/discount/) | David Loren Parsons | BSD-3-clause-like, BSD-3-clause-personal | libmarkdown2 |
 | distro-info | Benjamin Drung, Stefano Rivera | ISC | python3-distro-info |
 | distro-info-data | Benjamin Drung, Stefano Rivera | ISC | distro-info-data |
+| [djvulibre](http://djvu.sourceforge.net/) | Leon Bottou and Yann Le Cun, AT&T, \|   1999-2001 LizardTech, Inc. All Rights Reserved, \|   2003 Ross Finlayson | GPL-2, MIT/X11 | libdjvulibre-text, libdjvulibre21 |
 | [dmidecode](https://nongnu.org/dmidecode/) | Jean Delvare, Alan Cox, Anton Arapov, Xie XiuQi | GPL-2+ | dmidecode |
 | [dosfstools](https://github.com/dosfstools/dosfstools) | Linus Torvalds, Remy Card, David Hudson, Roman Hodek et d’autres | GPL-3+, public-domain | dosfstools |
 | [dotconf](https://github.com/williamh/dotconf) | Lukas Schröder , and others, William Hubbs | LGPL-2.1, Apache-1.1 | libdotconf0 |
@@ -122,6 +124,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [expat](https://libexpat.github.io/) | Thai Open Source Software Center Ltd and Clark Cooper, Expat maintainers | MIT | libexpat1 |
 | [faad2](https://github.com/knik0/faad2) | M. Bakker, M. Bakker, Ahead Software AG, M. Bakker, Nero AG | GPL-2+, GPL-3+ | libfaad2 |
 | [ffmpeg](https://ffmpeg.org/) | Christian Holschuh, Sebastien Bechet, James Ashton - Sydney University, Computer Science, Speech Group et d’autres | LGPL-2.1+, LGPL-2.1+ and Sundry, GPL-2+, GPL-3+, Expat, LGPL-2.1+ and BSD-3-clause, public-domain, ISC, IJG, LGPL-2.1+ and BSD-2-clause, Zlib, BSD-3-clause, LGPL-2.1+ and Expat, BSD-2-clause, BSD-1-clause, LGPL-2+, LGPL-2.1+ and BSL, man-page, BSL, Sundry | libavcodec-extra, libavcodec-extra61, libavfilter10, libavformat61, libavutil59, libpostproc58, libswresample5, libswscale8 |
+| [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) | Dirk Vanden Boer | GPL-2+, BSL-1.0 | ffmpegthumbnailer, libffmpegthumbnailer4v5 |
 | [fftw3](https://fftw.org) | Matteo Frigo, Massachusetts Institute of Technology | GPL-2+ | libfftw3-double3, libfftw3-single3 |
 | [file](https://www.darwinsys.com/file/) | Ian F. Darwin, Christos Zoulas | BSD-2-Clause-alike, public-domain, BSD-2-Clause-netbsd, BSD-2-Clause-regents, MIT-Old-Style-with-legal-disclaimer-2 | file, libmagic-mgc, libmagic1t64 |
 | [findutils](https://savannah.gnu.org/projects/findutils/) | Free Software Foundation, Inc | GFDL-NIV-1.3+ or GFDL-NIV-1.3+, GPL-3+, FSFAP, GFDL-NIV-1.3+, GPL-2+ with Autoconf-data exception, GPL-3+ with Autoconf-data exception, FSFULLR, GPL-2+, X11, public-domain, LGPL-2.1+, GPL with automake exception, LGPL-2+, LGPL-3+, BSD-3-clause or GPL-3+, GPL-3+ with Bison-2.2 exception, LGPL-3, FSFULLR or GPL or LGPL, ISC or LGPL-2.1+, BSD-3-clause or LGPL-3+, BSD-3-clause or LGPL-2.1+, BSD-3-clause, GPL, ISC, LGPL | findutils |
@@ -140,6 +143,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [fonts-liberation](https://github.com/liberationfonts) | Digitized data   2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine, Red Hat, Inc. with Reserved Font Name Liberation | SIL-OFL-1.1, GPL-2+ | fonts-liberation |
 | [fonts-urw-base35](https://github.com/ArtifexSoftware/urw-base35-fonts) | URW Software, (URW)++ Design & Development | AGPL-3 with Font exception, CC-BY-4.0, GPL-2+, AGPL-3 | fonts-urw-base35 |
 | [foo2zjs](http://foo2zjs.rkkda.com/) | Rick Richardson | GPL-2+, GPL-2-with-CUPS-exceptions, MIT | printer-driver-foo2zjs, printer-driver-foo2zjs-common |
+| [foomatic-db](https://www.openprinting.org/) | Grant Taylor, Till Kamppeter, and other contributors | GPL-2, FSFUL, Expat, GPL-2+, GPL-2.0+OKI, BSDunspecified | foomatic-db-compressed-ppds, openprinting-ppds |
 | [freetype](https://freetype.org) | David Turner, Robert Wilhelm and Werner Lemberg | FTL, FTL and Expat, BSD-3-Clause, FSFAP, GPL-3+, Expat, GPL-2+, Public-Domain, MIT-SMC, BSL-1.0, MIT-Modern-Variant, Zlib, OpenGroup-MIT | libfreetype6 |
 | [freetype-py](https://github.com/rougier/freetype-py) | Nicolas P. Rougier, All rights reserved | BSD-3-clause, BSD-3-clause and BSL-1.0, OFL-1.1, Bitstream-Vera, BSL-1.0 | python3-freetype |
 | [fribidi](http://www.fribidi.org/) | Behdad Esfahbod, Sharif FarsiWeb, Inc, Dov Grobgeld | LGPL-2.1+ | libfribidi0 |
@@ -170,6 +174,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [graphene](https://ebassi.github.io/graphene/) | Emmanuele Bassi | Expat | libgraphene-1.0-0 |
 | [graphite2](https://graphite.sil.org/) | SIL International | LGPL-2.1+ or MPL-1.1 or GPL-2+, LGPL-2.1+, public-domain, Artistic or GPL-1+, LGPL-2.1+ or GPL-2+ or MPL-1.1, custom-sil-open-font-license, Artistic, GPL-1+, GPL-2+, MPL-1.1 | libgraphite2-3 |
 | [grep](https://www.gnu.org/software/grep/) | Free Software Foundation, Inc, Stepan Kasal, Tony Abou-Assaleh, Jim Meyering  and Paolo Bonzini | GPL-3+ | grep |
+| [groff](https://www.gnu.org/software/groff/) | 1991 Massachusetts Institute of Technology, Massachusetts Institute of Technology, by Jan Michael Rynning. All rights reserved, Rechenzentrum der Ruhr-Universitaet Bochum et d’autres | GPL-3, GFDL-1.3, MIT/X11, BSD, domaine public | groff-base |
 | grub-efi-amd64-signed | Voir le paquet | public-domain, GPL-2, GPL-2+ | grub-efi-amd64-signed |
 | [grub2](https://www.gnu.org/software/grub/) | Free Software Foundation, Inc | GPL-3+, CC-BY-SA-3.0, Expat | grub-common, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-pc-bin, grub2-common |
 | [gsettings-desktop-schemas](https://www.gnome.org/) | Codethink Limited, Vincent Untz | LGPL-2.1+ | gsettings-desktop-schemas |
@@ -282,7 +287,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [klibc](https://git.kernel.org/cgit/libs/klibc/klibc.git) | H. Peter Anvin | GPL-2, BSD | klibc-utils, libklibc |
 | kmod | ProFUSION embedded systems, Intel Corporation. All rights reserved, Lucas De Marchi, Alexey Gladkov et d’autres | LGPL-2.1+, GPL-2+ | kmod, libkmod2 |
 | [krb5](https://web.mit.edu/kerberos/) | by the Massachusetts Institute of Technology, by the FundsXpress, INC, Brian Gladman, Worcester, UK, Red Hat, Inc et d’autres | GPL-2, MIT/X11, BSD | libgssapi-krb5-2, libk5crypto3, libkrb5-3, libkrb5support0 |
-| [kvantum](https://github.com/tsujan/Kvantum) | Pedram Pourang (aka Tsu Jan) | GPL-3.0+ | qt-style-kvantum, qt-style-kvantum-themes |
+| [kvantum](https://github.com/tsujan/Kvantum) | Pedram Pourang (aka Tsu Jan) | GPL-3.0+ | qt-style-kvantum, qt-style-kvantum-l10n, qt-style-kvantum-themes |
 | [lame](https://lame.sourceforge.io/) | Michael Cheng, Mark Taylor, Albert L. Faber, Takehiro Tominaga et d’autres | LGPL-2+, LGPL-2.1+, zlib/libpng, BSD-3-clause, GPL-1+ | libmp3lame0 |
 | [lapack](https://www.netlib.org/lapack/) | The University of Tennessee and The University of Tennessee Research Foundation, The University of California Berkeley, The University of Colorado Denver | BSD-3-clause, BSD-3-clause-intel | libblas3, liblapack3 |
 | [layer-shell-qt](http://www.kde.org/) | Aleix Pol Gonzalez, Drew DeVault | LGPL-3+KDEeV, LGPL-3.0-or-later, BSD-3-Clause, Expat, CC0-1.0 | liblayershellqtinterface6 |
@@ -425,6 +430,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [libmad](http://www.underbit.com/products/mad/) | Underbit Technologies, Inc, (author Robert Leslie ) | GPL-2+ | libmad0 |
 | [libmailtools-perl](https://metacpan.org/release/MailTools) | Graham Barr, Mark Overmeer | Artistic or GPL-1+, Artistic, GPL-1+ | libmailtools-perl |
 | [libmatroska](https://www.matroska.org/) | Steve Lhomme | LGPL-2.1, QPL or GPL-2, GPL-2+ | libmatroska7 |
+| [libmbim](https://www.freedesktop.org/wiki/Software/libmbim/) | Aleksander Morgado | GPL-2+, LGPL-2+, GFDL-NIV-1.3+ | libmbim-glib4, libmbim-proxy |
 | [libmd](https://www.hadrons.org/software/libmd/) | Guillem Jover | BSD-3-clause, BSD-3-clause-Aaron-D-Gifford, BSD-2-clause, BSD-2-clause-NetBSD, ISC, Beerware, public-domain-md4, public-domain-md5, public-domain-sha1 | libmd0 |
 | [libmng](http://www.libmng.com) | Gerard Juyn | BSD | libmng1 |
 | [libmnl](https://netfilter.org/projects/libmnl/) | Pablo Neira Ayuso | LGPL-2.1, GPL-2+ | libmnl0 |
@@ -456,12 +462,15 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | libpciaccess | Oracle and/or its affiliates, Red Hat, Inc, Juan Romero Pardines, Mark Kettenis et d’autres | GPL, MIT/X11 | libpciaccess0 |
 | [libpgm](https://github.com/steve-o/openpgm) | Miru Limited | LGPL-2.1, LGPL-2+, BSD-3-clause and ISC, BSD-3-clause, ISC | libpgm-5.3-0t64 |
 | [libphonenumber](https://github.com/googlei18n/libphonenumber/) | The Libphonenumber Authors | Apache-2.0, MIT, BSD-3-clause | libphonenumber8 |
+| [libpipeline](https://libpipeline.gitlab.io/libpipeline/) | Colin Watson | GPL-2+, GPL-3+ | libpipeline1 |
 | [libplacebo](https://code.videolan.org/videolan/libplacebo) | Nicolas P. Rougier, Wessel Dankers, the mpv developers, libplacebo project et d’autres | LGPL-2.1+, CC0, LGPL-2.1+ or Expat, LGPL-2.1+ and Zlib, LGPL-2.1+ and CC0, Expat, Zlib | libplacebo349 |
 | [libplasma](https://invent.kde.org/plasma/libplasma) | Aaron Seigo, Alan Alpert, Aleix Pol, Aleix Pol Gonzalez et d’autres | LGPL-2.0-or-later, LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL, BSD-3-Clause, CC0-1.0, GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL, GPL-2.0-or-later, LGPL-2.1-only_WITH_Qt-LGPL-exception-1.1, LGPL-2.1-only_WITH_Qt-LGPL-exception-1.1 OR LGPL-3.0-only_WITH_Qt-LGPL-exception-1.1 OR LicenseRef-Qt-Commercial, LGPL-2.1-or-later, LGPL-3.0-only OR GPL-2.0-or-later, GPL-2.0-only, GPL-3.0-only, LGPL-2.1-only, LGPL-3.0-only, LGPL-3.0-only_WITH_Qt-LGPL-exception-1.1, LicenseRef-KDE-Accepted-GPL, LicenseRef-KDE-Accepted-LGPL, LicenseRef-Qt-Commercial | libplasma6, libplasmaquick6, plasma-desktoptheme |
 | [libplist](https://www.libimobiledevice.org/) | Zach C. All Rights Reserved, Jonathan Beck All Rights Reserved, Nikias Bassen, All Rights Reserved, Joshua Hill | LGPL-2.1-or-later, Expat, GPL-3.0-or-later | libplist-2.0-4 |
 | [libpng1.6](http://libpng.org/pub/png/libpng.html) | The PNG Reference Library Authors, Glenn Randers-Pehrson, Cosmin Truta | libpng, expat, GPL-2+ or BSD-like-with-advertising-clause, libpng OR Apache-2.0 OR BSD-3-clause, Apache-2.0, GPL-2+, BSD-like-with-advertising-clause, BSD-3-clause | libpng16-16t64 |
 | [libproxy](https://libproxy.github.io/libproxy/) | The Libproxy Team, Nathaniel McCallum, Alex Panait, Dominique Leuenberger et d’autres | LGPL-2.1+, GPL-3+, LGPL-2.1+ or GPL-2+ or NPL-1.1, GPL-2+, MPL-1.1, NPL-1.1 | libproxy-tools, libproxy1v5 |
 | [libpsl](https://github.com/rockdaboot/libpsl) | Tim Ruehsen | MIT, gnulib, Chromium | libpsl5t64 |
+| [libqmi](https://www.freedesktop.org/wiki/Software/libqmi) | Aleksander Morgado, Lanedo GmbH, Dan Williams, Google Inc et d’autres | LGPL-2.0+, GPL-2+, GFDL-NIV-1.3+ | libqmi-glib5, libqmi-proxy |
+| [libqrtr-glib](https://gitlab.freedesktop.org/mobile-broadband/libqrtr-glib/) | Eric Caruso, Andrew Lassalle, Aleksander Morgado | LGPL-2.1+, GFDL-1.3+, GPL-2+ | libqrtr-glib0 |
 | [libqtxdg](https://github.com/lxqt/libqtxdg) | LXQt team, Razor team | LGPL-2.1+, BSD-3-clause, LGPL-2.1-or-3-with-Digia-1.1-exception | libqt6xdg4, libqt6xdgiconloader4 |
 | [libqxp](https://wiki.documentfoundation.org/DLP/Libraries/libqxp) | Aleksas Pantechovskis, David Tardon | MPL-2.0, other, GPL-2+ | libqxp-0.0-0 |
 | [librabbitmq](https://github.com/alanxz/rabbitmq-c) | VMware, Inc, Tony Garnock-Jones, Alan Antonuk and the rabbitmq-c contributors | Expat | librabbitmq4 |
@@ -488,6 +497,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [libsoup3](https://libsoup.gnome.org/libsoup-3.0/index.html) | Ximian, Inc, Novell, Inc, OpenedHand Ltd, Red Hat, Inc et d’autres | LGPL-2+, LGPL-2.1+, MPL-2.0 or RSA-Other, Expat, MPL-2.0, RSA-Other | libsoup-3.0-0, libsoup-3.0-common |
 | [libsoxr](http://sourceforge.net/projects/soxr/) | Rob Sykes | LGPL-2.1+, Spherepack, permissive1, permissive2 | libsoxr0 |
 | [libspatialaudio](https://github.com/videolabs/libspatialaudio) | Aristotel Digenis, Videolabs | LGPL-2.1+, Expat, BSD-3-clause | libspatialaudio0t64 |
+| [libspectre](https://libspectre.freedesktop.org) | Albert Astals Cid, Carlos Garcia Campos | GPL-2+ | libspectre1 |
 | [libsrtp2](https://github.com/cisco/libsrtp) | Cisco Systems, Inc, Dolby Laboratories, Inc | BSD-3-clause~Cisco, BSD-3-clause~Ingate, GPL-2+ with Autoconf exception, FSFUL, X11, Expat, GPL-3+, GPL-2+ | libsrtp2-1 |
 | [libssh](https://www.libssh.org/) | No | LGPL-2.1+~OpenSSL, public-domain, ISC, LGPL-2.1, BSD-2-clause, BSD-3-clause, LGPL-2.1+~OpenSSL or BSD-2-clause or BSD-3-clause | libssh-4 |
 | [libssh2](https://libssh2.org/) | Sara Golemon, Mikhail Gusarov, The Written Word, Inc, Eli Fant et d’autres | BSD3, ISC | libssh2-1t64 |
@@ -595,7 +605,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [lximage-qt](https://github.com/lxqt/lximage-qt) | Hong Jen Yee (PCMan), LXQt team | GPL-2+ and LGPL-2.1+, GPL-2+, CC-BY-4.0, LGPL-2.1+ | lximage-qt, lximage-qt-l10n |
 | [lxml](http://lxml.de/) | Infrae. All rights reserved, License Agreement and PSF's notice of , i.e., ", Python Software Foundation; All Rights Reserved", Shuttleworth Foundation | GPL, GPL2, BSD | python3-lxml |
 | [lxqt-about](https://github.com/lxqt/lxqt-about) | LXQt team, Razor team, Petr Vanek | LGPL-2.1+ | lxqt-about, lxqt-about-l10n |
-| [lxqt-admin](https://github.com/lxqt/lxqt-admin) | LXQt team, Hong Jen Yee (PCMan) | LGPL-2.1+ | lxqt-admin |
+| [lxqt-admin](https://github.com/lxqt/lxqt-admin) | LXQt team, Hong Jen Yee (PCMan) | LGPL-2.1+ | lxqt-admin, lxqt-admin-l10n |
 | [lxqt-archiver](https://github.com/lxqt/lxqt-archiver) | The LXQt team | GPL-2+, LGPL-2.1+ | lxqt-archiver, lxqt-archiver-l10n |
 | [lxqt-config](https://github.com/lxqt/lxqt-config) | Razor team, LXQt team, Christian Surlykke, Hong Jen Yee (PCMan) et d’autres | LGPL-2.1+, LGPL-2.1-or-3-with-Digia-1.1-exception, LGPL-2.0+, WTFPL-2, GPL-3.0+, GPL-2.0+ | lxqt-config, lxqt-config-l10n |
 | [lxqt-globalkeys](https://github.com/lxqt/lxqt-globalkeys) | LXQt team, Razor team | LGPL-2.1+ | liblxqt-globalkeys-ui2, liblxqt-globalkeys2, lxqt-globalkeys, lxqt-globalkeys-l10n |
@@ -615,6 +625,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [m2300w](http://m2300w.sf.net/) | Leif Birkenfeld, Till Kamppeter, Didier Raboud | GPL-2 | printer-driver-m2300w |
 | [magnus](https://github.com/stuartlangridge/magnus) | Stuart Langridge | Expat | magnus |
 | [malcontent](https://gitlab.freedesktop.org/pwithnall/malcontent/) | Endless Mobile, Inc | LGPL-2.1+, GPL-2.0+ | libmalcontent-0-0 |
+| [man-db](https://man-db.gitlab.io/man-db/) | John W. Eaton, Markus Armbruster, Graeme W. Wilford (Wilf.), Carl Edman et d’autres | GPL-2+, GPL-3+ | man-db |
 | [mawk](https://invisible-island.net/mawk/) | Michael D. Brennan, Thomas E. Dickey | GPL-2.0-only, X11, CC-BY-3.0 | mawk |
 | [mbedtls](https://www.trustedfirmware.org/projects/mbed-tls/) | The Mbed TLS Contributors | Apache-2.0 or GPL-2+, Apache-2.0, GPL-2+ | libmbedcrypto16 |
 | [md4c](https://github.com/mity/md4c) | Martin Mitáš | Expat, BSD-2-clause, CC-BY-SA-4.0 | libmd4c-html0, libmd4c0 |
@@ -624,7 +635,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [mhash](https://mhash.sourceforge.net/) | Nikos Mavroyanopoulos | LGPL-2 | libmhash2 |
 | [min12xxw](http://www.hinterbergen.de/mala/min12xxw/) | by Manuel Tobias Schiller, Free Software Foundation, Inc, debian/local/apport-hook.py:   2009 Canonical Ltd. / Brian Murray, by Stefan Potyra | GPL | printer-driver-min12xxw |
 | [mjpegtools](http://mjpeg.sourceforge.net/) | mjpegtools authors, The Debian packaging is  2008, Fabian Greffrath  and | LGPL, GPL, domaine public | libmjpegutils-2.1-0t64, libmpeg2encpp-2.1-0t64, libmplex2-2.1-0t64 |
-| [modemmanager](https://www.freedesktop.org/wiki/Software/ModemManager/) | Aleksander Morgado, Novell, Inc, Red Hat, Inc, Google, Inc | GPL-2.0+, GPL-3.0+, GPL-2.0, LGPL-2.0+ | libmm-glib0 |
+| [modemmanager](https://www.freedesktop.org/wiki/Software/ModemManager/) | Aleksander Morgado, Novell, Inc, Red Hat, Inc, Google, Inc | GPL-2.0+, GPL-3.0+, GPL-2.0, LGPL-2.0+ | libmm-glib0, modemmanager |
 | mokutil | Gary Lin, Matthew Garrett | GPL-3+ with OpenSSL exception | mokutil |
 | [more-itertools](https://github.com/more-itertools/more-itertools/) | Erik Rose, Bo Bayles | MIT-style | python3-more-itertools |
 | [mpclib3](http://www.multiprecision.org/mpc/) | Voir le paquet | LGPL-3, domaine public | libmpc3 |
@@ -642,7 +653,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [net-snmp](https://net-snmp.sourceforge.net/) | Carnegie Mellon University, The Regents of the University of California, Cambridge Broadband Ltd, Apple Inc et d’autres | BSD-LIKE and BSD-3-clause, BSD-3-clause, GPL-2.0+ or Artistic-1.0, BSD-LIKE, Artistic-1.0, GPL-2.0+ | libsnmp-base, libsnmp40t64 |
 | netbase | Peter Tobias, Anthony Towns, Marco d'Itri | GPL-2 | netbase |
 | [nettle](https://www.lysator.liu.se/~nisse/nettle/) | Niels Möller | LGPL-3+ or GPL-2+, LGPL-2+, Expat, GPL-2+, GPL-3+ with Autoconf exception, public-domain, GPL-2, GAP, LGPL-3+ | libhogweed6t64, libnettle8t64 |
-| [network-manager](https://networkmanager.dev/) | Red Hat, Inc, Novell, Inc | GPL-2+, LGPL-2.1+, GFDL-NIV-1.1+ | gir1.2-nm-1.0, libnm0, network-manager |
+| [network-manager](https://networkmanager.dev/) | Red Hat, Inc, Novell, Inc | GPL-2+, LGPL-2.1+, GFDL-NIV-1.1+ | gir1.2-nm-1.0, libnm0, network-manager, network-manager-l10n |
 | [newt](https://pagure.io/newt) | Red Hat, Inc | LGPL-2, GPL-2+ | libnewt0.52, whiptail |
 | [nftables](https://www.netfilter.org/) | Patrick McHardy | GPL-2, GPL-2+, CC-BY-SA-4.0 | libnftables1, nftables |
 | [nghttp2](https://nghttp2.org/) | Tatsuhiro Tsujikawa | Expat, all-permissive, GPL-3+ with autoconf exception, MIT, BSD-2-clause | libnghttp2-14 |
@@ -730,6 +741,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [pycairo](https://cairographics.org/pycairo/) | James Henstridge, Steve Chaplin, Kevin Worth | LGPL-2.1, MIT/X11 | python3-cairo |
 | [pygobject](https://pygobject.readthedocs.io/) | James Henstridge, Johan Dahlin, Oracle, Johannes Hoelzl et d’autres | LGPL-2.1+, Expat | python3-gi, python3-gi-cairo |
 | [pyparsing](https://github.com/pyparsing/pyparsing/) | Paul T. McGuire | Expat, BSD-2-clause, ellis-and-grant, salvolainen, BSD-3-clause, MIT/X11 | python3-pyparsing |
+| [pysmbc](https://github.com/hamano/pysmbc) | Red Hat, Inc, Open Source Solution Technology Corporation, Tim Waugh, Patrick Geltinger | GPL-2+ | python3-smbc |
 | python-apt | Canonical Ltd, Julian Andres Klode | GPL-2+, Permissive | python-apt-common, python3-apt |
 | [python-autocommand](https://github.com/Lucretiel/autocommand) | Nathan West | LGPL-3+ | python3-autocommand |
 | [python-bcrypt](https://github.com/pyca/bcrypt) | Donald Stufft, Alex Gaynor, Paul Kehrer | Apache-2.0, GPL-3+ | python3-bcrypt |
@@ -759,7 +771,8 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [qca2](https://userbase.kde.org/QCA) | Alon Bar-Lev, Barracuda Networks, Inc, Brad Hards, Free Software Foundation, Inc et d’autres | LGPL-2.1+, BSD-2-clause, Expat, BSD-3-clause, LGPL-2.1+ or Zlib, Permissive, Zlib | libqca-qt6-2, libqca-qt6-plugins |
 | [qcoro](https://qcoro.dev) | Daniel Vrátil | MIT | libqcoro6core0t64 |
 | [qpdf](https://qpdf.sourceforge.io) | Projet RNRT SAPHIR, RSA Data Security, Inc. Created 1991. All, Jay Berkenbilt, The Perl Foundation | Apache-2.0, MIT/X11, Artistic | libqpdf30 |
-| [qpdfview](https://launchpad.net/qpdfview) | Adam Reichold | GPL-2+, CC0-1.0 | qpdfview, qpdfview-pdf-poppler-plugin, qpdfview-translations |
+| [qpdfview](https://launchpad.net/qpdfview) | Adam Reichold | GPL-2+, CC0-1.0 | qpdfview, qpdfview-djvu-plugin, qpdfview-pdf-poppler-plugin, qpdfview-ps-plugin, qpdfview-translations |
+| [qps](https://github.com/lxqt/qps) | Mattias Engdegård | GPL-2.0+, GPL-2.0 or QPL-1.0, LGPL-2.1+, CC-BY-4.0, GPL-2.0, QPL-1.0 | qps |
 | [qrencode](https://fukuchi.org/works/qrencode/index.html.en) | Kentaro Fukuchi | LGPL-2.1+, public-domain | libqrencode4 |
 | [qt6-5compat](https://www.qt.io/developers/) | The Qt Company Ltd, Intel Corporation, Mail.ru Group, Marc Mutz | LGPL-3 or GPL-2, GFDL-NIV-1.3, GPL-3 with Qt-1.0 exception, BSD-3-clause, LGPL-3, GPL-2 | libqt6core5compat6, qml6-module-qt5compat-graphicaleffects |
 | [qt6-base](https://www.qt.io/developers/) | The Qt Company Ltd | LGPL-3 or GPL-2, GFDL-NIV-1.3, GPL-3 with Qt-1.0 exception, BSD-3-clause, Expat, GPL-3, Boost-1.0, Apache-2.0 or Expat, Apache-2.0, BSD-2-clause, W3C, Unicode, Hybrid-BSD, Harfbuzz, ISC, GPL-2+ or FTL, ICC, libjpeg and BSD-3-clause and Zlib, libpng, public-domain, CC0-1.0, brg-endian, Bitstream, Zlib, LGPL-3, GPL-2, GPL-2+, FTL, libjpeg | libqt6concurrent6, libqt6core6t64, libqt6dbus6, libqt6gui6, libqt6network6, libqt6opengl6, libqt6printsupport6, libqt6sql6, libqt6sql6-sqlite, libqt6test6, libqt6widgets6, libqt6xml6 |
@@ -804,7 +817,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [rust-zram-generator](https://github.com/systemd/zram-generator) | Zbigniew Jędrzejewski-Szmek, Igor Raits, наб | MIT | systemd-zram-generator |
 | [samba](https://www.samba.org) | Andrew Tridgell and the Samba Team | GPL-3.0+, BSD-3, MS-ADSL, GPL-3, LGPL-3.0+, PostgreSQL, ISC | libldb2, libsmbclient0, libtalloc2, libtdb1, libtevent0t64, libwbclient0, samba-libs |
 | [sane-airscan](https://github.com/alexpevzner/sane-airscan) | Alexander Pevzner, Thierry HUCHARD, David Mosberger-Tang, Andreas Beck et d’autres | GPL-2+, Expat | sane-airscan |
-| [sane-backends](http://www.sane-project.org) | Andreas Beck, David Mosberger | GPL-2+ with sane exception, GPL-3, GPL-2+, GPL-2+ and EXPAT, GPL-2 and EXPAT, GPL-2, GPL-3+, public-domain, CC-BY-SA-4.0, GFDL-1.1+, LGPL-2.1+, Artistic, LGPL-2+, Expat | libsane-common, libsane1 |
+| [sane-backends](http://www.sane-project.org) | Andreas Beck, David Mosberger | GPL-2+ with sane exception, GPL-3, GPL-2+, GPL-2+ and EXPAT, GPL-2 and EXPAT, GPL-2, GPL-3+, public-domain, CC-BY-SA-4.0, GFDL-1.1+, LGPL-2.1+, Artistic, LGPL-2+, Expat | libsane-common, libsane1, sane-utils |
 | [sbc](https://www.bluez.org/) | Marcel Holtmann | GPL-2+, LGPL-2.1+ | libsbc1 |
 | [screengrab](https://github.com/lxqt/screengrab) | Artem Galichkin, LXQt Project | GPL-2.0+, CC-BY-4.0, BSD-3-Clause | screengrab |
 | [sddm](https://github.com/sddm/sddm) | Abdurrahman AVCI, David Edmundson, Martin Bříza, Nikita Mikhaylov et d’autres | GPL-2+, BSD-3-clause, Expat, PD, LGPL-3, CC-BY-SA-3.0, CC-BY-3.0, MIT, CC-BY-4.0, Apache-2.0, SIL-OFL-1.1, LGPL-2.1+, GPL-2, same_as_xorg-x11 | sddm |
@@ -860,14 +873,16 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [twolame](http://www.twolame.org) | Michael Cheng, The TwoLAME Project | LGPL-2+ | libtwolame0 |
 | [tzdata](https://www.iana.org/time-zones) | The Internet Assigned Numbers Authority (IANA) | public-domain | tzdata |
 | ucf | Manoj Srivastava, Mark Hindley | GPL-2 | ucf |
+| [uchardet](https://www.freedesktop.org/wiki/Software/uchardet/) | Netscape Communications Corporation, BYVoid | MPL-1.1 or GPL-2+ or LGPL-2.1+, GPL-2+, LGPL-2.1+, MPL-1.1 | libuchardet0 |
 | [udisks2](https://www.freedesktop.org/wiki/Software/udisks) | David Zeuthen, Martin Pitt, Tomas Bzatek, Dominika Hodovska et d’autres | GPL-2+, LGPL-2+ | libudisks2-0, udisks2 |
 | unattended-upgrades | Michael Vogt, Balint Reczey, Canonical Ltd | GPL-2+ | unattended-upgrades |
 | [unzip](https://infozip.sourceforge.net) | Info-ZIP | Info-ZIP | unzip |
+| update-inetd | Peter Tobias, Ian Jackson, Serafeim Zanikolas, Guillem Jover | GPL-2+ | update-inetd |
 | [upower](https://upower.freedesktop.org/) | David Zeuthen, Richard Hughes | GPL-2+, GFDL-1.1+ | libupower-glib3, upower |
 | [usbmuxd](https://github.com/libimobiledevice/usbmuxd) | Hector Martin "marcan", Nikias Bassen, Martin Szulecki, Paul Sladen et d’autres | GPL-2, LGPL-2.1 | usbmuxd |
 | [usrmerge](https://wiki.debian.org/UsrMerge) | Marco d'Itri | GPL-2+ | usr-is-merged |
 | [utf8proc](https://github.com/JuliaStrings/utf8proc) | Public Software Group e. V., Berlin, Germany, Steven G. Johnson, Jiahao Chen, Tony Kelman, Jonas Fonseca, and other contributors | Expat, Expat and Unicode, Unicode | libutf8proc3 |
-| [util-linux](https://github.com/util-linux/util-linux) | Michal Luscon, Gary S. Brown, Gordon Irlam, Linus Torvalds et d’autres | GPL-2+, GPL-2, GPL-3+, LGPL-2.1+, public-domain, BSD-4-clause, Expat, ISC, BSD-3-clause, BSLA, LGPL-2+, LGPL, BSD-2-clause, LGPL-3+ | bsdutils, eject, fdisk, libblkid1, libfdisk1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux |
+| [util-linux](https://github.com/util-linux/util-linux) | Michal Luscon, Gary S. Brown, Gordon Irlam, Linus Torvalds et d’autres | GPL-2+, GPL-2, GPL-3+, LGPL-2.1+, public-domain, BSD-4-clause, Expat, ISC, BSD-3-clause, BSLA, LGPL-2+, LGPL, BSD-2-clause, LGPL-3+ | bsdextrautils, bsdutils, eject, fdisk, libblkid1, libfdisk1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux |
 | [v4l-utils](https://linuxtv.org/wiki/index.php/V4l-utils) | The v4l-utils authors | GPL-2, BSD-3-clause or GPL-2+, GPL-2+, LGPL-2.1+, FSFULLR, LGPL, GPL-3+, BSD-3-clause or GPL-2, LGPL-2.1, BSD-2-clause, jpeg-group, LGPL-2+, BSD-3-clause, Expat, BSD-3-clause or LGPL-2.1, HPND-sell-variant | libv4l-0t64, libv4lconvert0t64 |
 | [vim](https://www.vim.org/) | Bram Moolenaar, The Vim Project, Benji Fisher, Charles E. Campbell, Jr et d’autres | Vim, OPL-1+, BSD-3-clause, Expat, BSD-2-clause, Apache or Expat, GPL-1+ or Artistic-1, Vim-Regexp, UC, public-domain, Expat or GPL-2, X11, Compaq, GPL-2+, Expat or Vim, XPM, LGPL-2.1+, EDL-1, Apache, GPL-3+, Unlicense, GPL-2, GPL-1+, Artistic-1 | vim-common, vim-tiny |
 | [vlc](https://www.videolan.org/vlc/) | AT&T Laboratories Cambridge, Alex Merry, Antoine Cellerier, Canonical Ltd, and Rosetta Contributors et d’autres | GPL-2+, LGPL-2.1+, BSD-3-clause, Expat or GPL-2, FSFULLR, Expat, LGPL-2+, GPL-2+ with AutoConf exception, GPL-3+ with AutoConf exception, FSFAP, BSD-2-clause, BSD-3-clause or GPL-2+, WTFPL, GPL-2, Expat or GPL-2+, GPL-3+ with Bison exception, BSD-3-clause and LGPL-2.1, ISC, BSD-2-clause or LGPL-2.1+, LGPL-2.1, CC0 or GPL-2+, CC0 | libvlc-bin, libvlc5, libvlccore9, vlc, vlc-bin, vlc-data, vlc-l10n, vlc-plugin-access-extra, vlc-plugin-base, vlc-plugin-notify, vlc-plugin-qt, vlc-plugin-samba, vlc-plugin-skins2, vlc-plugin-video-output, vlc-plugin-video-splitter, vlc-plugin-visualization |
@@ -914,7 +929,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | xml-core | Ardo van Rangelrooij, Adam Di Carlo Adam Di Carlo, Lars Wirzenius, Daniel Leidert et d’autres | GPL-2+ | xml-core |
 | [xmlsec1](https://www.aleksey.com/xmlsec/) | Aleksey Sanin.  All Rights Reserved | MIT/X11 | libxmlsec1t64, libxmlsec1t64-nss |
 | [xnnpack](https://github.com/google/XNNPACK) | Google LLC, Facebook, Inc. and its affiliates, Marat Dukhan, Imagination Technologies, Inc et d’autres | BSD-3-Clause, Expat | libxnnpack0.20241108 |
-| [xorg](https://www.x.org/) | Canonical Ltd, Software in the Public Interest, Inc, Branden Robinson, Progeny Linux Systems, Inc et d’autres | GPL, MIT/X11 | x11-common, xserver-xorg, xserver-xorg-input-all, xserver-xorg-video-all |
+| [xorg](https://www.x.org/) | Canonical Ltd, Software in the Public Interest, Inc, Branden Robinson, Progeny Linux Systems, Inc et d’autres | GPL, MIT/X11 | x11-common, xserver-xorg, xserver-xorg-video-all |
 | [xorg-server](https://www.x.org/) | Dave Airlie, Juliusz Chroboczek, Egbert Eich, Intel Corporation et d’autres | MIT/X11, BSD | xserver-common, xserver-xorg-core |
 | [xserver-xorg-input-libinput](https://www.x.org) | Red Hat, Inc | MIT, xorg | xserver-xorg-input-libinput |
 | xserver-xorg-video-amdgpu | Advanced Micro Devices, Inc | MIT | xserver-xorg-video-amdgpu |
