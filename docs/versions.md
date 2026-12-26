@@ -2,6 +2,16 @@
 
 # Notes de version
 
+<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+
+**Contenu**
+
+- [Pixel OS 0.9.3](#pixel-os-093)
+- [Pixel OS 0.9.2](#pixel-os-092)
+- [Pixel OS 0.9.1](#pixel-os-091)
+- [Pixel OS 0.9.0](#pixel-os-090)
+- [Problèmes connus](#problèmes-connus)
+
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
 
 ## Pixel OS 0.9.3
@@ -40,4 +50,4 @@ Première version. Retirée : son Wi-Fi ne fonctionne pas.
 
 ---
 
-[Accueil de la documentation](../README.md) · [Corriger cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/versions.md) · [Signaler une erreur](contribuer.md#signaler-un-problème)
+Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/versions.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).

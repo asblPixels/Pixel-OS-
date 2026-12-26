@@ -2,7 +2,20 @@
 
 # Utiliser Pixel OS
 
-Les gestes de tous les jours, sans rien connaître à l'informatique.
+<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+
+**Contenu**
+
+- [Pix vous accueille](#pix-vous-accueille)
+- [Que voulez-vous faire ?](#que-voulez-vous-faire-)
+- [Les applications d'office](#les-applications-doffice)
+- [Ajouter des logiciels d'un coup](#ajouter-des-logiciels-dun-coup)
+- [Les raccourcis du clavier](#les-raccourcis-du-clavier)
+- [Les mises à jour](#les-mises-à-jour)
+- [Protéger ses documents](#protéger-ses-documents)
+- [Vie privée](#vie-privée)
+
+Pixel OS est installé. Ce chapitre montre les gestes de tous les jours, sans rien connaître à l'informatique : le premier démarrage, les applications, les mises à jour et la protection de vos documents.
 
 ## Pix vous accueille
 
@@ -79,4 +92,6 @@ Pas de compte à créer, et Pixel OS n'envoie aucune donnée à l'ASBL. L'ordina
 
 ---
 
-**Un souci ?** [Dépannage](depannage.md) · [Accueil de la documentation](../README.md) · [Corriger cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/utiliser.md) · [Signaler une erreur](contribuer.md#signaler-un-problème)
+**← [Installer Pixel OS](installation.md)  |  [Dépannage](depannage.md) →**
+
+Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/utiliser.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).

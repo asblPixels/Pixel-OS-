@@ -2,7 +2,18 @@
 
 # Installer Pixel OS
 
-Un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet. Il ne pose une question que si Windows est là ou s'il y a plusieurs disques.
+<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+
+**Contenu**
+
+- [Avant de commencer](#avant-de-commencer)
+- [1. Avec la clé USB](#1-avec-la-clé-usb)
+- [2. Premier démarrage](#2-premier-démarrage)
+- [Revenir en arrière](#revenir-en-arrière)
+
+Ce chapitre vous mène d'un PC sous Windows à un PC sous Pixel OS. Il y a trois temps : préparer une clé USB, démarrer dessus, puis attendre.
+
+L'installation elle-même demande un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet. Il ne pose une question que si Windows est là ou s'il y a plusieurs disques.
 
 > **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows](#garder-windows-à-côté). Dans les deux cas, sauvegardez d'abord vos fichiers. Sur un portable, branchez le secteur.
 
@@ -94,4 +105,6 @@ Il s'arrête en route ? Voyez le [dépannage](depannage.md#si-linstallation-sarr
 
 ---
 
-**Ensuite :** [Utiliser Pixel OS](utiliser.md) · [Accueil de la documentation](../README.md) · [Corriger cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/installation.md) · [Signaler une erreur](contribuer.md#signaler-un-problème)
+**← [Découvrir le bureau](decouvrir.md)  |  [Utiliser Pixel OS](utiliser.md) →**
+
+Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/installation.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).

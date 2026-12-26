@@ -2,6 +2,16 @@
 
 # Dépannage
 
+<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+
+**Contenu**
+
+- [La clé USB](#la-clé-usb)
+- [Si l'installation s'arrête](#si-linstallation-sarrête)
+- [Windows à côté](#windows-à-côté)
+- [Au quotidien](#au-quotidien)
+- [Avant de nous contacter](#avant-de-nous-contacter)
+
 Trouvez votre situation, puis suivez la solution. Rien ne marche ? [Appelez Pixel's](../README.md#aide-et-contact).
 
 ## La clé USB
@@ -54,4 +64,6 @@ journalctl -b -p err  # erreurs depuis le démarrage
 
 ---
 
-[Accueil de la documentation](../README.md) · [Corriger cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/depannage.md) · [Signaler une erreur](contribuer.md#signaler-un-problème)
+**← [Utiliser Pixel OS](utiliser.md)**
+
+Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/depannage.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).

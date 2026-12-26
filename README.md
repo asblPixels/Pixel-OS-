@@ -1,6 +1,6 @@
 <div align="center">
 
-# Documentation de Pixel OS
+# Introduction à Pixel OS
 
 **Le système d'exploitation de l'[ASBL Pixel's](https://www.asblpixels.be). La simplicité pour tous, sans rien sacrifier.**
 
@@ -12,49 +12,85 @@ Version 0.9 · Basé sur Debian 13 « Trixie » · En français · Gratuit, code
 
 </div>
 
-Pixel OS est un système d'exploitation complet pour PC : bureau, applications, pilotes, mises à jour et aide. Il donne une seconde vie aux ordinateurs que Windows 11 refuse, et s'utilise sans rien connaître à l'informatique.
+<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+
+**Contenu**
+
+- [Qu'est-ce que l'ASBL Pixel's ?](#quest-ce-que-lasbl-pixels-)
+- [Qu'est-ce que Pixel OS ?](#quest-ce-que-pixel-os-)
+- [Suivre le guide](#suivre-le-guide)
+- [Installer en trois étapes](#installer-en-trois-étapes)
+- [État du projet](#état-du-projet)
+- [Aide et contact](#aide-et-contact)
+- [Crédits et remerciements](#crédits-et-remerciements)
+- [Licence](#licence)
+
+Bienvenue sur Pixel OS, nous sommes ravis de vous accueillir ! Ce guide vous aide à bien commencer : découvrir le système, l'installer, puis vous en servir chaque jour. Vous n'avez besoin d'aucune connaissance en informatique.
 
 > [!WARNING]
 > **En construction.** Pixel OS n'a pas encore été essayé sur un vrai PC. Ne l'installez pas sur un ordinateur dont les données ne sont pas sauvegardées.
 
-## Documentation utilisateur
+## Qu'est-ce que l'ASBL Pixel's ?
 
-<table>
-<tr>
-<td width="33%" valign="top"><h3><a href="docs/decouvrir.md">Découvrir</a></h3>Ce que c’est, pour qui, et à quoi il ressemble.</td>
-<td width="33%" valign="top"><h3><a href="docs/installation.md">Installer</a></h3>Préparer la clé, installer, garder Windows à côté.</td>
-<td width="33%" valign="top"><h3><a href="docs/utiliser.md">Utiliser</a></h3>Les gestes de tous les jours, les applications, les sauvegardes.</td>
-</tr>
-<tr>
-<td width="33%" valign="top"><h3><a href="docs/depannage.md">Dépanner</a></h3>Un problème, une solution.</td>
-<td width="33%" valign="top"><h3><a href="docs/versions.md">Notes de version</a></h3>Les nouveautés et les problèmes connus.</td>
-<td width="33%" valign="top"><h3><a href="#aide-et-contact">Aide et contact</a></h3>Parler à quelqu’un, à Boussu.</td>
-</tr>
-</table>
+L'ASBL Pixel's est une association sans but lucratif, créée en 2024 à Boussu, en Belgique. Elle répare des ordinateurs, récupère des données et forme au numérique.
 
-## Documentation technique et projet
+Beaucoup d'ordinateurs fonctionnent encore très bien, mais Windows 11 les refuse. Chez Pixel's, nous préférons les réparer et leur donner une seconde vie. Reste une difficulté : un système léger demande souvent des réglages, et celui qui reçoit le PC n'a pas à les connaître. Pixel OS fait ce travail une fois, pour tout le monde.
 
-<table>
-<tr>
-<td width="33%" valign="top"><h3><a href="docs/technique.md">Guide technique</a></h3>Composants, réglages, commandes et fabrication de l’image.</td>
-<td width="33%" valign="top"><h3><a href="docs/contribuer.md">Contribuer</a></h3>Essayer, signaler, corriger, coder.</td>
-<td width="33%" valign="top"><h3><a href="docs/licences.md">Licences</a></h3>Les 1 591 paquets, leurs auteurs et leurs licences.</td>
-</tr>
-</table>
+### Notre philosophie
 
-## En un coup d'œil
+La même que celle de l'ASBL : **la simplicité pour tous, mais pas au détriment du reste.**
+
+- **Simple.** Les tâches de tous les jours doivent tenir en trois clics maximum.
+- **Pas bridé.** Les outils avancés sont rangés, pas supprimés. Un réglage les fait revenir.
+- **Familier.** Vous venez de Windows ou d'un Mac ? Le bureau peut prendre la même disposition.
+- **Sûr.** Les corrections de sécurité s'installent seules, sans redémarrage imposé.
+- **Respectueux.** Pas de compte à créer. Pixel OS n'envoie aucune donnée à l'ASBL.
+
+### Notre langue
+
+Pixel OS et sa documentation sont écrits en français, avec un clavier belge. D'autres langues pourront venir : [votre aide est la bienvenue](docs/contribuer.md).
+
+## Qu'est-ce que Pixel OS ?
+
+Pixel OS est un **système d'exploitation** : le logiciel qui fait marcher l'ordinateur et permet d'ouvrir tous les autres, comme Windows ou macOS. Il est complet. Le démarrage, le bureau, les pilotes, les applications, les mises à jour et l'aide sont compris.
+
+### Une base solide : Debian et Linux
+
+Pixel OS appartient à la famille **Linux**. Son code est ouvert : chacun peut le télécharger, l'utiliser, l'étudier et l'améliorer. Des bénévoles et des entreprises du monde entier y travaillent.
+
+Il est basé sur **Debian 13 « Trixie »**, un système réputé pour sa stabilité et développé depuis 1993. Les logiciels et les corrections de sécurité viennent de Debian. Pixel's choisit, règle, habille et rassemble le tout.
+
+### Pour qui ?
+
+Pixel OS est fait pour vous si :
+
+- votre ordinateur marche encore, mais ne peut pas passer à Windows 11 ;
+- vous voulez écrire, aller sur Internet, lire vos courriels et regarder des vidéos, sans rien régler ;
+- vous préférez garder vos données chez vous.
+
+**Ce n'est pas le bon choix** si vous dépendez d'un logiciel réservé à Windows, comme Photoshop ou certains jeux.
+
+### Un bureau léger et familier
 
 <img src="docs/bureau.png" width="800" alt="Bureau bleu et sarcelle avec Pix qui salue, une barre fine en haut avec Activités, la date et l'heure, et un dock arrondi en bas">
 
-- **Prêt dès le premier démarrage** : Plume, LibreOffice, Brave, Thunderbird et VLC sont déjà là.
-- **Trois apparences** : Pixel OS, façon Windows 10 ou façon Mac, en clair ou en sombre.
-- **Mises à jour automatiques**, sans redémarrage imposé.
-- **Aucun compte à créer**, aucune donnée envoyée à l'ASBL.
-- **Pix vous guide** : le robot de l'ASBL explique chaque réglage.
+Nous avons choisi le bureau **LXQt** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il peut ressembler à GNOME, à Windows 10 ou à un Mac, en clair ou en sombre.
 
-[Toutes les images](docs/decouvrir.md#en-images)
+Pour les documents, nous utilisons **Plume**, le traitement de texte de l'ASBL, et **LibreOffice** pour les tableaux et les présentations. **Brave** sert à aller sur Internet, **Thunderbird** au courrier et **VLC** à la musique et aux vidéos.
 
-## Installer
+## Suivre le guide
+
+Lisez les chapitres dans l'ordre, ou allez droit à celui qu'il vous faut.
+
+1. **Introduction** : vous y êtes.
+2. **[Découvrir le bureau](docs/decouvrir.md)** : les captures, les trois apparences, ce que Pixel OS ajoute à Debian.
+3. **[Installer Pixel OS](docs/installation.md)** : préparer la clé, installer, garder Windows à côté.
+4. **[Utiliser Pixel OS](docs/utiliser.md)** : les gestes de tous les jours, les applications, les sauvegardes.
+5. **[Dépannage](docs/depannage.md)** : un problème, une solution.
+
+Pour aller plus loin : [Guide technique](docs/technique.md) · [Notes de version](docs/versions.md) · [Contribuer](docs/contribuer.md) · [Licences](docs/licences.md)
+
+## Installer en trois étapes
 
 > **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows à côté](docs/installation.md#garder-windows-à-côté). Sauvegardez d'abord vos fichiers.
 
@@ -184,3 +220,9 @@ Un oubli ou une erreur dans ces crédits ? [Dites-le-nous](#aide-et-contact), no
 Le code de Pixel OS est sous [GNU GPL version 3](LICENSE). Chaque logiciel installé garde [sa propre licence](docs/licences.md). La police Exo 2, fournie avec Pixel OS, est sous licence [SIL Open Font 1.1](bureau/partage/fonts/truetype/pixel-os/OFL-Exo2.txt).
 
 Pixel OS repose sur Debian, mais n'est ni édité ni approuvé par le projet Debian. Debian est une marque de Software in the Public Interest, Inc. GNOME, Windows et Mac appartiennent à leurs propriétaires : les apparences s'en inspirent, sans reprendre leurs logos ni leurs images.
+
+---
+
+**[Découvrir le bureau](docs/decouvrir.md) →**
+
+Envie d'aider ? [Voyez comment contribuer](docs/contribuer.md).

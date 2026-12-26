@@ -2,6 +2,15 @@
 
 # Contribuer
 
+<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+
+**Contenu**
+
+- [Essayer sur un vrai ordinateur](#essayer-sur-un-vrai-ordinateur)
+- [Signaler un problème](#signaler-un-problème)
+- [Améliorer la documentation](#améliorer-la-documentation)
+- [Proposer du code](#proposer-du-code)
+
 Essayer, signaler, traduire, coder : toute aide compte, même sans savoir programmer.
 
 ## Essayer sur un vrai ordinateur
@@ -35,4 +44,4 @@ Votre travail est publié sous [GNU GPL version 3](../LICENSE), comme le reste.
 
 ---
 
-[Accueil de la documentation](../README.md) · [Corriger cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/contribuer.md) · [Signaler une erreur](contribuer.md#signaler-un-problème)
+Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/contribuer.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).

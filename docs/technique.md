@@ -2,6 +2,21 @@
 
 # Guide technique
 
+<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+
+**Contenu**
+
+- [Composants](#composants)
+- [Organisation du code](#organisation-du-code)
+- [Contenu de chaque module](#contenu-de-chaque-module)
+- [La commande `pixel-os`](#la-commande-pixel-os)
+- [Réglages du système](#réglages-du-système)
+- [Plume](#plume)
+- [Ajouter un logiciel à la liste](#ajouter-un-logiciel-à-la-liste)
+- [Ce que fait la clé](#ce-que-fait-la-clé)
+- [Fabriquer l'image vous-même](#fabriquer-limage-vous-même)
+- [Installer sur une Debian 13 déjà installée](#installer-sur-une-debian-13-déjà-installée)
+
 Comment Pixel OS est construit, réglé et fabriqué. Pour les techniciens et les curieux.
 
 ## Composants
@@ -172,4 +187,4 @@ sudo ./installer.sh
 
 ---
 
-[Accueil de la documentation](../README.md) · [Corriger cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/technique.md) · [Signaler une erreur](contribuer.md#signaler-un-problème)
+Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/technique.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).
