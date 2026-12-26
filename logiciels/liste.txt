@@ -1,0 +1,13 @@
+# Logiciels proposés par « Ajouter des logiciels ». Une ligne par logiciel :
+# nom court | d'office (oui ou non) | catégorie | nom affiché | à quoi il sert | paquets Debian, ou flatpak:identifiant pour Flathub
+# « oui » : installé avec Pixel OS et présent sur la clé USB. Les autres se cochent dans la liste.
+dejadup|oui|Sauvegarde|Déjà Dup|Sauvegarder ses documents|deja-dup
+timeshift|oui|Sauvegarde|Timeshift|Remettre le système comme avant|timeshift pkexec
+kdeconnect|oui|Quotidien|KDE Connect|Échanger avec son téléphone par le Wi-Fi|kdeconnect
+orca|oui|Aide à la vue|Orca|Lire l'écran à voix haute|orca speech-dispatcher-espeak-ng
+magnus|oui|Aide à la vue|Magnus|Loupe|magnus
+onboard|oui|Aide à la vue|Onboard|Clavier à l'écran|onboard onboard-data
+redshift|oui|Aide à la vue|Redshift|Lumière douce le soir|redshift
+cleusb|oui|Quotidien|ISO Image Writer|Créer une clé USB à partir d'une image ISO|isoimagewriter
+qbittorrent|non|Internet|qBittorrent|Télécharger des torrents|qbittorrent
+bitwarden|non|Internet|Bitwarden|Coffre à mots de passe en ligne|flatpak:com.bitwarden.desktop

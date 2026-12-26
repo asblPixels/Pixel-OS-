@@ -1,0 +1,5 @@
+# Lancé par « pixel-os session », seulement si les sauvegardes automatiques sont activées
+[Desktop Entry]
+Type=Application
+Name=Sauvegardes automatiques
+Hidden=true

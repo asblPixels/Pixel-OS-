@@ -1,0 +1,5 @@
+# Lancé par « pixel-os session », seulement si un téléphone est associé
+[Desktop Entry]
+Type=Application
+Name=KDE Connect
+Hidden=true
