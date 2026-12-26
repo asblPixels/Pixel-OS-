@@ -8,6 +8,8 @@
 
 Un ordinateur en français, prêt à l'emploi, par l'[ASBL Pixel's](https://www.asblpixels.be) à Boussu.
 
+[En images](#en-images) · [Au quotidien](#au-quotidien) · [Installer](#installer) · [État du projet](#état-du-projet) · [Aide](#aide-et-contact)
+
 </div>
 
 > [!WARNING]
@@ -24,7 +26,8 @@ Reste une difficulté : un système léger demande souvent des réglages, et cel
 La même que celle de l'ASBL : **la simplicité pour tous, mais pas au détriment du reste.**
 
 - **Simple.** Les tâches de tous les jours doivent tenir en trois clics maximum.
-- **Pas bridé.** Les outils avancés restent là. Ils sont rangés, pas supprimés.
+- **Pas bridé.** Les outils avancés sont rangés, pas supprimés. Un réglage les fait revenir.
+- **Familier.** Vous venez de Windows ou d'un Mac ? Le bureau peut prendre la même disposition.
 - **Sûr.** Les corrections de sécurité s'installent seules, sans redémarrage imposé.
 - **Respectueux.** Pas de compte à créer. Pixel OS n'envoie aucune donnée à l'ASBL.
 - **Sans réinventer la roue.** Nous habillons et réglons des logiciels éprouvés, nous ne les refaisons pas.
@@ -41,6 +44,7 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 | Musique et vidéos | Selon le bureau choisi | VLC et les formats courants |
 | Autres applications | Celles de Debian | Celles de Debian et de Flathub (Flatpak) |
 | Pilotes des fabricants | En partie à ajouter soi-même | Ajoutés, selon la carte graphique |
+| Apparence | Selon le bureau choisi | Trois au choix, et quinze fonds d'écran avec Pix |
 | Mises à jour | À régler | Automatiques, sans redémarrage imposé |
 | Mémoire pleine | Le PC peut se figer | Mémoire compressée pour l'éviter |
 | Besoin d'aide | Forums | Les coordonnées de Pixel's dans les applications |
@@ -49,54 +53,59 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 
 ## En images
 
-**Au démarrage**, Pix vous salue (en haut de cette page). À l'extinction, il vous dit « À bientôt ! ».
+### Le bureau
 
-**L'écran de connexion** n'apparaît que si vous fermez votre session. Au démarrage, le bureau s'ouvre tout seul.
+Une barre fine en haut, vos applications en bas, et rien d'autre.
 
-<img src="docs/connexion.png" width="600" alt="Écran de connexion : l'heure, le mot Bonjour, un champ pour le nom, un champ pour le mot de passe, le bouton Entrer et Pix">
+<img src="docs/bureau.png" width="800" alt="Bureau bleu et sarcelle avec Pix qui salue, une barre fine en haut avec Activités, la date et l'heure, et un dock arrondi en bas">
 
-**Le bureau** : une barre fine en haut, vos applications en bas, et rien d'autre.
+### Les applications
 
-<img src="docs/bureau.png" width="600" alt="Bureau bleu et sarcelle avec Pix qui salue, une barre fine en haut avec Activités, la date et l'heure, et un dock arrondi en bas">
+La touche Windows les montre toutes, avec des noms simples. Un clic en ouvre une, une recherche se trouve en haut.
 
-**Les applications** : la touche Windows les montre toutes, avec des noms simples. Un clic suffit.
+<img src="docs/menu.png" width="800" alt="Grille des applications en plein écran sur le fond d'écran flouté, avec une recherche en haut">
 
-<img src="docs/menu.png" width="600" alt="Grille des applications en plein écran sur le fond d'écran flouté, avec une recherche en haut">
+### Trois apparences
 
-**Trois apparences**, à changer d'un clic dans Réglages, Apparence : Pixel OS (façon GNOME), façon Windows 10 et façon Mac. Vos habitudes restent, Pix aussi.
+Pixel OS (façon GNOME), façon Windows 10 ou façon Mac. Le changement est immédiat, sans redémarrer.
 
-<img src="docs/apparences.jpg" width="600" alt="Les trois apparences côte à côte : barre en haut et dock sombre, barre des tâches façon Windows 10, barre claire et dock façon Mac">
+<table>
+<tr><td><img src="docs/bureau.png" alt="Façon GNOME : barre sombre en haut et dock en bas"></td><td><img src="docs/windows.png" alt="Façon Windows 10 : barre des tâches en bas, menu ouvert à gauche"></td><td><img src="docs/mac.png" alt="Façon Mac : barre claire en haut, dock clair et boutons ronds à gauche de la fenêtre"></td></tr>
+<tr><td align="center"><b>Pixel OS</b></td><td align="center"><b>Façon Windows 10</b></td><td align="center"><b>Façon Mac</b></td></tr>
+</table>
 
-**Quinze fonds d'écran avec Pix** : l'espace, la plage, un terril du Borinage, l'atelier, Noël… Dans Réglages, Fonds d'écran.
+### Quinze fonds d'écran avec Pix
 
-<img src="docs/fonds.jpg" width="600" alt="Galerie des quinze fonds d'écran mettant en scène Pix">
+L'espace, la plage, un terril du Borinage, l'atelier, Noël…
 
-**Vos fichiers** : les dossiers habituels, toujours à gauche.
+<img src="docs/fonds.jpg" width="800" alt="Galerie des quinze fonds d'écran mettant en scène Pix">
 
-<img src="docs/fichiers.png" width="600" alt="Fenêtre Fichiers avec les dossiers Bureau, Documents, Images, Musique, Téléchargements et Vidéos">
+### Et le reste
 
-**Le tableur** : LibreOffice, avec les mêmes fenêtres que le reste.
+<table>
+<tr><td width="50%"><img src="docs/fichiers.png" alt="Fenêtre Fichiers avec les dossiers Documents, Images, Musique, Téléchargements et Vidéos"></td><td width="50%"><img src="docs/tableur.png" alt="Tableur LibreOffice ouvert sur un petit budget"></td></tr>
+<tr><td align="center"><b>Fichiers</b> : les dossiers habituels, toujours à gauche</td><td align="center"><b>Tableur</b> : LibreOffice, prêt à servir</td></tr>
+<tr><td><img src="docs/connexion.png" alt="Écran de connexion avec l'heure, un champ pour le nom, un champ pour le mot de passe et Pix"></td><td><img src="docs/a-propos.png" alt="Page d'aide avec le téléphone, l'e-mail, le site et les mentions légales de l'ASBL Pixel's"></td></tr>
+<tr><td align="center"><b>Connexion</b> : seulement si vous fermez la session</td><td align="center"><b>Aide et contact</b> : nos coordonnées et les mentions légales</td></tr>
+</table>
 
-<img src="docs/tableur.png" width="600" alt="Tableur LibreOffice ouvert sur un petit budget, dans une fenêtre claire">
+## Au quotidien
 
-**À propos de Pixel OS** : l'aide et les mentions légales au même endroit.
+| Pour… | Faites |
+|---|---|
+| Voir toutes les applications | Touche Windows, ou « Activités » en haut à gauche |
+| Changer l'apparence ou le fond d'écran | « Apparence » ou « Fonds d'écran », dans les applications |
+| Se connecter au Wi-Fi | Icône réseau, près de l'heure |
+| Ajouter une application | « Logithèque » |
+| Faire une capture d'écran | Touche Impr. écran |
+| Retrouver le terminal, le dessin ou les réglages techniques | Réglages, « Outils avancés » |
+| Éteindre | Bouton en haut à droite (Pixel OS), logo en haut à gauche (Mac), menu Démarrer (Windows 10) |
 
-<img src="docs/a-propos.png" width="600" alt="Page À propos de Pixel OS avec le téléphone, WhatsApp, l'e-mail, le site et les mentions légales de l'ASBL Pixel's">
-
-## Où en est le projet
-
-| Partie | Dossier | État |
-|---|---|---|
-| Démarrage avec Pix | `plymouth/` | Testé sur écran virtuel |
-| VLC, pilotes, mises à jour, mémoire | `systeme/` | Installation testée sur Debian 13, matériel réel à vérifier |
-| Aide et mentions légales | `infos/` | Page prête |
-| Plume d'office | `plume/` | Installation et ouverture de documents testées sur Debian 13 |
-| Bureau aux couleurs de Pixel's | `bureau/` | Testé sur PC virtuels, matériel réel à vérifier |
-| Clé USB qui installe tout | `cle-usb/` | Installation et premier démarrage testés sur PC virtuels (BIOS et UEFI) |
+Les mises à jour se font seules, chaque jour.
 
 ## Installer
 
-Réservez Pixel OS à un ordinateur d'essai pour l'instant : il n'a pas encore été testé sur un vrai PC.
+**Il vous faut** un PC Intel ou AMD en 64 bits avec un disque interne d'au moins 15 Go. Nos essais utilisent 3 Go de mémoire.
 
 ### Avec une clé USB
 
@@ -128,6 +137,22 @@ sudo ./installer.sh
 
 `sudo ./installer.sh --retirer` enlève l'habillage et les réglages. Les logiciels installés restent.
 
+## État du projet
+
+| | |
+|---|---|
+| ✅ Vérifié sur PC virtuels | Fabrication de la clé, installation et premier démarrage (BIOS et UEFI), bureau, trois apparences, applications d'office |
+| ⏳ À vérifier sur de vrais PC | Wi-Fi, son, veille, batterie, luminosité, imprimantes et scanners, pilote NVIDIA, Secure Boot |
+
+| Dossier | Contenu |
+|---|---|
+| `cle-usb/` | La clé qui installe tout |
+| `bureau/` | Bureau, apparences et fonds d'écran |
+| `systeme/` | VLC, pilotes, mises à jour et mémoire |
+| `plume/` | Plume, vérifié puis installé |
+| `infos/` | Aide et mentions légales |
+| `plymouth/` | Le démarrage avec Pix |
+
 ## Aide et contact
 
 **ASBL Pixel's**, Rue Alfred Dendal (B) 56, 7300 Boussu, Belgique<br>
@@ -140,4 +165,4 @@ Prenez rendez-vous avant d'apporter un appareil.
 
 Le code de Pixel OS est sous [GNU GPL version 3](LICENSE). Chaque logiciel installé garde sa propre licence. Les polices Sora, Manrope et Inter sont sous licence SIL Open Font 1.1.
 
-Pixel OS repose sur Debian, mais n'est ni édité ni approuvé par le projet Debian. Debian est une marque de Software in the Public Interest, Inc.
+Pixel OS repose sur Debian, mais n'est ni édité ni approuvé par le projet Debian. Debian est une marque de Software in the Public Interest, Inc. GNOME, Windows et Mac appartiennent à leurs propriétaires : les apparences s'en inspirent, sans reprendre leurs logos ni leurs images.
