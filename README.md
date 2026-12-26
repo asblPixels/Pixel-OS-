@@ -6,7 +6,7 @@
 
 <img src="docs/demarrage.gif" width="600" alt="Écran de démarrage de Pixel OS : le robot Pix lève le bras et salue, avec le texte « Bonjour ! Votre ordinateur démarre »">
 
-Version 0.9 · Basé sur Debian 13 « Trixie » · En français · Gratuit, code libre
+Version 0.9, phase alpha · Basé sur Debian 13 « Trixie » · En français · Gratuit, code libre
 
 **[Télécharger](https://github.com/asblPixels/Pixel-OS-/releases/latest) · [Essayer](docs/essayer.md) · [Installer](docs/installation.md) · [Obtenir de l'aide](#aide-et-contact)**
 
@@ -29,7 +29,7 @@ Version 0.9 · Basé sur Debian 13 « Trixie » · En français · Gratuit, code
 Bienvenue sur Pixel OS, nous sommes ravis de vous accueillir ! Ce guide vous aide à bien commencer : essayer le système, l'installer, puis vous en servir chaque jour. Vous n'avez besoin d'aucune connaissance en informatique.
 
 > [!WARNING]
-> **En construction.** Pixel OS n'a pas encore été essayé sur un vrai PC. Ne l'installez pas sur un ordinateur dont les données ne sont pas sauvegardées.
+> **Phase alpha : version de test.** Pixel OS n'a encore fait l'objet d'aucun essai sur un vrai PC. Des erreurs sont possibles. Sauvegardez vos fichiers avant de l'installer, et ne l'utilisez pas encore sur votre ordinateur principal.
 
 ## Qu'est-ce que l'ASBL Pixel's ?
 
@@ -141,6 +141,8 @@ Pour aller plus loin : [Visite en images](docs/decouvrir.md) · [Guide technique
 L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier démarrage. Tout est détaillé dans [Installer définitivement](docs/installation.md).
 
 ## État du projet
+
+Pixel OS est en **phase alpha** : il est complet, et il se teste. [Dites-nous ce qui ne va pas](docs/contribuer.md#signaler-un-problème), c'est ainsi qu'il arrivera à la version 1.0.
 
 | | |
 |---|---|

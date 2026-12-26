@@ -61,6 +61,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 
 ## Décisions prises
 
+- L'avertissement de l'accueil dit « phase alpha », plus « en construction ».
 - Debian 13 et LXQt. Plume obligatoire. Pix salue au démarrage.
 - « Installer » reste le premier choix de la clé : un seul Enter suffit.
 - Aucune question à l'installation, sauf si Windows est là ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un Windows.
