@@ -7,8 +7,9 @@ set -eu
 export DEBIAN_FRONTEND=noninteractive
 
 # Pour changer de version : ces deux lignes (somme dans SHA256SUMS.txt de la release).
-version=10.2.2
-somme=9b8d6302d54b762f3e734d5d1bde3717fa043025f2fa53d53c0e53b95c7b1b8e
+# La mise à jour automatique (maj/) y met la dernière version publiée.
+version=${PLUME_VERSION:-10.2.2}
+somme=${PLUME_SOMME:-9b8d6302d54b762f3e734d5d1bde3717fa043025f2fa53d53c0e53b95c7b1b8e}
 
 deb=plume_${version}_amd64.deb
 # Lu avant mimeapps.list dans une session LXQt ; aucun paquet Debian ne le fournit,

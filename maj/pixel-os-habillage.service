@@ -1,0 +1,12 @@
+[Unit]
+Description=Pose du nouvel habillage de Pixel OS
+ConditionPathExists=/var/lib/pixel-os/maj/pret
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pixel-os-maj --demarrage
+TimeoutStartSec=10min
+
+[Install]
+WantedBy=graphical.target

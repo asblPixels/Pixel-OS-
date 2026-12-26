@@ -1,0 +1,13 @@
+[Unit]
+Description=Mise à jour de Plume et de l'habillage de Pixel OS
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pixel-os-maj
+Restart=on-failure
+RestartPreventExitStatus=1
+RestartSec=1h
+Nice=10
+IOSchedulingClass=idle

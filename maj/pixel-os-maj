@@ -1,0 +1,68 @@
+#!/bin/sh
+# Mises à jour automatiques de Plume et de l'habillage de Pixel OS, lancées par systemd.
+#   pixel-os-maj              cherche les versions publiées ; met Plume à jour, prépare l'habillage
+#   pixel-os-maj --demarrage  pose l'habillage préparé, avant l'ouverture du bureau
+# Code 75 : à retenter dans une heure (pas d'Internet, Plume ouvert). Autre erreur : à retenter demain.
+set -eu
+[ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
+opt=/opt/pixel-os
+attente=/var/lib/pixel-os/maj
+prepare=$attente/source
+mkdir -p "$attente"
+exec 9> "$attente/verrou"
+flock -n 9 || { echo "Une mise à jour est déjà en cours." >&2; exit 75; }
+
+habille() { # dossier source : seulement des fichiers, ni paquet, ni Internet, ni réglage de l'utilisateur
+  for m in bureau bienvenue infos maj; do timeout 60 sh "$1/$m/installer.sh" --fichiers || return 1; done
+}
+
+if [ "${1:-}" = --demarrage ]; then
+  # « pret » reste jusqu'au bout : après une coupure de courant, tout recommence au prochain allumage.
+  [ -e "$attente/pret" ] || exit 0
+  if habille "$prepare"; then
+    rm -rf "$opt.ancien"
+    if [ -d "$opt" ]; then mv "$opt" "$opt.ancien"; fi
+    mv "$prepare" "$opt"
+    rm -rf "$opt.ancien"
+    echo "Habillage de Pixel OS à jour : $(cat "$opt/version")."
+  else
+    echo "Nouvel habillage refusé : retour au précédent." >&2
+    cp "$prepare/version" "$attente/refusee"
+    habille "$opt" || true
+    rm -rf "$prepare"
+  fi
+  rm -f "$attente/pret"
+  exit 0
+fi
+
+derniere() { # dépôt : numéro de la dernière version publiée
+  v=$(curl -fsSL --retry 3 -o /dev/null -w '%{url_effective}' "https://github.com/asblPixels/$1/releases/latest") || return 1
+  v=${v##*/v}
+  case $v in ''|*[!0-9.]*) return 1 ;; esac
+  echo "$v"
+}
+lis() { cat "$1" 2>/dev/null || echo 0; }
+
+# Habillage
+version=$(derniere Pixel-OS-) || { echo "GitHub ne répond pas : nouvel essai plus tard." >&2; exit 75; }
+connue=$(lis "$opt/version")
+[ ! -e "$attente/pret" ] || connue=$(lis "$prepare/version")
+if dpkg --compare-versions "$version" gt "$connue" && [ "$version" != "$(lis "$attente/refusee")" ]; then
+  rm -rf "$attente/pret" "$prepare" "$attente/recu"
+  mkdir "$attente/recu"
+  curl -fsSL --retry 3 -o "$attente/recu.tar.gz" "https://codeload.github.com/asblPixels/Pixel-OS-/tar.gz/refs/tags/v$version" || exit 75
+  tar -xzf "$attente/recu.tar.gz" -C "$attente/recu" --strip-components=1
+  rm "$attente/recu.tar.gz"
+  sh "$attente/recu/maj/prepare"
+fi
+
+# Plume : jamais pendant qu'on écrit, et jamais si l'utilisateur l'a retirée.
+installee=$(dpkg-query -W -f='${db:Status-Abbrev}${Version}' plume 2>/dev/null | sed -n 's/^ii //p')
+[ -n "$installee" ] || exit 0
+version=$(derniere Plume) || exit 75
+dpkg --compare-versions "$version" gt "$installee" || exit 0
+if pgrep -f '^/opt/Plume/' >/dev/null; then echo "Plume est ouverte : sa mise à jour attendra." >&2; exit 75; fi
+somme=$(curl -fsSL --retry 3 "https://github.com/asblPixels/Plume/releases/download/v$version/SHA256SUMS.txt" |
+  awk -v f="plume_${version}_amd64.deb" '{ sub(/^\*/, "", $2) } $2 == f { print $1 }')
+[ -n "$somme" ] || { echo "Plume $version n'est pas encore complète sur GitHub." >&2; exit 75; }
+PLUME_VERSION=$version PLUME_SOMME=$somme sh "$opt/plume/installer.sh" || exit 1
