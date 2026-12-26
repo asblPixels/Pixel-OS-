@@ -10,6 +10,7 @@ racine = Path(sys.argv[1] if len(sys.argv) > 1 else '/')
 connus = {'plume': ('MIT', "Pixel's ASBL", 'https://github.com/asblPixels/Plume'),
           'brave-browser': ('MPL-2.0', 'Brave Software et contributeurs ; Chromium : The Chromium Authors', 'https://github.com/brave/brave-browser'),
           'brave-keyring': ('Fichiers de clé et de dépôt de Brave, sans licence indiquée', 'Brave Software'),
+          'eid-archive': ('Fichiers de clé et de dépôt de l’eID, sans licence indiquée', 'SPF Stratégie et Appui (BOSA)', 'https://eid.belgium.be/'),
           'intel-microcode': ('Licence de redistribution binaire d’Intel ; GPL-2 pour les outils de l’emballage Debian', 'Intel Corporation'),
           'amd64-microcode': ('Licences de redistribution binaire d’AMD', 'Advanced Micro Devices, Inc.'),
           'zip': ('Info-ZIP', 'Info-ZIP', 'https://infozip.sourceforge.net'),

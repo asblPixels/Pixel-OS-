@@ -1,6 +1,6 @@
 # Licences des logiciels de Pixel OS
 
-Pixel OS installe **1591 paquets**, issus de **945 projets**. Les voici tous, avec leurs auteurs et leurs licences. Merci à chacun.
+Pixel OS installe **1615 paquets**, issus de **952 projets**. Les voici tous, avec leurs auteurs et leurs licences. Merci à chacun.
 
 Cette liste est produite par `docs/licences.py` à partir des fichiers fournis avec chaque paquet. Elle les résume, elle ne les remplace pas : seul le texte d'origine fait foi. Sur un ordinateur Pixel OS, il se trouve dans `/usr/share/doc/<paquet>/copyright`, et les licences les plus courantes dans `/usr/share/common-licenses/`.
 
@@ -14,6 +14,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [abseil](https://abseil.io/) | Google Inc, The Abseil Authors | Apache-2.0 | libabsl20240722 |
 | [accounts-qml-module](https://gitlab.com/accounts-sso/accounts-qml-module) | Canoncal Ltd | LGPL-2.1, LGPL-3, BSD-3-clause, LGPL-2.1 or LGPL-3 | qml6-module-sso-onlineaccounts |
 | [acl](https://savannah.nongnu.org/projects/acl/) | Silicon Graphics, Inc, Andreas Gruenbacher | GPL-2+, LGPL-2+ | acl, libacl1 |
+| [acsccid](http://acsccid.sourceforge.net/) | Advanced Card Systems Ltd | LGPL-2.1+, public-domain, BSD-3-clause, LGPL-2+, ISC | libacsccid1 |
 | adduser | Debian Association, Inc, Sven Rudolph, Ian Murdock, Ted Hajek et d’autres | GPL-2+ | adduser |
 | [adwaita-icon-theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme) | Abdulaziz Al-Arfaj, Abel Cheung, Adam Weinberger, Adi Roiban et d’autres | LGPL-3, GPL, GFDL-1.2, GPL-2, GPL-3, domaine public | adwaita-icon-theme |
 | [alsa-lib](https://www.alsa-project.org/) | Jarsolav Kysela  and others | LGPL-2.1+ | libasound2-data, libasound2t64 |
@@ -37,6 +38,8 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [bash](http://tiswww.case.edu/php/chet/bash/bashtop.html) | Free Software Foundation, Inc | GPL-3+, GPL-3+ with Bison exception, GPL-2+, GFDL-NIV-1.3, Latex2e, BSD-4-clause-UC and MIT-like, permissive, BSD-4-clause-UC, MIT-like | bash |
 | [bash-completion](https://github.com/scop/bash-completion) | Ian Macdonald, Bash Completion Maintainers | GPL-2+ | bash-completion |
 | [bc](https://www.gnu.org/software/bc/) | Free Software Foundation, Inc | GPL-2.0+, permissive, permissive', GPL-2.0+ with Texinfo exception, X11 and public-domain | bc, dc |
+| beidconnect | Zetes NV/SA | MIT/X11 | beidconnect |
+| [binutils](https://www.gnu.org/software/binutils/) | GNU Binutils is   1990-2025 Free Software Foundation, Inc | GPL, LGPL, GFDL | binutils, binutils-common, binutils-x86-64-linux-gnu, libbinutils, libctf-nobfd0, libctf0, libgprofng0, libsframe1 |
 | [blueman](https://github.com/blueman-project/blueman) | Valmantas Paliksa, Tadas Dailyda, blueman project | GPL-3+ | blueman |
 | [bluez](http://www.bluez.org) | Intel Corporation | GPL-2+, LGPL-2.1+, Apache-2.0, BSD-2-clause | bluez, bluez-obexd, libbluetooth3 |
 | [boost1.83](http://www.boost.org/libs/thread/) | Boost project contributors | BSL-1.0, Apache-2.0, Zlib, BSL-1.0 and OldBoost1, BSL-1.0 and OldBoost2, BSL-1.0 and Jam, BSL-1.0 and MIT, OldBoost2, Jam, BSL-1.0 and CrystalClear, BSD3_DEShaw and BSL-1.0, BSL-1.0 and Zlib, BSL-1.0 and HP and SGI, BSL-1.0 and Python, OldBoost3, MIT, BSD3_Google, BSD2 and BSL-1.0, BSL-1.0 and SGI, BSL-1.0 and Kempf, BSL-1.0 and NIST, Apache-2.0 and BSL-1.0, Caramel, Spencer, BSD2, BSD3_DEShaw, CrystalClear, HP, Kempf, NIST, OldBoost1, Python, SGI | libboost-iostreams1.83.0, libboost-locale1.83.0, libboost-thread1.83.0 |
@@ -54,6 +57,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | ca-certificates | Fumitoshi UKAI, Philipp Kern, Michael Shuler, Various Debian Contributors | GPL-2+, MPL-2.0 | ca-certificates |
 | [cairo](https://cairographics.org/) | Tom Tromey, University of Southern California, Information, Keith Packard, Calum Robinson et d’autres | LGPL-2.1, MIT/X11 | libcairo-gobject2, libcairo-script-interpreter2, libcairo2 |
 | [carl9170fw](https://wireless.wiki.kernel.org/en/users/Drivers/carl9170) | ZyDAS Technology Corporation, Atheros Communications, Inc, Johannes Berg, Christian Lamparter | GPL-2+, FSFAP, LGPL-2.1+, GPL-2+-with-linking-exception, GPL-2-only, CC0-1.0, BSD-3-Clause-Kitware, BSD-3-Clause, GPL-2-only-with-system-calls-note, GPL-2+ and ISC, GPL-2-only and ISC, ISC, LGPL-2.1 | firmware-carl9170 |
+| [ccid](https://ccid.apdu.fr/) | Carlos Prados, Olaf Kirch, Matthias Bruestle | LGPL-2.1 | libccid |
 | cdebconf | by Randolph Chung , the d-i team, and Canonical Ltd, Anthony Towns, David Whedon, Dan Jacobowitz et d’autres | BSD-2-Clause, GPL-2+, BSD-2-clause | libdebconfclient0 |
 | [cdparanoia](https://www.xiph.org/paranoia/) | Monty | GPL-2+, LGPL-2.1+ | libcdparanoia0 |
 | [chardet](https://github.com/chardet/chardet) | Netscape Communications Corporation, Mozilla Foundation, Mark Pilgrim, Ian Cordasco et d’autres | LGPL-2.1+, non-given-in-english | python3-chardet |
@@ -96,6 +100,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | debianutils | (see individual files) | GPL-2+, public-domain, SMAIL-GPL | debianutils |
 | [deja-dup](https://apps.gnome.org/DejaDup/) | Michael Terry, Andrew Fister, Urban Skudnik, Canonical Ltd et d’autres | GPL-3+, LGPL-2.1+, CC-BY-SA-4.0, public-domain | deja-dup |
 | [desktop-file-utils](https://www.freedesktop.org/wiki/Software/desktop-file-utils) | Novell, Inc, Red Hat, Inc, Ville Skyttä, Vincent Untz | GPL-2+ | desktop-file-utils |
+| [dh-runit](https://salsa.debian.org/debian/dh-runit) | Dmitry Bogatov, Lorenzo Puliti | GPL-3+ | runit-helper |
 | [dhcpcd](https://github.com/NetworkConfiguration/dhcpcd) | Roy Marples | BSD-2-clause, BSD-2-Clause-NetBSD, BSD-3-clause, ISC, public-domain, Expat, GPL-3+ | dhcpcd-base |
 | [dictionaries-common](https://salsa.debian.org/debian/dictionaries-common) | Rafael Laboissiere, Agustín Martín Domingo, René Engelhard, Soren Stoutner | GPL-2+, GPL-3+ | dictionaries-common |
 | [diffutils](https://www.gnu.org/software/diffutils/) | Free Software Foundation, Inc | GPL-3+, FSFULLR, GPL-3+ and FSFULLR, LGPL-2.1+, GPL-3+ with autoconf exception, GPL-3+ with texinfo exception, LGPL-2.0+, GPL-2+, X11, FSFAP, GFDL-NIV-1.3, LGPL-3.0+, LGPL-3.0+ or GPL-2+, public-domain | diffutils |
@@ -115,6 +120,8 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [e2fsprogs](http://e2fsprogs.sourceforge.net) | Theodore Ts'o | GPL-2, GPL-2+, 0BSD, Expat, BSD-3-Clause-Variant, BSD-3-Clause, BSD-4-Clause-CMU, LGPL-2, Apache-2, ISC, GPL or MIT-US-export, Kazlib, Latex2e, GPL-2+ with Texinfo exception | e2fsprogs, libcom-err2, libext2fs2t64, libss2, logsave |
 | efibootmgr | Dell, Inc, Peter Jones | GPL-2.0+ | efibootmgr |
 | [efivar](https://github.com/rhinstaller/efivar) | Peter Jones | LGPL-2.0+, GPL-2.0+ | libefiboot1t64, libefivar1t64 |
+| [eid-archive](https://eid.belgium.be/) | SPF Stratégie et Appui (BOSA) | Fichiers de clé et de dépôt de l’eID, sans licence indiquée | eid-archive |
+| [eid-mw](https://eid.belgium.be/) | FedICT, Frank Mariën | LGPL-3, GPL | beid-mozilla-extension, beid-mozilla-webext, eid-mw, eid-viewer, libbeidpkcs11-0, libbeidpkcs11-bin, libeidviewer0 |
 | [elfutils](https://sourceware.org/elfutils/) | Red Hat, Inc, Mark J. Wielaard, Oracle, Inc, The Qt Company et d’autres | GPL-3+, LGPL-3+ or GPL-2+, BSD-2-clause, GFDL-NIV-1.3, LGPL-2.1+, GPL-3+ with Bison exception | libdw1t64, libelf1t64 |
 | emacsen-common | Rob Browning  1998-2014, 2017-2018, 2022-2023 | GPL-2+ | emacsen-common |
 | [epson-inkjet-printer-escpr](http://download.ebz.epson.net/dsc/search/01/search/?OSC=LX&productName=B700) | AVASYS CORPORATION, Seiko Epson Corporation | GPL-2+, Expat | printer-driver-escpr |
@@ -166,7 +173,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | gnome-menus | Vincent Untz, Novell, Inc, Sebastian Dröge, Mark McLoughlin et d’autres | GPL-2 | libgnome-menu-3-0 |
 | [gnome-online-accounts](https://wiki.gnome.org/Projects/GnomeOnlineAccounts) | Red Hat, Inc | LGPL-2.1+ | libgoa-1.0-0b, libgoa-1.0-common |
 | [gnome-video-effects](https://wiki.gnome.org/Projects/GnomeVideoEffects) | Daniel G. Siegel | GPL-2+ | gnome-video-effects |
-| [gnupg2](https://www.gnupg.org/) | Free Software Foundation, Inc | GPL-3+, permissive, LGPL-2.1+, LGPL-3+ or GPL-2+, Expat, GPL-3+ or BSD-3-clause, LGPL-3+, RFC-Reference, TinySCHEME, CC0-1.0, BSD-3-clause, GPL-2+ | dirmngr, gnupg, gnupg-l10n, gpg, gpg-agent, gpgconf, gpgsm |
+| [gnupg2](https://www.gnupg.org/) | Free Software Foundation, Inc | GPL-3+, permissive, LGPL-2.1+, LGPL-3+ or GPL-2+, Expat, GPL-3+ or BSD-3-clause, LGPL-3+, RFC-Reference, TinySCHEME, CC0-1.0, BSD-3-clause, GPL-2+ | dirmngr, gnupg, gnupg-l10n, gpg, gpg-agent, gpgconf, gpgsm, gpgv |
 | [gnutls28](https://www.gnutls.org/) | 2000-2025 Free Software Foundation, Inc, 2004-2015 Free Software Foundation, Inc, 2002 Andrew McDonald, Free Software Foundation, Inc et d’autres | LGPL, LGPL-3, GPL, GPL-3, GFDL-1.3, Apache-2.0, MIT/X11, BSD | libgnutls30t64 |
 | [gobject-introspection](https://wiki.gnome.org/GObjectIntrospection) | Canonical Ltd, Dieter Verfaillie, Divmod, Inc, Johan Dahlin et d’autres | GPL-2+, LGPL-2+, LGPL-2 or MPL-1.1, LGPL-2.1+, BSD-2-clause, GPL-2+ and LGPL-2+ and Expat, Expat, Expat or LGPL-2+, FSFAP and FSFULLR, Expat and GPL-2+, LGPL-2+ and LGPL-2.1+ and FSFULLR and CC0-1.0, AFL-2.0 or LGPL-2.1+, Unicode-DFS-2016, LGPL-3+, Apache-2.0 with LLVM exception, LGPL-2.1+ and Kuchling-PD and Plumb-PD, bzip2-1.0.6, CC-BY-SA-3.0, GPL with Autoconf exception, AFL-2.0, CC0-1.0, FSFAP, FSFULLR, Kuchling-PD, LGPL-2, MPL-1.1, Plumb-PD | gir1.2-freedesktop, gir1.2-girepository-2.0, libgirepository-1.0-1 |
 | [gpgme1.0](https://gnupg.org/software/gpgme/) | g10 Code GmbH, Free Software Foundation, Inc, Werner Koch | LGPL-2.1+, LGPL-3+ or GPL-2+, GPL-3+, GPL-2+, LGPL-2+, LGPL-3+ | libgpgme11t64, libgpgmepp6t64, libqgpgmeqt6-15 |
@@ -663,7 +670,7 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [norm](https://www.nrl.navy.mil/itd/ncs/products/norm) | Naval Research Laboratory (NRL) | NRL-2-clause, NRL-3-clause, BSD-2-clause, BSD-4-clause-UC, BSD-3-clause | libnorm1t64 |
 | [npth](https://www.gnupg.org/) | g10 Code GmbH | LGPL-2.1+ | libnpth0t64 |
 | [nspr](http://www.mozilla.org/projects/nspr/) | Netscape Communications Corporation | MPL-2.0 | libnspr4 |
-| [nss](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS) | Netscape Communications Corporation | MPL-2.0, Zlib, BSD-3, public-domain | libnss3 |
+| [nss](http://www.mozilla.org/projects/security/pki/nss/tools/) | Netscape Communications Corporation | MPL-2.0, Zlib, BSD-3, public-domain | libnss3, libnss3-tools |
 | [nss-mdns](https://github.com/lathiat/nss-mdns) | Lennart Poettering, Google LLC | LGPL-2+ | libnss-mdns |
 | [ntfs-3g](https://github.com/tuxera/ntfs-3g/wiki) | ntfs-3g Development Team | GPL-2+, LGPL-2+ | libntfs-3g89t64, ntfs-3g |
 | [numactl](https://github.com/numactl/numactl) | Andi Kleen | GPL, LGPL | libnuma1 |
@@ -702,13 +709,13 @@ La première licence citée est en général celle de l'essentiel du projet. Les
 | [pciutils](https://mj.ucw.cz/sw/pciutils/) | Martin Mares, Jari Kirma, Quentin Garnier, Bill Moore et d’autres | GPL-2+ | libpci3, pciutils |
 | [pcmanfm-qt](https://github.com/lxqt/pcmanfm-qt) | Hong Jen Yee (PCMan), Andriy Grytsenko (LStranger), LXQt team, Kuzma Shapran et d’autres | GPL-2.0+ | pcmanfm-qt, pcmanfm-qt-l10n |
 | [pcre2](https://github.com/PCRE2Project/pcre2) | University of Cambridge | BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception, BSD-3-clause, X11, BSD-2-clause, public-domain | libpcre2-16-0, libpcre2-8-0 |
-| [pcsc-lite](https://pcsclite.apdu.fr/) | David Corcoran, Ludovic Rousseau | BSD-3-clause, ISC, MIT, GPL-3+ | libpcsclite1 |
+| [pcsc-lite](https://pcsclite.apdu.fr/) | David Corcoran, Ludovic Rousseau | BSD-3-clause, ISC, MIT, GPL-3+ | libpcsclite1, pcscd |
 | [perl](https://dev.perl.org/perl5/) | Perl is   1987-2025 by Larry Wall and others. All rights reserved | GPL-1+ or Artistic, Expat, REGCOMP, and GPL-1+ or Artistic, GPL-3+-WITH-BISON-EXCEPTION, Unicode, GPL-1+ or Artistic, and Unicode, BZIP, ZLIB, Artistic, GPL-2+ or Artistic, Expat or GPL-1+ or Artistic, FSFAP, BSD-3-clause-with-weird-numbering, CC0-1.0, Artistic or GPL-1+, TEXT-TABS, GPL-1+ or Artistic, and BSD-4-clause-POWERDOG, GPL-1+ or Artistic, and BSD-3-clause-GENERIC, BSD-3-clause, SDBM-PUBLIC-DOMAIN, DONT-CHANGE-THE-GPL, GPL-1+ or Artistic or Artistic-dist, Artistic-dist, Artistic or GPL-1+ or Artistic-dist, GPL-1+ or Artistic, and Expat, LGPL-2.1, GPL-1+, GPL-2+, Artistic-2, BSD-4-clause-POWERDOG, BSD-3-clause-GENERIC, REGCOMP | libperl5.40, perl, perl-base, perl-modules-5.40 |
 | perl-openssl-defaults | Niko Tyni | Artistic or GPL-1+, Artistic, GPL-1+ | perl-openssl-defaults |
 | [pexpect](https://github.com/pexpect/pexpect) | Noah Spurrier, Pexpect development team | ISC | python3-pexpect |
 | [picom](https://github.com/yshui/picom) | Carl Worth, Eric Anholt, Keith Packard, Matthew Allum et d’autres | Expat and MPL-2.0, Expat, MPL-2.0 | picom |
 | [pillow](http://python-pillow.github.io/) | by Secret Labs AB, by Fredrik Lundh, by Alex Clark and contributors | OFL-1.1, MIT/X11 | python3-pil |
-| [pinentry](https://www.gnupg.org/related_software/pinentry/) | g10 Code GmbH | GPL-2+, GPL-2, X11, LGPL-3+ or GPL-2+, LGPL-3+ | pinentry-curses |
+| [pinentry](https://www.gnupg.org/related_software/pinentry/) | g10 Code GmbH | GPL-2+, GPL-2, X11, LGPL-3+ or GPL-2+, LGPL-3+ | pinentry-curses, pinentry-qt |
 | [pipewire](https://pipewire.org/) | Lennart Poettering, David Henningsson, Inigo Quilez, Wim Taymans et d’autres | Expat, BZIP2, LGPL-2.1+, GPL-2, LGPL-2+ and LGPL-2.1+ and Expat, Expat and LGPL-2.1+, FFTPACK, LGPL-2+ | libpipewire-0.3-0t64, libpipewire-0.3-modules, libspa-0.2-bluetooth, libspa-0.2-modules, pipewire, pipewire-alsa, pipewire-audio, pipewire-bin, pipewire-pulse |
 | [pixman](http://pixman.org/) | 1987, 1988, 1989, 1998  The Open Group, 1987, 1988, 1989 Digital Equipment Corporation, 1999, 2004, 2008 Keith Packard, 2000 SuSE, Inc et d’autres | MIT/X11 | libpixman-1-0 |
 | [plank](https://gitlab.gnome.org/ricotz/plank/) | Robert Dyer, Rico Tzschichholz, Daniel Foré, Michal Hruby | GPL-3+, LGPL-2 | libplank-common, libplank1, plank |

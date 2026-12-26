@@ -17,6 +17,12 @@
   - [Supprimer un logiciel](#supprimer-un-logiciel)
 - [Écrire et calculer](#écrire-et-calculer)
 - [Internet et courrier](#internet-et-courrier)
+- [Carte d'identité, banque et administration](#carte-didentité-banque-et-administration)
+  - [Lire sa carte d'identité](#lire-sa-carte-didentité)
+  - [Se connecter à l'administration](#se-connecter-à-ladministration)
+  - [Signer un document](#signer-un-document)
+  - [La banque](#la-banque)
+  - [Les favoris](#les-favoris)
 - [Imprimer et numériser](#imprimer-et-numériser)
 - [Musique, vidéos et photos](#musique-vidéos-et-photos)
   - [Pour créer](#pour-créer)
@@ -154,6 +160,34 @@ Un document venu de Microsoft Office peut changer un peu d'aspect : relisez-le a
 
 **Thunderbird** (« Courriel ») rassemble vos adresses électroniques. À la première ouverture, tapez votre nom, votre adresse et votre mot de passe : il trouve le plus souvent les réglages tout seul. Mozilla propose une [aide en français](https://support.mozilla.org/fr/products/thunderbird).
 
+## Carte d'identité, banque et administration
+
+> [!NOTE]
+> Ces outils arrivent après la clé 0.9.4. Pour les ajouter à un Pixel OS déjà installé, lancez [la mise à jour](#les-nouvelles-versions-de-pixel-os).
+
+### Lire sa carte d'identité
+
+Branchez un lecteur de cartes, glissez la carte puce vers le haut, puis ouvrez « Carte d'identité (eID) ». Vous pouvez aussi y changer votre code PIN. C'est le logiciel officiel de l'État, mis à jour avec le reste du système.
+
+### Se connecter à l'administration
+
+Insérez la carte **avant** d'ouvrir Brave, allez sur le site, choisissez la connexion par eID, puis tapez votre code PIN. Avec **itsme**, le téléphone suffit : ni carte, ni lecteur.
+
+### Signer un document
+
+Allez sur [esign.belgium.be](https://esign.belgium.be), le service gratuit de l'État. L'extension **BeIDConnect** qu'il utilise est déjà dans Brave.
+
+### La banque
+
+Le site de votre banque s'ouvre dans Brave, comme sous Windows. Avec itsme, ou avec le petit boîtier de la banque qui affiche un code, il n'y a rien à installer. Si votre banque réclame un programme pour Windows, écrivez-nous son nom.
+
+### Les favoris
+
+Brave contient une cinquantaine de sites officiels belges, rangés par thème : administration, santé, travail et pension, banques, urgences, vie pratique. Ils apparaissent sous la barre d'adresse à l'ouverture d'un nouvel onglet. **Passer par eux évite les faux sites reçus par courriel ou SMS.** Vous pouvez les modifier ou les supprimer.
+
+> [!WARNING]
+> Ni votre banque, ni l'État, ni Pixel's ne demandent un code PIN par téléphone, courriel ou SMS. Carte volée ou code donné : **Card Stop, 078 170 170**, jour et nuit.
+
 ## Imprimer et numériser
 
 **Imprimer.** Branchez l'imprimante en USB, ou connectez-la au même réseau, puis allumez-la. Les modèles récents apparaissent souvent seuls. Sinon : « Imprimantes », puis « Ajouter ».
@@ -240,6 +274,14 @@ Elles se font seules, chaque jour, pendant que vous travaillez. Pixel OS n'impos
 ### Les nouvelles versions de Pixel OS
 
 Les mises à jour automatiques concernent Debian, Brave et les applications de Flathub. **L'habillage de Pixel OS et Plume ne se mettent pas encore à jour seuls** : les [notes de version](versions.md) disent ce qui change.
+
+Pour ajouter les nouveautés sans réinstaller et sans perdre vos fichiers, fermez Brave, ouvrez le terminal avec **Ctrl + Alt + T**, collez cette ligne avec **Ctrl + Maj + V**, puis appuyez sur Enter :
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/asblPixels/Pixel-OS-/main/mise-a-jour.sh | sudo sh
+```
+
+Tapez votre mot de passe quand il est demandé : rien ne s'affiche pendant la frappe, c'est normal. Attendez « Pixel OS est à jour ».
 
 Debian 13 est suivie par le projet Debian jusqu'en août 2028, puis par son équipe de support prolongé jusqu'en juin 2030.
 

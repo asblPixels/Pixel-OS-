@@ -70,6 +70,8 @@ Pixel OS est fait pour vous si :
 
 **Vos applications sont sans doute déjà là.** Chrome, Edge, Firefox, Spotify, Discord, Zoom, Steam, Telegram et bien d'autres existent aussi pour Linux. Elles s'installent en quelques clics depuis la Logithèque, grâce à Flatpak. [Voyez la liste](docs/utiliser.md#retrouver-ses-applications-de-windows).
 
+**Fait pour la Belgique.** Carte d'identité, signature de documents, itsme et sites des banques : tout passe par Brave, avec les logiciels officiels de l'État et des favoris sûrs. [En savoir plus](docs/utiliser.md#carte-didentité-banque-et-administration). *Dès maintenant [par mise à jour](docs/utiliser.md#les-nouvelles-versions-de-pixel-os), et dans la prochaine clé.*
+
 **Ce n'est pas le bon choix** si vous dépendez d'un logiciel réservé à Windows, comme Photoshop ou certains jeux.
 
 ### Un bureau léger et familier
@@ -107,7 +109,7 @@ L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier dé
 | | |
 |---|---|
 | ✅ Vérifié sur PC virtuels | Fabrication de la clé, essai sans installer, installation et premier démarrage (BIOS, UEFI et Secure Boot), installation à côté d'un Windows simulé, bureau, trois apparences, applications d'office |
-| ⏳ À vérifier sur de vrais PC | Un vrai Windows à côté, BitLocker, Wi-Fi, son, veille, batterie et modes d'énergie, liaison avec un téléphone, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, pilote NVIDIA |
+| ⏳ À vérifier sur de vrais PC | Un vrai Windows à côté, BitLocker, Wi-Fi, son, veille, batterie et modes d'énergie, liaison avec un téléphone, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, lecteur de carte d'identité, pilote NVIDIA |
 
 ## Aide et contact
 
@@ -170,6 +172,7 @@ La licence indiquée est la principale. La [liste complète](docs/licences.md) d
 | [Exo 2](https://github.com/googlefonts/Exo-2.0) | Police | The Exo 2 Project Authors | SIL OFL 1.1 |
 | [SDDM](https://github.com/sddm/sddm), [Plymouth](https://www.freedesktop.org/wiki/Software/Plymouth), [i3lock](https://i3wm.org/i3lock/) | Connexion, écran de démarrage, verrouillage | Abdurrahman Avcı ; Ray Strode, Charlie Brej ; Michael Stapelberg ; et contributeurs | GPL 2+ ; GPL 2+ ; BSD-3-Clause |
 | [Brave](https://brave.com) | Internet | Brave Software et contributeurs | MPL 2.0 |
+| [Logiciel eID](https://eid.belgium.be) et [BeIDConnect](https://github.com/Fedict/fts-beidconnect) | Carte d'identité et signature | SPF Stratégie et Appui (BOSA), Zetes et contributeurs | LGPL 3 ; MIT |
 | [Thunderbird](https://www.thunderbird.net) | Courrier | Mozilla et la communauté Thunderbird | MPL 2.0 |
 | [LibreOffice](https://www.libreoffice.org) | Tableur et présentations | The Document Foundation et contributeurs | MPL 2.0 |
 | [VLC](https://www.videolan.org/vlc/) et [x264](https://www.videolan.org/developers/x264.html) | Films et musique | VideoLAN et contributeurs | GPL 2+ |

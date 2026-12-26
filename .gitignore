@@ -1,3 +1,4 @@
 *.iso
 *.deb
 travail/
+!belgique/beidconnect.deb

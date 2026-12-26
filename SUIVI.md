@@ -1,19 +1,20 @@
 # Suivi de Pixel OS
 
-État au **26 décembre 2026**, commit `851c6ef`. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **26 décembre 2026**, après la version 0.9.4. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
-| Dernière version | **0.9.4**, publiée ; GitHub fabrique sa clé |
-| Dernière clé prête | 0.9.3 |
+| Dernière version | **0.9.4**, publiée |
+| Dernière clé prête | 0.9.4, contrôlée |
+| Depuis | `belgique/` (eID, signature, favoris), par `mise-a-jour.sh` ; dans la prochaine clé |
 | Prochaine étape | Essai sur un vrai PC, avec Windows à garder |
 | Objectif | 1.0, une fois les vrais PC vérifiés |
 
 ## À faire
 
-1. ⏳ Contrôler la clé 0.9.4 publiée : empreinte, menu, essai jusqu'au bureau.
+1. ⏳ Essayer un vrai lecteur et une vraie carte d'identité : lecture, connexion CSAM, signature sur esign.belgium.be.
 2. ⏳ Essayer sur le PC Windows du président : « Essayer » d'abord, puis « 1 = garder Windows ».
 3. Corriger ce que cet essai révèle, puis publier la 1.0.
 4. Rendre automatiques les mises à jour de Plume et de l'habillage de Pixel OS.
@@ -37,6 +38,10 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Clavier, souris, accueil, terminal, Brave, Plume | ✅ | 0.9.2 | `bureau/`, `bienvenue/`, `plume/` |
 | Wi-Fi | ⚠️ simulé seulement | 0.9.2 | `bureau/installer.sh` |
 | Imprimantes | ⚠️ liste des modèles seulement | 0.9.2 | `bureau/installer.sh` |
+| Clé 0.9.4 publiée | ✅ empreinte, menu, essai jusqu'au bureau, 0 écriture | 0.9.4 | jamais |
+| `mise-a-jour.sh` sur une 0.9.4 | ✅ compte neuf, compte avec favoris, relance, retrait | après 0.9.4 | `belgique/`, `mise-a-jour.sh` |
+| Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
+| `belgique/` dans une clé fabriquée | ❌ | | |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |
 | Vrai PC, vrai Windows, BitLocker | ❌ | | |
 | Windows lancé depuis le menu avec Secure Boot | ❌ | | |
@@ -62,11 +67,14 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - Aucune question à l'installation, sauf si Windows est là ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un Windows.
 - Français, clavier belge, compte `pixel`, session ouverte d'office.
 - Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).
+- Belgique : logiciels officiels de l'État seulement, favoris aux adresses exactes, contrôlées une par une.
 - Mises à jour automatiques, jamais de redémarrage imposé.
 - Documentation sur le modèle du guide Fedora, avec nos propres phrases. Crédits et licences sur l'accueil.
 
 ## Pièges connus
 
+- **Favoris non contrôlables d'ici** : wallonie.be ne répond pas à nos serveurs, et SNCB, TEC et mc.be bloquent les robots. Leur adresse est à ouvrir une fois sur un vrai PC.
+- **sign.belgium.be n'a pas de page d'accueil** : le service pour les citoyens est esign.belgium.be.
 - **`xserver-xorg-input-libinput` doit rester installé** : sans lui, ni clavier ni souris.
 - **Secure Boot** : GRUB n'accepte que sa police intégrée (`loadfont unicode`).
 - **`sfdisk -F` ignore l'option `-o`** : la place libre se calcule avec le début et la fin.

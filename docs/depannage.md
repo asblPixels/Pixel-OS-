@@ -10,6 +10,7 @@
 - [Si l'installation s'arrête](#si-linstallation-sarrête)
 - [Windows à côté](#windows-à-côté)
 - [Au quotidien](#au-quotidien)
+- [Carte d'identité et signature](#carte-didentité-et-signature)
 - [Avant de nous contacter](#avant-de-nous-contacter)
 
 Trouvez votre situation, puis suivez la solution. Rien ne marche ? [Appelez Pixel's](../README.md#aide-et-contact).
@@ -52,6 +53,15 @@ Trouvez votre situation, puis suivez la solution. Rien ne marche ? [Appelez Pixe
 | Le terminal ou un réglage manque | Réglages, puis « Outils avancés » |
 | Une application Windows ne s'ouvre pas | Les fichiers `.exe` ne s'ouvrent pas directement. [Retrouvez l'application ou son équivalent](utiliser.md#retrouver-ses-applications-de-windows) |
 | Mot de passe demandé | `pixel`, sauf si vous l'avez changé |
+
+## Carte d'identité et signature
+
+| Problème | Solution |
+|---|---|
+| « Aucun lecteur de cartes trouvé » | Rebranchez le lecteur, sur une autre prise USB si besoin. Le clavier-lecteur de la banque ne lit pas toujours l'eID |
+| Le site ne propose pas la carte | Fermez toutes les fenêtres de Brave, insérez la carte, puis rouvrez Brave |
+| Brave installé depuis la Logithèque (Flatpak) | Il ne voit pas la carte. Utilisez le Brave fourni avec Pixel OS |
+| L'extension BeIDConnect manque | Elle arrive par Internet au premier lancement de Brave. Attendez une minute, puis relancez-le |
 
 ## Avant de nous contacter
 

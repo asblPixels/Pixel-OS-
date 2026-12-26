@@ -48,6 +48,7 @@ Chaque dossier, sauf `cle-usb/`, est un module avec son `installer.sh`. Le même
 |---|---|
 | `cle-usb/` | La clé qui installe tout |
 | `bureau/` | Bureau, apparences, thèmes et fonds d'écran |
+| `belgique/` | Carte d'identité, signature et favoris belges |
 | `bienvenue/` | Les premiers réglages, expliqués par Pix |
 | `systeme/` | VLC, pilotes, mises à jour, mémoire et démarrage |
 | `logiciels/` | Sauvegarde, téléphone, aide à la vue, et la liste à cocher |
@@ -57,7 +58,7 @@ Chaque dossier, sauf `cle-usb/`, est un module avec son `installer.sh`. Le même
 
 ## Contenu de chaque module
 
-La clé contient le résultat de ces sept étapes. Sur une Debian 13 déjà installée, `sudo ./installer.sh` les refait par Internet. Chacune peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
+La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà installée, `sudo ./installer.sh` les refait par Internet. Chacune peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
 
 ### Système (`systeme/`)
 
@@ -73,6 +74,13 @@ La clé contient le résultat de ces sept étapes. Sur une Debian 13 déjà inst
 - La sauvegarde des documents (Déjà Dup) et le retour en arrière du système (Timeshift). Rien n'est sauvegardé tant que vous ne les avez pas réglés.
 - Le lien avec le téléphone (KDE Connect), l'aide à la vue et la création de clés USB.
 - « Ajouter des logiciels », une liste à cocher qui installe tout d'un coup.
+
+### Belgique (`belgique/`)
+
+- Le logiciel eID vient du dépôt officiel de l'État, `files.eid.belgium.be`, et se met à jour avec le système. `eid.gpg` est la copie de sa clé, qui sert à vérifier le premier paquet.
+- `beidconnect.deb` est le module de signature de l'État. Il n'existe pas encore en paquet Debian officiel : nous le compilons depuis [son code](https://github.com/Fedict/fts-beidconnect), sans le modifier. `belgique/beidconnect.sh` permet de le refaire. L'extension vient du Chrome Web Store.
+- `favoris.txt` contient les favoris. Ils sont ajoutés une seule fois, sans toucher à ceux qui existent.
+- `mise-a-jour.sh`, à la racine, installe cette étape sur un Pixel OS déjà en place.
 
 ### Bureau (`bureau/`)
 
