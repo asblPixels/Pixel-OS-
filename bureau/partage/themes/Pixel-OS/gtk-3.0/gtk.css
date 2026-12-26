@@ -12,7 +12,7 @@ menuitem { padding: 8px 12px; border-radius: 9px; }
 menuitem:hover label { color: #FFFFFF; }
 toolbar { background-image: none; background-color: #F3F5F8; }
 decoration { box-shadow: none; border-radius: 14px; }
-.titlebar .title { font: 600 13pt "Sora"; }
+.titlebar .title { font: 600 13pt "Exo 2"; }
 button { border-radius: 9px; border-color: #D3DAE1; background-image: none; background-color: #FAFBFC; box-shadow: none; }
 button:hover { background-color: #DCE2E8; }
 button:checked, button:active, button.suggested-action { background-color: #128371; color: #FFFFFF; }

@@ -3,9 +3,9 @@
 window { fullscreen: true; background-color: #212831; padding: 4% 7% 2%; }
 mainbox { children: [ message, listview ]; spacing: 3%; }
 message { padding: 4px; }
-textbox { font: "Sora SemiBold 18"; horizontal-align: 0.5; }
-listview { columns: 4; lines: 3; flow: horizontal; fixed-columns: true; scrollbar: false; spacing: 12px; cycle: false; }
+textbox { font: "Exo 2 SemiBold 18"; horizontal-align: 0.5; }
+listview { columns: 7; lines: 3; flow: horizontal; fixed-columns: true; scrollbar: false; spacing: 12px; cycle: false; }
 element { orientation: vertical; padding: 12px; spacing: 6px; border-radius: 16px; }
 element selected { background-color: #128371; }
-element-icon { size: 230px; horizontal-align: 0.5; }
+element-icon { size: 144px; horizontal-align: 0.5; }
 element-text { horizontal-align: 0.5; text-color: inherit; }

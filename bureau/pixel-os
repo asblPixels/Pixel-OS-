@@ -1,13 +1,17 @@
 #!/bin/sh
 # Menus et apparence de Pixel OS.
-# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|mac] | outils [oui|non] | session (à l'ouverture)
+# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|mac] | theme [clair|sombre] | outils [oui|non] | session (à l'ouverture)
 set -eu
 cd  # les programmes lancés d'ici s'ouvrent dans le dossier personnel
 nous=/usr/share/pixel-os
 config=${XDG_CONFIG_HOME:-$HOME/.config}
 choix=$config/pixel-os/apparence
 style=$(cat "$choix" 2>/dev/null || echo gnome)
+choix_theme=$config/pixel-os/theme
+teinte=$(cat "$choix_theme" 2>/dev/null || echo clair)
 
+icones_meteo=/usr/share/icons/Papirus/48x48/status  # en couleurs ; les petites sont grises
+menu=systeme; [ "$teinte" != sombre ] || menu=systeme-sombre
 rofi_() { theme=$1; shift; rofi -theme "$nous/rofi/$theme.rasi" "$@"; }
 # Plein écran sur le fond actuel, flouté d'avance ; un fond personnel laisse la couleur unie.
 fond_actuel() { sed -n 's/^Wallpaper=//p' "$config/pcmanfm-qt/lxqt/settings.conf" 2>/dev/null || true; }
@@ -52,7 +56,32 @@ a_soi() {
   [ -e "$config/$1" ] || cp "/etc/xdg/pixel-os/$1" "$config/$1"
 }
 
-fond() { pcmanfm-qt --set-wallpaper="$1" --wallpaper-mode=zoom; }
+fichiers_ouverts() { # une fenêtre de Fichiers à l'écran, en plus du bureau lui-même ?
+  for f in $(xprop -root _NET_CLIENT_LIST | sed 's/.*#//;s/,/ /g'); do
+    case $(xprop -id "$f" WM_CLASS _NET_WM_WINDOW_TYPE 2>/dev/null) in *TYPE_DESKTOP*) ;; *pcmanfm*) return 0 ;; esac
+  done
+  return 1
+}
+
+fond() {
+  pcmanfm-qt --set-wallpaper="$1" --wallpaper-mode=zoom
+  # Noms des icônes du bureau : foncés sur un fond de jour, clairs ailleurs. Le bureau ne relit cette couleur
+  # qu'en redémarrant ; si des fenêtres de Fichiers sont ouvertes, elles fermeraient avec lui : on attend l'ouverture de session.
+  encre=#E9EDF1 ombre=#2A323C
+  case $1 in "$nous"/fonds/*) if [ -f "${1%.jpg} nuit.jpg" ] || [ "${1##*/}" = "Collines claires.jpg" ]; then encre=#1B2733 ombre=#FFFFFF; fi ;; esac
+  printf '%s %s\n' "$encre" "$ombre" > "$config/pixel-os/bureau"
+  if ! fichiers_ouverts; then encre_du_bureau; fi
+}
+
+encre_du_bureau() {
+  reglage=pcmanfm-qt/lxqt/settings.conf
+  read -r encre ombre 2>/dev/null < "$config/pixel-os/bureau" || return 0
+  if grep -qx "FgColor=$encre" "$config/$reglage" 2>/dev/null; then return 0; fi
+  arrete lxqt-desktop pcmanfm-qt
+  regle "$reglage" Desktop FgColor "$encre"
+  regle "$reglage" Desktop ShadowColor "$ombre"
+  relance lxqt-desktop pcmanfm-qt
+}
 
 fond_de() {
   case $1 in
@@ -62,34 +91,104 @@ fond_de() {
   esac
 }
 
-apparence() {
-  case $1 in
+# Un fichier de Pixel OS, aux couleurs du thème choisi
+colore() { if [ "$teinte" = sombre ]; then sed -f "$nous/sombre.sed" "$1"; else cat "$1"; fi; }
+
+# regle FICHIER SECTION CLÉ VALEUR. Le bureau crée souvent ces fichiers presque vides : la section peut y manquer.
+regle() {
+  grep -qxF "[$2]" "$config/$1" || printf '\n[%s]\n' "$2" >> "$config/$1"
+  sed -i -e "/^$3=/d" -e "s/^\[$2\]\$/&\n$3=$4/" "$config/$1"
+}
+
+# sections FICHIER SOURCE DÉBUT : remplace les sections dont le nom commence par DÉBUT, le reste ne bouge pas.
+sections() {
+  mkdir -p "$(dirname "$config/$1")"
+  touch "$config/$1"
+  { awk -v p="[$3" '/^\[/ { garde = index($0, p) != 1 } NR == 1 && !/^\[/ { garde = 1 } garde' "$config/$1"
+    echo
+    colore "/etc/xdg/pixel-os/$2" | awk -v p="[$3" '/^\[/ { garde = index($0, p) == 1 } garde'
+  } | cat -s > "$config/$1.neuf"
+  mv "$config/$1.neuf" "$config/$1"
+}
+
+# LibreOffice choisit mal seul entre ses icônes claires et sombres : Pixel OS fixe les claires, et ici les sombres.
+icones_libreoffice() {
+  f=$config/libreoffice/4/user/registrymodifications.xcu
+  ligne='<item oor:path="/org.openoffice.Office.Common/Misc"><prop oor:name="SymbolStyle" oor:op="fuse"><value>colibre_dark</value></prop></item>'
+  if [ "$teinte" != sombre ]; then
+    [ ! -f "$f" ] || sed -i '/"SymbolStyle".*>colibre_dark</d' "$f"
+  elif ! grep -q '"SymbolStyle"' "$f" 2>/dev/null; then
+    mkdir -p "${f%/*}"
+    [ -s "$f" ] || printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' '</oor:items>' > "$f"
+    sed -i "s#^</oor:items>#$ligne\n&#" "$f"
+  fi
+}
+
+# Habille la barre, les menus et les fenêtres selon l'apparence et le thème choisis.
+habille() {
+  case $style in
     gnome) theme=Pixel-OS boutons='|HMC' titre=center touche='Exec=pixel-os, applis' ;;
     windows) theme=Pixel-OS-Windows boutons='|HMC' titre=left touche='path=/panel/fancymenu/show_hide' ;;
     mac) theme=Pixel-OS-Mac boutons='CHM|' titre=center touche='Exec=pixel-os, applis' ;;
-    *) echo "Apparence inconnue : $1 (gnome, windows ou mac)" >&2; exit 2 ;;
   esac
-  actuel=$(fond_actuel)
-  avant=$(fond_de "$style")
-  style=$1
-  mkdir -p "${choix%/*}"
-  echo "$style" > "$choix"
+  if [ "$teinte" = sombre ]; then
+    theme=$theme-Sombre icones=Pixel-OS-barre qt=kvantum-dark kvantum=Pixel-OSDark gtk=Pixel-OS-Sombre prefere=1 dock=Pixel-OS
+  else
+    icones=Pixel-OS qt=kvantum kvantum=Pixel-OS gtk=Pixel-OS prefere=0 dock=Pixel-OS-clair
+  fi
 
   # La barre et les touches enregistrent leurs réglages en se fermant : on les arrête avant d'écrire.
   arrete lxqt-panel lxqt-panel
   arrete lxqt-globalkeyshortcuts lxqt-globalkeys
-  a_soi lxqt/lxqt.conf
   a_soi lxqt/globalkeyshortcuts.conf
-  # Le bureau crée souvent ce fichier presque vide : la ligne « theme » peut y manquer.
-  sed -i -e '/^theme=/d' -e "s/^\[General\]\$/&\ntheme=$theme/" "$config/lxqt/lxqt.conf"
   sed -i "s#^Exec=pixel-os, applis\$#$touche#;s#^path=/panel/fancymenu/show_hide\$#$touche#" "$config/lxqt/globalkeyshortcuts.conf"
-  cp "$nous/apparences/$style/panel.conf" "$config/lxqt/panel.conf"
+  colore "$nous/apparences/$style/panel.conf" > "$config/lxqt/panel.conf"
+
+  # Le style « kvantum », imposé par la session, lit son thème ici. À écrire avant lxqt.conf, qui le fait relire.
+  a_soi Kvantum/kvantum.kvconfig
+  regle Kvantum/kvantum.kvconfig General theme "$kvantum"
+
+  # Applications Qt : les fenêtres ouvertes changent aussi, d'où une seule écriture, à la fin.
+  a_soi lxqt/lxqt.conf
+  cp "$config/lxqt/lxqt.conf" "$config/lxqt/lxqt.conf.essai"
+  regle lxqt/lxqt.conf.essai General theme "$theme"
+  regle lxqt/lxqt.conf.essai General icon_theme "$icones"
+  regle lxqt/lxqt.conf.essai General palette_override true
+  regle lxqt/lxqt.conf.essai Qt style "$qt"
+  sections lxqt/lxqt.conf.essai lxqt/lxqt.conf Palette
+  sections kdeglobals kdeglobals Colors:
+  mv "$config/lxqt/lxqt.conf.essai" "$config/lxqt/lxqt.conf"
+
+  icones_libreoffice
+
+  # Applications GTK, Brave et Thunderbird : à leur prochaine ouverture.
+  for v in 3 4; do
+    a_soi gtk-$v.0/settings.ini
+    regle gtk-$v.0/settings.ini Settings gtk-theme-name "$gtk"
+    regle gtk-$v.0/settings.ini Settings gtk-icon-theme-name "$icones"
+    regle gtk-$v.0/settings.ini Settings gtk-application-prefer-dark-theme "$prefere"
+  done
+  gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
+  gsettings set org.gnome.desktop.interface icon-theme "$icones"
+  gsettings set org.gnome.desktop.interface color-scheme "$([ "$teinte" = sombre ] && echo prefer-dark || echo default)"
+
   relance lxqt-panel lxqt-panel
   relance lxqt-globalkeyshortcuts lxqt-globalkeys
 
   xfconf-query -c xfwm4 -p /general/theme -n -t string -s "$theme"
   xfconf-query -c xfwm4 -p /general/button_layout -n -t string -s "$boutons"
   xfconf-query -c xfwm4 -p /general/title_alignment -n -t string -s "$titre"
+  regle_dock theme "$dock"
+}
+
+apparence() {
+  case $1 in gnome | windows | mac) ;; *) echo "Apparence inconnue : $1 (gnome, windows ou mac)" >&2; exit 2 ;; esac
+  actuel=$(fond_actuel)
+  avant=$(fond_de "$style")
+  style=$1
+  mkdir -p "${choix%/*}"
+  echo "$style" > "$choix"
+  habille
 
   # Fenêtres carrées façon Windows 10, arrondies ailleurs
   ferme picom
@@ -99,12 +198,25 @@ apparence() {
     setsid -f picom >/dev/null 2>&1
   fi
 
-  if [ "$style" = mac ]; then regle_dock theme Pixel-OS-clair; regle_dock zoom-enabled true
-  else regle_dock theme Pixel-OS; regle_dock zoom-enabled false; fi
+  regle_dock zoom-enabled "$([ "$style" = mac ] && echo true || echo false)"
   dock
   # Le fond suit l'apparence, sauf si l'utilisateur a choisi le sien.
   if [ -z "$actuel" ] || [ "$actuel" = "$avant" ]; then fond "$(fond_de "$style")"; fi
 }
+
+theme() {
+  case $1 in clair | sombre) ;; *) echo "Thème inconnu : $1 (clair ou sombre)" >&2; exit 2 ;; esac
+  teinte=$1
+  mkdir -p "${choix_theme%/*}"
+  echo "$teinte" > "$choix_theme"
+  habille
+  # Le fond passe à sa version de jour ou de nuit, s'il en a une.
+  f=$(fond_actuel)
+  f=${f% nuit.jpg}
+  f=$nous/fonds/$(basename "${f%.jpg}")
+  if [ -f "$f nuit.jpg" ] && [ "$(dirname "$(fond_actuel)")" = "$nous/fonds" ]; then if [ "$teinte" = sombre ]; then fond "$f nuit.jpg"; else fond "$f.jpg"; fi; fi
+}
+autre() { if [ "$teinte" = sombre ]; then echo clair; else echo sombre; fi; }
 
 case ${1:-} in
   applis | systeme | fonds | apparence | outils)
@@ -114,7 +226,8 @@ esac
 case ${1:-} in
   session)
     if [ "$style" = windows ]; then ferme picom; setsid -f picom --config "$nous/apparences/windows/picom.conf" >/dev/null 2>&1; fi
-    dock ;;
+    dock
+    encre_du_bureau ;;
   applis)
     # La grille masque les réglages épars ; les programmes lancés gardent, eux, l'environnement normal.
     donnees=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
@@ -123,20 +236,22 @@ case ${1:-} in
   systeme)
     coin="north east"; [ "$style" != mac ] || coin="north west"
     r=$({
-      image "À propos de Pixel OS" "$nous/symbole.svg"
+      image "À propos de Pixel OS" "$nous/symbole$([ "$teinte" != sombre ] || echo -clair).svg"
       image "Réglages" preferences-system
       image "Apparence" preferences-desktop-theme
+      image "Passer au thème $(autre)" "$([ "$teinte" = sombre ] && echo "$icones_meteo/weather-clear.svg" || echo "$icones_meteo/weather-clear-night.svg")"
       image "Fonds d'écran" preferences-desktop-wallpaper
       image "Verrouiller" system-lock-screen
       image "Mettre en veille" system-suspend
       image "Fermer la session" system-log-out
       image "Redémarrer" system-reboot
       image "Éteindre" system-shutdown
-    } | rofi_ systeme -dmenu -i -theme-str "window { location: $coin; anchor: $coin; x-offset: $([ "$style" = mac ] && echo 8px || echo -8px); y-offset: 40px; }") || exit 0
+    } | rofi_ "$menu" -dmenu -i -theme-str "window { location: $coin; anchor: $coin; x-offset: $([ "$style" = mac ] && echo 8px || echo -8px); y-offset: 40px; }") || exit 0
     case $r in
       À*) exec xdg-open "$nous/a-propos.html" ;;
       Rég*) exec lxqt-config ;;
       App*) exec "$0" apparence ;;
+      Pas*) exec "$0" theme ;;
       Fonds*) exec "$0" fonds ;;
       Ver*) exec lxqt-leave --lockscreen ;;
       Met*) exec lxqt-leave --suspend ;;
@@ -145,11 +260,18 @@ case ${1:-} in
       Éte*) exec lxqt-leave --shutdown ;;
     esac ;;
   fonds)
+    mkdir -p "$config/pixel-os"
     if [ $# -gt 1 ]; then fond "$2"; exit; fi
     r=$({
       image "Pixel OS" "$nous/fond.jpg"
-      for f in "$nous"/fonds/*.jpg; do n=${f##*/}; image "${n%.jpg}" "$f"; done
+      for f in "$nous"/fonds/*.jpg; do
+        n=${f##*/} n=${n%.jpg}
+        case $n in *" nuit") continue ;; esac
+        [ "$teinte" = clair ] || [ ! -f "${f%.jpg} nuit.jpg" ] || f="${f%.jpg} nuit.jpg"
+        image "$n" "$f"
+      done
     } | rofi_ vignettes -dmenu -i -theme-str "$(flou)" -mesg "Choisissez votre fond d'écran") || exit 0
+    [ "$teinte" = clair ] || [ ! -f "$nous/fonds/$r nuit.jpg" ] || r="$r nuit"
     if [ "$r" = "Pixel OS" ]; then fond "$nous/fond.jpg"; else fond "$nous/fonds/$r.jpg"; fi ;;
   apparence)
     if [ $# -gt 1 ]; then apparence "$2"; exit; fi
@@ -160,12 +282,13 @@ case ${1:-} in
     } | rofi_ vignettes -dmenu -i -theme-str "$(flou)" -mesg "Choisissez votre apparence" \
       -theme-str 'listview { columns: 3; lines: 1; } element-icon { size: 340px; }') || exit 0
     case $r in *GNOME) apparence gnome ;; *Windows*) apparence windows ;; *Mac) apparence mac ;; esac ;;
+  theme) theme "${2:-$(autre)}" ;;
   outils)
     # Les versions visibles, posées chez l'utilisateur, passent devant celles que Pixel OS masque.
     chez=${XDG_DATA_HOME:-$HOME/.local/share}/applications
     r=${2:-}
     [ -n "$r" ] || r=$(printf 'Non, juste l’essentiel\nOui, montrer tous les outils\n' |
-      rofi_ systeme -dmenu -i -no-show-icons -mesg "Afficher les outils avancés dans le menu ?" \
+      rofi_ "$menu" -dmenu -i -no-show-icons -mesg "Afficher les outils avancés dans le menu ?" \
         -theme-str 'window { width: 420px; } mainbox { children: [ message, listview ]; spacing: 8px; } message { padding: 10px 12px; }') || exit 0
     mkdir -p "$chez"
     for f in "$nous"/avances/*.desktop; do

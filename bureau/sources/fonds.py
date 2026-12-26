@@ -267,6 +267,74 @@ def _():
             + vague(620, 150, "a", .85) + vague(740, 130, "b", .88) + vague(860, 110, "d", .92) + vague(970, 80, "e", 1) + pix("rire", 1440, 985, 480))
 
 
+# ---- Fonds sobres, sans Pix. Chacun existe en clair et en sombre (« Nom » et « Nom nuit ») :
+# « pixel-os theme » passe de l'un à l'autre. Dessinés en 1600 x 900.
+# Paysages : ciel haut, ciel bas, astre, quatre plans du plus loin au plus près
+PALETTES = {
+    "Collines": ("#BFE0F5 #FFF3DF #FFD27A #BFDFCC #8FC8AE #5BA98D #2F8470", "#0B1426 #2A4A68 #E8EFF8 #1F3D4E #193241 #122734 #0B1B26"),
+    "Terrils": ("#AFCDEB #FFDCC0 #FFF1D0 #CDBBCB #A296B8 #70739D #434F70", "#17132F #7A4260 #FFC08A #54365E #3C2B50 #281F40 #17132A"),
+    "Vagues": ("#EAF6FB #BDE2EE #FFFFFF #98D3E2 #62B7D1 #3493B7 #1D6E95", "#06111C #103249 #D8ECF7 #14475F #10394F #0B2B3E #071D2C")}
+PLANS = {
+    "Collines": ("M0 610Q260 480 560 590T1120 560T1600 600V900H0Z", "M0 680Q330 560 700 670T1300 640T1600 670V900H0Z", "M0 760Q220 660 620 750T1260 720T1600 770V900H0Z", "M0 840Q400 750 860 830T1600 810V900H0Z"),
+    "Terrils": ("M0 640Q160 620 330 440Q350 420 372 440Q540 630 760 640Q930 600 1080 470Q1102 450 1124 470Q1290 630 1600 650V900H0Z",
+                "M0 720Q300 700 560 520Q584 500 610 520Q820 700 1050 715Q1250 690 1400 570Q1424 550 1448 570Q1540 660 1600 690V900H0Z",
+                "M0 700Q60 670 140 610Q164 592 188 610Q380 770 700 780Q980 760 1160 650Q1184 634 1208 650Q1380 770 1600 790V900H0Z", "M0 850Q420 790 820 840T1600 830V900H0Z"),
+    "Vagues": ("M0 560C200 500 330 500 530 560S860 620 1070 560S1400 500 1600 560V900H0Z", "M0 650C180 710 360 710 540 650S900 590 1080 650S1420 710 1600 650V900H0Z",
+               "M0 740C220 680 340 680 560 740S900 800 1100 740S1400 680 1600 740V900H0Z", "M0 825C200 875 380 875 560 825S900 780 1100 825S1420 875 1600 825V900H0Z")}
+SARCELLE, VIF = "#128371", "#2FD3B8"
+
+
+def halo(nom, couleur, force):
+    return f'<radialGradient id="{nom}"><stop stop-color="{couleur}" stop-opacity="{force}"/><stop offset="1" stop-color="{couleur}" stop-opacity="0"/></radialGradient>'
+
+
+def rond(x, y, r, f):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{f}"/>'
+
+
+def biais(haut, bas):
+    return f'<linearGradient id="c" x2="1" y2="1"><stop stop-color="{haut}"/><stop offset="1" stop-color="{bas}"/></linearGradient>'
+
+
+def paysage(nom, nuit):
+    p = PALETTES[nom][nuit].split()
+    ciel = "" if not nuit or nom == "Terrils" else "".join(
+        f'<circle cx="{i * 347 % 1600}" cy="{i * i * 37 % 430}" r="{1 + i % 3 * .7}" fill="#fff" opacity="{.3 + i % 4 * .16:.2f}"/>' for i in range(46))
+    return (degrade("c", (0, p[0]), (1, p[1])) + halo("h", p[2], .7),
+            plein("url(#c)") + ciel + rond(1130, 330, 250, "url(#h)") + rond(1130, 330, 62, p[2])
+            + "".join(f'<path d="{d}" fill="{c}"/>' for d, c in zip(PLANS[nom], p[3:])))
+
+
+def aurore(nuit):
+    haut, bas, *voiles = ("#0A1022", "#152544", VIF, "#7C6BFF", "#2FD3B8") if nuit else ("#F3F1FC", "#DDEBF7", VIF, "#B9ACFF", "#9FE6D8")
+    formes = ("M0 260C300 90 560 420 900 230S1400 60 1600 220V640C1380 480 1180 700 880 610S320 560 0 720Z", "M0 440C260 330 520 600 820 430S1330 300 1600 470V850C1300 690 1100 880 800 800S260 760 0 880Z",
+              "M0 90C340 210 620 40 960 160S1420 240 1600 80V470C1350 560 1100 350 820 440S300 520 0 380Z")
+    return (degrade("c", (0, haut), (1, bas)) + "".join(degrade(f"v{i}", (0, v + "00"), (.55, v + "9e"), (1, v + "00")) for i, v in enumerate(voiles)),
+            plein("url(#c)") + "".join(f'<path d="{d}" fill="url(#v{i})"/>' for i, d in enumerate(formes)))
+
+
+def uni(nuit):
+    a, v = (SARCELLE, VIF) if nuit else (VIF, SARCELLE)
+    return (biais(*(("#1A2634", "#0F1822") if nuit else ("#EDF3F8", "#D3E2EE"))) + halo("a", a, .75 if nuit else .6) + halo("b", v, .4 if nuit else .35),
+            plein("url(#c)") + rond(1350, 800, 1000, "url(#a)") + rond(100, 60, 700, "url(#b)"))
+
+
+def carres(nuit):
+    q, o, vif = ("#8FA9C9", .22, VIF) if nuit else ("#fff", .6, SARCELLE)
+    return (biais(*(("#1A2634", "#0F1822") if nuit else ("#EDF3F8", "#D3E2EE"))) + halo("a", SARCELLE if nuit else VIF, .6 if nuit else .5) + halo("b", "#3B3F8C" if nuit else "#BDC2F5", .75),
+            plein("url(#c)") + rond(1330, 700, 820, "url(#a)") + rond(60, 880, 760, "url(#b)")
+            + "".join(f'<rect x="{x}" y="{y}" width="{t}" height="{t}" rx="{t * .22:.1f}" fill="{c}" opacity="{f}"/>' for x, y, t, f, c in (
+                (190, 240, 170, o, q), (60, 430, 210, o, q), (300, 430, 104, o, q), (436, 550, 52, o, q), (60, 668, 76, o, q), (388, 330, 80, 1, vif), (490, 262, 40, .6, vif))))
+
+
+for nom, dessine in {"Pixels": carres, "Aurore": aurore, "Uni": uni, **{n: (lambda nuit, n=n: paysage(n, nuit)) for n in PALETTES}}.items():
+    for nuit in (False, True):
+        def sobre(dessine=dessine, nuit=nuit):
+            defs, dessin = dessine(nuit)
+            return defs, f'<g transform="scale(1.2)">{dessin}</g>'
+        SCENES[nom + " nuit" * nuit] = sobre
+
+
 FILTRES = ''.join(f'<filter id="{n}" x="-50%" y="-50%" width="200%" height="200%">{f}</filter>' for n, f in {
     "flou8": '<feGaussianBlur stdDeviation="8"/>', "flou60": '<feGaussianBlur stdDeviation="60"/>',
     "lueur": '<feGaussianBlur stdDeviation="9" result="f"/><feMerge><feMergeNode in="f"/><feMergeNode in="f"/><feMergeNode in="SourceGraphic"/></feMerge>'}.items())

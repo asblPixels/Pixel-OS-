@@ -1,15 +1,15 @@
 [Colors:Selection]
-BackgroundNormal=18,131,113
-ForegroundNormal=255,255,255
+BackgroundNormal=#128371
+ForegroundNormal=#FFFFFF
 
 [Colors:View]
-DecorationFocus=140,229,213
-DecorationHover=140,229,213
+DecorationFocus=#0A7C6A
+DecorationHover=#0A7C6A
 
 [Colors:Window]
-BackgroundNormal=243,245,248
-ForegroundNormal=42,50,60
+BackgroundNormal=#F3F5F8
+ForegroundNormal=#2A323C
 
 [Colors:Button]
-BackgroundNormal=250,251,252
-ForegroundNormal=42,50,60
+BackgroundNormal=#FAFBFC
+ForegroundNormal=#2A323C

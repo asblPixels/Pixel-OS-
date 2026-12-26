@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 THEMES = Path(__file__).parents[1] / "partage/themes"
-FOND, K = "#F3F5F8", 8  # couleur des fenêtres, échelle
+K = 8  # échelle
 
 
 def bouton(sortie, nom, etat, l, h, trait, b, rond=None, r=14, carre=None):
@@ -47,7 +47,7 @@ def bords(sortie, h, coin):
 def theme(nom, h, coin, **regles):
     sortie = THEMES / nom / "xfwm4"
     sortie.mkdir(parents=True, exist_ok=True)
-    valeurs = dict(active_text_color="#2A323C", inactive_text_color="#8B96A2", title_shadow_active="false", title_shadow_inactive="false",
+    valeurs = dict(active_text_color=ENCRE, inactive_text_color=PALE, title_shadow_active="false", title_shadow_inactive="false",
                    full_width_title="true", title_horizontal_offset=0, title_vertical_offset_active=0, title_vertical_offset_inactive=0,
                    button_offset=4, button_spacing=0, maximized_offset=4, show_app_icon="false") | regles
     (sortie / "themerc").write_text("# Fenêtres Pixel OS. Les images viennent de bureau/sources/fenetres.py.\n" + "".join(f"{k}={v}\n" for k, v in valeurs.items()))
@@ -56,25 +56,29 @@ def theme(nom, h, coin, **regles):
 
 
 NOMS = ("close", "hide", "maximize", "maximize-toggled")
-s = theme("Pixel-OS", 42, 12)
-for nom in NOMS:
-    bouton(s, nom, "active", 36, 42, "#2A323C", 4.6, "#E3E8ED")
-    bouton(s, nom, "inactive", 36, 42, "#8B96A2", 4.6)
-    survol, appui, trait = ("#EF6F6C", "#D9534F", "#FFFFFF") if nom == "close" else ("#8CE5D5", "#5CCDB9", "#2A323C")
-    bouton(s, nom, "prelight", 36, 42, trait, 4.6, survol)
-    bouton(s, nom, "pressed", 36, 42, trait, 4.6, appui)
+# Fond des fenêtres, texte, texte inactif, rond derrière un bouton, survol, appui, bouton éteint (façon Mac)
+TEINTES = {"": ("#F3F5F8", "#2A323C", "#8B96A2", "#E3E8ED", "#DCE2E8", "#C8D0D9", "#CBD3DB"),
+           "-Sombre": ("#232D38", "#E9EDF1", "#8794A1", "#33404E", "#3A4756", "#4A5868", "#4A5868")}
+for suffixe, (FOND, ENCRE, PALE, ROND, SURVOL, APPUI, ETEINT) in TEINTES.items():
+    s = theme("Pixel-OS" + suffixe, 42, 12)
+    for nom in NOMS:
+        bouton(s, nom, "active", 36, 42, ENCRE, 4.6, ROND)
+        bouton(s, nom, "inactive", 36, 42, PALE, 4.6)
+        survol, appui, trait = ("#EF6F6C", "#D9534F", "#FFFFFF") if nom == "close" else ("#8CE5D5", "#5CCDB9", "#2A323C")
+        bouton(s, nom, "prelight", 36, 42, trait, 4.6, survol)
+        bouton(s, nom, "pressed", 36, 42, trait, 4.6, appui)
 
-s = theme("Pixel-OS-Windows", 32, 10, button_offset=0, maximized_offset=0, title_horizontal_offset=4)
-for nom in NOMS:
-    bouton(s, nom, "active", 46, 32, "#2A323C", 4.6)
-    bouton(s, nom, "inactive", 46, 32, "#8B96A2", 4.6)
-    survol, appui, trait = ("#E0434B", "#EF6F6C", "#FFFFFF") if nom == "close" else ("#DCE2E8", "#C8D0D9", "#2A323C")
-    bouton(s, nom, "prelight", 46, 32, trait, 4.6, carre=survol)
-    bouton(s, nom, "pressed", 46, 32, trait, 4.6, carre=appui)
+    s = theme("Pixel-OS-Windows" + suffixe, 32, 10, button_offset=0, maximized_offset=0, title_horizontal_offset=4)
+    for nom in NOMS:
+        bouton(s, nom, "active", 46, 32, ENCRE, 4.6)
+        bouton(s, nom, "inactive", 46, 32, PALE, 4.6)
+        survol, appui, trait = ("#E0434B", "#EF6F6C", "#FFFFFF") if nom == "close" else (SURVOL, APPUI, ENCRE)
+        bouton(s, nom, "prelight", 46, 32, trait, 4.6, carre=survol)
+        bouton(s, nom, "pressed", 46, 32, trait, 4.6, carre=appui)
 
-s = theme("Pixel-OS-Mac", 34, 8, button_offset=8, maximized_offset=8)
-for nom, couleur in zip(NOMS, ("#EF6F6C", "#F5BF4F", "#2FC4AC", "#2FC4AC")):
-    bouton(s, nom, "active", 22, 34, None, 3, couleur, 6.5)
-    bouton(s, nom, "inactive", 22, 34, None, 3, "#CBD3DB", 6.5)
-    bouton(s, nom, "prelight", 22, 34, "#3B2A2A", 2.6, couleur, 6.5)
-    bouton(s, nom, "pressed", 22, 34, "#3B2A2A", 2.6, "#B2BCC6", 6.5)
+    s = theme("Pixel-OS-Mac" + suffixe, 34, 8, button_offset=8, maximized_offset=8)
+    for nom, couleur in zip(NOMS, ("#EF6F6C", "#F5BF4F", "#2FC4AC", "#2FC4AC")):
+        bouton(s, nom, "active", 22, 34, None, 3, couleur, 6.5)
+        bouton(s, nom, "inactive", 22, 34, None, 3, ETEINT, 6.5)
+        bouton(s, nom, "prelight", 22, 34, "#3B2A2A", 2.6, couleur, 6.5)
+        bouton(s, nom, "pressed", 22, 34, "#3B2A2A", 2.6, "#B2BCC6", 6.5)

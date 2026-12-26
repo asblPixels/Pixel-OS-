@@ -44,7 +44,7 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 | Musique et vidéos | Selon le bureau choisi | VLC et les formats courants |
 | Autres applications | Celles de Debian | Celles de Debian et de Flathub (Flatpak) |
 | Pilotes des fabricants | En partie à ajouter soi-même | Ajoutés, selon la carte graphique |
-| Apparence | Selon le bureau choisi | Trois au choix, et quinze fonds d'écran avec Pix |
+| Apparence | Selon le bureau choisi | Trois au choix, en clair ou en sombre, et vingt et un fonds d'écran |
 | Mises à jour | À régler | Automatiques, sans redémarrage imposé |
 | Mémoire pleine | Le PC peut se figer | Mémoire compressée pour l'éviter |
 | Besoin d'aide | Forums | Les coordonnées de Pixel's dans les applications |
@@ -74,20 +74,58 @@ Pixel OS (façon GNOME), façon Windows 10 ou façon Mac. Le changement est imm�
 <tr><td align="center"><b>Pixel OS</b></td><td align="center"><b>Façon Windows 10</b></td><td align="center"><b>Façon Mac</b></td></tr>
 </table>
 
-### Quinze fonds d'écran avec Pix
+### Clair ou sombre
 
-L'espace, la plage, un terril du Borinage, l'atelier, Noël…
+Un clic sur « Clair ou sombre », dans les applications, et tout le bureau change : barre, menus, fenêtres, LibreOffice, Brave et courriel. Le choix est gardé d'une fois à l'autre.
 
-<img src="docs/fonds.jpg" width="800" alt="Galerie des quinze fonds d'écran mettant en scène Pix">
+<table>
+<tr><td width="50%"><img src="docs/fichiers.png" alt="Fenêtre Fichiers en thème clair, avec les dossiers Documents, Images, Musique, Téléchargements et Vidéos"></td><td width="50%"><img src="docs/sombre.png" alt="La même fenêtre en thème sombre, sur un fond d'écran de nuit"></td></tr>
+<tr><td align="center"><b>Clair</b></td><td align="center"><b>Sombre</b></td></tr>
+</table>
+
+Une application déjà ouverte peut demander d'être fermée puis rouverte pour changer tout à fait.
+
+### Vingt et un fonds d'écran
+
+Quinze avec Pix : l'espace, la plage, un terril du Borinage, l'atelier, Noël… Et six plus sobres, qui ont chacun leur version de jour et de nuit : Pixels, Collines, Terrils, Vagues, Aurore et Uni.
+
+<img src="docs/fonds.jpg" width="800" alt="Galerie des vingt et un fonds d'écran">
 
 ### Et le reste
 
 <table>
-<tr><td width="50%"><img src="docs/fichiers.png" alt="Fenêtre Fichiers avec les dossiers Documents, Images, Musique, Téléchargements et Vidéos"></td><td width="50%"><img src="docs/tableur.png" alt="Tableur LibreOffice ouvert sur un petit budget"></td></tr>
-<tr><td align="center"><b>Fichiers</b> : les dossiers habituels, toujours à gauche</td><td align="center"><b>Tableur</b> : LibreOffice, prêt à servir</td></tr>
-<tr><td><img src="docs/connexion.png" alt="Écran de connexion avec l'heure, un champ pour le nom, un champ pour le mot de passe et Pix"></td><td><img src="docs/a-propos.png" alt="Page d'aide avec le téléphone, l'e-mail, le site et les mentions légales de l'ASBL Pixel's"></td></tr>
-<tr><td align="center"><b>Connexion</b> : seulement si vous fermez la session</td><td align="center"><b>Aide et contact</b> : nos coordonnées et les mentions légales</td></tr>
+<tr><td width="33%"><img src="docs/tableur.png" alt="Tableur LibreOffice ouvert sur un petit budget"></td><td width="33%"><img src="docs/connexion.png" alt="Écran de connexion avec l'heure, un champ pour le nom, un champ pour le mot de passe et Pix"></td><td width="33%"><img src="docs/a-propos.png" alt="Page d'aide avec le téléphone, l'e-mail, le site et les mentions légales de l'ASBL Pixel's"></td></tr>
+<tr><td align="center"><b>Tableur</b> : LibreOffice, prêt à servir</td><td align="center"><b>Connexion</b> : seulement si vous fermez la session</td><td align="center"><b>Aide et contact</b> : nos coordonnées et les mentions légales</td></tr>
 </table>
+
+## Plume dans Pixel OS
+
+[Plume](https://github.com/asblPixels/Plume) est la suite bureautique libre de Pixel's. Elle réunit le traitement de texte compatible Word, les outils PDF, la numérisation et la dictée. C'est l'application de documents de Pixel OS ; LibreOffice s'occupe des tableaux et des présentations.
+
+**Pour vous**, il n'y a rien à faire :
+
+- Plume est installé d'office, dans les applications et dans la barre.
+- Un double-clic sur un document Word (`.docx`, `.doc`), OpenDocument (`.odt`), RTF, texte ou PDF l'ouvre dans Plume.
+- Vous préférez un autre logiciel pour ces fichiers ? Votre choix passe avant le nôtre.
+- Au premier lancement, Plume prend le thème clair ou sombre du bureau. Il se change ensuite dans Fichier, Options.
+
+**Pour les techniciens**, tout tient dans [`plume/installer.sh`](plume/installer.sh) :
+
+1. **La version est fixée** dans le script (`version`), avec l'empreinte SHA-256 du fichier (`somme`).
+2. **Le paquet** `plume_…_amd64.deb` (environ 280 Mo) vient des [versions publiées de Plume](https://github.com/asblPixels/Plume/releases). Sans Internet, déposez-le à côté du script.
+3. **L'empreinte est vérifiée.** Si le fichier est abîmé ou modifié, rien n'est installé.
+4. **`apt` l'installe** dans `/opt/Plume`, avec ce dont il a besoin. Une version égale ou plus récente déjà présente n'est pas remplacée.
+5. **Les types de fichiers** sont associés à Plume dans `/etc/xdg/lxqt-mimeapps.list`. Le script n'y touche que ses propres lignes.
+
+La clé USB contient déjà le résultat : Plume y est installé pendant sa fabrication, et fonctionne donc sans Internet dès le premier démarrage.
+
+| Pour… | Faites |
+|---|---|
+| Installer Plume seul, sur Debian 13 | `sudo ./plume/installer.sh` |
+| Passer à une nouvelle version | Changez `version` et `somme` (dans `SHA256SUMS.txt` de la version publiée), puis relancez le script |
+| Le retirer | `sudo ./plume/installer.sh --retirer` : vos documents ne sont pas touchés |
+
+> Plume n'est pas encore mis à jour automatiquement avec le reste du système : chaque nouvelle version passe par ces deux lignes.
 
 ## Au quotidien
 
@@ -95,6 +133,8 @@ L'espace, la plage, un terril du Borinage, l'atelier, Noël…
 |---|---|
 | Voir toutes les applications | Touche Windows, ou « Activités » en haut à gauche |
 | Changer l'apparence ou le fond d'écran | « Apparence » ou « Fonds d'écran », dans les applications |
+| Passer du thème clair au thème sombre | « Clair ou sombre », dans les applications |
+| Écrire une lettre ou modifier un PDF | « Plume », ou double-clic sur le document |
 | Se connecter au Wi-Fi | Icône réseau, près de l'heure |
 | Ajouter une application | « Logithèque » |
 | Faire une capture d'écran | Touche Impr. écran |
@@ -147,7 +187,7 @@ sudo ./installer.sh
 | Dossier | Contenu |
 |---|---|
 | `cle-usb/` | La clé qui installe tout |
-| `bureau/` | Bureau, apparences et fonds d'écran |
+| `bureau/` | Bureau, apparences, thèmes et fonds d'écran |
 | `systeme/` | VLC, pilotes, mises à jour et mémoire |
 | `plume/` | Plume, vérifié puis installé |
 | `infos/` | Aide et mentions légales |
@@ -163,6 +203,6 @@ Prenez rendez-vous avant d'apporter un appareil.
 
 ## Licence
 
-Le code de Pixel OS est sous [GNU GPL version 3](LICENSE). Chaque logiciel installé garde sa propre licence. Les polices Sora, Manrope et Inter sont sous licence SIL Open Font 1.1.
+Le code de Pixel OS est sous [GNU GPL version 3](LICENSE). Chaque logiciel installé garde sa propre licence. La police Exo 2, fournie avec Pixel OS, est sous licence [SIL Open Font 1.1](bureau/partage/fonts/truetype/pixel-os/OFL-Exo2.txt).
 
 Pixel OS repose sur Debian, mais n'est ni édité ni approuvé par le projet Debian. Debian est une marque de Software in the Public Interest, Inc. GNOME, Windows et Mac appartiennent à leurs propriétaires : les apparences s'en inspirent, sans reprendre leurs logos ni leurs images.
