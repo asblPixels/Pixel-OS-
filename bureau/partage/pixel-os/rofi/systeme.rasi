@@ -1,4 +1,4 @@
-/* Petit menu du système, accroché à la barre du haut. Coins et ombre : picom, comme les fenêtres. */
+/* Petit menu du système, collé à la barre du haut. Angles droits : arrondis, ils sortent noirs (transparence de rofi mal lue par picom). */
 @import "commun.rasi"
 * { text-color: #2A323C; }
 window { width: 280px; background-color: #FAFBFC;  padding: 8px; }

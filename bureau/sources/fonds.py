@@ -288,8 +288,9 @@ if __name__ == "__main__":
     SORTIE.mkdir(exist_ok=True)
     with ThreadPoolExecutor(4) as e:
         list(e.map(fabrique, sys.argv[1:] or SCENES))
-    # Versions floutées et assombries, derrière la grille des applications
+    # Versions floutées et assombries, derrière la grille des applications. En 4/3, étirées sur la largeur :
+    # elles couvrent ainsi tous les écrans, le flou cache la déformation.
     (SORTIE / "flous").mkdir(exist_ok=True)
     for f in [SORTIE.parent / "fond.jpg", *SORTIE.glob("*.jpg")]:
-        i = Image.open(f).convert("RGB").resize((960, 540)).filter(ImageFilter.GaussianBlur(26))
+        i = Image.open(f).convert("RGB").resize((960, 720)).filter(ImageFilter.GaussianBlur(26))
         Image.blend(i, Image.new("RGB", i.size, "#1A222C"), 0.62).save(SORTIE / "flous" / f.name, quality=90)
