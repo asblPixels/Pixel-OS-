@@ -1,41 +1,18 @@
 #!/bin/sh
-# Accueil du Terminal de Pixel OS : Pix salue, puis le terminal habituel. Sans accueil : touch ~/.hushlogin
+# Accueil du Terminal de Pixel OS : un P teal, puis le terminal habituel. Sans accueil : touch ~/.hushlogin
 if [ ! -e "$HOME/.hushlogin" ]; then
   memoire=$(awk '/^MemTotal/ { t = $2 } /^MemAvailable/ { d = $2 } END { printf "%.1f Go libres sur %.1f Go", d / 1048576, t / 1048576 }' /proc/meminfo | tr . ,)
   disque=$(df -BG --output=avail,size / | awk 'NR == 2 { gsub("G", ""); print $1 " Go libres sur " $2 " Go" }')
-  # Une lettre par pixel, deux rangées par ligne de texte. T, O et H : turquoise ; D : visage ; W : lumière ; K : articulations ; L : bouche.
-  awk -v debian="$(cat /etc/debian_version)" -v memoire="$memoire" -v disque="$disque" '
-    function rvb(c) { return c == "T" ? "38;211;218" : c == "O" ? "20;165;180" : c == "H" ? "124;240;240" : c == "D" ? "12;28;56" : c == "W" ? "255;246;220" : c == "K" ? "47;96;132" : "143;230;242" }
-    { haut = $0; if ((getline bas) <= 0) bas = ""
-      ligne = "  "
-      for (i = 1; i <= 16; i++) {
-        h = substr(haut, i, 1); b = substr(bas, i, 1)
-        if (h ~ /[A-Z]/ && b ~ /[A-Z]/) ligne = ligne "\033[38;2;" rvb(h) ";48;2;" rvb(b) "m▀"
-        else if (h ~ /[A-Z]/) ligne = ligne "\033[0;38;2;" rvb(h) "m▀"
-        else if (b ~ /[A-Z]/) ligne = ligne "\033[0;38;2;" rvb(b) "m▄"
-        else ligne = ligne "\033[0m "
-      }
-      n++
-      dit = n == 3 ? "\033[1;37mPixel OS\033[0m  \033[90msur Debian " debian : \
-        n == 5 ? "\033[1;32mMémoire\033[0m   " memoire : n == 6 ? "\033[1;32mDisque\033[0m    " disque : ""
-      print ligne "\033[0m    " dit "\033[0m" }' <<'PIX'
-.....TTTTTT.....
-...TTTTTTTTTT...
-..TTDDDDDDDDTT..
-..TDDWDDDDWDDT..
-.WTDWDWDDWDWDTW.
-.WTDDDDDDDDDDTW.
-..TDDDDLLDDDDT..
-T..TTDDDDDDTT...
-KT...OOOOOO.....
-.TT..TTTTTT.....
-..TTTTTWWTTTT...
-.....TTWWTT.TT..
-.....OTTTTO..K..
-......K..K......
-.....TT..TT.....
-.....KK..KK.....
-PIX
-  echo
+  t=$(printf '\033[1;38;2;47;211;184m') b=$(printf '\033[1;37m') g=$(printf '\033[90m') n=$(printf '\033[0m')
+  cat <<P
+
+  $t██████╗$n
+  $t██╔══██╗$n    ${b}Pixel OS$n  ${g}sur Debian $(cat /etc/debian_version)$n
+  $t██████╔╝$n
+  $t██╔═══╝$n     ${t}Mémoire$n   $memoire
+  $t██║$n         ${t}Disque$n    $disque
+  $t╚═╝$n
+
+P
 fi
 exec "${SHELL:-/bin/bash}"

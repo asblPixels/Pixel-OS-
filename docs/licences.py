@@ -12,6 +12,8 @@ connus = {'plume': ('MIT', "Pixel's ASBL", 'https://github.com/asblPixels/Plume'
           'brave-keyring': ('Fichiers de clé et de dépôt de Brave, sans licence indiquée', 'Brave Software'),
           'intel-microcode': ('Licence de redistribution binaire d’Intel ; GPL-2 pour les outils de l’emballage Debian', 'Intel Corporation'),
           'amd64-microcode': ('Licences de redistribution binaire d’AMD', 'Advanced Micro Devices, Inc.'),
+          'zip': ('Info-ZIP', 'Info-ZIP', 'https://infozip.sourceforge.net'),
+          'unzip': ('Info-ZIP', 'Info-ZIP', 'https://infozip.sourceforge.net'),
           'libmodplug1': ('domaine public', 'Olivier Lapicque, Kenton Varda, Konstanty Bialkowski et d’autres')}
 textes = [('Apache-2.0', r'Apache License,? *Version 2'), ('MPL-2.0', r'Mozilla Public License[^.]{0,40}2\.0'), ('OFL-1.1', r'SIL Open Font'),
           ('MIT/X11', r'Permission is hereby granted, free of charge|Permission to use, copy, modify'), ('BSD', r'Redistribution and use in source and binary'),
