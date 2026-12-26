@@ -163,7 +163,7 @@ Un document venu de Microsoft Office peut changer un peu d'aspect : relisez-le a
 ## Carte d'identité, banque et administration
 
 > [!NOTE]
-> Ces outils arrivent après la clé 0.9.4. Pour les ajouter à un Pixel OS déjà installé, lancez [la mise à jour](#les-nouvelles-versions-de-pixel-os).
+> Ces outils sont dans la clé depuis la **version 0.9.5**. Pour les ajouter à un Pixel OS plus ancien, lancez [la mise à jour](#les-nouvelles-versions-de-pixel-os).
 
 ### Lire sa carte d'identité
 

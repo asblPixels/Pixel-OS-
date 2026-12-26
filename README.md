@@ -70,7 +70,7 @@ Pixel OS est fait pour vous si :
 
 **Vos applications sont sans doute déjà là.** Chrome, Edge, Firefox, Spotify, Discord, Zoom, Steam, Telegram et bien d'autres existent aussi pour Linux. Elles s'installent en quelques clics depuis la Logithèque, grâce à Flatpak. [Voyez la liste](docs/utiliser.md#retrouver-ses-applications-de-windows).
 
-**Fait pour la Belgique.** Carte d'identité, signature de documents, itsme et sites des banques : tout passe par Brave, avec les logiciels officiels de l'État et des favoris sûrs. [En savoir plus](docs/utiliser.md#carte-didentité-banque-et-administration). *Dès maintenant [par mise à jour](docs/utiliser.md#les-nouvelles-versions-de-pixel-os), et dans la prochaine clé.*
+**Fait pour la Belgique.** Carte d'identité, signature de documents, itsme et sites des banques : tout passe par Brave, avec les logiciels officiels de l'État et des favoris sûrs. [En savoir plus](docs/utiliser.md#carte-didentité-banque-et-administration). *Depuis la version 0.9.5, ou [par mise à jour](docs/utiliser.md#les-nouvelles-versions-de-pixel-os).*
 
 **Ce n'est pas le bon choix** si vous dépendez d'un logiciel réservé à Windows, comme Photoshop ou certains jeux.
 

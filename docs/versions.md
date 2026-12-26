@@ -6,7 +6,7 @@
 
 **Contenu**
 
-- [Depuis la 0.9.4](#depuis-la-094)
+- [Pixel OS 0.9.5](#pixel-os-095)
 - [Pixel OS 0.9.4](#pixel-os-094)
 - [Pixel OS 0.9.3](#pixel-os-093)
 - [Pixel OS 0.9.2](#pixel-os-092)
@@ -16,9 +16,9 @@
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
 
-## Depuis la 0.9.4
+## Pixel OS 0.9.5
 
-**La Belgique est servie.** Ces nouveautés s'ajoutent à un Pixel OS installé avec [une seule commande](utiliser.md#les-nouvelles-versions-de-pixel-os). Elles seront d'office dans la prochaine clé.
+**La Belgique est servie.** Déjà installé ? Ajoutez ces nouveautés avec [une seule commande](utiliser.md#les-nouvelles-versions-de-pixel-os), sans réinstaller.
 
 - Lecture de la carte d'identité avec le logiciel officiel de l'État.
 - Connexion par eID et signature de documents dans Brave.
