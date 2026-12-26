@@ -19,4 +19,7 @@ for p in pages:
         fichier, _, cible = lien.partition('#')
         f = os.path.normpath(os.path.join(os.path.dirname(p), fichier)) if fichier else p
         if not os.path.exists(f) or (cible and cible not in ancres.get(f, ())): print('Lien cassé :', p, lien); faux += 1
+accueil = open('README.md').read()
+for l in open('belgique/favoris.txt'):  # la liste de l'accueil doit suivre celle de Brave
+    if l[0] != '#' and '[{1}]({2})'.format(*l.strip().split('|')) not in accueil: print('Favori absent de README.md :', l.strip()); faux += 1
 print(total, 'liens,', faux, 'cassés'); sys.exit(faux > 0)

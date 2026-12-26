@@ -18,6 +18,7 @@ Version 0.9 · Basé sur Debian 13 « Trixie » · En français · Gratuit, code
 
 - [Qu'est-ce que l'ASBL Pixel's ?](#quest-ce-que-lasbl-pixels-)
 - [Qu'est-ce que Pixel OS ?](#quest-ce-que-pixel-os-)
+  - [Fait pour la Belgique](#fait-pour-la-belgique)
 - [Suivre le guide](#suivre-le-guide)
 - [Installer en trois étapes](#installer-en-trois-étapes)
 - [État du projet](#état-du-projet)
@@ -70,9 +71,44 @@ Pixel OS est fait pour vous si :
 
 **Vos applications sont sans doute déjà là.** Chrome, Edge, Firefox, Spotify, Discord, Zoom, Steam, Telegram et bien d'autres existent aussi pour Linux. Elles s'installent en quelques clics depuis la Logithèque, grâce à Flatpak. [Voyez la liste](docs/utiliser.md#retrouver-ses-applications-de-windows).
 
-**Fait pour la Belgique.** Carte d'identité, signature de documents, itsme et sites des banques : tout passe par Brave, avec les logiciels officiels de l'État et des favoris sûrs. [En savoir plus](docs/utiliser.md#carte-didentité-banque-et-administration). *Depuis la version 0.9.5, ou [par mise à jour](docs/utiliser.md#les-nouvelles-versions-de-pixel-os).*
-
 **Ce n'est pas le bon choix** si vous dépendez d'un logiciel réservé à Windows, comme Photoshop ou certains jeux.
+
+### Fait pour la Belgique
+
+Impôts, pension, santé, banque : les démarches belges sont prêtes dès le premier démarrage.
+
+- **Carte d'identité (eID).** Le logiciel officiel de l'État est installé. Branchez un lecteur, glissez la carte : vous lisez vos données et changez votre code PIN.
+- **Connexion aux administrations.** Brave reconnaît la carte pour CSAM, Tax-on-web, Mypension et les autres. Avec itsme, le téléphone suffit.
+- **Signature de documents.** L'extension officielle BeIDConnect est déjà dans Brave, pour signer sur [esign.belgium.be](https://esign.belgium.be).
+- **Banques.** Leurs sites s'ouvrent dans Brave. Avec itsme ou le boîtier qui affiche un code, il n'y a en principe rien à installer.
+
+<img src="docs/favoris.png" width="700" alt="Brave avec ses dossiers de favoris belges ; le dossier Administration est ouvert et montre Belgium.be, Ma eBox, CSAM, Tax-on-web et d'autres sites">
+
+**47 sites belges sont déjà dans les favoris**, rangés en six dossiers. Passer par eux évite les faux sites reçus par courriel ou SMS. Vous pouvez les modifier ou les supprimer.
+
+<details>
+<summary><b>Voir tous les favoris</b></summary>
+
+| Dossier | Sites |
+|---|---|
+| **Administration** | [Belgium.be, le portail de l'État](https://www.belgium.be/fr) · [Ma eBox, courrier officiel](https://myebox.be/fr) · [CSAM, gérer mes accès](https://www.csam.be/fr/index.html) · [Mon dossier, registre national](https://mondossier.rrn.fgov.be) · [Tax-on-web, déclaration d'impôts](https://finances.belgium.be/fr/E-services/tax-on-web) · [MyMinfin, mes impôts](https://eservices.minfin.fgov.be/myminfin-web/) · [Wallonie.be](https://www.wallonie.be/fr) · [Mon Espace, démarches wallonnes](https://monespace.wallonie.be) · [Fédération Wallonie-Bruxelles](https://www.federation-wallonie-bruxelles.be) · [Just-on-web, justice](https://justonweb.be/fr) · [Banque-Carrefour des Entreprises](https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?lang=fr) · [Mobilité, permis et véhicules](https://mobilit.belgium.be/fr) · [Signer un document avec l'eID](https://esign.belgium.be) · [Logiciel eID, aide](https://eid.belgium.be/fr) |
+| **Santé et famille** | [MaSanté](https://www.masante.belgique.be) · [INAMI](https://www.inami.fgov.be/fr) · [Handicap, SPF Sécurité sociale](https://handicap.belgium.be/fr) · [FAMIWAL, allocations familiales](https://www.famiwal.be) · [Mutualité chrétienne](https://www.mc.be/fr) · [Solidaris Wallonie](https://www.solidaris-wallonie.be) |
+| **Travail, école et pension** | [Mypension](https://www.mypension.be/fr) · [Sécurité sociale](https://www.socialsecurity.be) · [Le Forem](https://www.leforem.be) · [ONEM](https://www.onem.be) · [Student at Work, jobs étudiants](https://www.studentatwork.be/fr/index.html) · [Enseignement.be](https://www.enseignement.be) · [Allocations d'études](https://allocations-etudes.cfwb.be) |
+| **Banques** | [Argenta](https://www.argenta.be/fr.html) · [Belfius](https://www.belfius.be/retail/fr/index.aspx) · [Beobank](https://www.beobank.be/fr/particulier) · [BNP Paribas Fortis](https://www.bnpparibasfortis.be/fr/public/particuliers) · [CBC](https://www.cbc.be/particuliers/fr.html) · [Crelan](https://www.crelan.be/fr/particuliers) · [ING](https://www.ing.be/fr/particuliers) · [KBC](https://www.kbc.be/particuliers/fr.html) · [itsme](https://www.itsme-id.com/fr-BE) |
+| **Urgences et sécurité** | [Card Stop, bloquer ma carte (078 170 170)](https://cardstop.be/fr/home.html) · [Safeonweb, reconnaître une arnaque](https://safeonweb.be/fr) · [ConsumerConnect, signaler une arnaque](https://consumerconnect.be) · [Police](https://www.police.be/fr) · [112, urgences](https://112.be/fr) |
+| **Vie pratique** | [Commune de Boussu](https://www.boussu.be) · [SNCB, trains](https://www.belgiantrain.be/fr) · [TEC, bus](https://www.letec.be) · [bpost](https://www.bpost.be/fr) · [IRM, météo](https://www.meteo.be/fr/belgique) · [RTBF, actualité](https://www.rtbf.be) |
+
+</details>
+
+Pixel's ASBL n'est liée ni à ces institutions, ni à ces banques. Un lien ne marche plus ? [Signalez-le](docs/contribuer.md#signaler-un-problème).
+
+Ces outils sont dans la clé depuis la **version 0.9.5**. Sur un Pixel OS plus ancien, fermez Brave et tapez dans le terminal :
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/asblPixels/Pixel-OS-/main/mise-a-jour.sh | sudo sh
+```
+
+Le lecteur de cartes n'a pas encore été essayé avec une vraie carte. [Le mode d'emploi complet](docs/utiliser.md#carte-didentité-banque-et-administration).
 
 ### Un bureau léger et familier
 
