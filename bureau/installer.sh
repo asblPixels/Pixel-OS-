@@ -70,7 +70,7 @@ apt-get update
 # Sans les paquets « recommandés » : ils ajoutent un second bureau et des doublons.
 # Il faut donc nommer soi-même ceux qui comptent : sans wpasupplicant, pas de Wi-Fi ; printer-driver-all seul est vide.
 apt-get install -y --no-install-recommends \
-  xserver-xorg sddm lxqt-core xfwm4 picom rofi plank xfconf lxqt-powermanagement lxqt-sudo lxqt-archiver lxqt-about \
+  xserver-xorg xserver-xorg-input-libinput sddm lxqt-core xfwm4 picom rofi plank xfconf lxqt-powermanagement lxqt-sudo lxqt-archiver lxqt-about \
   lximage-qt qpdfview qpdfview-translations xdg-desktop-portal xdg-desktop-portal-lxqt xdg-desktop-portal-gtk \
   xdg-user-dirs xdg-utils x11-utils gvfs-backends udisks2 papirus-icon-theme \
   qt6-svg-plugins qt6-image-formats-plugins qt-style-kvantum qt-style-kvantum-themes qt5-gtk-platformtheme i3lock \
@@ -82,6 +82,9 @@ apt-get install -y --no-install-recommends \
   printer-driver-pnm2ppa printer-driver-postscript-hp printer-driver-ptouch printer-driver-pxljr printer-driver-sag-gdi printer-driver-splix \
   cups-pk-helper system-config-printer-udev libnss-mdns zip unzip eject hunspell-fr gvfs-fuse usbmuxd liblxqt-backlight-helper \
   network-manager nm-tray pipewire-audio pavucontrol-qt cups system-config-printer \
+  modemmanager apparmor pkexec cups-browsed python3-smbc sane-utils printer-driver-c2050 foomatic-db-compressed-ppds openprinting-ppds \
+  ffmpegthumbnailer qpdfview-ps-plugin qpdfview-djvu-plugin qps man-db \
+  network-manager-l10n lxqt-admin-l10n qt-style-kvantum-l10n \
   brave-browser flatpak plasma-discover-backend-flatpak thunderbird thunderbird-l10n-fr kcalc plasma-discover \
   locales console-setup tzdata qt6-translations-l10n \
   lxqt-session-l10n lxqt-panel-l10n lxqt-config-l10n lxqt-powermanagement-l10n lxqt-sudo-l10n \
@@ -302,7 +305,7 @@ do copie "$f" "NoDisplay=true"; done
 # Outils avancés : hors de vue pour un débutant. « Réglages > Outils avancés » les fait revenir
 # (pixel-os outils). Un double-clic sur un PDF ou une archive les ouvre toujours.
 mkdir -p "$nous/avances"
-for f in qterminal qterminal-drop screengrab qpdfview lxqt-archiver libreoffice-draw libreoffice-math hplip vim zutty blueman-adapters \
+for f in qps qterminal qterminal-drop screengrab qpdfview lxqt-archiver libreoffice-draw libreoffice-math hplip vim zutty blueman-adapters \
   lxqt-admin-user lxqt-config-appearance lxqt-config-session lxqt-config-file-associations lxqt-config-globalkeyshortcuts \
   lxqt-config-locale xfce-wm-settings xfce-wmtweaks-settings kvantummanager
 do

@@ -7,8 +7,8 @@ set -eu
 export DEBIAN_FRONTEND=noninteractive
 
 # Pour changer de version : ces deux lignes (somme dans SHA256SUMS.txt de la release).
-version=10.2.1
-somme=c4d6d25d8dc6bea95f67a579858eef82942430e3c2ee8f66c0f27191ac8506e9
+version=10.2.2
+somme=9b8d6302d54b762f3e734d5d1bde3717fa043025f2fa53d53c0e53b95c7b1b8e
 
 deb=plume_${version}_amd64.deb
 # Lu avant mimeapps.list dans une session LXQt ; aucun paquet Debian ne le fournit,
@@ -44,6 +44,10 @@ if ! dpkg --compare-versions "$installee" ge "$version"; then
     { echo "Fichier abîmé ou modifié : Plume n'est pas installé." >&2; exit 1; }
   apt-get install -y "$tmp/$deb"
 fi
+# Le paquet annonce « Plume », la fenêtre s'appelle « plume » : sans cela, le dock montre deux icônes.
+sed -i 's/^StartupWMClass=.*/StartupWMClass=plume/' /usr/share/applications/plume.desktop
+dpkg-trigger --by-package=plume /usr/share/applications
+dpkg --triggers-only --pending
 
 mkdir -p "${defauts%/*}"
 grep -qxF '[Default Applications]' "$defauts" 2>/dev/null || echo '[Default Applications]' >> "$defauts"
