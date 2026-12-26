@@ -1,14 +1,13 @@
 # Suivi de Pixel OS
 
-État au **26 décembre 2026**, préparation de la 0.9.5. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **26 décembre 2026**, version 0.9.5. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
-| Dernière version | **0.9.4**, publiée |
-| Dernière clé prête | 0.9.4, contrôlée |
-| Depuis | `belgique/` (eID, signature, favoris), par `mise-a-jour.sh`  ; d'office dans la clé 0.9.5, à publier |
+| Dernière version | **0.9.5**, publiée |
+| Dernière clé prête | 0.9.5, contrôlée |
 | Prochaine étape | Essai sur un vrai PC, avec Windows à garder |
 | Objectif | 1.0, une fois les vrais PC vérifiés |
 
@@ -38,10 +37,10 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Clavier, souris, accueil, terminal, Brave, Plume | ✅ | 0.9.2 | `bureau/`, `bienvenue/`, `plume/` |
 | Wi-Fi | ⚠️ simulé seulement | 0.9.2 | `bureau/installer.sh` |
 | Imprimantes | ⚠️ liste des modèles seulement | 0.9.2 | `bureau/installer.sh` |
-| Clé 0.9.4 publiée | ✅ empreinte, menu, essai jusqu'au bureau, 0 écriture | 0.9.4 | jamais |
+| Clé 0.9.5 publiée | ✅ empreinte, menu, essai jusqu'au bureau, 0 écriture | 0.9.5 | jamais |
 | `mise-a-jour.sh` sur une 0.9.4 | ✅ compte neuf, compte avec favoris, relance, retrait | après 0.9.4 | `belgique/`, `mise-a-jour.sh` |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
-| `belgique/` dans une clé fabriquée | ⚠️ fabrication réussie, 2,05 Go ; pas encore démarrée | 0.9.5 | `cle-usb/`, `belgique/` |
+| `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |
 | Vrai PC, vrai Windows, BitLocker | ❌ | | |
 | Windows lancé depuis le menu avec Secure Boot | ❌ | | |
