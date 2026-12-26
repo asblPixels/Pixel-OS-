@@ -6,8 +6,11 @@ set -eu
 cd "$(dirname "$0")/.."
 [ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
 for outil in debootstrap mksquashfs xorriso curl; do
-  command -v $outil >/dev/null || { echo "Il manque $outil : sudo apt install debootstrap squashfs-tools xorriso curl" >&2; exit 1; }
+  command -v $outil >/dev/null || { echo "Il manque $outil : sudo apt install debootstrap debian-archive-keyring squashfs-tools xorriso curl" >&2; exit 1; }
 done
+# Sans ces clés, debootstrap ne vérifierait pas la signature de Debian.
+[ -f /usr/share/keyrings/debian-archive-keyring.gpg ] ||
+  { echo "Il manque les clés de Debian : sudo apt install debian-archive-keyring" >&2; exit 1; }
 [ ! -e travail ] || { echo "Le dossier travail/ existe déjà : supprimez-le puis relancez." >&2; exit 1; }
 # Montages privés : ils disparaissent avec ce script, même s'il est interrompu.
 [ -n "${PIXEL_OS_ISOLE:-}" ] || PIXEL_OS_ISOLE=1 exec unshare -m "./cle-usb/$(basename "$0")"

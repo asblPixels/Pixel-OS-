@@ -1,0 +1,46 @@
+# Fabrique pixel-os.iso et la rend téléchargeable.
+# Publier une version : Releases, « Draft a new release », étiquette v1.0.0, « Publish release ».
+# L'image et son empreinte s'ajoutent toutes seules à la version, en moins d'une heure.
+name: Clé USB
+on:
+  push:
+    tags: ['v*']
+    branches: ['**']
+    paths: ['cle-usb/**', '.github/workflows/iso.yml']  # essai sans publication
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: iso-${{ github.ref }}
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Place et outils
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h .
+          sudo apt-get update
+          sudo apt-get install -y debootstrap debian-archive-keyring squashfs-tools xorriso curl
+      - name: Fabrication
+        run: |
+          sudo ./cle-usb/fabriquer.sh
+          sudo chown "$USER" pixel-os.iso
+          sha256sum pixel-os.iso | tee pixel-os.iso.sha256
+          ls -l pixel-os.iso
+          # GitHub refuse les fichiers de 2 Gio et plus.
+          [ "$(stat -c %s pixel-os.iso)" -lt 2147483648 ] || { echo "::error::pixel-os.iso dépasse 2 Gio"; exit 1; }
+      - name: Publication
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Pixel OS ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" pixel-os.iso pixel-os.iso.sha256 --clobber
