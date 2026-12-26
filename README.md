@@ -43,7 +43,7 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 | Pilotes des fabricants | En partie à ajouter soi-même | Ajoutés, selon la carte graphique |
 | Mises à jour | À régler | Automatiques, sans redémarrage imposé |
 | Mémoire pleine | Le PC peut se figer | Mémoire compressée pour l'éviter |
-| Besoin d'aide | Forums | Les coordonnées de Pixel's dans le menu |
+| Besoin d'aide | Forums | Les coordonnées de Pixel's dans les applications |
 
 **Ce n'est pas le bon choix** si vous dépendez d'un logiciel réservé à Windows, comme Photoshop ou certains jeux.
 
@@ -55,13 +55,21 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 
 <img src="docs/connexion.png" width="600" alt="Écran de connexion : l'heure, le mot Bonjour, un champ pour le nom, un champ pour le mot de passe, le bouton Entrer et Pix">
 
-**Le bureau** : une barre avec les tâches de tous les jours, et rien d'autre.
+**Le bureau** : une barre fine en haut, vos applications en bas, et rien d'autre.
 
-<img src="docs/bureau.png" width="600" alt="Bureau aux teintes bleu et sarcelle avec Pix qui salue et une barre flottante arrondie en bas, aux icônes en couleurs : Menu, Fichiers, Internet, Courriel, Plume, Photos, Musique, Vidéos, Logithèque et Réglages">
+<img src="docs/bureau.png" width="600" alt="Bureau bleu et sarcelle avec Pix qui salue, une barre fine en haut avec Activités, la date et l'heure, et un dock arrondi en bas">
 
-**Le menu** : des noms simples, en français.
+**Les applications** : la touche Windows les montre toutes, avec des noms simples. Un clic suffit.
 
-<img src="docs/menu.png" width="600" alt="Menu ouvert avec les favoris : Fichiers, Internet, Courriel, Plume, Tableur, Présentations, Photos, Musique, Vidéos, Appareil photo et Numériser">
+<img src="docs/menu.png" width="600" alt="Grille des applications en plein écran sur le fond d'écran flouté, avec une recherche en haut">
+
+**Trois apparences**, à changer d'un clic dans Réglages, Apparence : Pixel OS (façon GNOME), façon Windows 10 et façon Mac. Vos habitudes restent, Pix aussi.
+
+<img src="docs/apparences.jpg" width="600" alt="Les trois apparences côte à côte : barre en haut et dock sombre, barre des tâches façon Windows 10, barre claire et dock façon Mac">
+
+**Quinze fonds d'écran avec Pix** : l'espace, la plage, un terril du Borinage, l'atelier, Noël… Dans Réglages, Fonds d'écran.
+
+<img src="docs/fonds.jpg" width="600" alt="Galerie des quinze fonds d'écran mettant en scène Pix">
 
 **Vos fichiers** : les dossiers habituels, toujours à gauche.
 
@@ -106,7 +114,7 @@ Réservez Pixel OS à un ordinateur d'essai pour l'instant : il n'a pas encore �
 
 C'est tout : ni question, ni compte, ni Internet. L'ordinateur s'éteint quand il est prêt. Retirez la clé et rallumez-le.
 
-L'identifiant est `pixel` et le mot de passe `pixel`. **Changez ce mot de passe** : la marche à suivre est dans Menu, « Aide et contact ».
+L'identifiant est `pixel` et le mot de passe `pixel`. **Changez ce mot de passe** : la marche à suivre est dans les applications, « Aide et contact ».
 
 Chaque étape est détaillée dans [L'installation, étape par étape](docs/installation.md).
 

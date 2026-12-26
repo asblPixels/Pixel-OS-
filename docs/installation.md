@@ -29,7 +29,7 @@ Pix vous salue, puis le bureau s'ouvre directement. Aucun compte à créer.
 | Réseau par câble | Automatique |
 | Wi-Fi | Cliquez sur l'icône réseau, près de l'heure, et choisissez votre Wi-Fi |
 
-> **Changez le mot de passe.** Tout le monde peut lire celui-ci sur cette page. Ouvrez Menu, Outils système, Terminal, tapez `passwd` puis Enter. Rien ne s'affiche pendant que vous tapez un mot de passe : c'est normal.
+> **Changez le mot de passe.** Tout le monde peut lire celui-ci sur cette page. Appuyez sur Ctrl + Alt + T, tapez `passwd` puis Enter. Rien ne s'affiche pendant que vous tapez un mot de passe : c'est normal.
 
 La session s'ouvre sans demander de mot de passe. C'est pratique à la maison, moins sur un portable qui voyage.
 
@@ -40,7 +40,7 @@ La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà inst
 ### Système (`systeme/`)
 
 - VLC et les codecs (MP3, vidéo), les pilotes Wi-Fi, son et vidéo, et les correctifs des processeurs Intel et AMD.
-- Les mises à jour automatiques chaque jour, sans jamais imposer de redémarrage. Celles du cœur du système servent au prochain allumage.
+- Les mises à jour automatiques chaque jour, depuis le serveur Debian le plus proche, sans jamais imposer de redémarrage. Celles du cœur du système servent au prochain allumage.
 - La mémoire compressée, l'entretien des disques SSD et des journaux limités à 200 Mo.
 - Le pilote NVIDIA officiel, **seulement** avec `sudo ./installer.sh`, si Debian le recommande pour la carte et si Secure Boot est inactif. La clé garde le pilote libre.
 
@@ -48,7 +48,9 @@ La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà inst
 
 - Internet (Brave), courriel, tableur et présentations (LibreOffice), photos, musique, vidéos, appareil photo, scanner, imprimantes, Bluetooth et captures d'écran.
 - La Logithèque, avec les applications de Debian et de Flathub (Flatpak), mises à jour toutes seules.
-- Les couleurs, les polices, les icônes et le menu de Pixel OS, sans modifier les fichiers des paquets Debian.
+- Trois apparences (Pixel OS, façon Windows 10, façon Mac) et quinze fonds d'écran avec Pix : Réglages, puis « Apparence » ou « Fonds d'écran ».
+- Un menu réduit à l'essentiel. Terminal, dessin, archives, lecteur PDF et réglages techniques reviennent avec Réglages, « Outils avancés ».
+- Les couleurs, les polices et les icônes de Pixel OS, sans modifier les fichiers des paquets Debian.
 
 ### Plume (`plume/`)
 
