@@ -6,12 +6,11 @@ if [ ! -e "$HOME/.hushlogin" ]; then
   t=$(printf '\033[1;38;2;47;211;184m') b=$(printf '\033[1;37m') g=$(printf '\033[90m') n=$(printf '\033[0m')
   cat <<P
 
-  $t██████╗$n
-  $t██╔══██╗$n    ${b}Pixel OS$n  ${g}sur Debian $(cat /etc/debian_version)$n
-  $t██████╔╝$n
-  $t██╔═══╝$n     ${t}Mémoire$n   $memoire
-  $t██║$n         ${t}Disque$n    $disque
-  $t╚═╝$n
+  $t██████▄$n
+  $t██   ██$n    ${b}Pixel OS$n  ${g}sur Debian $(cat /etc/debian_version)$n
+  $t██████▀$n
+  $t██$n         ${t}Mémoire$n   $memoire
+  $t██$n         ${t}Disque$n    $disque
 
 P
 fi
