@@ -8,7 +8,7 @@
 
 Un ordinateur en français, prêt à l'emploi, par l'[ASBL Pixel's](https://www.asblpixels.be) à Boussu.
 
-[En images](#en-images) · [Au quotidien](#au-quotidien) · [Installer](#installer) · [État du projet](#état-du-projet) · [Aide](#aide-et-contact)
+[En images](#en-images) · [Au quotidien](#au-quotidien) · [Installer](#installer) · [État du projet](#état-du-projet) · [Aide](#aide-et-contact) · [Crédits](#crédits-et-remerciements)
 
 </div>
 
@@ -205,8 +205,94 @@ Numéro d'entreprise : BE 1013.334.947<br>
 
 Prenez rendez-vous avant d'apporter un appareil.
 
+## Crédits et remerciements
+
+Pixel OS assemble et habille le travail de milliers de personnes. **Sans elles, il n'existerait pas. Merci à toutes et à tous**, y compris à celles et ceux que cette page ne nomme pas : développeurs, traducteurs, graphistes, testeurs, rédacteurs, donateurs et hébergeurs de miroirs.
+
+### Debian 13 « Trixie », la base de tout
+
+Merci à **Ian Murdock**, qui a fondé Debian en 1993, et aux bénévoles du [projet Debian](https://www.debian.org), qui préparent, vérifient et mettent à jour presque tous les logiciels de Pixel OS. Merci à **Linus Torvalds** et aux contributeurs du [noyau Linux](https://www.kernel.org), ainsi qu'à **Richard Stallman**, au [projet GNU](https://www.gnu.org) et à la Free Software Foundation, pour les outils et les licences qui rendent tout cela possible.
+
+### Plume
+
+[Plume](https://github.com/asblPixels/Plume) est créé par l'**ASBL Pixel's** et publié sous licence **MIT**. Merci à **Stéphane Quain** pour sa contribution à la conception graphique, au code et aux outils PDF. Plume s'appuie sur :
+
+| Composant | Auteurs | Licence |
+|---|---|---|
+| [Electron](https://www.electronjs.org) et [Chromium](https://www.chromium.org) | OpenJS Foundation, The Chromium Authors et contributeurs | MIT ; BSD-3-Clause et autres |
+| [PDF.js](https://mozilla.github.io/pdf.js/) | Mozilla et contributeurs | Apache 2.0 |
+| [pdf-lib](https://pdf-lib.js.org) | Andrew Dillon et contributeurs | MIT |
+| [fontkit](https://github.com/foliojs/fontkit) | Devon Govett et contributeurs | MIT |
+| [jsPDF](https://github.com/parallax/jsPDF) | James Hall et contributeurs | MIT |
+| [html2canvas](https://html2canvas.hertzen.com) | Niklas von Hertzen et contributeurs | MIT |
+| [JSZip](https://stuk.github.io/jszip/) | Stuart Knightley et contributeurs | MIT |
+| [Tesseract](https://github.com/tesseract-ocr/tesseract) et [tesseract.js](https://github.com/naptha/tesseract.js) | Google et la communauté Tesseract ; Jerome Wu, Kevin Kwok, Guillermo Webster et contributeurs | Apache 2.0 |
+| [Vosk](https://alphacephei.com/vosk/) (dictée) | Alpha Cephei et contributeurs | Apache 2.0 |
+| [node-forge](https://github.com/digitalbazaar/forge) | Digital Bazaar et contributeurs | BSD-3-Clause |
+| [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) | Kazuhiko Arase et contributeurs | MIT |
+| [jsQR](https://github.com/cozmo/jsQR) | Cozmo et contributeurs | Apache 2.0 |
+| [Lucide](https://lucide.dev) (icônes) | Lucide Contributors | ISC |
+| Polices Playwrite FR, Andika, OpenDyslexic, Comic Neue, Atkinson Hyperlegible, Lexend, Marelle, Borel et Outfit | TypeTogether, SIL International, Abbie Gonzalez, Craig Rozynski, Braille Institute, Bonnie Shaver-Troup et leurs autres auteurs | SIL OFL 1.1 |
+
+Le détail est tenu à jour dans les [crédits de Plume](https://github.com/asblPixels/Plume/blob/main/docs/licence-et-credits.md).
+
+### Le bureau et les applications
+
+La licence indiquée est la principale. La [liste complète](docs/licences.md) donne toutes les autres.
+
+| Logiciel | Rôle | Auteurs | Licence |
+|---|---|---|---|
+| [LXQt](https://lxqt-project.org) | Bureau, barre, réglages, terminal, archives, captures d'écran | L'équipe LXQt, l'équipe Razor-qt | LGPL 2.1+, GPL 2+ |
+| [PCManFM-Qt](https://github.com/lxqt/pcmanfm-qt) et [LXImage-Qt](https://github.com/lxqt/lximage-qt) | Fichiers et images | Hong Jen Yee (PCMan), Andriy Grytsenko, l'équipe LXQt | GPL 2+ |
+| [Xfwm4](https://docs.xfce.org/xfce/xfwm4/start) | Fenêtres | Olivier Fourdan et l'équipe Xfce | GPL 2+ |
+| [picom](https://github.com/yshui/picom) | Ombres et transparence | Yuxuan Shui, Keith Packard et contributeurs | MIT, MPL 2.0 |
+| [Rofi](https://github.com/davatorium/rofi) | Menus | Dave Davenport et contributeurs | MIT |
+| [Plank](https://gitlab.gnome.org/ricotz/plank/) | Dock | Robert Dyer, Rico Tzschichholz, Michal Hruby | GPL 3+ |
+| [Qt](https://www.qt.io) | Interface | The Qt Company et contributeurs | LGPL 3 |
+| [Kvantum](https://github.com/tsujan/Kvantum) | Style des applications ; notre thème dérive de KvYaru | Pedram Pourang (Tsu Jan) | GPL 3+ |
+| [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) | Icônes, dont certaines recolorées par nos soins | Alexey Varfolomeev, Sergei Eremenko et l'équipe Papirus | GPL 3 |
+| [Exo 2](https://github.com/googlefonts/Exo-2.0) | Police | The Exo 2 Project Authors | SIL OFL 1.1 |
+| [SDDM](https://github.com/sddm/sddm), [Plymouth](https://www.freedesktop.org/wiki/Software/Plymouth), [i3lock](https://i3wm.org/i3lock/) | Connexion, écran de démarrage, verrouillage | Abdurrahman Avcı ; Ray Strode, Charlie Brej ; Michael Stapelberg ; et contributeurs | GPL 2+ ; GPL 2+ ; BSD-3-Clause |
+| [Brave](https://brave.com) | Internet | Brave Software et contributeurs | MPL 2.0 |
+| [Thunderbird](https://www.thunderbird.net) | Courrier | Mozilla et la communauté Thunderbird | MPL 2.0 |
+| [LibreOffice](https://www.libreoffice.org) | Tableur et présentations | The Document Foundation et contributeurs | MPL 2.0 |
+| [VLC](https://www.videolan.org/vlc/) et [x264](https://www.videolan.org/developers/x264.html) | Films et musique | VideoLAN et contributeurs | GPL 2+ |
+| [FFmpeg](https://ffmpeg.org) et [GStreamer](https://gstreamer.freedesktop.org) | Lecture des formats, dont le MP3 | Leurs contributeurs | LGPL 2.1+, GPL 2+ |
+| [Flatpak](https://flatpak.org) et [Flathub](https://flathub.org) | Applications en plus | Alexander Larsson, Red Hat et contributeurs | LGPL 2.1+ |
+| [Discover](https://apps.kde.org/discover/) et [KCalc](https://apps.kde.org/kcalc/) | Logithèque et calculatrice | La communauté KDE | GPL 2 ou 3 ; GPL 2+ |
+| [qpdfview](https://launchpad.net/qpdfview) | PDF, en complément de Plume | Adam Reichold | GPL 2+ |
+| [Simple Scan](https://apps.gnome.org/SimpleScan/) et [Cheese](https://wiki.gnome.org/Apps/Cheese) | Scanner et webcam | Le projet GNOME | GPL 3+ ; GPL 2+ |
+
+### Sous le capot
+
+| Logiciel | Rôle | Licence |
+|---|---|---|
+| [Noyau Linux](https://www.kernel.org) | Cœur du système | GPL 2 |
+| [glibc, coreutils, bash, GRUB](https://www.gnu.org) | Outils de base et démarrage | LGPL 2.1+, GPL 3+ |
+| [systemd](https://systemd.io) | Services | LGPL 2.1+ |
+| [APT](https://tracker.debian.org/pkg/apt), [dpkg](https://wiki.debian.org/Teams/Dpkg), [unattended-upgrades](https://github.com/mvo5/unattended-upgrades) | Installation et mises à jour | GPL 2+ |
+| [X.Org](https://www.x.org) et [Mesa](https://mesa3d.org) | Affichage | MIT |
+| [PipeWire](https://pipewire.org), [WirePlumber](https://gitlab.freedesktop.org/pipewire/wireplumber), [BlueZ](http://www.bluez.org), [Blueman](https://github.com/blueman-project/blueman) | Son et Bluetooth | MIT ; MIT ; GPL 2+ ; GPL 3+ |
+| [NetworkManager](https://networkmanager.dev) et [nm-tray](https://github.com/palinek/nm-tray) | Réseau et Wi-Fi | GPL 2+ |
+| [CUPS et OpenPrinting](https://openprinting.github.io), [HPLIP](https://developers.hp.com/hp-linux-imaging-and-printing), [SANE](http://www.sane-project.org) | Imprimantes et scanners | Apache 2.0 ; GPL 2+ ; GPL 2+ |
+| [NTFS-3G](https://github.com/tuxera/ntfs-3g/wiki) et [exfatprogs](https://github.com/exfatprogs/exfatprogs) | Clés USB et disques Windows | GPL 2+ ; GPL 2 |
+| Micrologiciels Intel, AMD, NVIDIA, Realtek, Atheros, Broadcom, MediaTek | Wi-Fi, son et graphismes | **Non libres**, redistribuables |
+| Pilote NVIDIA, seulement si la carte le demande | Graphismes | **Propriétaire**, licence NVIDIA |
+
+La clé USB est fabriquée avec [debootstrap](https://wiki.debian.org/Debootstrap) (MIT), [live-boot](https://wiki.debian.org/DebianLive) (GPL 3+), [squashfs-tools](https://github.com/plougher/squashfs-tools) (GPL 2+) et [xorriso](https://www.gnu.org/software/xorriso/) (GPL 3+), puis essayée avec [QEMU](https://www.qemu.org) (GPL 2).
+
+### La liste complète
+
+**[Tous les paquets installés, avec leurs auteurs et leurs licences](docs/licences.md)** : plus de 1 400 paquets, issus de plus de 800 projets. Sur un ordinateur Pixel OS, le texte d'origine de chaque licence se trouve dans `/usr/share/doc/`.
+
+### Pixel OS
+
+Pixel OS est imaginé, dirigé et publié par l'**ASBL Pixel's**, à Boussu. Une grande partie du travail (code, habillage, documentation et essais sur PC virtuels) a été réalisée avec [Claude Code](https://claude.com/claude-code), l'assistant de programmation d'Anthropic, sous la direction de l'association.
+
+Un oubli ou une erreur dans ces crédits ? [Dites-le-nous](#aide-et-contact), nous corrigerons.
+
 ## Licence
 
-Le code de Pixel OS est sous [GNU GPL version 3](LICENSE). Chaque logiciel installé garde sa propre licence. La police Exo 2, fournie avec Pixel OS, est sous licence [SIL Open Font 1.1](bureau/partage/fonts/truetype/pixel-os/OFL-Exo2.txt).
+Le code de Pixel OS est sous [GNU GPL version 3](LICENSE). Chaque logiciel installé garde [sa propre licence](docs/licences.md). La police Exo 2, fournie avec Pixel OS, est sous licence [SIL Open Font 1.1](bureau/partage/fonts/truetype/pixel-os/OFL-Exo2.txt).
 
 Pixel OS repose sur Debian, mais n'est ni édité ni approuvé par le projet Debian. Debian est une marque de Software in the Public Interest, Inc. GNOME, Windows et Mac appartiennent à leurs propriétaires : les apparences s'en inspirent, sans reprendre leurs logos ni leurs images.
