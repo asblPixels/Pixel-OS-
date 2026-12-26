@@ -1,0 +1,179 @@
+#!/bin/sh
+# Menus et apparence de Pixel OS.
+# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|mac] | outils [oui|non] | session (à l'ouverture)
+set -eu
+cd  # les programmes lancés d'ici s'ouvrent dans le dossier personnel
+nous=/usr/share/pixel-os
+config=${XDG_CONFIG_HOME:-$HOME/.config}
+choix=$config/pixel-os/apparence
+style=$(cat "$choix" 2>/dev/null || echo gnome)
+
+rofi_() { theme=$1; shift; rofi -theme "$nous/rofi/$theme.rasi" "$@"; }
+# Plein écran sur le fond actuel, flouté d'avance ; un fond personnel laisse la couleur unie.
+fond_actuel() { sed -n 's/^Wallpaper=//p' "$config/pcmanfm-qt/lxqt/settings.conf" 2>/dev/null || true; }
+flou() {
+  f=$(fond_actuel)
+  f=$nous/fonds/flous/$(basename "${f:-$nous/fond.jpg}")
+  [ ! -f "$f" ] || echo "window { background-image: url(\"$f\", both); }"
+}
+image() { printf '%s\0icon\037%s\n' "$1" "$2"; }  # une ligne de menu : nom, icône
+vivant() { pgrep -u "$(id -u)" -x "$1" >/dev/null; }
+attend() { n=0; while [ $n -lt 30 ] && ! "$@"; do sleep 0.1; n=$((n + 1)); done; }  # 3 s au plus
+parti() { ! vivant "$1"; }
+ferme() { pkill -u "$(id -u)" -x "$1" || return 0; attend parti "$1"; }
+
+dock() {
+  ferme plank
+  [ "$style" != windows ] || return 0
+  if [ ! -d "$config/plank/dock1/launchers" ]; then
+    mkdir -p "$config/plank/dock1/launchers"
+    cp "$nous"/dock/*.dockitem "$config/plank/dock1/launchers/"
+  fi
+  setsid -f plank >/dev/null 2>&1
+}
+
+regle_dock() { gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ "$1" "$2"; }
+
+module() { dbus-send --session --print-reply --dest=org.lxqt.session /LXQtSession "org.lxqt.session.$1" "string:$2.desktop" >/dev/null; }
+arrete() { module stopModule "$1"; attend parti "$2"; }
+relance() { # l'arrêt précédent peut encore être en cours de traitement : on redemande jusqu'à le voir démarrer
+  for _ in 1 2 3 4 5; do
+    module startModule "$1"
+    sleep 0.4
+    if vivant "$2"; then return 0; fi
+  done
+  echo "Impossible de relancer $2" >&2
+  return 1
+}
+
+# Copie notre réglage dans ceux de l'utilisateur s'il n'a pas encore le sien.
+a_soi() {
+  mkdir -p "$(dirname "$config/$1")"
+  [ -e "$config/$1" ] || cp "/etc/xdg/pixel-os/$1" "$config/$1"
+}
+
+fond() { pcmanfm-qt --set-wallpaper="$1" --wallpaper-mode=zoom; }
+
+fond_de() {
+  case $1 in
+    gnome) echo "$nous/fond.jpg" ;;
+    windows) echo "$nous/fonds/Lumière bleue.jpg" ;;
+    mac) echo "$nous/fonds/Collines claires.jpg" ;;
+  esac
+}
+
+apparence() {
+  case $1 in
+    gnome) theme=Pixel-OS boutons='|HMC' titre=center touche='Exec=pixel-os, applis' ;;
+    windows) theme=Pixel-OS-Windows boutons='|HMC' titre=left touche='path=/panel/fancymenu/show_hide' ;;
+    mac) theme=Pixel-OS-Mac boutons='CHM|' titre=center touche='Exec=pixel-os, applis' ;;
+    *) echo "Apparence inconnue : $1 (gnome, windows ou mac)" >&2; exit 2 ;;
+  esac
+  actuel=$(fond_actuel)
+  avant=$(fond_de "$style")
+  style=$1
+  mkdir -p "${choix%/*}"
+  echo "$style" > "$choix"
+
+  # La barre et les touches enregistrent leurs réglages en se fermant : on les arrête avant d'écrire.
+  arrete lxqt-panel lxqt-panel
+  arrete lxqt-globalkeyshortcuts lxqt-globalkeys
+  a_soi lxqt/lxqt.conf
+  a_soi lxqt/globalkeyshortcuts.conf
+  # Le bureau crée souvent ce fichier presque vide : la ligne « theme » peut y manquer.
+  sed -i -e '/^theme=/d' -e "s/^\[General\]\$/&\ntheme=$theme/" "$config/lxqt/lxqt.conf"
+  sed -i "s#^Exec=pixel-os, applis\$#$touche#;s#^path=/panel/fancymenu/show_hide\$#$touche#" "$config/lxqt/globalkeyshortcuts.conf"
+  cp "$nous/apparences/$style/panel.conf" "$config/lxqt/panel.conf"
+  relance lxqt-panel lxqt-panel
+  relance lxqt-globalkeyshortcuts lxqt-globalkeys
+
+  xfconf-query -c xfwm4 -p /general/theme -n -t string -s "$theme"
+  xfconf-query -c xfwm4 -p /general/button_layout -n -t string -s "$boutons"
+  xfconf-query -c xfwm4 -p /general/title_alignment -n -t string -s "$titre"
+
+  # Fenêtres carrées façon Windows 10, arrondies ailleurs
+  ferme picom
+  if [ "$style" = windows ]; then
+    setsid -f picom --config "$nous/apparences/windows/picom.conf" >/dev/null 2>&1
+  else
+    setsid -f picom >/dev/null 2>&1
+  fi
+
+  if [ "$style" = mac ]; then regle_dock theme Pixel-OS-clair; regle_dock zoom-enabled true
+  else regle_dock theme Pixel-OS; regle_dock zoom-enabled false; fi
+  dock
+  # Le fond suit l'apparence, sauf si l'utilisateur a choisi le sien.
+  if [ -z "$actuel" ] || [ "$actuel" = "$avant" ]; then fond "$(fond_de "$style")"; fi
+}
+
+case ${1:-} in
+  applis | systeme | fonds | apparence | outils)
+    if [ $# = 1 ] && pkill -u "$(id -u)" -x rofi; then exit 0; fi ;;  # un second appui referme
+esac
+
+case ${1:-} in
+  session)
+    if [ "$style" = windows ]; then ferme picom; setsid -f picom --config "$nous/apparences/windows/picom.conf" >/dev/null 2>&1; fi
+    dock ;;
+  applis)
+    # La grille masque les réglages épars ; les programmes lancés gardent, eux, l'environnement normal.
+    donnees=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+    XDG_DATA_DIRS="$nous/grille:$donnees" rofi -theme "$nous/rofi/grille.rasi" -show drun -theme-str "$(flou)" \
+      -run-command "env XDG_DATA_DIRS=$donnees {cmd}" || true ;;
+  systeme)
+    coin="north east"; [ "$style" != mac ] || coin="north west"
+    r=$({
+      image "À propos de Pixel OS" "$nous/symbole.svg"
+      image "Réglages" preferences-system
+      image "Apparence" preferences-desktop-theme
+      image "Fonds d'écran" preferences-desktop-wallpaper
+      image "Verrouiller" system-lock-screen
+      image "Mettre en veille" system-suspend
+      image "Fermer la session" system-log-out
+      image "Redémarrer" system-reboot
+      image "Éteindre" system-shutdown
+    } | rofi_ systeme -dmenu -i -theme-str "window { location: $coin; anchor: $coin; x-offset: $([ "$style" = mac ] && echo 8px || echo -8px); y-offset: 40px; }") || exit 0
+    case $r in
+      À*) exec xdg-open "$nous/a-propos.html" ;;
+      Rég*) exec lxqt-config ;;
+      App*) exec "$0" apparence ;;
+      Fonds*) exec "$0" fonds ;;
+      Ver*) exec lxqt-leave --lockscreen ;;
+      Met*) exec lxqt-leave --suspend ;;
+      Fer*) exec lxqt-leave --logout ;;
+      Red*) exec lxqt-leave --reboot ;;
+      Éte*) exec lxqt-leave --shutdown ;;
+    esac ;;
+  fonds)
+    if [ $# -gt 1 ]; then fond "$2"; exit; fi
+    r=$({
+      image "Pixel OS" "$nous/fond.jpg"
+      for f in "$nous"/fonds/*.jpg; do n=${f##*/}; image "${n%.jpg}" "$f"; done
+    } | rofi_ vignettes -dmenu -i -theme-str "$(flou)" -mesg "Choisissez votre fond d'écran") || exit 0
+    if [ "$r" = "Pixel OS" ]; then fond "$nous/fond.jpg"; else fond "$nous/fonds/$r.jpg"; fi ;;
+  apparence)
+    if [ $# -gt 1 ]; then apparence "$2"; exit; fi
+    r=$({
+      image "Pixel OS, façon GNOME" "$nous/apparences/gnome/apercu.jpg"
+      image "Façon Windows 10" "$nous/apparences/windows/apercu.jpg"
+      image "Façon Mac" "$nous/apparences/mac/apercu.jpg"
+    } | rofi_ vignettes -dmenu -i -theme-str "$(flou)" -mesg "Choisissez votre apparence" \
+      -theme-str 'listview { columns: 3; lines: 1; } element-icon { size: 340px; }') || exit 0
+    case $r in *GNOME) apparence gnome ;; *Windows*) apparence windows ;; *Mac) apparence mac ;; esac ;;
+  outils)
+    # Les versions visibles, posées chez l'utilisateur, passent devant celles que Pixel OS masque.
+    chez=${XDG_DATA_HOME:-$HOME/.local/share}/applications
+    r=${2:-}
+    [ -n "$r" ] || r=$(printf 'Non, juste l’essentiel\nOui, montrer tous les outils\n' |
+      rofi_ systeme -dmenu -i -no-show-icons -mesg "Afficher les outils avancés dans le menu ?" \
+        -theme-str 'window { width: 420px; } mainbox { children: [ message, listview ]; spacing: 8px; } message { padding: 10px 12px; }') || exit 0
+    mkdir -p "$chez"
+    for f in "$nous"/avances/*.desktop; do
+      ici=$chez/${f##*/}
+      case $r in
+        [Oo]ui*) [ -e "$ici" ] || ln -sf "$f" "$ici" ;;
+        *) [ "$(readlink "$ici" 2>/dev/null)" != "$f" ] || rm "$ici" ;;
+      esac
+    done ;;
+  *) sed -n '3s/^# //p' "$0" >&2; exit 2 ;;
+esac

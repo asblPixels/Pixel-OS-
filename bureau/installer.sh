@@ -21,9 +21,12 @@ systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc
   etc/thunderbird/policies/policies.json"
 
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
-  "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/verrou.png" /opt/brave.com/brave/initial_preferences \
+  "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
+  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" /usr/local/bin/pixel-os \
+  /usr/share/plank/themes/Pixel-OS /usr/share/plank/themes/Pixel-OS-clair /opt/brave.com/brave/initial_preferences \
   /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about "$reglages" "$session" "$connexion" \
   "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/lxqt/themes/Pixel-OS /usr/share/themes/Pixel-OS \
+  /usr/share/lxqt/themes/Pixel-OS-Windows /usr/share/lxqt/themes/Pixel-OS-Mac /usr/share/themes/Pixel-OS-Windows /usr/share/themes/Pixel-OS-Mac \
   /usr/share/sddm/themes/pixel-os "$kvantum"
 
 # Fichier partagé avec le module plume/ : on n'y touche que nos lignes.
@@ -61,7 +64,7 @@ printf 'Types: deb\nURIs: %s\nSuites: stable\nComponents: main\nArchitectures: a
 apt-get update
 # Sans les paquets « recommandés » : ils ajoutent un second bureau et des doublons.
 apt-get install -y --no-install-recommends \
-  xserver-xorg sddm lxqt-core xfwm4 picom lxqt-powermanagement lxqt-sudo lxqt-archiver lxqt-about \
+  xserver-xorg sddm lxqt-core xfwm4 picom rofi plank xfconf lxqt-powermanagement lxqt-sudo lxqt-archiver lxqt-about \
   lximage-qt qpdfview qpdfview-translations xdg-desktop-portal-lxqt \
   xdg-user-dirs xdg-utils gvfs-backends udisks2 papirus-icon-theme \
   qt6-svg-plugins qt6-image-formats-plugins qt-style-kvantum qt-style-kvantum-themes qt5-gtk-platformtheme i3lock \
@@ -73,7 +76,7 @@ apt-get install -y --no-install-recommends \
   lxqt-session-l10n lxqt-panel-l10n lxqt-config-l10n lxqt-powermanagement-l10n lxqt-sudo-l10n \
   lxqt-archiver-l10n lxqt-about-l10n lxqt-notificationd-l10n lxqt-policykit-l10n lxqt-runner-l10n \
   lxqt-globalkeys-l10n liblxqt-l10n libfm-qt-l10n pcmanfm-qt-l10n lximage-qt-l10n nm-tray-l10n \
-  pavucontrol-qt-l10n qterminal-l10n
+  pavucontrol-qt-l10n qterminal-l10n zutty-
 
 # Langue, clavier, fuseau et règles des navigateurs d'origine, gardés une seule fois.
 # Après les paquets : certains de ces fichiers viennent d'eux, --retirer doit les rendre.
@@ -96,6 +99,19 @@ mkdir -p "$reglages" "$nous/applications" "$nous/barre" "$nous/menu" "${connexio
   "$icones/apps" "$icones/places" "$icones-barre"
 cp -r "$ici"/xdg/. "$reglages"/
 cp -r "$ici"/partage/. /usr/share/
+
+# Trois apparences : façon GNOME (par défaut), Windows 10 et Mac. Mêmes menus, seule la barre change.
+cp "$ici/pixel-os" /usr/local/bin/pixel-os
+chmod 755 /usr/local/bin/pixel-os
+cp -r "$ici/apparences" "$nous/apparences"
+cp "$reglages/lxqt/panel.conf" "$nous/apparences/gnome/panel.conf"
+sed 's/^corner-radius = .*/corner-radius = 0;/' "$reglages/picom.conf" > "$nous/apparences/windows/picom.conf"
+themes=/usr/share/lxqt/themes
+cp -r "$themes/Pixel-OS" "$themes/Pixel-OS-Windows"
+cp -r "$themes/Pixel-OS" "$themes/Pixel-OS-Mac"
+cat "$ici/apparences/gnome/barre.qss" >> "$themes/Pixel-OS/lxqt-panel.qss"
+cat "$ici/apparences/windows/barre.qss" >> "$themes/Pixel-OS-Windows/lxqt-panel.qss"
+cat "$ici/apparences/mac/barre.qss" >> "$themes/Pixel-OS-Mac/lxqt-panel.qss"
 
 # Mêmes polices partout, applis GTK 4 comprises
 cp "$ici/polices.conf" "$polices"
@@ -174,14 +190,16 @@ theme_icones() { # dossier, nom, hérite de
 theme_icones "$icones" "Pixel OS" Papirus
 # Notre logo partout où LXQt montrerait le sien
 for n in lxqt-about start-here start-here-lxqt lxqt desktop-environment-lxqt; do ln -s "$nous/symbole.svg" "$icones/apps/$n.svg"; done
+for n in system-file-manager pcmanfm-qt; do ln -s "$icones/places/inode-directory.svg" "$icones/apps/$n.svg"; done
 for n in lxqt-config preferences-desktop; do ln -s /usr/share/icons/Papirus/64x64/apps/preferences-system.svg "$icones/apps/$n.svg"; done
 # La barre est sombre : mêmes applications, symboles clairs
 cp -r "$icones/apps" "$icones/places" "$icones-barre/"
 theme_icones "$icones-barre" "Pixel OS (barre)" Papirus-Dark
 # Son, réseau, batterie : LXQt les reteinte en sombre s'ils gardent leur classe de couleur, donc invisibles ici
 cd /usr/share/icons/Papirus/22x22/panel
-for f in audio-volume*.svg network*.svg nm-*.svg battery*.svg bluetooth*.svg blueman*.svg; do
-  sed -E '/class="ColorScheme-Text"/{s/fill:currentColor/fill:#E9EDF1/;s/class="ColorScheme-Text"//}' "$f" > "$icones-barre/apps/$f"
+for f in audio-volume*.svg network*.svg nm-*.svg battery*.svg bluetooth*.svg blueman*.svg \
+  ../actions/media-eject.svg ../symbolic/devices/drive-removable-media*.svg ../symbolic/actions/system-shutdown-symbolic.svg; do
+  sed -E '/class="ColorScheme-Text"/{s/fill:currentColor/fill:#E9EDF1/;s/class="ColorScheme-Text"//}' "$f" > "$icones-barre/apps/${f##*/}"
 done
 cd "$ici"
 
@@ -199,17 +217,17 @@ renomme() {
 }
 renomme pcmanfm-qt "Fichiers"
 renomme brave-browser "Internet (Brave)"
-renomme thunderbird "Courriel (Thunderbird)"
+renomme thunderbird "Courriel"
 renomme lximage-qt "Photos"
 renomme qterminal "Terminal"
-renomme libreoffice-calc "Tableur (Calc)"
-renomme libreoffice-impress "Présentations (Impress)"
+renomme libreoffice-calc "Tableur"
+renomme libreoffice-impress "Présentations"
 renomme simple-scan "Numériser"
 renomme org.gnome.Cheese "Appareil photo"
 renomme screengrab "Capture d'écran"
 renomme blueman-manager "Bluetooth"
 renomme qpdfview "Lecteur PDF"
-renomme vlc "Musique et vidéos (VLC)"
+renomme vlc "Musique et vidéos"
 # VLC est en Qt 5 : il prend police et dialogues dans nos réglages GTK, comme le reste du bureau.
 vlc="env QT_QPA_PLATFORMTHEME=gtk3 vlc --no-qt-system-tray"
 [ ! -f "$nous/applications/vlc.desktop" ] || sed -i "s|^Exec=/usr/bin/vlc|Exec=$vlc|" "$nous/applications/vlc.desktop"
@@ -218,10 +236,39 @@ renomme org.kde.kcalc "Calculatrice"
 renomme system-config-printer "Imprimantes"
 renomme pavucontrol-qt "Son"
 renomme lxqt-config "Réglages"
-for f in libreoffice-startcenter libreoffice-draw libreoffice-math libreoffice-xsltfilter hplip blueman-adapters picom nm-tray qterminal-drop lxqt-about lxqt-archiver lxqt-lockscreen lxqt-hibernate \
-  lxqt-config-session lxqt-config-file-associations lxqt-config-globalkeyshortcuts lxqt-config-locale \
-  xfce-wm-settings xfce-wmtweaks-settings xfce-workspaces-settings kvantummanager compton display-im7.q16 vim
+renomme lxqt-archiver "Archives (zip)"
+renomme libreoffice-draw "Dessin (Draw)"
+renomme libreoffice-math "Formules (Math)"
+renomme qterminal-drop "Terminal déroulant"
+renomme lxqt-config-appearance "Apparence détaillée"
+renomme lxqt-config-session "Session et démarrage"
+renomme lxqt-config-file-associations "Ouvrir avec…"
+renomme lxqt-config-globalkeyshortcuts "Raccourcis clavier"
+renomme lxqt-config-locale "Langue et région"
+renomme xfce-wm-settings "Fenêtres"
+renomme xfce-wmtweaks-settings "Fenêtres, plus"
+renomme kvantummanager "Style des boutons"
+for f in libreoffice-startcenter libreoffice-xsltfilter picom rofi rofi-theme-selector plank nm-tray lxqt-about lxqt-lockscreen lxqt-hibernate \
+  lxqt-leave lxqt-logout lxqt-reboot lxqt-shutdown lxqt-suspend xfce-workspaces-settings compton display-im7.q16
 do copie "$f" "NoDisplay=true"; done
+
+# Outils avancés : hors de vue pour un débutant. « Réglages > Outils avancés » les fait revenir
+# (pixel-os outils). Un double-clic sur un PDF ou une archive les ouvre toujours.
+mkdir -p "$nous/avances"
+for f in qterminal qterminal-drop screengrab qpdfview lxqt-archiver libreoffice-draw libreoffice-math hplip vim zutty blueman-adapters \
+  lxqt-admin-user lxqt-config-appearance lxqt-config-session lxqt-config-file-associations lxqt-config-globalkeyshortcuts \
+  lxqt-config-locale xfce-wm-settings xfce-wmtweaks-settings kvantummanager
+do
+  [ -f "$nous/applications/$f.desktop" ] || copie "$f" "X-PixelOS=avance"
+  [ -f "$nous/applications/$f.desktop" ] || continue
+  mv "$nous/applications/$f.desktop" "$nous/avances/"
+  copie "$f" "NoDisplay=true"
+done
+# Dans la grille des applications, ces réglages-là n'encombrent pas : ils sont dans « Réglages ».
+mkdir -p "$nous/grille/applications"
+for f in blueman-manager pavucontrol-qt pcmanfm-qt-desktop-pref lxqt-admin-time lxqt-config-brightness lxqt-config-input \
+  lxqt-config-monitor lxqt-config-notificationd lxqt-config-powermanagement pixel-os-outils
+do printf '[Desktop Entry]\nType=Application\nName=%s\nNoDisplay=true\n' "$f" > "$nous/grille/applications/$f.desktop"; done
 
 # Le logo en bas du menu ouvre notre page « À propos », pas celle de LXQt.
 printf '#!/bin/sh\nexec xdg-open %s/a-propos.html\n' "$nous" > /usr/local/bin/lxqt-about
@@ -251,5 +298,24 @@ lanceur calculatrice "Calculatrice" kcalc kcalc accessories-calculator menu
 lanceur logitheque "Logithèque" plasma-discover plasma-discover plasmadiscover "barre menu"
 lanceur reglages "Réglages" lxqt-config lxqt-config preferences-system barre
 lanceur aide "Aide et contact" "xdg-open $nous/a-propos.html" xdg-open help-browser menu
+
+# Apparence et fonds d'écran : dans le menu et dans les Réglages
+reglage() { # fichier, nom, commande, icône
+  printf '[Desktop Entry]\nType=Application\nName=%s\nExec=%s\nIcon=%s\nCategories=Settings;DesktopSettings;Qt;LXQt;\n' \
+    "$2" "$3" "$4" > "$nous/applications/$1.desktop"
+}
+reglage pixel-os-apparence "Apparence" "pixel-os apparence" preferences-desktop-theme
+reglage pixel-os-outils "Outils avancés" "pixel-os outils" applications-utilities
+reglage pixel-os-fonds "Fonds d'écran" "pixel-os fonds" preferences-desktop-wallpaper
+printf '[Desktop Entry]\nType=Application\nName=Applications\nExec=pixel-os applis\nIcon=%s/applis.svg\nNoDisplay=true\n' "$nous" > "$nous/applications/pixel-os-applis.desktop"
+
+# Dock : les applications ouvertes s'y ajoutent toutes seules.
+mkdir -p "$nous/dock"
+for paire in applis:pixel-os-applis fichiers:pcmanfm-qt internet:brave-browser courriel:thunderbird plume:plume \
+  tableur:libreoffice-calc vlc:vlc logitheque:org.kde.discover reglages:lxqt-config; do
+  f=$nous/applications/${paire#*:}.desktop
+  [ -f "$f" ] || f=/usr/share/applications/${paire#*:}.desktop
+  printf '[PlankDockItemPreferences]\nLauncher=file://%s\n' "$f" > "$nous/dock/${paire%%:*}.dockitem"
+done
 
 echo "Bureau installé. Redémarrez pour le voir."

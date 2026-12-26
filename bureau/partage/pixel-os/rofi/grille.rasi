@@ -1,0 +1,15 @@
+/* Toutes les applications, en plein écran, la recherche en haut. */
+@import "commun.rasi"
+window { fullscreen: true; background-color: #212831; padding: 5% 9% 3%; }
+mainbox { children: [ haut, listview ]; spacing: 4%; }
+haut { orientation: horizontal; children: [ vide, inputbar, vide ]; expand: false; }
+vide { expand: true; }
+inputbar { children: [ loupe, entry ]; spacing: 12px; padding: 12px 20px; background-color: #FFFFFF1F; border-radius: 24px; expand: false; width: 420px; }
+loupe { expand: false; filename: "system-search-symbolic"; size: 20px; }
+icon-loupe { expand: false; }
+entry { placeholder: "Chercher une application"; placeholder-color: #C3CCD5; width: 340px; expand: false; }
+listview { columns: 7; lines: 4; flow: horizontal; fixed-columns: true; scrollbar: false; spacing: 10px; cycle: false; }
+element { orientation: vertical; padding: 16px 8px; spacing: 10px; border-radius: 18px; }
+element selected { background-color: #FFFFFF24; }
+element-icon { size: 64px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; text-color: inherit; }

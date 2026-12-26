@@ -1,5 +1,5 @@
-/* Barre Pixel OS : flottante, sombre ; menus et bulles : clairs, comme les fenêtres. */
-LXQtPanel #BackgroundWidget { background: rgba(30, 38, 50, 0.80); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; margin: 0 12px 10px 12px; }
+/* Menus et bulles, communs aux trois apparences. La barre de chacune : barre.qss dans bureau/apparences, ajoutée à la suite. */
+Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton { background: transparent; border: none; }
 
 QToolTip { background: #2A323C; color: #FAFBFC; border: none; padding: 8px 12px; }
 
@@ -9,32 +9,7 @@ QMenu::item:selected { background: #128371; color: #FFFFFF; }
 QMenu::item:disabled { color: #5F6B78; }
 QMenu::separator { height: 1px; background: #DCE2E8; margin: 6px 0; }
 
-/* Boutons de la barre : 48 x 48 px, icône de 32 px, dans une barre de 60 et 10 de vide dessous */
-Plugin > QToolButton, Plugin > QWidget > QToolButton,
-Plugin > QWidget > QWidget > QToolButton {
-    color: #E9EDF1; background: transparent; border: none; border-radius: 12px;
-    margin: 6px 2px; min-width: 48px; min-height: 48px;
-    qproperty-iconSize: 32px;
-}
-Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover,
-Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(255, 255, 255, 0.12); }
-
-/* Applis ouvertes : un trait turquoise sous celle qui est devant */
-#Spacer { background: url(filet.svg) center center no-repeat; }
-#TaskBar QToolButton { background: transparent; color: #E9EDF1; padding: 0 12px; min-height: 42px; max-height: 42px; margin: 8px 6px 6px 0; text-align: left; border-bottom: 3px solid transparent; qproperty-iconSize: 24px; }
-#TaskBar QToolButton:hover { background: rgba(255, 255, 255, 0.12); }
-#TaskBar QToolButton:on { background: rgba(255, 255, 255, 0.16); border-bottom: 3px solid #2FD3B8; }
-#TaskBar QToolButton[urgent="true"] { border-bottom: 3px solid #FFC96B; }
-#TaskBar LXQtGroupPopup { background: #2B333D; border: 1px solid #3B4550; }
-
-/* Zone d'état */
-#StatusNotifier QToolButton, #Tray QToolButton, #VolumePlugin QToolButton, #LXQtMountPlugin QToolButton {
-    min-width: 40px; max-width: 40px; margin: 6px 0; qproperty-iconSize: 24px;
-}
-#WorldClockContent { color: #E9EDF1; padding: 0 16px 0 8px; }
-
 /* Menu principal */
-#FancyMenu { font: 600 13pt "Sora"; padding: 0 16px 0 8px; margin: 6px 4px 6px 8px; min-width: 110px; qproperty-iconSize: 30px; qproperty-icon: url(mainmenu.svg); }
 LXQtFancyMenuWindow { background: #FAFBFC; border: none; }
 LXQtFancyMenuWindow QLineEdit {
     background: #FAFBFC; color: #2A323C; border: 1px solid #B9C3CD; border-radius: 12px; padding: 10px 14px;
