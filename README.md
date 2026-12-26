@@ -290,7 +290,6 @@ La clé USB est fabriquée avec [debootstrap](https://wiki.debian.org/Debootstra
 Pixel OS est imaginé, dirigé et publié par l'**ASBL Pixel's**, à Boussu :
 
 - **Mehdy Sghaiar**, président-directeur, à l'origine du projet
-- **Roxane Godart**, secrétaire-trésorière
 - **Stéphane Quain**, administrateur, pour sa contribution à Plume
 
 Une grande partie du travail (code, habillage, documentation et essais sur PC virtuels) a été réalisée avec [Claude Code](https://claude.com/claude-code), l'assistant de programmation d'Anthropic, sous la direction de l'association.
