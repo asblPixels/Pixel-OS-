@@ -13,6 +13,7 @@
 - [Trouver un geste](#trouver-un-geste)
 - [Mieux voir et mieux lire](#mieux-voir-et-mieux-lire)
 - [Ajouter des logiciels](#ajouter-des-logiciels)
+  - [Retrouver ses applications de Windows](#retrouver-ses-applications-de-windows)
   - [Supprimer un logiciel](#supprimer-un-logiciel)
 - [Écrire et calculer](#écrire-et-calculer)
 - [Internet et courrier](#internet-et-courrier)
@@ -110,7 +111,31 @@ Plume contient aussi des polices pensées pour la lecture, comme OpenDyslexic, A
 
 Une application existe parfois deux fois dans la Logithèque. Celle de **Debian** prend moins de place et suit le système. Celle de **Flathub** est souvent plus récente. Si vous hésitez, prenez celle de Debian.
 
-Les programmes Windows (`.exe`) ne s'installent pas : cherchez un équivalent.
+### Retrouver ses applications de Windows
+
+Beaucoup d'applications connues ont une version pour Linux. Cherchez leur nom dans la Logithèque : elles viennent de [Flathub](https://flathub.org), et **Flatpak**, déjà installé, s'occupe du reste.
+
+| Pour… | Vous retrouvez |
+|---|---|
+| Aller sur Internet | Chrome, Edge, Firefox |
+| Parler et se réunir | Discord, Zoom, Telegram, Signal, Slack |
+| Écouter et filmer | Spotify, VLC, OBS Studio, Audacity |
+| Jouer | Steam, Heroic (jeux Epic et GOG) |
+| Travailler | ONLYOFFICE, Visual Studio Code, FileZilla, AnyDesk, Dropbox |
+
+Certaines de ces versions sont préparées par des bénévoles et non par l'éditeur : la Logithèque affiche leur auteur.
+
+D'autres se remplacent :
+
+| Sous Windows | Sur Pixel OS |
+|---|---|
+| Word | Plume |
+| Excel, PowerPoint | LibreOffice |
+| Outlook | Thunderbird |
+| Photoshop | GIMP ou Krita, avec d'autres habitudes à prendre |
+| Teams | Son site, dans Brave |
+
+**Les programmes Windows eux-mêmes (`.exe`) ne s'ouvrent pas directement.** Bottles, dans la Logithèque, en fait fonctionner certains, mais pas tous, et nous ne l'avons pas essayé. Si un logiciel précis vous est indispensable, vérifiez avant d'effacer Windows, ou [gardez Windows à côté](installation.md#garder-windows-à-côté).
 
 ### Supprimer un logiciel
 

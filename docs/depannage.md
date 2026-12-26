@@ -50,7 +50,7 @@ Trouvez votre situation, puis suivez la solution. Rien ne marche ? [Appelez Pixe
 | Un document Word s'ouvre mal | Ouvrez-le dans Plume. LibreOffice n'est prévu ici que pour les tableaux et les présentations |
 | Une application garde l'ancien thème | Fermez-la, puis rouvrez-la |
 | Le terminal ou un réglage manque | Réglages, puis « Outils avancés » |
-| Une application Windows ne s'ouvre pas | Les fichiers `.exe` ne marchent pas ici. Cherchez un équivalent dans la Logithèque |
+| Une application Windows ne s'ouvre pas | Les fichiers `.exe` ne s'ouvrent pas directement. [Retrouvez l'application ou son équivalent](utiliser.md#retrouver-ses-applications-de-windows) |
 | Mot de passe demandé | `pixel`, sauf si vous l'avez changé |
 
 ## Avant de nous contacter

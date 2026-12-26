@@ -68,6 +68,8 @@ Pixel OS est fait pour vous si :
 - vous voulez écrire, aller sur Internet, lire vos courriels et regarder des vidéos, sans rien régler ;
 - vous préférez garder vos données chez vous.
 
+**Vos applications sont sans doute déjà là.** Chrome, Edge, Firefox, Spotify, Discord, Zoom, Steam, Telegram et bien d'autres existent aussi pour Linux. Elles s'installent en quelques clics depuis la Logithèque, grâce à Flatpak. [Voyez la liste](docs/utiliser.md#retrouver-ses-applications-de-windows).
+
 **Ce n'est pas le bon choix** si vous dépendez d'un logiciel réservé à Windows, comme Photoshop ou certains jeux.
 
 ### Un bureau léger et familier

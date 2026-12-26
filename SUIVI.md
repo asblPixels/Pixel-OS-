@@ -61,6 +61,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - « Installer » reste le premier choix de la clé : un seul Enter suffit.
 - Aucune question à l'installation, sauf si Windows est là ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un Windows.
 - Français, clavier belge, compte `pixel`, session ouverte d'office.
+- Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).
 - Mises à jour automatiques, jamais de redémarrage imposé.
 - Documentation sur le modèle du guide Fedora, avec nos propres phrases. Crédits et licences sur l'accueil.
 
