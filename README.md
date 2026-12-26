@@ -130,6 +130,12 @@ La clé USB contient déjà le résultat : Plume y est installé pendant sa fabr
 
 > Plume n'est pas encore mis à jour automatiquement avec le reste du système : chaque nouvelle version passe par ces deux lignes.
 
+## Pix vous accueille
+
+À la première ouverture, [Pix](bienvenue/) présente les réglages, étape par étape : mot de passe, Internet, apparence, confort, énergie, outils et logiciels. Chaque option dit à quoi elle sert et ce qu'il faut savoir avant de l'activer. Rien n'est obligatoire, et on va d'une étape à l'autre dans l'ordre que l'on veut.
+
+« Plus tard » le fait revenir à la prochaine ouverture. Pour le revoir ensuite : Réglages, puis « Premiers réglages ».
+
 ## Ajouter des logiciels d'un coup
 
 « Ajouter des logiciels » montre une liste. On coche, on clique sur « Installer », on tape son mot de passe, et tout s'installe seul. Aujourd'hui, la liste propose qBittorrent et Bitwarden.
@@ -150,6 +156,7 @@ Pour proposer un logiciel de plus, ajoutez une ligne à [`logiciels/liste.txt`](
 | Écrire une lettre | Plume, dans la barre du bas |
 | Lire ou modifier un PDF | Double-clic sur le fichier, puis « Modifier le PDF » |
 | Voir toutes les applications | Touche Windows, ou « Activités » en haut à gauche |
+| Revoir les explications de Pix | « Premiers réglages », dans les applications |
 | Changer l'apparence ou le fond d'écran | « Apparence » ou « Fonds d'écran », dans les applications |
 | Passer du thème clair au thème sombre | « Clair ou sombre », dans les applications |
 | Se connecter au Wi-Fi | Icône réseau, près de l'heure |
@@ -184,7 +191,7 @@ Tout se prépare depuis **Windows**, Mac ou Linux. Il faut une clé USB de 4 Go 
 
 C'est tout : ni question, ni compte, ni Internet. L'ordinateur s'éteint quand il est prêt. Retirez la clé et rallumez-le.
 
-L'identifiant est `pixel` et le mot de passe `pixel`. **Changez ce mot de passe** : la marche à suivre est dans les applications, « Aide et contact ».
+L'identifiant est `pixel` et le mot de passe `pixel`. **Changez ce mot de passe** : Pix vous le propose à la première ouverture.
 
 Chaque étape est détaillée dans [L'installation, étape par étape](docs/installation.md), avec [la préparation de la clé sous Windows](docs/installation.md#préparer-la-clé-sous-windows).
 
@@ -218,6 +225,7 @@ sudo ./installer.sh
 |---|---|
 | `cle-usb/` | La clé qui installe tout |
 | `bureau/` | Bureau, apparences, thèmes et fonds d'écran |
+| `bienvenue/` | Les premiers réglages, expliqués par Pix |
 | `systeme/` | VLC, pilotes, mises à jour, mémoire et démarrage |
 | `logiciels/` | Sauvegarde, téléphone, aide à la vue, et la liste à cocher |
 | `plume/` | Plume, vérifié puis installé |

@@ -43,7 +43,7 @@ apt-get install -y \
   firmware-linux firmware-iwlwifi firmware-realtek firmware-atheros firmware-brcm80211 \
   firmware-mediatek firmware-sof-signed intel-microcode amd64-microcode \
   mesa-va-drivers mesa-vulkan-drivers i965-va-driver intel-media-va-driver \
-  unattended-upgrades systemd-zram-generator nvidia-detect mokutil pciutils power-profiles-daemon
+  unattended-upgrades systemd-zram-generator nvidia-detect mokutil pciutils power-profiles-daemon zstd
 
 # Pilote NVIDIA officiel : seulement si Debian le recommande pour CETTE carte.
 # Sinon (ex. GTX 650, abandonnée par NVIDIA) le pilote libre nouveau reste en place.

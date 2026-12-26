@@ -54,7 +54,7 @@ dans apt-get install -y --no-install-recommends linux-image-amd64 initramfs-tool
 
 echo "== Pixel OS =="
 mkdir -p $r/opt/pixel-os
-cp -r installer.sh LICENSE systeme logiciels bureau plume infos plymouth $r/opt/pixel-os/
+cp -r installer.sh LICENSE systeme logiciels bureau bienvenue plume infos plymouth $r/opt/pixel-os/
 dans sh /opt/pixel-os/installer.sh
 # Après nos modules : ils lanceraient update-grub, impossible sans vrai disque.
 echo 'grub-efi-amd64 grub2/force_efi_extra_removable boolean true' | dans debconf-set-selections

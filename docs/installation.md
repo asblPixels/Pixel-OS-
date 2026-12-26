@@ -44,13 +44,13 @@ Pix vous salue, puis le bureau s'ouvre directement. Aucun compte à créer.
 | Réseau par câble | Automatique |
 | Wi-Fi | Cliquez sur l'icône réseau, près de l'heure, et choisissez votre Wi-Fi |
 
-> **Changez le mot de passe.** Tout le monde peut lire celui-ci sur cette page. Appuyez sur Ctrl + Alt + T, tapez `passwd` puis Enter. Rien ne s'affiche pendant que vous tapez un mot de passe : c'est normal.
+> **Changez le mot de passe.** Tout le monde peut lire celui-ci sur cette page. Pix vous le propose à la première ouverture. Plus tard : « Premiers réglages », puis « Mot de passe ».
 
 La session s'ouvre sans demander de mot de passe. C'est pratique à la maison, moins sur un portable qui voyage.
 
 ## 3. Ce que Pixel OS contient
 
-La clé contient le résultat de ces six étapes. Sur une Debian 13 déjà installée, `sudo ./installer.sh` les refait par Internet. Chacune peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
+La clé contient le résultat de ces sept étapes. Sur une Debian 13 déjà installée, `sudo ./installer.sh` les refait par Internet. Chacune peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
 
 ### Système (`systeme/`)
 
@@ -75,6 +75,11 @@ La clé contient le résultat de ces six étapes. Sur une Debian 13 déjà insta
 - Trois apparences (Pixel OS, façon Windows 10, façon Mac) en clair ou en sombre, et vingt et un fonds d'écran : Réglages, puis « Apparence », « Clair ou sombre » ou « Fonds d'écran ».
 - Un menu réduit à l'essentiel. Terminal, dessin, archives, lecteur PDF et réglages techniques reviennent avec Réglages, « Outils avancés ».
 - Les couleurs, les polices et les icônes de Pixel OS, sans modifier les fichiers des paquets Debian.
+
+### Accueil (`bienvenue/`)
+
+- À la première ouverture, Pix explique les réglages et laisse choisir : mot de passe, Internet, apparence, aides à la vue, énergie, outils et logiciels.
+- Il n'envoie rien. Les choix restent dans le dossier personnel.
 
 ### Plume (`plume/`)
 
@@ -102,4 +107,4 @@ La clé contient le résultat de ces six étapes. Sur une Debian 13 déjà insta
 
 ## Revenir en arrière
 
-`sudo sh /opt/pixel-os/installer.sh --retirer` défait les six étapes. L'habillage et les réglages partent et Plume est désinstallé, mais vos documents et les autres logiciels restent.
+`sudo sh /opt/pixel-os/installer.sh --retirer` défait les sept étapes. L'habillage et les réglages partent et Plume est désinstallé, mais vos documents et les autres logiciels restent.

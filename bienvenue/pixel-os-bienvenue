@@ -1,0 +1,510 @@
+#!/usr/bin/python3
+"""Premiers réglages de Pixel OS, présentés par Pix. Tout reste modifiable ensuite dans Réglages."""
+import glob, os, pty, re, select, subprocess, sys, threading, time
+import gi
+gi.require_version('Gtk', '3.0')
+gi.require_version('Gdk', '3.0')
+from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
+
+NOUS = '/usr/share/pixel-os'
+IMAGES = os.environ.get('PIXEL_OS_BIENVENUE', f'{NOUS}/bienvenue')
+CONFIG = os.path.join(GLib.get_user_config_dir(), 'pixel-os')
+FAIT = os.path.join(CONFIG, 'bienvenue')
+
+CLAIR = dict(surface='#FAFBFC', creux='#EDF1F5', trait='#D3DAE1', encre='#2A323C', doux='#55616E', fort='#0A7C6A', choisi='#DDF3EE', uni='#C9D6E2')
+SOMBRE = dict(surface='#212A35', creux='#2B3643', trait='#425060', encre='#E9EDF1', doux='#B4BFCA', fort='#2FD3B8', choisi='#1F4746', uni='#141B23')
+CSS = '''
+#accueil {{ background-color: {uni}; {fond} background-size: cover; background-position: center; }}
+#accueil * {{ font-family: "Exo 2"; color: {encre}; text-shadow: none; -gtk-icon-shadow: none; }}
+#accueil scrolledwindow, #accueil viewport, #accueil stack {{ background: none; border: none; }}
+.panneau {{ background-color: {surface}; border-radius: 28px; padding: 34px 38px 26px; }}
+.bulle {{ background-color: {surface}; border-radius: 28px 28px 28px 6px; padding: 22px 26px; }}
+.bulle label {{ font-size: {t_bulle}px; }}
+.titre {{ font-size: {t_titre}px; font-weight: 700; }}
+.nom {{ font-size: {t}px; font-weight: 600; }}
+.texte {{ font-size: {t}px; }}
+.note {{ font-size: {t_note}px; }}
+#accueil .note, #accueil .texte {{ color: {doux}; }}
+#accueil .etat {{ font-size: {t}px; font-weight: 600; color: {fort}; }}
+.option {{ background-color: {creux}; border-radius: 16px; padding: 14px 18px; }}
+#accueil button {{ background-image: none; background-color: {creux}; border: 2px solid transparent; box-shadow: none; border-radius: 14px; padding: 10px 20px; font-size: {t}px; font-weight: 600; }}
+#accueil button:hover {{ border-color: {trait}; }}
+#accueil button:focus {{ outline: 2px solid {fort}; outline-offset: 2px; -gtk-outline-radius: 16px; }}
+#accueil button:disabled, #accueil button:disabled label {{ color: {doux}; }}
+#accueil button.principal, #accueil button.principal label {{ background-color: #0D6B5C; color: #FFFFFF; }}
+#accueil button.principal:hover {{ background-color: #128371; }}
+#accueil button.carte {{ padding: 10px; border-color: {trait}; }}
+#accueil button.carte:checked {{ background-color: {choisi}; border-color: {fort}; }}
+#accueil button.reseau {{ padding: 8px 16px; }}
+#accueil button.reseau:checked {{ background-color: {choisi}; border-color: {fort}; }}
+#accueil entry {{ background-image: none; background-color: {surface}; border: 2px solid {trait}; border-radius: 12px; padding: 8px 14px; min-height: 28px; font-size: {t}px; box-shadow: none; caret-color: {encre}; }}
+#accueil entry:focus {{ border-color: {fort}; }}
+#accueil switch {{ background-image: none; background-color: {trait}; border: none; border-radius: 16px; min-height: 28px; min-width: 54px; }}
+#accueil switch:checked {{ background-color: #128371; }}
+#accueil switch:focus {{ outline: 2px solid {fort}; outline-offset: 3px; }}
+#accueil switch slider {{ background-image: none; background-color: #FFFFFF; border: none; border-radius: 10px; min-width: 24px; min-height: 24px; margin: 2px; box-shadow: none; }}
+#accueil switch image {{ color: transparent; }}
+.rail {{ background-color: {surface}; border-radius: 22px; padding: 8px 12px; }}
+#accueil .rail button {{ background-color: transparent; padding: 6px 10px; border-radius: 12px; font-weight: 500; }}
+#accueil .rail button label {{ font-size: {t_note}px; color: {doux}; }}
+#accueil .rail button.ici label {{ color: {encre}; font-weight: 700; }}
+.pas {{ background-color: {trait}; border-radius: 5px; min-width: 16px; min-height: 16px; margin: 4px 0; }}
+.vu .pas {{ background-color: #128371; }}
+.ici .pas {{ background-color: #2FD3B8; border-radius: 7px; min-width: 24px; min-height: 24px; margin: 0; }}
+'''
+
+
+def lit(chemin, defaut=''):
+    try:
+        with open(chemin, encoding='utf-8') as f: return f.read().strip()
+    except OSError: return defaut
+
+
+def sortie(*cmd, delai=30):
+    """(réussi, texte) d'une commande, sans jamais lever d'erreur."""
+    try:
+        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=delai, env={**os.environ, 'LC_ALL': 'C.UTF-8'})
+        return r.returncode == 0, r.stdout.strip() or r.stderr.strip()
+    except (OSError, subprocess.TimeoutExpired) as e: return False, str(e)
+
+
+def au_calme(travail, suite):
+    """Fait le travail hors de l'écran, puis donne son résultat à la suite."""
+    threading.Thread(target=lambda: GLib.idle_add(lambda r: suite(r) and False, travail()), daemon=True).start()
+
+
+def change_passe(actuel, nouveau):
+    """Répond aux questions de passwd. Rend '' si c'est fait, sinon « actuel », « faible » ou « erreur »."""
+    pid, fd = pty.fork()
+    if pid == 0:
+        os.environ['LC_ALL'] = 'C'
+        try: os.execvp('passwd', ['passwd'])
+        finally: os._exit(127)
+    texte, reponses, fin = '', [actuel, nouveau, nouveau], time.time() + 20
+    try:
+        while time.time() < fin:
+            if not select.select([fd], [], [], 1)[0]: continue
+            texte += os.read(fd, 1024).decode(errors='replace')
+            if re.search(r'password: ?$', texte, re.I):
+                # Une question de plus que prévu : le mot de passe est refusé.
+                if not reponses: break
+                os.write(fd, reponses.pop(0).encode() + b'\n')
+                texte = texte.rstrip() + '\n'
+    except OSError: pass  # passwd a terminé
+    os.close(fd)
+    if os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]) == 0: return ''
+    if len(reponses) >= 2: return 'actuel'
+    return 'faible' if re.search(r'longer|short|simple|similar|unchanged|palindrome|wrapped|weak', texte, re.I) else 'erreur'
+
+
+def reseaux():
+    """(branché ou en Wi-Fi ?, Wi-Fi présent ?, [(nom, signal, protégé)])"""
+    _, etats = sortie('nmcli', '-t', '-f', 'TYPE,STATE', 'device')
+    etats = [l.split(':', 1) for l in etats.split('\n') if ':' in l]
+    lie = [t for t, e in etats if t in ('ethernet', 'wifi') and e == 'connected']
+    wifi = any(t == 'wifi' and e not in ('unavailable', 'unmanaged') for t, e in etats)
+    vus = {}
+    if wifi:
+        for l in sortie('nmcli', '-t', '-f', 'SIGNAL,SECURITY,SSID', 'device', 'wifi', 'list', '--rescan', 'yes')[1].split('\n'):
+            c = [x.replace('\\:', ':').replace('\\\\', '\\') for x in re.split(r'(?<!\\):', l, maxsplit=2)]
+            if len(c) == 3 and c[2] and c[0].isdigit() and int(c[0]) > vus.get(c[2], (0,))[0]: vus[c[2]] = int(c[0]), bool(c[1])
+    return lie[0] if lie else '', wifi, sorted(((n, *v) for n, v in vus.items()), key=lambda x: -x[1])[:8]
+
+
+def classe(w, *noms):
+    for n in noms: w.get_style_context().add_class(n)
+    return w
+
+
+def texte(t, *classes, **k):
+    return classe(Gtk.Label(label=t, xalign=0, wrap=True, **k), *classes)
+
+
+def boite(vertical=True, espace=12, *enfants, **k):
+    b = Gtk.Box(orientation=Gtk.Orientation.VERTICAL if vertical else Gtk.Orientation.HORIZONTAL, spacing=espace, **k)
+    for e in enfants: b.pack_start(e, False, False, 0)
+    return b
+
+
+def image(chemin, haut):
+    try: return Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(chemin, -1, int(haut), True))
+    except GLib.Error: return Gtk.Image()
+
+
+class Accueil(Gtk.Window):
+    def __init__(self):
+        super().__init__(title='Bienvenue dans Pixel OS', name='accueil', decorated=False, icon_name='start-here')
+        zone = Gdk.Display.get_default()
+        ecran = (zone.get_primary_monitor() or zone.get_monitor(0)).get_geometry()
+        self.l, self.h = ecran.width, ecran.height
+        self.set_default_size(self.l, self.h)
+        self.e = max(0.8, min(1.5, self.h / 900))  # tout grandit avec l'écran
+        self.css = Gtk.CssProvider()
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), self.css, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
+        self.teinte = lit(f'{CONFIG}/theme', 'clair')
+        self.a_faire, self.logiciels, self.regles, self.occupe = {}, set(), {}, False
+
+        _, self.modes = sortie('powerprofilesctl', 'list')
+        self.modes = re.findall(r'^[* ] ([a-z-]+):$', '\n' + self.modes, re.M)
+        self.a_ajouter = []
+        for l in lit(f'{NOUS}/logiciels.txt').split('\n'):
+            c = l.split('|')
+            if len(c) == 6 and c[1] == 'non' and not l.startswith('#') and not self.est_la(c[5]): self.a_ajouter.append(c)
+
+        # nom de l'étape, pose de Pix, ce qu'il dit, contenu
+        etapes = [('Bienvenue', 'salut', 'Bonjour, moi c’est Pix ! Je vous accompagne pour vos premiers réglages.\n\nJe vous explique chaque chose, et c’est vous qui décidez.', self.debut),
+                  ('Mot de passe', 'ecoute', 'Au départ, le mot de passe de tous les Pixel OS est « pixel ». Tout le monde le connaît !\n\nChoisissez le vôtre : il protège vos installations et votre écran verrouillé.', self.passe),
+                  ('Internet', 'montre', 'Avec Internet, l’ordinateur se met à jour tout seul, chaque jour, sans vous déranger.\n\nVoyons si vous êtes connecté.', self.internet),
+                  ('Apparence', 'content', 'Clair ou sombre ? Et la barre, plutôt en haut, façon Windows ou façon Mac ?\n\nCliquez : vous verrez le résultat en fermant cet accueil.', self.apparence),
+                  ('Confort', 'ecoute', 'Vos yeux se fatiguent ? Le clavier vous gêne ?\n\nActivez une aide, elle démarre tout de suite. Vous pouvez l’arrêter ici même.', self.confort)]
+        if len(self.modes) > 1:
+            etapes.append(('Énergie', 'montre', 'Je peux économiser le courant ou donner toute la puissance.\n\nDans le doute, gardez « Normal ».', self.energie))
+        etapes.append(('Outils', 'montre', 'Voici de quoi protéger vos documents et relier votre téléphone.\n\nActivez ce qui vous intéresse : je l’ouvrirai à la fin, pour le régler avec vous.', self.outils))
+        if self.a_ajouter:
+            etapes.append(('Logiciels', 'ecoute', 'Il vous manque quelque chose ? Activez, et je l’installe à la fin.\n\nVous en trouverez beaucoup d’autres dans la Logithèque.', self.ajouts))
+        etapes.append(('C’est prêt', 'content', 'Bravo, votre ordinateur vous ressemble !\n\nEt si vous changez d’avis, rappelez-moi : Réglages, puis « Premiers réglages ».', self.fin))
+        self.noms = [e[0] for e in etapes]
+        self.ici, self.vues = 0, set()
+
+        haut_pix = self.h * 0.42
+        self.pix = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=220, valign=Gtk.Align.END)
+        for p in {e[1] for e in etapes}: self.pix.add_named(image(f'{IMAGES}/{p}.png', haut_pix), p)
+        self.poses = [e[1] for e in etapes]
+        self.bulles = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=220, vhomogeneous=False)
+        self.pages = Gtk.Stack(transition_type=Gtk.StackTransitionType.SLIDE_LEFT_RIGHT, transition_duration=320, vexpand=True)
+        self.rail, self.titres = classe(boite(False, 2, halign=Gtk.Align.CENTER), 'rail'), []
+        for i, (nom, _, dit, contenu) in enumerate(etapes):
+            self.bulles.add_named(texte(dit, valign=Gtk.Align.END, hexpand=True, max_width_chars=40), str(i))
+            cadre = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, overlay_scrolling=False, child=contenu())
+            self.pages.add_named(cadre, str(i))
+            carre = classe(Gtk.Box(halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER), 'pas')
+            place = Gtk.Box(height_request=24)
+            place.set_center_widget(carre)
+            b = Gtk.Button(child=boite(True, 2, place, Gtk.Label(label=nom)))
+            b.get_accessible().set_name(f'Étape {i + 1} sur {len(etapes)} : {nom}')
+            b.connect('clicked', lambda _, n: self.va(n), i)
+            self.rail.add(b)
+
+        self.retour, self.suite = Gtk.Button(label='Retour'), classe(Gtk.Button(label='Continuer'), 'principal')
+        self.retour.connect('clicked', lambda _: self.va(self.ici - 1))
+        self.suite.connect('clicked', lambda _: self.va(self.ici + 1) if self.ici < len(self.noms) - 1 else self.termine())
+        tard = Gtk.Button(label='Plus tard', tooltip_text='Fermer. Pix reviendra à la prochaine ouverture.')
+        tard.connect('clicked', lambda _: self.close())
+        pied = boite(False, 12, tard)
+        pied.pack_end(self.suite, False, False, 0)
+        pied.pack_end(self.retour, False, False, 0)
+        panneau = classe(boite(True, 18), 'panneau')
+        panneau.pack_start(self.pages, True, True, 0)
+        panneau.pack_end(pied, False, False, 0)
+
+        bulle = classe(Gtk.Box(valign=Gtk.Align.END), 'bulle')
+        bulle.add(self.bulles)
+        gauche = boite(True, 18, width_request=int(self.l * 0.31))
+        gauche.pack_end(self.pix, False, False, 0)
+        gauche.pack_end(bulle, False, False, 0)
+        corps = boite(False, int(self.l * 0.03))
+        corps.pack_start(gauche, False, False, 0)
+        corps.pack_start(panneau, True, True, 0)
+        tout = boite(True, int(self.h * 0.03), margin_start=int(self.l * 0.05), margin_end=int(self.l * 0.05),
+                     margin_top=int(self.h * 0.06), margin_bottom=int(self.h * 0.03))
+        tout.pack_start(corps, True, True, 0)
+        tout.pack_end(self.rail, False, False, 0)
+        self.add(tout)
+        self.habille()
+        self.connect('key-press-event', self.touche)
+        self.connect('destroy', Gtk.main_quit)
+        self.show_all()
+        self.va(0)
+        self.fullscreen()
+
+    # --- navigation ---
+    def va(self, n):
+        if not 0 <= n < len(self.noms): return
+        self.vues.add(self.ici)
+        self.ici = n
+        if n == len(self.noms) - 1: self.resume()
+        self.pages.set_visible_child_name(str(n))
+        self.bulles.set_visible_child_name(str(n))
+        self.pix.set_visible_child_name(self.poses[n])
+        for i, b in enumerate(self.rail.get_children()):
+            s = b.get_style_context()
+            for c, oui in (('ici', i == n), ('vu', i in self.vues and i != n)): (s.add_class if oui else s.remove_class)(c)
+        self.retour.set_visible(n > 0)
+        self.suite.set_label('Commencer' if n == 0 else 'Terminer' if n == len(self.noms) - 1 else 'Continuer')
+        self.suite.grab_focus()
+        self.bulles.get_visible_child().get_accessible().set_name(f'Pix dit : {self.bulles.get_visible_child().get_text()}')
+
+    def touche(self, _, e):
+        if e.keyval == Gdk.KEY_Escape: self.close(); return True
+        if e.state & Gdk.ModifierType.MOD1_MASK and e.keyval in (Gdk.KEY_Left, Gdk.KEY_Right):
+            self.va(self.ici + (1 if e.keyval == Gdk.KEY_Right else -1)); return True
+        return False
+
+    def habille(self):
+        fond = next((l[10:] for l in lit(f'{CONFIG}/../pcmanfm-qt/lxqt/settings.conf').split('\n') if l.startswith('Wallpaper=')), '')
+        fond = f'{NOUS}/fonds/flous/{os.path.basename(fond or "fond.jpg")}'
+        fond = f'background-image: url("{GLib.filename_to_uri(fond)}");' if os.path.exists(fond) else ''
+        t = {n: round(v * self.e) for n, v in dict(t=17, t_note=15, t_bulle=20, t_titre=34).items()}
+        self.css.load_from_data(CSS.format(fond=fond, **t, **(SOMBRE if self.teinte == 'sombre' else CLAIR)).encode())
+
+    # --- morceaux communs ---
+    def page(self, titre, *enfants):
+        return boite(True, 14, texte(titre, 'titre'), *enfants, margin_end=8)
+
+    def option(self, icone, nom, role, savoir, active, action):
+        i = Gtk.Switch(active=active, valign=Gtk.Align.CENTER, halign=Gtk.Align.END)
+        i.get_accessible().set_name(f'{nom}. {role}')
+        i.connect('notify::active', lambda s, _: action(s.get_active()))
+        img = Gtk.Image(icon_name=icone, pixel_size=int(40 * self.e), valign=Gtk.Align.CENTER)
+        mots = boite(True, 2, texte(nom, 'nom'), texte(role, 'texte'), *([texte(savoir, 'note')] if savoir else []))
+        ligne = classe(boite(False, 16, img), 'option')
+        ligne.pack_start(mots, True, True, 0)
+        ligne.pack_end(i, False, False, 0)
+        return ligne
+
+    def cartes(self, choix, actuel, action):
+        """Des images dont une seule est choisie : (valeur, nom, widget)."""
+        rang, groupe = Gtk.Box(spacing=14, homogeneous=True), None
+        for valeur, nom, dessin in choix:
+            b = classe(Gtk.RadioButton(group=groupe, draw_indicator=False, child=boite(True, 8, dessin, Gtk.Label(label=nom))), 'carte')
+            b.get_accessible().set_name(nom)
+            groupe = groupe or b
+            b.set_active(valeur == actuel)
+            b.connect('toggled', lambda b, v, n: b.get_active() and action(v, n), valeur, nom)
+            rang.add(b)
+        return rang
+
+    def lance(self, *cmd, suite=None):
+        """Les commandes passent l'une après l'autre : deux changements d'apparence en même temps se gêneraient."""
+        if self.occupe: GLib.timeout_add(200, lambda: self.lance(*cmd, suite=suite) and False); return
+        self.occupe = True
+        def fini(r):
+            self.occupe = False
+            if suite: suite(r)
+            self.present()
+        au_calme(lambda: sortie(*cmd, delai=60), fini)
+
+    @staticmethod
+    def est_la(paquets):
+        if paquets.startswith('flatpak:'): return sortie('flatpak', 'info', '--system', paquets[8:])[0]
+        return sortie('dpkg-query', '-W', '-f=${db:Status-Status}', paquets.split()[0])[1] == 'installed'
+
+    # --- les étapes ---
+    def debut(self):
+        non = Gtk.Button(label='Ne plus me le proposer', halign=Gtk.Align.START)
+        non.connect('clicked', lambda _: (self.note_fait(), self.close()))
+        return self.page('Faisons connaissance',
+                         texte('Quelques étapes, dans l’ordre que vous voulez. Cliquez sur un carré, en bas, pour aller directement à un réglage.', 'texte'),
+                         texte('Rien n’est obligatoire. Une étape sautée garde le réglage d’origine, et tout se change plus tard.', 'texte'),
+                         texte('Rien n’est envoyé à l’ASBL Pixel’s : vos choix restent sur cet ordinateur.', 'texte'), non)
+
+    def passe(self):
+        def champ(nom):
+            c = Gtk.Entry(visibility=False, input_purpose=Gtk.InputPurpose.PASSWORD, width_chars=26)
+            c.get_accessible().set_name(nom)
+            c.connect('activate', lambda _: bouton.clicked())
+            return c, boite(True, 4, texte(nom, 'nom'), c, halign=Gtk.Align.START)
+        bouton = classe(Gtk.Button(label='Changer le mot de passe', halign=Gtk.Align.START), 'principal')
+        (ancien, l_ancien), (un, l_un), (deux, l_deux) = champ('Mot de passe actuel'), champ('Nouveau mot de passe'), champ('Le même, une seconde fois')
+        l_ancien.show_all(); l_ancien.set_no_show_all(True); l_ancien.hide()
+        voir = Gtk.CheckButton(label='Montrer ce que je tape')
+        voir.connect('toggled', lambda v: [c.set_visibility(v.get_active()) for c in (ancien, un, deux)])
+        etat = texte('', 'etat')
+        def change(_):
+            a, b = un.get_text(), deux.get_text()
+            if len(a) < 8: return etat.set_text('Il faut au moins 8 caractères. Trois mots au hasard, c’est facile à retenir.')
+            if 'pixel' in a.lower(): return etat.set_text('Évitez « pixel » : c’est le premier que l’on essaierait.')
+            if a != b: return etat.set_text('Les deux mots de passe sont différents. Retapez-les.')
+            bouton.set_sensitive(False)
+            etat.set_text('Un instant…')
+            def fini(r):
+                bouton.set_sensitive(True)
+                if not r:
+                    for c in (ancien, un, deux): c.set_text('')
+                    self.regles['passe'] = 'Mot de passe changé'
+                    l_ancien.show()  # pour un nouveau changement, l'ancien n'est plus « pixel »
+                    etat.set_text('C’est changé. Retenez-le bien : personne ne pourra le retrouver pour vous.')
+                elif r == 'actuel':
+                    l_ancien.show()
+                    ancien.grab_focus()
+                    etat.set_text('Ce n’est plus « pixel ». Tapez aussi votre mot de passe actuel.' if not ancien.get_text() else 'Le mot de passe actuel n’est pas le bon.')
+                elif r == 'faible': etat.set_text('Ce mot de passe est trop simple, ou trop proche de l’ancien. Essayez-en un autre.')
+                else: etat.set_text('Le changement n’a pas abouti. Le mot de passe reste le même.')
+            vieux = ancien.get_text() or 'pixel'
+            au_calme(lambda: change_passe(vieux, a), fini)
+        bouton.connect('clicked', change)
+        return self.page('Votre mot de passe', texte('Vous en aurez besoin pour installer un logiciel ou déverrouiller l’écran. À l’allumage, Pixel OS s’ouvre sans le demander.', 'texte'),
+                         l_ancien, l_un, l_deux, voir, bouton, etat)
+
+    def internet(self):
+        etat, liste = texte('Je regarde…', 'etat'), boite(True, 6)
+        code = Gtk.Entry(visibility=False, input_purpose=Gtk.InputPurpose.PASSWORD, width_chars=26, placeholder_text='Clé Wi-Fi, au dos de votre box')
+        code.get_accessible().set_name('Clé Wi-Fi')
+        joindre = classe(Gtk.Button(label='Se connecter'), 'principal')
+        ligne = boite(False, 10, code, joindre)
+        ligne.show_all(); ligne.set_no_show_all(True); ligne.hide()
+        encore = Gtk.Button(label='Chercher à nouveau', halign=Gtk.Align.START)
+        choisi = {}
+        def choisit(b, nom, protege):
+            if not b.get_active(): return
+            choisi.update(nom=nom, protege=protege)
+            code.set_visible(protege); code.set_text(''); ligne.show()
+            (code if protege else joindre).grab_focus()
+        def montre(r):
+            lie, wifi, vus = r
+            encore.set_sensitive(True)
+            ligne.hide()
+            for c in liste.get_children(): c.destroy()
+            if lie: self.regles['internet'] = 'Internet connecté'
+            else: self.regles.pop('internet', None)
+            etat.set_text('Vous êtes connecté par câble. Rien à faire !' if lie == 'ethernet' else 'Vous êtes connecté en Wi-Fi. Rien à faire !' if lie else
+                          'Choisissez votre réseau Wi-Fi.' if vus else 'Aucun réseau trouvé. Rapprochez-vous de votre box, puis cherchez à nouveau.' if wifi else
+                          'Je ne vois pas de Wi-Fi sur cet ordinateur. Branchez un câble réseau, puis cherchez à nouveau.')
+            groupe = None
+            for nom, signal, protege in ([] if lie else vus):
+                b = classe(Gtk.RadioButton(group=groupe, draw_indicator=False), 'reseau')
+                force = 'signal fort' if signal > 65 else 'signal moyen' if signal > 35 else 'signal faible'
+                rang = boite(False, 10, texte(nom, 'nom'))
+                rang.pack_end(texte(force + (', protégé' if protege else ', ouvert à tous'), 'note'), False, False, 0)
+                b.add(rang)
+                if groupe is None:  # aucun réseau choisi au départ
+                    groupe = Gtk.RadioButton()
+                    b.join_group(groupe)
+                b.connect('toggled', choisit, nom, protege)
+                liste.add(b)
+            self.bouton_vide = groupe
+            liste.show_all()
+        def cherche(*_):
+            encore.set_sensitive(False)
+            etat.set_text('Je regarde…')
+            au_calme(reseaux, montre)
+        def joint(*_):
+            nom, cle = choisi['nom'], code.get_text()
+            if choisi['protege'] and len(cle) < 8: return etat.set_text('La clé Wi-Fi compte au moins 8 caractères.')
+            joindre.set_sensitive(False)
+            etat.set_text(f'Connexion à {nom}…')
+            def fini(r):
+                joindre.set_sensitive(True)
+                if r[0]: cherche()
+                else: etat.set_text('La connexion n’a pas marché. Vérifiez la clé, majuscules comprises, puis réessayez.')
+            au_calme(lambda: sortie('nmcli', '--wait', '45', 'device', 'wifi', 'connect', nom, *(['password', cle] if choisi['protege'] else []), delai=60), fini)
+        joindre.connect('clicked', joint)
+        code.connect('activate', joint)
+        encore.connect('clicked', cherche)
+        cherche()
+        return self.page('Internet', etat, liste, ligne, encore)
+
+    def apparence(self):
+        def teinte(v, nom):
+            self.teinte = v
+            self.habille()
+            self.regles['theme'] = f'Thème {nom.lower()}'
+            self.lance('pixel-os', 'theme', v, suite=lambda _: self.habille())
+        def barre(v, nom):
+            self.regles['barre'] = f'Apparence : {nom}'
+            self.lance('pixel-os', 'apparence', v, suite=lambda _: self.habille())
+        t = int(44 * self.e)
+        return self.page('Votre apparence',
+                         self.cartes([('clair', 'Clair', Gtk.Image(icon_name='weather-clear', pixel_size=t)),
+                                      ('sombre', 'Sombre', Gtk.Image(icon_name='weather-clear-night', pixel_size=t))], self.teinte, teinte),
+                         texte('Le sombre fatigue moins les yeux le soir. Le clair se lit mieux en plein jour.', 'note'),
+                         self.cartes([(v, n, image(f'{NOUS}/apparences/{v}/apercu.jpg', min(self.h * 0.125, self.l * 0.062))) for v, n in
+                                      (('gnome', 'Pixel OS'), ('windows', 'Façon Windows 10'), ('mac', 'Façon Mac'))], lit(f'{CONFIG}/apparence', 'gnome'), barre),
+                         texte('Vos applications sont les mêmes partout : seule la barre change de place et de forme.', 'note'))
+
+    def confort(self):
+        def aide(nom, icone, titre, role, savoir):
+            def change(oui):
+                self.lance('pixel-os', 'vue', nom, 'oui' if oui else 'non')
+                if oui: self.regles[nom] = f'{titre} : activé'
+                else: self.regles.pop(nom, None)
+            return self.option(icone, titre, role, savoir, os.path.exists(f'{CONFIG}/aides/{nom}'), change)
+        return self.page('Votre confort',
+                         aide('redshift', 'weather-clear-night', 'Lumière douce', 'Des couleurs plus chaudes le soir.', 'À savoir : les photos paraissent plus jaunes la nuit.'),
+                         aide('magnus', 'zoom-in', 'Loupe', 'Agrandit ce qui se trouve sous la souris.', 'À savoir : elle s’ouvre dans une fenêtre à part.'),
+                         aide('onboard', 'onboard', 'Clavier à l’écran', 'Pour écrire avec la souris ou le doigt.', 'À savoir : il occupe une partie de l’écran.'),
+                         aide('orca', 'orca', 'Lecture à voix haute', 'Une voix lit ce qui est à l’écran.', 'À savoir : elle parle dès que vous l’activez. Vérifiez le volume.'),
+                         texte('Une aide activée revient à chaque allumage. Pour la suite : Réglages, puis « Aide à la vue ».', 'note'))
+
+    def energie(self):
+        batterie = bool(glob.glob('/sys/class/power_supply/BAT*'))
+        noms = {'power-saver': ('Économie', 'La batterie dure plus longtemps, l’ordinateur va un peu moins vite.' if batterie else 'Moins de courant et de bruit, l’ordinateur va un peu moins vite.'),
+                'balanced': ('Normal', 'L’ordinateur s’adapte à ce que vous faites. Convient à presque tout le monde.'),
+                'performance': ('Rapide', 'Toute la puissance, pour les jeux ou la vidéo. Chauffe plus' + (' et vide la batterie plus vite.' if batterie else '.'))}
+        actuel = sortie('powerprofilesctl', 'get')[1]
+        def change(b, m):
+            if b.get_active():
+                self.regles['energie'] = f'Énergie : {noms[m][0].lower()}'
+                self.lance('pixel-os', 'energie', m)
+        rangs, groupe = [], None
+        for m in noms:
+            if m not in self.modes: continue
+            b = classe(Gtk.RadioButton(group=groupe, draw_indicator=False, child=boite(True, 2, texte(noms[m][0], 'nom'), texte(noms[m][1], 'texte'))), 'carte')
+            groupe = groupe or b
+            b.set_active(m == actuel)
+            b.connect('toggled', change, m)
+            rangs.append(b)
+        return self.page('Votre énergie', *rangs, texte('Pour la suite : Réglages, puis « Énergie ».', 'note'))
+
+    def outils(self):
+        def garde(cle, cmd, dit):
+            def change(oui):
+                if oui: self.a_faire[cle], self.regles[cle] = cmd, dit
+                else: self.a_faire.pop(cle, None); self.regles.pop(cle, None)
+            return change
+        def avances(oui):
+            self.lance('pixel-os', 'outils', 'oui' if oui else 'non')
+            if oui: self.regles['outils'] = 'Outils avancés visibles'
+            else: self.regles.pop('outils', None)
+        rangs = []
+        for cle, programme, cmd, icone, nom, role, savoir, dit in (
+                ('dejadup', 'deja-dup', 'deja-dup', 'org.gnome.DejaDup', 'Sauvegarder mes documents', 'Une copie régulière, si l’ordinateur tombe en panne.', 'À savoir : prévoyez un disque externe ou une grande clé USB.', 'Sauvegarde : à régler juste après'),
+                ('timeshift', 'timeshift-launcher', 'timeshift-launcher', 'timeshift', 'Remettre le système comme avant', 'Des points de retour, si une installation tourne mal.', 'À savoir : cela prend plusieurs Go et ne copie pas vos documents.', 'Points de retour : à régler juste après'),
+                ('kdeconnect', 'kdeconnect-app', 'kdeconnect-app', 'kdeconnect', 'Mon téléphone', 'Échangez photos et fichiers sans câble.', 'À savoir : installez KDE Connect sur le téléphone, et gardez le même Wi-Fi.', 'Téléphone : à relier juste après')):
+            if GLib.find_program_in_path(programme): rangs.append(self.option(icone, nom, role, savoir, False, garde(cle, cmd, dit)))
+        rangs.append(self.option('applications-utilities', 'Outils avancés', 'Montre le terminal et les réglages techniques.', 'À savoir : inutile au quotidien. Pour les habitués.',
+                                 os.path.lexists(f'{GLib.get_user_data_dir()}/applications/qterminal.desktop'), avances))
+        return self.page('Vos outils', *rangs)
+
+    def ajouts(self):
+        def change(c):
+            def f(oui):
+                if oui: self.logiciels.add(c[0]); self.regles[c[0]] = f'{c[3]} : à installer juste après'
+                else: self.logiciels.discard(c[0]); self.regles.pop(c[0], None)
+            return f
+        icones = {'bitwarden': 'com.bitwarden.desktop'}
+        return self.page('Vos logiciels', *[self.option(icones.get(c[0], c[0]), c[3], c[4] + '.', '', False, change(c)) for c in self.a_ajouter],
+                         texte('Il faut Internet, et votre mot de passe pour confirmer.', 'note'))
+
+    def fin(self):
+        self.bilan = boite(True, 8)
+        return self.page('Tout est prêt', self.bilan)
+
+    def resume(self):
+        for c in self.bilan.get_children(): c.destroy()
+        for r in self.regles.values():
+            carre = classe(Gtk.Box(valign=Gtk.Align.CENTER), 'pas')
+            self.bilan.add(classe(boite(False, 14, classe(Gtk.Box(child=carre), 'vu'), texte(r, 'nom')), 'option'))
+        if not self.regles: self.bilan.add(texte('Vous avez gardé les réglages d’origine. Ils conviennent très bien.', 'texte'))
+        if 'passe' not in self.regles: self.bilan.add(texte('Votre mot de passe n’a pas été changé ici. Si c’est encore « pixel », pensez-y : c’est l’étape la plus importante.', 'texte'))
+        if self.a_faire or self.logiciels: self.bilan.add(texte('En cliquant sur « Terminer », ce qui reste à régler s’ouvre l’un après l’autre.', 'texte'))
+        self.bilan.show_all()
+
+    def note_fait(self):
+        os.makedirs(CONFIG, exist_ok=True)
+        open(FAIT, 'w').close()
+
+    def termine(self):
+        self.note_fait()
+        # Chaque fenêtre s'ouvre quand la précédente est fermée. Commandes et noms viennent de Pixel OS, pas d'une saisie.
+        cmds = [f'pixel-os-logiciels --fenetre {" ".join(sorted(self.logiciels))}'] if self.logiciels else []
+        cmds += self.a_faire.values()
+        if cmds: subprocess.Popen(['sh', '-c', '; '.join(cmds)], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.close()
+
+
+if __name__ == '__main__':
+    GLib.set_prgname('pixel-os-bienvenue')
+    if not Gtk.init_check(sys.argv)[0]: sys.exit('Pas d’écran.')
+    Accueil()
+    Gtk.main()

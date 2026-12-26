@@ -1,6 +1,6 @@
 #!/bin/sh
 # Menus et apparence de Pixel OS.
-# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|mac] | theme [clair|sombre] | outils [oui|non] | vue | energie | session (à l'ouverture)
+# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|mac] | theme [clair|sombre] | outils [oui|non] | vue [aide oui|non] | energie [mode] | session (à l'ouverture)
 set -eu
 cd  # les programmes lancés d'ici s'ouvrent dans le dossier personnel
 nous=/usr/share/pixel-os
@@ -56,7 +56,25 @@ a_soi() {
   [ -e "$config/$1" ] || cp "/etc/xdg/pixel-os/$1" "$config/$1"
 }
 
-lumiere_douce() { setsid -f redshift -l 50.5:4.5 -t 6500:3900 >/dev/null 2>&1; }  # heures du soleil en Belgique
+# Aides à la vue : redshift (lumière douce), magnus (loupe), onboard (clavier), orca (voix)
+allume_aide() {
+  vivant "$1" && return 0
+  # Latitude et longitude de la Belgique, pour suivre les heures du soleil
+  case $1 in redshift) set -- redshift -l 50.5:4.5 -t 6500:3900 ;; esac
+  setsid -f "$@" >/dev/null 2>&1
+}
+aide() { # aide, oui ou non
+  case $1 in redshift | magnus | onboard | orca) ;; *) echo "Aide inconnue : $1 (redshift, magnus, onboard ou orca)" >&2; exit 2 ;; esac
+  if [ "$2" = oui ]; then
+    mkdir -p "$config/pixel-os/aides"
+    : > "$config/pixel-os/aides/$1"
+    allume_aide "$1"
+  else
+    rm -f "$config/pixel-os/aides/$1"
+    ferme "$1"
+    [ "$1" != redshift ] || redshift -x >/dev/null 2>&1 || true
+  fi
+}
 
 fichiers_ouverts() { # une fenêtre de Fichiers à l'écran, en plus du bureau lui-même ?
   for f in $(xprop -root _NET_CLIENT_LIST | sed 's/.*#//;s/,/ /g'); do
@@ -229,12 +247,14 @@ case ${1:-} in
   session)
     if [ "$style" = windows ]; then ferme picom; setsid -f picom --config "$nous/apparences/windows/picom.conf" >/dev/null 2>&1; fi
     dock
-    [ ! -e "$config/pixel-os/lumiere-douce" ] || lumiere_douce
+    for a in "$config"/pixel-os/aides/*; do [ ! -e "$a" ] || allume_aide "${a##*/}"; done
     # Ces deux-là ne tournent que pour ceux qui s'en servent.
     if [ -s "$config/kdeconnect/trusted_devices" ] && command -v kdeconnectd >/dev/null; then setsid -f kdeconnectd >/dev/null 2>&1; fi
     sauvegardes=/usr/libexec/deja-dup/deja-dup-monitor
     if [ -x "$sauvegardes" ] && [ "$(gsettings get org.gnome.DejaDup periodic)" = true ]; then setsid -f "$sauvegardes" >/dev/null 2>&1; fi
-    encre_du_bureau ;;
+    encre_du_bureau
+    # Première ouverture : Pix présente les réglages.
+    if [ ! -e "$config/pixel-os/bienvenue" ] && command -v pixel-os-bienvenue >/dev/null; then exec pixel-os-bienvenue; fi ;;
   applis)
     # La grille masque les réglages épars ; les programmes lancés gardent, eux, l'environnement normal.
     donnees=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
@@ -307,7 +327,8 @@ case ${1:-} in
       esac
     done ;;
   vue)
-    # Chaque ligne allume ou éteint une aide.
+    # Chaque ligne allume ou éteint une aide, qui revient aux prochaines ouvertures de session.
+    if [ $# -gt 2 ]; then aide "$2" "$3"; exit; fi
     etat() { if vivant "$1"; then echo "Arrêter : $2"; else echo "$2"; fi; }
     r=$({
       image "$(etat redshift "Lumière douce")" weather-clear-night
@@ -316,18 +337,12 @@ case ${1:-} in
       image "$(etat orca "Lire l'écran à voix haute")" orca
     } | rofi_ "$menu" -dmenu -i -theme-str 'window { width: 340px; } listview { lines: 4; }') || exit 0
     case $r in
-      *Lumière*) aide=redshift ;; *Loupe) aide=magnus ;; *Clavier*) aide=onboard ;; *voix*) aide=orca ;; *) exit 0 ;;
+      *Lumière*) a=redshift ;; *Loupe) a=magnus ;; *Clavier*) a=onboard ;; *voix*) a=orca ;; *) exit 0 ;;
     esac
-    case $r in
-      Arrêter*)
-        ferme "$aide"
-        case $aide in redshift) redshift -x >/dev/null; rm -f "$config/pixel-os/lumiere-douce" ;; esac ;;
-      *)
-        case $aide in redshift) mkdir -p "$config/pixel-os"; : > "$config/pixel-os/lumiere-douce"; lumiere_douce ;;
-          *) setsid -f "$aide" >/dev/null 2>&1 ;; esac ;;
-    esac ;;
+    case $r in Arrêter*) aide "$a" non ;; *) aide "$a" oui ;; esac ;;
   energie)
     # Seuls les modes que l'ordinateur accepte sont proposés.
+    if [ $# -gt 1 ]; then exec powerprofilesctl set "$2"; fi
     actuel=$(powerprofilesctl get)
     modes=$(powerprofilesctl list | sed -n 's/^[* ] \([a-z-]*\):$/\1/p')
     r=$(for m in power-saver:Économie balanced:Normal performance:Rapide; do
