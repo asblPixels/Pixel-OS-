@@ -1,0 +1,57 @@
+[Documentation de Pixel OS](../README.md) › **Dépannage**
+
+# Dépannage
+
+Trouvez votre situation, puis suivez la solution. Rien ne marche ? [Appelez Pixel's](../README.md#aide-et-contact).
+
+## La clé USB
+
+| Problème | Solution |
+|---|---|
+| L'outil refuse `pixel-os.iso` | Utilisez [balenaEtcher](https://etcher.balena.io). Certains outils, comme hop, n'acceptent que les images d'Ubuntu |
+| Windows veut formater la clé | Cliquez sur **Annuler**. Il ne sait pas la lire, c'est normal |
+| Le PC démarre Windows au lieu de la clé | Rallumez en appuyant sur la touche de choix du démarrage, souvent F9, F11 ou F12. Ou, dans Windows : Maj + Redémarrer, puis « Utiliser un périphérique » |
+| La clé ne démarre pas du tout | [Vérifiez le téléchargement](installation.md#préparer-la-clé-sous-windows), puis écrivez-la à nouveau |
+
+## Si l'installation s'arrête
+
+| Message | Que faire |
+|---|---|
+| « Installation arrêtée (aucun disque interne trouvé) » | Pixel OS demande un disque interne d'au moins 15 Go |
+| « Installation arrêtée (…) » | Notez les mots entre parenthèses, éteignez et recommencez. Si cela se répète, appelez Pixel's |
+| « Pixel OS demande Debian 13 en 64 bits » (sans la clé) | Rien n'a été modifié. Utilisez la clé |
+| « Arrêt pendant … » (sans la clé) | Vérifiez Internet, puis relancez `sudo ./installer.sh` |
+
+## Windows à côté
+
+| Problème | Solution |
+|---|---|
+| Pix ne propose pas « 1 = garder Windows » | Éteignez : rien n'a été modifié. Il faut un PC UEFI et 25 Go « Non alloués ». [Refaites la préparation](installation.md#garder-windows-à-côté) |
+| Windows demande une clé BitLocker | Elle se trouve sur [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey) |
+| Le menu de choix n'apparaît pas | Choisissez `debian` avec la touche de démarrage du PC |
+
+## Au quotidien
+
+| Problème | Solution |
+|---|---|
+| L'écran reste noir avec la souris, juste après le démarrage | Attendez un peu : le bureau se charge. C'est plus long la première fois |
+| Pas de Wi-Fi | Cliquez sur l'icône réseau, près de l'heure. Si aucun réseau n'apparaît, branchez un câble et contactez-nous avec le modèle du PC |
+| Un document Word s'ouvre mal | Ouvrez-le dans Plume. LibreOffice n'est prévu ici que pour les tableaux et les présentations |
+| Une application garde l'ancien thème | Fermez-la, puis rouvrez-la |
+| Le terminal ou un réglage manque | Réglages, puis « Outils avancés » |
+| Une application Windows ne s'ouvre pas | Les fichiers `.exe` ne marchent pas ici. Cherchez un équivalent dans la Logithèque |
+| Mot de passe demandé | `pixel`, sauf si vous l'avez changé |
+
+## Avant de nous contacter
+
+Notez le modèle de l'ordinateur, ce que vous faisiez, et le message exact ou une photo de l'écran. Pour les techniciens, ces commandes aident beaucoup :
+
+```sh
+lspci -nnk            # matériel et pilotes utilisés
+systemctl --failed    # services en échec
+journalctl -b -p err  # erreurs depuis le démarrage
+```
+
+---
+
+[Accueil de la documentation](../README.md) · [Corriger cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/depannage.md) · [Signaler une erreur](contribuer.md#signaler-un-problème)

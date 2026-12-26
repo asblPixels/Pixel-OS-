@@ -1,8 +1,26 @@
-# L'installation, étape par étape
+[Documentation de Pixel OS](../README.md) › **Installer**
 
-Un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet. Il ne pose une question que si Windows est là ou s'il y a plusieurs disques. Le [README](../README.md#installer) résume tout en trois étapes.
+# Installer Pixel OS
+
+Un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet. Il ne pose une question que si Windows est là ou s'il y a plusieurs disques.
 
 > **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows](#garder-windows-à-côté). Dans les deux cas, sauvegardez d'abord vos fichiers. Sur un portable, branchez le secteur.
+
+## Avant de commencer
+
+| | |
+|---|---|
+| Processeur | Intel ou AMD, 64 bits |
+| Mémoire | 3 Go pour nos essais ; nous n'avons pas essayé avec moins |
+| Disque | 15 Go au minimum, ou 25 Go libres à côté de Windows |
+| Clé USB | 4 Go ou plus |
+| Internet | Pour télécharger l'image, pas pour l'installer |
+
+| Votre situation | Allez à |
+|---|---|
+| Remplacer tout ce qu'il y a sur le PC | [Préparer la clé](#préparer-la-clé-sous-windows), puis [Installer](#installer) |
+| Garder Windows | [Garder Windows à côté](#garder-windows-à-côté) d'abord, puis la clé |
+| Une Debian 13 est déjà installée | [Guide technique](technique.md#installer-sur-une-debian-13-déjà-installée) |
 
 ## 1. Avec la clé USB
 
@@ -68,63 +86,12 @@ Pix vous salue, puis le bureau s'ouvre directement. Aucun compte à créer.
 
 La session s'ouvre sans demander de mot de passe. C'est pratique à la maison, moins sur un portable qui voyage.
 
-## 3. Ce que Pixel OS contient
-
-La clé contient le résultat de ces sept étapes. Sur une Debian 13 déjà installée, `sudo ./installer.sh` les refait par Internet. Chacune peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
-
-### Système (`systeme/`)
-
-- VLC et les codecs (MP3, vidéo), les pilotes Wi-Fi, son et vidéo, et les correctifs des processeurs Intel et AMD.
-- Les mises à jour automatiques chaque jour, depuis le serveur Debian le plus proche, sans jamais imposer de redémarrage. Celles du cœur du système servent au prochain allumage.
-- La mémoire compressée, l'entretien des disques SSD et des journaux limités à 200 Mo.
-- Le pilote NVIDIA officiel, **seulement** avec `sudo ./installer.sh`, si Debian le recommande pour la carte et si Secure Boot est inactif. La clé garde le pilote libre.
-
-- Un démarrage allégé : seuls les pilotes de la carte graphique du PC sont chargés à l'allumage. Les autres restent sur le disque.
-- Trois modes d'énergie, selon ce que l'ordinateur accepte : Économie, Normal et Rapide.
-
-### Logiciels (`logiciels/`)
-
-- La sauvegarde des documents (Déjà Dup) et le retour en arrière du système (Timeshift). Rien n'est sauvegardé tant que vous ne les avez pas réglés.
-- Le lien avec le téléphone (KDE Connect), l'aide à la vue et la création de clés USB.
-- « Ajouter des logiciels », une liste à cocher qui installe tout d'un coup.
-
-### Bureau (`bureau/`)
-
-- Internet (Brave), courriel, tableur et présentations (LibreOffice), photos, musique, vidéos, appareil photo, scanner, imprimantes, Bluetooth et captures d'écran.
-- La Logithèque, avec les applications de Debian et de Flathub (Flatpak), mises à jour toutes seules.
-- Trois apparences (Pixel OS, façon Windows 10, façon Mac) en clair ou en sombre, et vingt et un fonds d'écran : Réglages, puis « Apparence », « Clair ou sombre » ou « Fonds d'écran ».
-- Un menu réduit à l'essentiel. Terminal, dessin, archives, lecteur PDF et réglages techniques reviennent avec Réglages, « Outils avancés ».
-- Les couleurs, les polices et les icônes de Pixel OS, sans modifier les fichiers des paquets Debian.
-
-### Accueil (`bienvenue/`)
-
-- À la première ouverture, Pix explique les réglages et laisse choisir : mot de passe, Internet, apparence, aides à la vue, énergie, outils et logiciels.
-- Il n'envoie rien. Les choix restent dans le dossier personnel.
-
-### Plume (`plume/`)
-
-- Plume, vérifié avant d'être installé. S'il est abîmé, l'installation s'arrête.
-- Il ouvre d'office les documents Word, OpenDocument, RTF, texte et PDF.
-- Il fonctionne sans Internet et sans compte. LibreOffice Writer n'est pas installé : Plume le remplace.
-- Le détail est dans le [README](../README.md#comment-plume-est-intégré).
-
-### Aide (`infos/`)
-
-- La page « Aide et contact » : coordonnées, mot de passe, vie privée et mentions légales.
-
-### Démarrage (`plymouth/`)
-
-- L'écran où Pix salue.
-
-## Si l'installation s'arrête
-
-| Message | Que faire |
-|---|---|
-| « Installation arrêtée (aucun disque interne trouvé) » | Pixel OS demande un disque interne d'au moins 15 Go |
-| « Installation arrêtée (…) » | Notez les mots entre parenthèses, éteignez et recommencez. Si cela se répète, appelez Pixel's |
-| « Pixel OS demande Debian 13 en 64 bits » (sans la clé) | Rien n'a été modifié. Utilisez la clé |
-| « Arrêt pendant … » (sans la clé) | Vérifiez Internet, puis relancez `sudo ./installer.sh` |
+Il s'arrête en route ? Voyez le [dépannage](depannage.md#si-linstallation-sarrête).
 
 ## Revenir en arrière
 
 `sudo sh /opt/pixel-os/installer.sh --retirer` défait les sept étapes. L'habillage et les réglages partent et Plume est désinstallé, mais vos documents et les autres logiciels restent.
+
+---
+
+**Ensuite :** [Utiliser Pixel OS](utiliser.md) · [Accueil de la documentation](../README.md) · [Corriger cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/installation.md) · [Signaler une erreur](contribuer.md#signaler-un-problème)

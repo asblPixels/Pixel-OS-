@@ -1,0 +1,175 @@
+[Documentation de Pixel OS](../README.md) › **Guide technique**
+
+# Guide technique
+
+Comment Pixel OS est construit, réglé et fabriqué. Pour les techniciens et les curieux.
+
+## Composants
+
+Versions relevées sur la clé d'essai de la 0.9.3. Les mises à jour les font évoluer.
+
+| Élément | Choix | Version |
+|---|---|---|
+| Base | Debian « Trixie », Intel et AMD 64 bits | 13 |
+| Noyau | Linux | 6.12 |
+| Services | systemd | 257 |
+| Démarrage | GRUB, signé pour Secure Boot | 2.12 |
+| Écran de démarrage | Plymouth, thème Pix | 24.004 |
+| Connexion | SDDM | 0.21 |
+| Bureau | LXQt, sur X11 | 2.1 |
+| Fenêtres et effets | Xfwm4 et picom | 4.20 et 12.5 |
+| Graphismes | Mesa | 25.0 |
+| Son | PipeWire | 1.4 |
+| Réseau | NetworkManager | 1.52 |
+| Impression | CUPS | 2.4 |
+| Paquets | APT et Flatpak | 3.0 et 1.16 |
+| Fichiers | ext4 | |
+
+## Organisation du code
+
+Chaque dossier, sauf `cle-usb/`, est un module avec son `installer.sh`. Le même script sait se défaire avec `--retirer`.
+
+| Dossier | Contenu |
+|---|---|
+| `cle-usb/` | La clé qui installe tout |
+| `bureau/` | Bureau, apparences, thèmes et fonds d'écran |
+| `bienvenue/` | Les premiers réglages, expliqués par Pix |
+| `systeme/` | VLC, pilotes, mises à jour, mémoire et démarrage |
+| `logiciels/` | Sauvegarde, téléphone, aide à la vue, et la liste à cocher |
+| `plume/` | Plume, vérifié puis installé |
+| `infos/` | Aide et mentions légales |
+| `plymouth/` | Le démarrage avec Pix |
+
+## Contenu de chaque module
+
+La clé contient le résultat de ces sept étapes. Sur une Debian 13 déjà installée, `sudo ./installer.sh` les refait par Internet. Chacune peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
+
+### Système (`systeme/`)
+
+- VLC et les codecs (MP3, vidéo), les pilotes Wi-Fi, son et vidéo, et les correctifs des processeurs Intel et AMD.
+- Les mises à jour automatiques chaque jour, depuis le serveur Debian le plus proche, sans jamais imposer de redémarrage. Celles du cœur du système servent au prochain allumage.
+- La mémoire compressée, l'entretien des disques SSD et des journaux limités à 200 Mo.
+- Le pilote NVIDIA officiel, **seulement** avec `sudo ./installer.sh`, si Debian le recommande pour la carte et si Secure Boot est inactif. La clé garde le pilote libre.
+- Un démarrage allégé : seuls les pilotes de la carte graphique du PC sont chargés à l'allumage. Les autres restent sur le disque.
+- Trois modes d'énergie, selon ce que l'ordinateur accepte : Économie, Normal et Rapide.
+
+### Logiciels (`logiciels/`)
+
+- La sauvegarde des documents (Déjà Dup) et le retour en arrière du système (Timeshift). Rien n'est sauvegardé tant que vous ne les avez pas réglés.
+- Le lien avec le téléphone (KDE Connect), l'aide à la vue et la création de clés USB.
+- « Ajouter des logiciels », une liste à cocher qui installe tout d'un coup.
+
+### Bureau (`bureau/`)
+
+- Internet (Brave), courriel, tableur et présentations (LibreOffice), photos, musique, vidéos, appareil photo, scanner, imprimantes, Bluetooth et captures d'écran.
+- La Logithèque, avec les applications de Debian et de Flathub (Flatpak), mises à jour toutes seules.
+- Trois apparences (Pixel OS, façon Windows 10, façon Mac) en clair ou en sombre, et vingt et un fonds d'écran : Réglages, puis « Apparence », « Clair ou sombre » ou « Fonds d'écran ».
+- Un menu réduit à l'essentiel. Terminal, dessin, archives, lecteur PDF et réglages techniques reviennent avec Réglages, « Outils avancés ».
+- Les couleurs, les polices et les icônes de Pixel OS, sans modifier les fichiers des paquets Debian.
+
+### Accueil (`bienvenue/`)
+
+- À la première ouverture, Pix explique les réglages et laisse choisir : mot de passe, Internet, apparence, aides à la vue, énergie, outils et logiciels.
+- Il n'envoie rien. Les choix restent dans le dossier personnel.
+
+### Traitement de texte (`plume/`)
+
+- Plume, vérifié avant d'être installé. S'il est abîmé, l'installation s'arrête.
+- Il ouvre d'office les documents Word, OpenDocument, RTF, texte et PDF.
+- Il fonctionne sans Internet et sans compte. LibreOffice Writer n'est pas installé : Plume le remplace.
+- Le détail est [plus bas](#plume).
+
+### Aide (`infos/`)
+
+- La page « Aide et contact » : coordonnées, mot de passe, vie privée et mentions légales.
+
+### Démarrage (`plymouth/`)
+
+- L'écran où Pix salue.
+
+## La commande `pixel-os`
+
+Elle change dans un terminal ce que les menus changent à la souris.
+
+```sh
+pixel-os apparence windows   # gnome, windows ou mac
+pixel-os theme sombre        # clair ou sombre
+pixel-os fonds ~/Images/photo.jpg
+pixel-os outils oui          # montre les outils avancés
+pixel-os vue magnus oui      # redshift, magnus, onboard ou orca
+pixel-os energie power-saver # balanced ou performance
+```
+
+## Réglages du système
+
+| Fichier | Rôle |
+|---|---|
+| `/etc/apt/sources.list.d/pixel-os.sources` | Micrologiciels et pilotes des fabricants |
+| `/etc/apt/apt.conf.d/52pixel-os` | Mises à jour quotidiennes, sans redémarrage |
+| `/etc/systemd/zram-generator.conf.d/pixel-os.conf` | Mémoire compressée : la moitié de la mémoire, 4 Go au plus |
+| `/etc/systemd/journald.conf.d/pixel-os.conf` | Journaux limités à 200 Mo |
+| `/etc/sysctl.d/90-pixel-os.conf` | Usage de la mémoire compressée |
+| `/etc/initramfs-tools/hooks/pixel-os-leger` | Démarrage allégé |
+| `~/.config/pixel-os/` | Choix de l'utilisateur |
+
+## Plume
+
+Tout tient dans [`plume/installer.sh`](../plume/installer.sh).
+
+1. **La version est fixée** dans le script (`version`), avec l'empreinte SHA-256 du fichier (`somme`).
+2. **Le paquet** `plume_…_amd64.deb` (environ 280 Mo) vient des [versions publiées de Plume](https://github.com/asblPixels/Plume/releases). Sans Internet, déposez-le à côté du script.
+3. **L'empreinte est vérifiée.** Si le fichier est abîmé ou modifié, rien n'est installé.
+4. **`apt` l'installe** dans `/opt/Plume`, avec ce dont il a besoin. Une version égale ou plus récente déjà présente n'est pas remplacée.
+5. **Les types de fichiers** sont associés à Plume dans `/etc/xdg/lxqt-mimeapps.list`. Le script n'y touche que ses propres lignes, et le choix de l'utilisateur passe avant.
+
+La clé USB contient déjà le résultat : Plume y est installé pendant sa fabrication, et fonctionne donc sans Internet dès le premier démarrage.
+
+| Pour… | Faites |
+|---|---|
+| Installer Plume seul, sur Debian 13 | `sudo ./plume/installer.sh` |
+| Passer à une nouvelle version | Changez `version` et `somme` (dans `SHA256SUMS.txt` de la version publiée), puis relancez le script |
+| Le retirer | `sudo ./plume/installer.sh --retirer` : vos documents ne sont pas touchés |
+
+> Plume n'est pas encore mis à jour automatiquement avec le reste du système : chaque nouvelle version passe par ces deux lignes.
+
+## Ajouter un logiciel à la liste
+
+« Ajouter des logiciels » marche aussi dans un terminal, sur toute Debian 13 :
+
+```sh
+./logiciels/pixel-os-logiciels                       # la liste à cocher
+./logiciels/pixel-os-logiciels qbittorrent bitwarden # directement par leur nom
+```
+
+Pour proposer un logiciel de plus, ajoutez une ligne à [`logiciels/liste.txt`](../logiciels/liste.txt). Il peut venir de Debian ou de Flathub.
+
+## Ce que fait la clé
+
+1. Elle démarre Pixel OS depuis la clé et affiche Pix.
+2. Elle cherche les disques internes. Les disques USB ne sont jamais proposés.
+3. **Sans Windows et avec un seul disque**, elle l'efface et crée les partitions de démarrage et du système.
+4. **Avec Windows**, elle demande quoi faire. S'il est gardé, elle crée ses partitions dans la place vide, dont une partition de démarrage à elle, puis ajoute Windows à son menu.
+5. Elle copie le système, installe le démarrage, puis éteint l'ordinateur.
+
+## Fabriquer l'image vous-même
+
+GitHub fabrique `pixel-os.iso` à chaque version publiée ([`iso.yml`](../.github/workflows/iso.yml)). Pour la refaire sur un PC Debian ou Ubuntu avec 15 Go libres, dans le dossier de Pixel OS :
+
+```sh
+sudo apt install debootstrap debian-archive-keyring squashfs-tools xorriso curl
+sudo ./cle-usb/fabriquer.sh
+```
+
+## Installer sur une Debian 13 déjà installée
+
+Il faut une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande, lancée depuis le dossier de Pixel OS :
+
+```sh
+sudo ./installer.sh
+```
+
+`sudo ./installer.sh --retirer` enlève l'habillage et les réglages. Les logiciels installés restent.
+
+---
+
+[Accueil de la documentation](../README.md) · [Corriger cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/technique.md) · [Signaler une erreur](contribuer.md#signaler-un-problème)
