@@ -64,6 +64,7 @@ printf 'Types: deb\nURIs: %s\nSuites: stable\nComponents: main\nArchitectures: a
   "$depot" "$cle" > /etc/apt/sources.list.d/brave-browser.sources
 apt-get update
 # Sans les paquets « recommandés » : ils ajoutent un second bureau et des doublons.
+# Il faut donc nommer soi-même ceux qui comptent : sans wpasupplicant, pas de Wi-Fi ; printer-driver-all seul est vide.
 apt-get install -y --no-install-recommends \
   xserver-xorg sddm lxqt-core xfwm4 picom rofi plank xfconf lxqt-powermanagement lxqt-sudo lxqt-archiver lxqt-about \
   lximage-qt qpdfview qpdfview-translations xdg-desktop-portal xdg-desktop-portal-lxqt xdg-desktop-portal-gtk \
@@ -71,6 +72,11 @@ apt-get install -y --no-install-recommends \
   qt6-svg-plugins qt6-image-formats-plugins qt-style-kvantum qt-style-kvantum-themes qt5-gtk-platformtheme i3lock \
   libreoffice-calc libreoffice-impress libreoffice-qt6 libreoffice-l10n-fr \
   lxqt-admin simple-scan sane-airscan ipp-usb printer-driver-all hplip cheese blueman screengrab ntfs-3g exfatprogs \
+  wpasupplicant wireless-regdb systemd-timesyncd rtkit \
+  printer-driver-brlaser printer-driver-c2esp printer-driver-cjet printer-driver-dymo printer-driver-escpr printer-driver-foo2zjs \
+  printer-driver-fujixerox printer-driver-gutenprint printer-driver-m2300w printer-driver-min12xxw printer-driver-oki \
+  printer-driver-pnm2ppa printer-driver-postscript-hp printer-driver-ptouch printer-driver-pxljr printer-driver-sag-gdi printer-driver-splix \
+  cups-pk-helper system-config-printer-udev libnss-mdns zip unzip eject hunspell-fr gvfs-fuse usbmuxd liblxqt-backlight-helper \
   network-manager nm-tray pipewire-audio pavucontrol-qt cups system-config-printer \
   brave-browser flatpak plasma-discover-backend-flatpak thunderbird thunderbird-l10n-fr kcalc plasma-discover \
   locales console-setup tzdata qt6-translations-l10n \
