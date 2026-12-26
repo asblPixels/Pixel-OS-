@@ -48,7 +48,7 @@ La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà inst
 
 - Internet (Brave), courriel, tableur et présentations (LibreOffice), photos, musique, vidéos, appareil photo, scanner, imprimantes, Bluetooth et captures d'écran.
 - La Logithèque, avec les applications de Debian et de Flathub (Flatpak), mises à jour toutes seules.
-- Trois apparences (Pixel OS, façon Windows 10, façon Mac) et quinze fonds d'écran avec Pix : Réglages, puis « Apparence » ou « Fonds d'écran ».
+- Trois apparences (Pixel OS, façon Windows 10, façon Mac) en clair ou en sombre, et vingt et un fonds d'écran : Réglages, puis « Apparence », « Clair ou sombre » ou « Fonds d'écran ».
 - Un menu réduit à l'essentiel. Terminal, dessin, archives, lecteur PDF et réglages techniques reviennent avec Réglages, « Outils avancés ».
 - Les couleurs, les polices et les icônes de Pixel OS, sans modifier les fichiers des paquets Debian.
 
@@ -57,6 +57,7 @@ La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà inst
 - Plume, vérifié avant d'être installé. S'il est abîmé, l'installation s'arrête.
 - Il ouvre d'office les documents Word, OpenDocument, RTF, texte et PDF.
 - Il fonctionne sans Internet et sans compte. LibreOffice Writer n'est pas installé : Plume le remplace.
+- Le détail est dans le [README](../README.md#comment-plume-est-intégré).
 
 ### Aide (`infos/`)
 

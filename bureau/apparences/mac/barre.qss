@@ -1,9 +1,9 @@
 
-/* Façon Mac : barre fine et claire */
-LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.86); }
+/* Façon Mac : barre fine */
+LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.88); }
 Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton {
     color: #2A323C; border-radius: 7px; margin: 2px 1px; min-width: 26px; min-height: 26px; padding: 0 3px; qproperty-iconSize: 18px;
 }
-Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover, Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(42, 50, 60, 0.12); }
+Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover, Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(42, 50, 60, 0.13); }
 CustomButton { padding: 0 8px; }
-#WorldClockContent { color: #2A323C; font: 500 11pt "Inter"; padding: 0 14px 0 8px; }
+#WorldClockContent { color: #2A323C; font: 500 11pt "Exo 2"; padding: 0 14px 0 8px; }

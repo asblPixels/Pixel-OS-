@@ -22,11 +22,10 @@ systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc
 
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
   "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
-  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" /usr/local/bin/pixel-os \
+  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" /usr/local/bin/pixel-os \
   /usr/share/plank/themes/Pixel-OS /usr/share/plank/themes/Pixel-OS-clair /opt/brave.com/brave/initial_preferences \
   /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about "$reglages" "$session" "$connexion" \
-  "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/lxqt/themes/Pixel-OS /usr/share/themes/Pixel-OS \
-  /usr/share/lxqt/themes/Pixel-OS-Windows /usr/share/lxqt/themes/Pixel-OS-Mac /usr/share/themes/Pixel-OS-Windows /usr/share/themes/Pixel-OS-Mac \
+  "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/lxqt/themes/Pixel-OS* /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
   /usr/share/sddm/themes/pixel-os "$kvantum"
 
 # Fichier partagé avec le module plume/ : on n'y touche que nos lignes.
@@ -65,14 +64,14 @@ apt-get update
 # Sans les paquets « recommandés » : ils ajoutent un second bureau et des doublons.
 apt-get install -y --no-install-recommends \
   xserver-xorg sddm lxqt-core xfwm4 picom rofi plank xfconf lxqt-powermanagement lxqt-sudo lxqt-archiver lxqt-about \
-  lximage-qt qpdfview qpdfview-translations xdg-desktop-portal-lxqt \
-  xdg-user-dirs xdg-utils gvfs-backends udisks2 papirus-icon-theme \
+  lximage-qt qpdfview qpdfview-translations xdg-desktop-portal xdg-desktop-portal-lxqt xdg-desktop-portal-gtk \
+  xdg-user-dirs xdg-utils x11-utils gvfs-backends udisks2 papirus-icon-theme \
   qt6-svg-plugins qt6-image-formats-plugins qt-style-kvantum qt-style-kvantum-themes qt5-gtk-platformtheme i3lock \
   libreoffice-calc libreoffice-impress libreoffice-qt6 libreoffice-l10n-fr \
   lxqt-admin simple-scan sane-airscan ipp-usb printer-driver-all hplip cheese blueman screengrab ntfs-3g exfatprogs \
   network-manager nm-tray pipewire-audio pavucontrol-qt cups system-config-printer \
   brave-browser flatpak plasma-discover-backend-flatpak thunderbird thunderbird-l10n-fr kcalc plasma-discover \
-  fonts-sora fonts-inter locales console-setup tzdata qt6-translations-l10n \
+  locales console-setup tzdata qt6-translations-l10n \
   lxqt-session-l10n lxqt-panel-l10n lxqt-config-l10n lxqt-powermanagement-l10n lxqt-sudo-l10n \
   lxqt-archiver-l10n lxqt-about-l10n lxqt-notificationd-l10n lxqt-policykit-l10n lxqt-runner-l10n \
   lxqt-globalkeys-l10n liblxqt-l10n libfm-qt-l10n pcmanfm-qt-l10n lximage-qt-l10n nm-tray-l10n \
@@ -112,6 +111,17 @@ cp -r "$themes/Pixel-OS" "$themes/Pixel-OS-Mac"
 cat "$ici/apparences/gnome/barre.qss" >> "$themes/Pixel-OS/lxqt-panel.qss"
 cat "$ici/apparences/windows/barre.qss" >> "$themes/Pixel-OS-Windows/lxqt-panel.qss"
 cat "$ici/apparences/mac/barre.qss" >> "$themes/Pixel-OS-Mac/lxqt-panel.qss"
+
+# Leur version sombre : les mêmes fichiers, aux couleurs de sombre.sed
+cp "$ici/sombre.sed" "$nous/sombre.sed"
+sombre() { sed -f "$nous/sombre.sed" "$1" > "$2"; }
+for t in Pixel-OS Pixel-OS-Windows Pixel-OS-Mac; do
+  cp -r "$themes/$t" "$themes/$t-Sombre"
+  for f in lxqt-panel.qss lxqt-notificationd.qss mainmenu.svg; do sombre "$themes/$t/$f" "$themes/$t-Sombre/$f"; done
+done
+mkdir -p /usr/share/themes/Pixel-OS-Sombre/gtk-3.0
+sombre /usr/share/themes/Pixel-OS/gtk-3.0/gtk.css /usr/share/themes/Pixel-OS-Sombre/gtk-3.0/gtk.css
+sombre "$nous/rofi/systeme.rasi" "$nous/rofi/systeme-sombre.rasi"
 
 # Mêmes polices partout, applis GTK 4 comprises
 cp "$ici/polices.conf" "$polices"
@@ -163,8 +173,20 @@ s/#f7f7f7/#F3F5F8/gI;s/#f5f5f5/#EFF2F5/gI;s/#f0f0f0/#EAEEF2/gI;s/#e9e9e9/#E3E8ED
 s/#d6d6d6/#D0D8E0/gI;s/#d2d2d2/#CCD4DC/gI;s/#d1d1d1/#CBD3DB/gI;s/#cecece/#C8D0D9/gI;s/#c8c8c8/#C1CAD3/gI;s/#c4c4c4/#BDC7D0/gI;s/#bababa/#B2BCC6/gI
 s/#3d3d3d/#2A323C/gI;s/#646464/#5F6B78/gI;s/#1397c3/#0A7C6A/gI'
 mkdir -p "$kvantum"
-for e in svg kvconfig; do sed "$teintes" /usr/share/Kvantum/KvYaru/KvYaru.$e > "$kvantum/Pixel-OS.$e"; done
-sed -i 's/^scroll_width=.*/scroll_width=10/;s/^layout_spacing=.*/layout_spacing=7/;s/^layout_margin=.*/layout_margin=9/' "$kvantum/Pixel-OS.kvconfig"
+# Version sombre : les gris clairs deviennent bleu nuit, les gris foncés du texte deviennent clairs.
+nuit='s/#e95420/#128371/gI;s/#e4490c/#0D6B5C/gI;s/#eb6637/#1B9581/gI;s/#f07746/#2BA791/gI;s/#f57745/#2BA791/gI;s/#ca613f/#128371/gI
+s/#fcfcfc/#2B3643/gI;s/#fff\b/#1C242E/gI;s/#fafafa/#27313D/gI;s/#f7f7f7/#232D38/gI;s/#f5f5f5/#313D4A/gI;s/#f0f0f0/#28333F/gI;s/#e9e9e9/#33404E/gI
+s/#e7e7e7/#354250/gI;s/#dedede/#3A4756/gI;s/#dbdbdb/#3C4958/gI;s/#d6d6d6/#3F4D5C/gI;s/#d4d4d4/#425060/gI;s/#d2d2d2/#425060/gI;s/#d1d1d1/#43515F/gI
+s/#cecece/#465564/gI;s/#c8c8c8/#4A5868/gI;s/#c4c4c4/#4E5D6D/gI;s/#bababa/#566473/gI;s/#b4b4b4/#6B7988/gI
+s/#0a0a0a/#E9EDF1/gI;s/#141414/#FFFFFF/gI;s/#232323/#FFFFFF/gI;s/#2b2929/#E9EDF1/gI;s/#323232/#E9EDF1/gI;s/#3d3a3a/#E9EDF1/gI;s/#3d3d3d/#E9EDF1/gI;s/#5a5a5a/#B4BFCA/gI
+s/#646464/#A3AFBC/gI;s/#787878/#94A0AD/gI;s/#828282/#8C98A5/gI;s/#1397c3/#2FD3B8/gI
+/^\(highlight\|tooltip\|progress\.[a-z.]*\)\.text\.color=/!s/=white$/=#1C242E/;s/=black$/=#E9EDF1/;s/^disabled\.text\.color=.*/disabled.text.color=#8794A1/;s/^highlight\.text\.color=.*/highlight.text.color=white/
+s/^\(text\.\(press\|toggle\)[a-z.]*color=\)#2B3643/\1white/;s/^\(text\.focus\.color=\)#2B3643/\1white/;s/^text\.shadow=.*/text.shadow=0/'
+for e in svg kvconfig; do
+  sed "$teintes" /usr/share/Kvantum/KvYaru/KvYaru.$e > "$kvantum/Pixel-OS.$e"
+  sed "$nuit" /usr/share/Kvantum/KvYaru/KvYaru.$e > "$kvantum/Pixel-OSDark.$e"  # nom attendu par le style « kvantum-dark »
+done
+sed -i 's/^scroll_width=.*/scroll_width=10/;s/^layout_spacing=.*/layout_spacing=7/;s/^layout_margin=.*/layout_margin=9/' "$kvantum"/*.kvconfig
 
 # PC de bureau : sans batterie, LXQt afficherait un avertissement à chaque connexion.
 ls /sys/class/power_supply/BAT* >/dev/null 2>&1 ||
@@ -192,14 +214,17 @@ theme_icones "$icones" "Pixel OS" Papirus
 for n in lxqt-about start-here start-here-lxqt lxqt desktop-environment-lxqt; do ln -s "$nous/symbole.svg" "$icones/apps/$n.svg"; done
 for n in system-file-manager pcmanfm-qt; do ln -s "$icones/places/inode-directory.svg" "$icones/apps/$n.svg"; done
 for n in lxqt-config preferences-desktop; do ln -s /usr/share/icons/Papirus/64x64/apps/preferences-system.svg "$icones/apps/$n.svg"; done
-# La barre est sombre : mêmes applications, symboles clairs
+# Thème sombre : mêmes applications, symboles clairs
 cp -r "$icones/apps" "$icones/places" "$icones-barre/"
+for n in lxqt-about start-here start-here-lxqt lxqt desktop-environment-lxqt; do ln -sf "$nous/symbole-clair.svg" "$icones-barre/apps/$n.svg"; done
 theme_icones "$icones-barre" "Pixel OS (barre)" Papirus-Dark
-# Son, réseau, batterie : LXQt les reteinte en sombre s'ils gardent leur classe de couleur, donc invisibles ici
+# Son, réseau, batterie : LXQt les reteinte s'ils gardent leur classe de couleur, et Papirus les dessine pour une barre sombre
 cd /usr/share/icons/Papirus/22x22/panel
 for f in audio-volume*.svg network*.svg nm-*.svg battery*.svg bluetooth*.svg blueman*.svg \
-  ../actions/media-eject.svg ../symbolic/devices/drive-removable-media*.svg ../symbolic/actions/system-shutdown-symbolic.svg; do
-  sed -E '/class="ColorScheme-Text"/{s/fill:currentColor/fill:#E9EDF1/;s/class="ColorScheme-Text"//}' "$f" > "$icones-barre/apps/${f##*/}"
+  ../actions/media-eject.svg ../symbolic/devices/drive-*.svg ../symbolic/actions/system-shutdown-symbolic.svg; do
+  for paire in "$icones:#2A323C" "$icones-barre:#E9EDF1"; do
+    sed -E "/class=\"ColorScheme-Text\"/{s/fill:currentColor/fill:${paire#*:}/;s/class=\"ColorScheme-Text\"//}" "$f" > "${paire%:*}/apps/${f##*/}"
+  done
 done
 cd "$ici"
 
@@ -305,6 +330,7 @@ reglage() { # fichier, nom, commande, icône
     "$2" "$3" "$4" > "$nous/applications/$1.desktop"
 }
 reglage pixel-os-apparence "Apparence" "pixel-os apparence" preferences-desktop-theme
+reglage pixel-os-theme "Clair ou sombre" "pixel-os theme" weather-clear-night
 reglage pixel-os-outils "Outils avancés" "pixel-os outils" applications-utilities
 reglage pixel-os-fonds "Fonds d'écran" "pixel-os fonds" preferences-desktop-wallpaper
 printf '[Desktop Entry]\nType=Application\nName=Applications\nExec=pixel-os applis\nIcon=%s/applis.svg\nNoDisplay=true\n' "$nous" > "$nous/applications/pixel-os-applis.desktop"

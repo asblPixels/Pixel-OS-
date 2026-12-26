@@ -35,14 +35,14 @@ QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::su
 
 /* Volume, clés USB, calendrier */
 #LXQtMountPopup, #WorldClockPopup { background: #FAFBFC; border: 1px solid #DCE2E8; }
-VolumePopup { background: #2B333D; border: 1px solid #3B4550; }
-VolumePopup > QPushButton { background: transparent; border: none; border-radius: 9px; padding: 8px; color: #E9EDF1; }
-VolumePopup > QPushButton:hover { background: #3B4550; }
+VolumePopup { background: #FAFBFC; border: 1px solid #DCE2E8; }
+VolumePopup > QPushButton { background: transparent; border: none; border-radius: 9px; padding: 8px; color: #2A323C; }
+VolumePopup > QPushButton:hover { background: #DCE2E8; }
 #LXQtMountPopup > MenuDiskItem:hover { background: #DCE2E8; }
 VolumePopup > QSlider { min-width: 44px; min-height: 160px; }
-VolumePopup > QSlider::groove:vertical { width: 6px; background: #5F6B78; border-radius: 3px; }
-VolumePopup > QSlider::add-page:vertical { background: #8CE5D5; border-radius: 3px; }
-VolumePopup > QSlider::handle:vertical { height: 20px; margin: 0 -7px; background: #E9EDF1; border-radius: 10px; }
+VolumePopup > QSlider::groove:vertical { width: 6px; background: #C3CCD5; border-radius: 3px; }
+VolumePopup > QSlider::add-page:vertical { background: #0A7C6A; border-radius: 3px; }
+VolumePopup > QSlider::handle:vertical { height: 20px; margin: 0 -7px; background: #2A323C; border-radius: 10px; }
 #LXQtMountPopup #EjectButton, #LXQtMountPopup #DiskButton {
     background: transparent; border: none; color: #2A323C; padding: 8px; qproperty-iconSize: 24px;
 }
