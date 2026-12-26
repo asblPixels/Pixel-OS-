@@ -74,9 +74,10 @@ echo "== Image =="
 cp $r/boot/vmlinuz-* travail/live/vmlinuz
 cp $r/boot/initrd.img-* travail/live/initrd
 cp cle-usb/installe travail/live/
-mksquashfs $r travail/live/filesystem.squashfs -one-file-system -comp zstd -Xcompression-level 19 -no-progress \
+# Sans le noyau ni son initrd, déjà à côté : cle-usb/installe les remet en place. GitHub limite l'image à 2 Gio.
+mksquashfs $r travail/live/filesystem.squashfs -one-file-system -comp zstd -Xcompression-level 19 -b 1M -no-progress \
   -wildcards -e 'var/lib/apt/lists/*' 'var/cache/apt/*.bin' 'var/cache/apt/archives/*.deb' \
-  'opt/pixel-os/plume/*.deb' usr/sbin/policy-rc.d etc/resolv.conf 'tmp/*' 'var/tmp/*'
+  'opt/pixel-os/plume/*.deb' usr/sbin/policy-rc.d etc/resolv.conf 'tmp/*' 'var/tmp/*' 'boot/vmlinuz-*' 'boot/initrd.img-*'
 
 options='boot=live quiet splash loglevel=3 vt.global_cursor_default=0 systemd.run_success_action=none systemd.run=/run/live/medium/live/installe'
 cat > travail/grub.cfg <<FIN
