@@ -130,6 +130,19 @@ La clé USB contient déjà le résultat : Plume y est installé pendant sa fabr
 
 > Plume n'est pas encore mis à jour automatiquement avec le reste du système : chaque nouvelle version passe par ces deux lignes.
 
+## Ajouter des logiciels d'un coup
+
+« Ajouter des logiciels » montre une liste. On coche, on clique sur « Installer », on tape son mot de passe, et tout s'installe seul. Aujourd'hui, la liste propose qBittorrent et Bitwarden.
+
+Le même script marche dans un terminal, sur toute Debian 13 :
+
+```sh
+./logiciels/pixel-os-logiciels                       # la liste à cocher
+./logiciels/pixel-os-logiciels qbittorrent bitwarden # directement par leur nom
+```
+
+Pour proposer un logiciel de plus, ajoutez une ligne à [`logiciels/liste.txt`](logiciels/liste.txt). Il peut venir de Debian ou de Flathub.
+
 ## Au quotidien
 
 | Pour… | Faites |
@@ -140,7 +153,13 @@ La clé USB contient déjà le résultat : Plume y est installé pendant sa fabr
 | Changer l'apparence ou le fond d'écran | « Apparence » ou « Fonds d'écran », dans les applications |
 | Passer du thème clair au thème sombre | « Clair ou sombre », dans les applications |
 | Se connecter au Wi-Fi | Icône réseau, près de l'heure |
-| Ajouter une application | « Logithèque » |
+| Ajouter une application | « Ajouter des logiciels » : cochez, puis « Installer ». Ou « Logithèque », pour tout le reste |
+| Sauvegarder ses documents | « Sauvegarder mes documents » |
+| Revenir à un système qui marchait | « Remettre le système comme avant », après y avoir créé un premier point de retour |
+| Échanger avec son téléphone | « Mon téléphone », avec l'application KDE Connect sur le téléphone et le même Wi-Fi |
+| Mieux voir l'écran | « Aide à la vue » : loupe, lecture à voix haute, clavier à l'écran, lumière douce le soir |
+| Faire durer la batterie | « Énergie », puis « Économie » |
+| Écrire une image ISO sur une clé | « Créer une clé USB » |
 | Faire une capture d'écran | Touche Impr. écran |
 | Retrouver le terminal, le dessin ou les réglages techniques | Réglages, « Outils avancés » |
 | Éteindre | Bouton en haut à droite (Pixel OS), logo en haut à gauche (Mac), menu Démarrer (Windows 10) |
@@ -193,13 +212,14 @@ sudo ./installer.sh
 | | |
 |---|---|
 | ✅ Vérifié sur PC virtuels | Fabrication de la clé, installation et premier démarrage (BIOS et UEFI), bureau, trois apparences, applications d'office |
-| ⏳ À vérifier sur de vrais PC | Wi-Fi, son, veille, batterie, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, pilote NVIDIA, Secure Boot |
+| ⏳ À vérifier sur de vrais PC | Wi-Fi, son, veille, batterie et modes d'énergie, liaison avec un téléphone, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, pilote NVIDIA, Secure Boot |
 
 | Dossier | Contenu |
 |---|---|
 | `cle-usb/` | La clé qui installe tout |
 | `bureau/` | Bureau, apparences, thèmes et fonds d'écran |
-| `systeme/` | VLC, pilotes, mises à jour et mémoire |
+| `systeme/` | VLC, pilotes, mises à jour, mémoire et démarrage |
+| `logiciels/` | Sauvegarde, téléphone, aide à la vue, et la liste à cocher |
 | `plume/` | Plume, vérifié puis installé |
 | `infos/` | Aide et mentions légales |
 | `plymouth/` | Le démarrage avec Pix |

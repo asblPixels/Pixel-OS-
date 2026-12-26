@@ -50,7 +50,7 @@ La session s'ouvre sans demander de mot de passe. C'est pratique à la maison, m
 
 ## 3. Ce que Pixel OS contient
 
-La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà installée, `sudo ./installer.sh` les refait par Internet. Chacune peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
+La clé contient le résultat de ces six étapes. Sur une Debian 13 déjà installée, `sudo ./installer.sh` les refait par Internet. Chacune peut aussi se lancer seule, par exemple `sudo ./plume/installer.sh`.
 
 ### Système (`systeme/`)
 
@@ -58,6 +58,15 @@ La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà inst
 - Les mises à jour automatiques chaque jour, depuis le serveur Debian le plus proche, sans jamais imposer de redémarrage. Celles du cœur du système servent au prochain allumage.
 - La mémoire compressée, l'entretien des disques SSD et des journaux limités à 200 Mo.
 - Le pilote NVIDIA officiel, **seulement** avec `sudo ./installer.sh`, si Debian le recommande pour la carte et si Secure Boot est inactif. La clé garde le pilote libre.
+
+- Un démarrage allégé : seuls les pilotes de la carte graphique du PC sont chargés à l'allumage. Les autres restent sur le disque.
+- Trois modes d'énergie, selon ce que l'ordinateur accepte : Économie, Normal et Rapide.
+
+### Logiciels (`logiciels/`)
+
+- La sauvegarde des documents (Déjà Dup) et le retour en arrière du système (Timeshift). Rien n'est sauvegardé tant que vous ne les avez pas réglés.
+- Le lien avec le téléphone (KDE Connect), l'aide à la vue et la création de clés USB.
+- « Ajouter des logiciels », une liste à cocher qui installe tout d'un coup.
 
 ### Bureau (`bureau/`)
 
@@ -93,4 +102,4 @@ La clé contient le résultat de ces cinq étapes. Sur une Debian 13 déjà inst
 
 ## Revenir en arrière
 
-`sudo sh /opt/pixel-os/installer.sh --retirer` défait les cinq étapes. L'habillage et les réglages partent et Plume est désinstallé, mais vos documents et les autres logiciels restent.
+`sudo sh /opt/pixel-os/installer.sh --retirer` défait les six étapes. L'habillage et les réglages partent et Plume est désinstallé, mais vos documents et les autres logiciels restent.

@@ -54,7 +54,7 @@ dans apt-get install -y --no-install-recommends linux-image-amd64 initramfs-tool
 
 echo "== Pixel OS =="
 mkdir -p $r/opt/pixel-os
-cp -r installer.sh LICENSE systeme bureau plume infos plymouth $r/opt/pixel-os/
+cp -r installer.sh LICENSE systeme logiciels bureau plume infos plymouth $r/opt/pixel-os/
 dans sh /opt/pixel-os/installer.sh
 # Après nos modules : ils lanceraient update-grub, impossible sans vrai disque.
 echo 'grub-efi-amd64 grub2/force_efi_extra_removable boolean true' | dans debconf-set-selections
@@ -74,9 +74,15 @@ echo "== Image =="
 cp $r/boot/vmlinuz-* travail/live/vmlinuz
 cp $r/boot/initrd.img-* travail/live/initrd
 cp cle-usb/installe travail/live/
+# Langues gardées dans les logiciels : celles de Belgique, l'anglais et quelques langues parlées ici.
+# Les autres pèsent lourd ; elles reviennent à la mise à jour ou à la réinstallation d'un logiciel.
+langues='fr|nl|de|en|it|es|pt|ar|tr|pl|ro|uk'
+(cd $r && find usr/share/locale opt/brave.com/brave/locales opt/Plume/locales usr/share/man usr/share/help usr/share/qt5/translations usr/share/qt6/translations \
+  -mindepth 1 -maxdepth 1 \( -type d -o -name '*.pak' -o -name '*.qm' \) |
+  grep -vE "/(($langues)([-_@.][^/]*)?|man[0-9][^/]*|C)\$|_($langues)(_[A-Z]+)?\.qm\$|/qtwebengine_locales\$") > travail/exclus
 # Sans le noyau ni son initrd, déjà à côté : cle-usb/installe les remet en place. GitHub limite l'image à 2 Gio.
 mksquashfs $r travail/live/filesystem.squashfs -one-file-system -comp zstd -Xcompression-level 19 -b 1M -no-progress \
-  -wildcards -e 'var/lib/apt/lists/*' 'var/cache/apt/*.bin' 'var/cache/apt/archives/*.deb' \
+  -ef travail/exclus -wildcards -e 'var/lib/apt/lists/*' 'var/cache/apt/*.bin' 'var/cache/apt/archives/*.deb' \
   'opt/pixel-os/plume/*.deb' usr/sbin/policy-rc.d etc/resolv.conf 'tmp/*' 'var/tmp/*' 'boot/vmlinuz-*' 'boot/initrd.img-*'
 
 options='boot=live quiet splash loglevel=3 vt.global_cursor_default=0 systemd.run_success_action=none systemd.run=/run/live/medium/live/installe'

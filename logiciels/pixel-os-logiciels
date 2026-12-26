@@ -1,0 +1,108 @@
+#!/bin/sh
+# Ajoute des logiciels à Pixel OS, ou à toute Debian 13 : on coche dans la liste, le reste se fait seul.
+#   pixel-os-logiciels             la liste à cocher (en fenêtre, ou dans le terminal)
+#   pixel-os-logiciels --liste     affiche les noms courts
+#   pixel-os-logiciels gimp obs    installe directement ces logiciels
+set -eu
+liste=$(dirname "$(readlink -f "$0")")/liste.txt
+[ -f "$liste" ] || liste=/usr/share/pixel-os/logiciels.txt
+moi=$(readlink -f "$0")
+titre="Ajouter des logiciels"
+
+lignes() { grep -v '^#' "$liste"; }
+paquets() { lignes | awk -F'|' -v n="$1" '$1 == n { print $6 }'; }
+present() {
+  case $1 in
+    flatpak:*) flatpak info --system "${1#flatpak:}" >/dev/null 2>&1 ;;
+    *) [ "$(dpkg-query -W -f='${db:Status-Status}' "${1%% *}" 2>/dev/null)" = installed ] ;;
+  esac
+}
+fenetre() { [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && [ "$(id -u)" != 0 ] && command -v zenity >/dev/null; }
+
+# Seule partie lancée en administrateur. Elle n'accepte que les noms de la liste.
+installe() {
+  choisis='' flatpaks=''
+  for n in "$@"; do
+    p=$(paquets "$n")
+    [ -n "$p" ] || { echo "Logiciel inconnu : $n" >&2; exit 2; }
+    case $p in flatpak:*) flatpaks="$flatpaks ${p#flatpak:}" ;; *) choisis="$choisis $p" ;; esac
+  done
+  export DEBIAN_FRONTEND=noninteractive
+  # Pixel OS a déjà flatpak ; une Debian ordinaire le reçoit ici.
+  if [ -n "$flatpaks" ] && ! command -v flatpak >/dev/null; then choisis="$choisis flatpak"; fi
+  if [ -n "$choisis" ]; then
+    # Les mises à jour automatiques peuvent être en cours : on attend leur tour, 10 minutes au plus.
+    apt-get -o DPkg::Lock::Timeout=600 update
+    # shellcheck disable=SC2086 # plusieurs paquets
+    apt-get -o DPkg::Lock::Timeout=600 install -y $choisis
+    apt-get clean
+  fi
+  if [ -n "$flatpaks" ]; then
+    flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    # shellcheck disable=SC2086
+    flatpak install --system -y --noninteractive flathub $flatpaks
+  fi
+}
+
+# Tout ce qui n'est pas encore installé, un champ par ligne : zenity (5 champs) ou whiptail (3 champs).
+propose() {
+  lignes | while IFS='|' read -r n _ categorie nom role p; do
+    if present "$p"; then continue; fi
+    if [ "$1" = fenetre ]; then printf 'FALSE\n%s\n%s\n%s\n%s\n' "$n" "$categorie" "$nom" "$role"
+    else printf '%s\n%s\noff\n' "$n" "$categorie : $nom, $(echo "$role" | sed 's/^./\L&/')"; fi
+  done
+}
+
+case ${1:-} in
+  --installe) shift; [ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }; installe "$@"; exit ;;
+  --liste) lignes | awk -F'|' '{ printf "%-13s %-12s %s : %s\n", $1, $3, $4, $5 }'; exit ;;
+  -*) sed -n '2,5s/^# //p' "$0" >&2; exit 2 ;;
+esac
+
+if [ $# -gt 0 ]; then
+  if [ "$(id -u)" = 0 ]; then installe "$@"; else exec sudo "$moi" --installe "$@"; fi
+  exit
+fi
+
+if [ -z "$(propose fenetre)" ]; then echo "Tous les logiciels de la liste sont déjà installés."; exit; fi
+
+IFS='
+'
+set -f
+if fenetre; then
+  # shellcheck disable=SC2046 # un argument par ligne
+  choix=$(zenity --list --checklist --title="$titre" --width=820 --height=640 \
+    --text="Cochez ce que vous voulez, puis cliquez sur « Installer ». Il faut Internet." \
+    --column="" --column=nom --column="Catégorie" --column="Logiciel" --column="À quoi il sert" \
+    --hide-column=2 --print-column=2 --separator=' ' --ok-label=Installer --cancel-label=Annuler $(propose fenetre) 2>/dev/null) || exit 0
+else
+  # shellcheck disable=SC2046
+  choix=$(whiptail --title "$titre" --separate-output --ok-button Installer --cancel-button Annuler \
+    --checklist "Espace pour cocher, Tab puis Enter pour installer. Il faut Internet." 24 78 15 $(propose terminal) 3>&1 1>&2 2>&3) || exit 0
+fi
+unset IFS
+set +f
+[ -n "$choix" ] || exit 0
+
+if ! fenetre; then
+  # shellcheck disable=SC2086 # plusieurs noms
+  if [ "$(id -u)" = 0 ]; then installe $choix; else sudo "$moi" --installe $choix; fi
+  echo "C'est installé."
+  exit
+fi
+
+journal=$(mktemp)
+trap 'rm -f "$journal" "$journal.code"' EXIT
+# shellcheck disable=SC2086
+{ LC_ALL=C.UTF-8 pkexec "$moi" --installe $choix 2>&1 && echo 0 > "$journal.code" || echo $? > "$journal.code"; } | tee "$journal" |
+  sed -un 's/^Get:[0-9]* [^ ]* [^ ]* [^ ]* \([^ ]*\) .*/# Téléchargement : \1/p;s/^Unpacking \([^ :]*\).*/# Copie : \1/p;s/^Setting up \([^ :]*\).*/# Installation : \1/p;s/^Installing \(app\|runtime\)[/ ]\([^/]*\).*/# Téléchargement : \2/p' |
+  zenity --progress --pulsate --auto-close --no-cancel --width=460 --title="$titre" --text="Préparation…" 2>/dev/null || true
+case $(cat "$journal.code") in
+  0) zenity --info --title="$titre" --text="C'est installé. Vos logiciels sont dans les applications." 2>/dev/null ;;
+  126) ;;  # mot de passe annulé
+  *)
+    cp "$journal" "${XDG_CACHE_HOME:-$HOME/.cache}/pixel-os-logiciels.log"
+    zenity --error --title="$titre" --text="L'installation n'a pas abouti. Vérifiez Internet, puis réessayez.
+
+Le détail est dans le fichier .cache/pixel-os-logiciels.log" 2>/dev/null ;;
+esac

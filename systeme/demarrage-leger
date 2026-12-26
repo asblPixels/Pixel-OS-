@@ -1,0 +1,23 @@
+#!/bin/sh
+# Allège le fichier de démarrage (initrd) : sans les pilotes des cartes graphiques absentes de ce PC.
+# Ils restent sur le disque. Si l'on change de carte ou de PC, Linux les charge juste après, depuis le disque.
+[ "${1:-}" != prereqs ] || { echo; exit 0; }
+set -e
+# Clé USB en fabrication, ou système installé depuis un autre : on ne sait pas quelle carte servira.
+[ -d /run/systemd/system ] || [ -n "${PIXEL_OS_PC:-}" ] || exit 0
+
+fabricants=$(for p in /sys/bus/pci/devices/*; do
+  case $(cat "$p/class" 2>/dev/null) in 0x03*) cat "$p/vendor" ;; esac
+done)
+[ -n "$fabricants" ] || exit 0  # rien de reconnu : on garde tout
+
+modules=${DESTDIR:?}/usr/lib/modules/${version:?}/kernel/drivers/gpu/drm
+micros=$DESTDIR/usr/lib/firmware
+sans() { # identifiant du fabricant, puis dossiers
+  case $fabricants in *"$1"*) return 0 ;; esac
+  shift
+  rm -rf "$@"
+}
+sans 0x1002 "$modules/amd" "$modules/radeon" "$micros/amdgpu" "$micros/radeon"
+sans 0x10de "$modules/nouveau" "$micros/nvidia" "$micros/nouveau"
+sans 0x8086 "$modules/i915" "$modules/xe" "$micros/i915" "$micros/xe"

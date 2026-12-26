@@ -23,6 +23,7 @@ systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
   "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
   "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" /usr/local/bin/pixel-os \
+  /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
   /usr/share/plank/themes/Pixel-OS /usr/share/plank/themes/Pixel-OS-clair /opt/brave.com/brave/initial_preferences \
   /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about "$reglages" "$session" "$connexion" \
   "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/lxqt/themes/Pixel-OS* /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
@@ -47,6 +48,7 @@ if [ "${1:-}" = --retirer ]; then
   [ ! -d "${gnome%/*}" ] || glib-compile-schemas "${gnome%/*}"
   fc-cache
   systemctl disable pixel-os-flatpak.timer 2>/dev/null || true
+  systemctl enable blueman-mechanism.service 2>/dev/null || true
   rm -f /etc/systemd/system/pixel-os-flatpak.service /etc/systemd/system/pixel-os-flatpak.timer
   rmdir --ignore-fail-on-non-empty "$nous" /var/lib/pixel-os 2>/dev/null || true
   echo "Habillage retiré, effectif à la prochaine connexion."
@@ -75,7 +77,10 @@ apt-get install -y --no-install-recommends \
   lxqt-session-l10n lxqt-panel-l10n lxqt-config-l10n lxqt-powermanagement-l10n lxqt-sudo-l10n \
   lxqt-archiver-l10n lxqt-about-l10n lxqt-notificationd-l10n lxqt-policykit-l10n lxqt-runner-l10n \
   lxqt-globalkeys-l10n liblxqt-l10n libfm-qt-l10n pcmanfm-qt-l10n lximage-qt-l10n nm-tray-l10n \
-  pavucontrol-qt-l10n qterminal-l10n zutty-
+  pavucontrol-qt-l10n qterminal-l10n fonts-jetbrains-mono zutty-
+
+# Le Bluetooth réveille ce service quand il en a besoin (D-Bus) : inutile de l'attendre à l'allumage.
+systemctl disable blueman-mechanism.service
 
 # Langue, clavier, fuseau et règles des navigateurs d'origine, gardés une seule fois.
 # Après les paquets : certains de ces fichiers viennent d'eux, --retirer doit les rendre.
@@ -102,6 +107,7 @@ cp -r "$ici"/partage/. /usr/share/
 # Trois apparences : façon GNOME (par défaut), Windows 10 et Mac. Mêmes menus, seule la barre change.
 cp "$ici/pixel-os" /usr/local/bin/pixel-os
 chmod 755 /usr/local/bin/pixel-os
+install -m 755 "$ici/pixel-os-terminal" /usr/local/bin/pixel-os-terminal
 cp -r "$ici/apparences" "$nous/apparences"
 cp "$reglages/lxqt/panel.conf" "$nous/apparences/gnome/panel.conf"
 sed 's/^corner-radius = .*/corner-radius = 0;/' "$reglages/picom.conf" > "$nous/apparences/windows/picom.conf"
@@ -273,8 +279,13 @@ renomme lxqt-config-locale "Langue et région"
 renomme xfce-wm-settings "Fenêtres"
 renomme xfce-wmtweaks-settings "Fenêtres, plus"
 renomme kvantummanager "Style des boutons"
+renomme org.gnome.DejaDup "Sauvegarder mes documents"
+renomme timeshift-gtk "Remettre le système comme avant"
+renomme org.kde.kdeconnect.app "Mon téléphone"
+renomme org.kde.isoimagewriter "Créer une clé USB"
 for f in libreoffice-startcenter libreoffice-xsltfilter picom rofi rofi-theme-selector plank nm-tray lxqt-about lxqt-lockscreen lxqt-hibernate \
-  lxqt-leave lxqt-logout lxqt-reboot lxqt-shutdown lxqt-suspend xfce-workspaces-settings compton display-im7.q16
+  lxqt-leave lxqt-logout lxqt-reboot lxqt-shutdown lxqt-suspend xfce-workspaces-settings compton display-im7.q16 \
+  magnus onboard onboard-settings redshift redshift-gtk kcm_kdeconnect org.kde.kdeconnect-settings org.kde.kdeconnect.sms org.kde.kdeconnect.nonplasma
 do copie "$f" "NoDisplay=true"; done
 
 # Outils avancés : hors de vue pour un débutant. « Réglages > Outils avancés » les fait revenir
@@ -332,6 +343,8 @@ reglage() { # fichier, nom, commande, icône
 reglage pixel-os-apparence "Apparence" "pixel-os apparence" preferences-desktop-theme
 reglage pixel-os-theme "Clair ou sombre" "pixel-os theme" weather-clear-night
 reglage pixel-os-outils "Outils avancés" "pixel-os outils" applications-utilities
+reglage pixel-os-vue "Aide à la vue" "pixel-os vue" preferences-desktop-accessibility
+reglage pixel-os-energie "Énergie" "pixel-os energie" preferences-system-power
 reglage pixel-os-fonds "Fonds d'écran" "pixel-os fonds" preferences-desktop-wallpaper
 printf '[Desktop Entry]\nType=Application\nName=Applications\nExec=pixel-os applis\nIcon=%s/applis.svg\nNoDisplay=true\n' "$nous" > "$nous/applications/pixel-os-applis.desktop"
 

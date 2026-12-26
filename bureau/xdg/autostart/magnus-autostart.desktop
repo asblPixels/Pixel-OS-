@@ -1,0 +1,5 @@
+# LXQt ignore sa condition : la loupe s'ouvrirait à chaque session. Elle se lance par « Aide à la vue ».
+[Desktop Entry]
+Type=Application
+Name=Loupe
+Hidden=true

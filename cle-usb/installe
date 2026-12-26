@@ -90,6 +90,8 @@ if [ -d /sys/firmware/efi ]; then
   chroot $cible grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=debian
 fi
 barre 97
+# Le démarrage de ce PC, sans les pilotes graphiques des autres. En cas d'échec, celui de la clé reste.
+chroot $cible env PIXEL_OS_PC=1 update-initramfs -u || cp /run/live/medium/live/initrd "$cible/boot/initrd.img-$noyau"
 chroot $cible update-grub
 sync
 barre 100
