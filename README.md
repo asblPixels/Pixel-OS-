@@ -29,7 +29,7 @@ Version 0.9, phase alpha · Basé sur Debian 13 « Trixie » · En français · 
 Bienvenue sur Pixel OS, nous sommes ravis de vous accueillir ! Ce guide vous aide à bien commencer : essayer le système, l'installer, puis vous en servir chaque jour. Vous n'avez besoin d'aucune connaissance en informatique.
 
 > [!WARNING]
-> **Phase alpha : version de test.** Pixel OS n'a encore fait l'objet d'aucun essai sur un vrai PC. Des erreurs sont possibles. Sauvegardez vos fichiers avant de l'installer, et ne l'utilisez pas encore sur votre ordinateur principal.
+> **Phase alpha : version de test.** Les essais sur de vrais PC, fixes et portables, sont en cours. Des erreurs sont possibles. Sauvegardez vos fichiers avant de l'installer, et ne l'utilisez pas encore sur votre ordinateur principal.
 
 ## Qu'est-ce que l'ASBL Pixel's ?
 
@@ -147,7 +147,7 @@ Pixel OS est en **phase alpha** : il est complet, et il se teste. [Dites-nous ce
 | | |
 |---|---|
 | ✅ Vérifié sur PC virtuels | Fabrication de la clé, essai sans installer, installation et premier démarrage (BIOS, UEFI et Secure Boot), installation à côté d'un Windows simulé, bureau, trois apparences, applications d'office |
-| ⏳ À vérifier sur de vrais PC | Un vrai Windows à côté, BitLocker, Wi-Fi, son, veille, batterie et modes d'énergie, liaison avec un téléphone, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, lecteur de carte d'identité, pilote NVIDIA |
+| ⏳ Essais en cours sur PC fixes et portables | Un vrai Windows à côté, BitLocker, Wi-Fi, son, veille, batterie et modes d'énergie, liaison avec un téléphone, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, lecteur de carte d'identité, pilote NVIDIA |
 
 ## Aide et contact
 
