@@ -43,6 +43,8 @@ CSS = '''
 #accueil switch:checked {{ background-color: #128371; }}
 #accueil switch:focus {{ outline: 2px solid {fort}; outline-offset: 3px; }}
 #accueil switch slider {{ background-image: none; background-color: #FFFFFF; border: none; border-radius: 10px; min-width: 24px; min-height: 24px; margin: 2px; box-shadow: none; }}
+#accueil scrollbar, #accueil scrollbar trough {{ background: none; border: none; }}
+#accueil scrollbar slider {{ background-color: {trait}; border: none; border-radius: 6px; min-width: 8px; min-height: 40px; }}
 #accueil switch image {{ color: transparent; }}
 .rail {{ background-color: {surface}; border-radius: 22px; padding: 8px 12px; }}
 #accueil .rail button {{ background-color: transparent; padding: 6px 10px; border-radius: 12px; font-weight: 500; }}
@@ -145,7 +147,7 @@ class Accueil(Gtk.Window):
         self.a_faire, self.logiciels, self.regles, self.occupe = {}, set(), {}, False
 
         _, self.modes = sortie('powerprofilesctl', 'list')
-        self.modes = re.findall(r'^[* ] ([a-z-]+):$', '\n' + self.modes, re.M)
+        self.modes = re.findall(r'^(?:[* ] )?([a-z-]+):$', self.modes, re.M)
         self.a_ajouter = []
         for l in lit(f'{NOUS}/logiciels.txt').split('\n'):
             c = l.split('|')
@@ -188,7 +190,7 @@ class Accueil(Gtk.Window):
         self.retour, self.suite = Gtk.Button(label='Retour'), classe(Gtk.Button(label='Continuer'), 'principal')
         self.retour.connect('clicked', lambda _: self.va(self.ici - 1))
         self.suite.connect('clicked', lambda _: self.va(self.ici + 1) if self.ici < len(self.noms) - 1 else self.termine())
-        tard = Gtk.Button(label='Plus tard', tooltip_text='Fermer. Pix reviendra à la prochaine ouverture.')
+        self.tard = tard = Gtk.Button(label='Plus tard', tooltip_text='Fermer. Pix reviendra à la prochaine ouverture.')
         tard.connect('clicked', lambda _: self.close())
         pied = boite(False, 12, tard)
         pied.pack_end(self.suite, False, False, 0)
@@ -230,6 +232,7 @@ class Accueil(Gtk.Window):
             s = b.get_style_context()
             for c, oui in (('ici', i == n), ('vu', i in self.vues and i != n)): (s.add_class if oui else s.remove_class)(c)
         self.retour.set_visible(n > 0)
+        self.tard.set_visible(n < len(self.noms) - 1)
         self.suite.set_label('Commencer' if n == 0 else 'Terminer' if n == len(self.noms) - 1 else 'Continuer')
         self.suite.grab_focus()
         self.bulles.get_visible_child().get_accessible().set_name(f'Pix dit : {self.bulles.get_visible_child().get_text()}')
@@ -274,12 +277,18 @@ class Accueil(Gtk.Window):
             rang.add(b)
         return rang
 
-    def lance(self, *cmd, suite=None):
-        """Les commandes passent l'une après l'autre : deux changements d'apparence en même temps se gêneraient."""
-        if self.occupe: GLib.timeout_add(200, lambda: self.lance(*cmd, suite=suite) and False); return
+    def lance(self, *cmd, regle=None, dit=None, suite=None):
+        """Les commandes passent l'une après l'autre : deux changements d'apparence en même temps se gêneraient.
+        Le résumé ne cite un réglage que s'il a vraiment pris."""
+        if self.occupe: GLib.timeout_add(200, lambda: self.lance(*cmd, regle=regle, dit=dit, suite=suite) and False); return
         self.occupe = True
         def fini(r):
             self.occupe = False
+            if regle:
+                if not r[0]: self.regles[regle] = 'Ce réglage n’a pas pris : ' + ' '.join(cmd[1:])
+                elif dit: self.regles[regle] = dit
+                else: self.regles.pop(regle, None)
+                if self.ici == len(self.noms) - 1: self.resume()
             if suite: suite(r)
             self.present()
         au_calme(lambda: sortie(*cmd, delai=60), fini)
@@ -398,11 +407,9 @@ class Accueil(Gtk.Window):
         def teinte(v, nom):
             self.teinte = v
             self.habille()
-            self.regles['theme'] = f'Thème {nom.lower()}'
-            self.lance('pixel-os', 'theme', v, suite=lambda _: self.habille())
+            self.lance('pixel-os', 'theme', v, regle='theme', dit=f'Thème {nom.lower()}', suite=lambda _: self.habille())
         def barre(v, nom):
-            self.regles['barre'] = f'Apparence : {nom}'
-            self.lance('pixel-os', 'apparence', v, suite=lambda _: self.habille())
+            self.lance('pixel-os', 'apparence', v, regle='barre', dit=f'Apparence : {nom}', suite=lambda _: self.habille())
         t = int(44 * self.e)
         return self.page('Votre apparence',
                          self.cartes([('clair', 'Clair', Gtk.Image(icon_name='weather-clear', pixel_size=t)),
@@ -415,9 +422,7 @@ class Accueil(Gtk.Window):
     def confort(self):
         def aide(nom, icone, titre, role, savoir):
             def change(oui):
-                self.lance('pixel-os', 'vue', nom, 'oui' if oui else 'non')
-                if oui: self.regles[nom] = f'{titre} : activé'
-                else: self.regles.pop(nom, None)
+                self.lance('pixel-os', 'vue', nom, 'oui' if oui else 'non', regle=nom, dit=f'{titre} : en marche' if oui else None)
             return self.option(icone, titre, role, savoir, os.path.exists(f'{CONFIG}/aides/{nom}'), change)
         return self.page('Votre confort',
                          aide('redshift', 'weather-clear-night', 'Lumière douce', 'Des couleurs plus chaudes le soir.', 'À savoir : les photos paraissent plus jaunes la nuit.'),
@@ -434,8 +439,7 @@ class Accueil(Gtk.Window):
         actuel = sortie('powerprofilesctl', 'get')[1]
         def change(b, m):
             if b.get_active():
-                self.regles['energie'] = f'Énergie : {noms[m][0].lower()}'
-                self.lance('pixel-os', 'energie', m)
+                self.lance('pixel-os', 'energie', m, regle='energie', dit=f'Énergie : {noms[m][0]}')
         rangs, groupe = [], None
         for m in noms:
             if m not in self.modes: continue
@@ -453,9 +457,7 @@ class Accueil(Gtk.Window):
                 else: self.a_faire.pop(cle, None); self.regles.pop(cle, None)
             return change
         def avances(oui):
-            self.lance('pixel-os', 'outils', 'oui' if oui else 'non')
-            if oui: self.regles['outils'] = 'Outils avancés visibles'
-            else: self.regles.pop('outils', None)
+            self.lance('pixel-os', 'outils', 'oui' if oui else 'non', regle='outils', dit='Outils avancés visibles' if oui else None)
         rangs = []
         for cle, programme, cmd, icone, nom, role, savoir, dit in (
                 ('dejadup', 'deja-dup', 'deja-dup', 'org.gnome.DejaDup', 'Sauvegarder mes documents', 'Une copie régulière, si l’ordinateur tombe en panne.', 'À savoir : prévoyez un disque externe ou une grande clé USB.', 'Sauvegarde : à régler juste après'),
@@ -484,7 +486,7 @@ class Accueil(Gtk.Window):
         for c in self.bilan.get_children(): c.destroy()
         for r in self.regles.values():
             carre = classe(Gtk.Box(valign=Gtk.Align.CENTER), 'pas')
-            self.bilan.add(classe(boite(False, 14, classe(Gtk.Box(child=carre), 'vu'), texte(r, 'nom')), 'option'))
+            self.bilan.add(boite(False, 14, classe(Gtk.Box(child=carre), 'vu'), texte(r, 'nom')))
         if not self.regles: self.bilan.add(texte('Vous avez gardé les réglages d’origine. Ils conviennent très bien.', 'texte'))
         if 'passe' not in self.regles: self.bilan.add(texte('Votre mot de passe n’a pas été changé ici. Si c’est encore « pixel », pensez-y : c’est l’étape la plus importante.', 'texte'))
         if self.a_faire or self.logiciels: self.bilan.add(texte('En cliquant sur « Terminer », ce qui reste à régler s’ouvre l’un après l’autre.', 'texte'))

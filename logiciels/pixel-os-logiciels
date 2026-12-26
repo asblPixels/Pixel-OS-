@@ -10,6 +10,7 @@ liste=$(dirname "$(readlink -f "$0")")/liste.txt
 [ -f "$liste" ] || liste=/usr/share/pixel-os/logiciels.txt
 moi=$(readlink -f "$0")
 titre="Ajouter des logiciels"
+export GSK_RENDERER=cairo  # sans carte graphique, le dessin accéléré fait planter zenity
 
 lignes() { grep -v '^#' "$liste"; }
 paquets() { lignes | awk -F'|' -v n="$1" '$1 == n { print $6 }'; }
@@ -23,6 +24,7 @@ fenetre() { [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && [ "$(id -u)" != 0 ] && 
 
 # Seule partie lancée en administrateur. Elle n'accepte que les noms de la liste.
 installe() {
+  echo "Préparation"
   choisis='' flatpaks=''
   for n in "$@"; do
     p=$(paquets "$n")
@@ -41,6 +43,7 @@ installe() {
   fi
   if [ -n "$flatpaks" ]; then
     flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    echo "Téléchargement en cours. Cela peut prendre quelques minutes."
     # shellcheck disable=SC2086
     flatpak install --system -y --noninteractive flathub $flatpaks
   fi
@@ -100,8 +103,9 @@ journal=$(mktemp)
 trap 'rm -f "$journal" "$journal.code"' EXIT
 # shellcheck disable=SC2086
 { LC_ALL=C.UTF-8 pkexec "$moi" --installe $choix 2>&1 && echo 0 > "$journal.code" || echo $? > "$journal.code"; } | tee "$journal" |
-  sed -un 's/^Get:[0-9]* [^ ]* [^ ]* [^ ]* \([^ ]*\) .*/# Téléchargement : \1/p;s/^Unpacking \([^ :]*\).*/# Copie : \1/p;s/^Setting up \([^ :]*\).*/# Installation : \1/p;s/^Installing \(app\|runtime\)[/ ]\([^/]*\).*/# Téléchargement : \2/p' |
-  zenity --progress --pulsate --auto-close --no-cancel --width=460 --title="$titre" --text="Préparation…" 2>/dev/null || true
+  sed -un 's/^Préparation$/&/p;s/^Téléchargement en cours.*/# &/p;s/^Get:[0-9]* [^ ]* [^ ]* [^ ]* \([^ ]*\) .*/# Téléchargement : \1/p;s/^Unpacking \([^ :]*\).*/# Copie : \1/p;s/^Setting up \([^ :]*\).*/# Installation : \1/p;s/^Installing \(app\|runtime\)[/ ]\([^/]*\).*/# Téléchargement : \2/p' |
+  # Une première ligne arrive quand le mot de passe est accepté. Ouverte avant, cette fenêtre lui prendrait le clavier.
+  if IFS= read -r _; then zenity --progress --pulsate --auto-close --no-cancel --width=460 --title="$titre" --text="Préparation…" 2>/dev/null || true; fi
 case $(cat "$journal.code") in
   0) zenity --info --title="$titre" --text="C'est installé. Vos logiciels sont dans les applications." 2>/dev/null ;;
   126) ;;  # mot de passe annulé

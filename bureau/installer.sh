@@ -20,13 +20,15 @@ gnome=/usr/share/glib-2.0/schemas/90_pixel-os.gschema.override
 systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc/localtime \
   etc/thunderbird/policies/policies.json"
 
+# Un dock ouvert efface ses icônes dès que leurs lanceurs disparaissent : il reviendra au redémarrage.
+pkill -x plank || true
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
   "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
   "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" /usr/local/bin/pixel-os \
   /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
   /usr/share/plank/themes/Pixel-OS /usr/share/plank/themes/Pixel-OS-clair /opt/brave.com/brave/initial_preferences \
   /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about "$reglages" "$session" "$connexion" \
-  "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/lxqt/themes/Pixel-OS* /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
+  "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
   /usr/share/sddm/themes/pixel-os "$kvantum"
 
 # Fichier partagé avec le module plume/ : on n'y touche que nos lignes.
@@ -37,6 +39,8 @@ if [ -f "$defauts" ]; then
 fi
 
 if [ "${1:-}" = --retirer ]; then
+  # Seulement ici : si ces thèmes manquent un instant, un bureau ouvert passe à celui de LXQt et l'enregistre.
+  rm -rf /usr/share/lxqt/themes/Pixel-OS*
   if [ -d "$sauvegarde" ]; then
     for f in $systeme; do
       rm -f "/$f"
@@ -112,8 +116,8 @@ cp -r "$ici/apparences" "$nous/apparences"
 cp "$reglages/lxqt/panel.conf" "$nous/apparences/gnome/panel.conf"
 sed 's/^corner-radius = .*/corner-radius = 0;/' "$reglages/picom.conf" > "$nous/apparences/windows/picom.conf"
 themes=/usr/share/lxqt/themes
-cp -r "$themes/Pixel-OS" "$themes/Pixel-OS-Windows"
-cp -r "$themes/Pixel-OS" "$themes/Pixel-OS-Mac"
+cp -rT "$themes/Pixel-OS" "$themes/Pixel-OS-Windows"
+cp -rT "$themes/Pixel-OS" "$themes/Pixel-OS-Mac"
 cat "$ici/apparences/gnome/barre.qss" >> "$themes/Pixel-OS/lxqt-panel.qss"
 cat "$ici/apparences/windows/barre.qss" >> "$themes/Pixel-OS-Windows/lxqt-panel.qss"
 cat "$ici/apparences/mac/barre.qss" >> "$themes/Pixel-OS-Mac/lxqt-panel.qss"
@@ -122,7 +126,7 @@ cat "$ici/apparences/mac/barre.qss" >> "$themes/Pixel-OS-Mac/lxqt-panel.qss"
 cp "$ici/sombre.sed" "$nous/sombre.sed"
 sombre() { sed -f "$nous/sombre.sed" "$1" > "$2"; }
 for t in Pixel-OS Pixel-OS-Windows Pixel-OS-Mac; do
-  cp -r "$themes/$t" "$themes/$t-Sombre"
+  cp -rT "$themes/$t" "$themes/$t-Sombre"
   for f in lxqt-panel.qss lxqt-notificationd.qss mainmenu.svg; do sombre "$themes/$t/$f" "$themes/$t-Sombre/$f"; done
 done
 mkdir -p /usr/share/themes/Pixel-OS-Sombre/gtk-3.0
@@ -251,6 +255,7 @@ renomme brave-browser "Internet (Brave)"
 renomme thunderbird "Courriel"
 renomme lximage-qt "Photos"
 renomme qterminal "Terminal"
+[ ! -f "$nous/applications/qterminal.desktop" ] || sed -i "s/^Exec=qterminal\$/Exec=qterminal -e pixel-os-terminal/" "$nous/applications/qterminal.desktop"
 renomme libreoffice-calc "Tableur"
 renomme libreoffice-impress "Présentations"
 renomme simple-scan "Numériser"
