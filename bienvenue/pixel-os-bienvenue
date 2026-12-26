@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """Premiers réglages de Pixel OS, présentés par Pix. Tout reste modifiable ensuite dans Réglages."""
-import glob, os, pty, re, select, subprocess, sys, threading, time
+import glob, os, pty, re, select, subprocess, sys, threading, time, uuid
 import gi
 gi.require_version('Gtk', '3.0')
 gi.require_version('Gdk', '3.0')
@@ -100,7 +100,7 @@ def change_passe(actuel, nouveau):
 
 
 def reseaux():
-    """(branché ou en Wi-Fi ?, Wi-Fi présent ?, [(nom, signal, protégé)])"""
+    """(branché ou en Wi-Fi ?, Wi-Fi présent ?, [(nom, signal, protection)])"""
     _, etats = sortie('nmcli', '-t', '-f', 'TYPE,STATE', 'device')
     etats = [l.split(':', 1) for l in etats.split('\n') if ':' in l]
     lie = [t for t, e in etats if t in ('ethernet', 'wifi') and e == 'connected']
@@ -109,8 +109,18 @@ def reseaux():
     if wifi:
         for l in sortie('nmcli', '-t', '-f', 'SIGNAL,SECURITY,SSID', 'device', 'wifi', 'list', '--rescan', 'yes')[1].split('\n'):
             c = [x.replace('\\:', ':').replace('\\\\', '\\') for x in re.split(r'(?<!\\):', l, maxsplit=2)]
-            if len(c) == 3 and c[2] and c[0].isdigit() and int(c[0]) > vus.get(c[2], (0,))[0]: vus[c[2]] = int(c[0]), bool(c[1])
+            if len(c) == 3 and c[2] and c[0].isdigit() and int(c[0]) > vus.get(c[2], (0,))[0]: vus[c[2]] = int(c[0]), c[1]
     return lie[0] if lie else '', wifi, sorted(((n, *v) for n, v in vus.items()), key=lambda x: -x[1])[:8]
+
+
+def joint_wifi(nom, protection, cle):
+    """Un profil neuf à chaque essai, effacé s'il échoue : nmcli ne sait pas corriger une clé fausse."""
+    u = str(uuid.uuid4())
+    secret = ['wifi-sec.key-mgmt', 'wpa-psk' if re.search(r'WPA[12]', protection) else 'sae', 'wifi-sec.psk', cle] if protection else []
+    r = sortie('nmcli', 'connection', 'add', 'type', 'wifi', 'con-name', nom, 'ssid', nom, 'connection.uuid', u, *secret)
+    if r[0]: r = sortie('nmcli', '--wait', '45', 'connection', 'up', 'uuid', u, delai=60)
+    if not r[0]: sortie('nmcli', 'connection', 'delete', 'uuid', u)
+    return r
 
 
 def classe(w, *noms):
@@ -357,7 +367,7 @@ class Accueil(Gtk.Window):
         def choisit(b, nom, protege):
             if not b.get_active(): return
             choisi.update(nom=nom, protege=protege)
-            code.set_visible(protege); code.set_text(''); ligne.show()
+            code.set_visible(bool(protege)); code.set_text(''); ligne.show()
             (code if protege else joindre).grab_focus()
         def montre(r):
             lie, wifi, vus = r
@@ -389,6 +399,7 @@ class Accueil(Gtk.Window):
             au_calme(reseaux, montre)
         def joint(*_):
             nom, cle = choisi['nom'], code.get_text()
+            if '802.1X' in choisi['protege']: return etat.set_text('Ce réseau d’entreprise ou d’école demande un compte. Utilisez l’icône réseau, près de l’heure.')
             if choisi['protege'] and len(cle) < 8: return etat.set_text('La clé Wi-Fi compte au moins 8 caractères.')
             joindre.set_sensitive(False)
             etat.set_text(f'Connexion à {nom}…')
@@ -396,7 +407,7 @@ class Accueil(Gtk.Window):
                 joindre.set_sensitive(True)
                 if r[0]: cherche()
                 else: etat.set_text('La connexion n’a pas marché. Vérifiez la clé, majuscules comprises, puis réessayez.')
-            au_calme(lambda: sortie('nmcli', '--wait', '45', 'device', 'wifi', 'connect', nom, *(['password', cle] if choisi['protege'] else []), delai=60), fini)
+            au_calme(lambda: joint_wifi(nom, choisi['protege'], cle if choisi['protege'] else ''), fini)
         joindre.connect('clicked', joint)
         code.connect('activate', joint)
         encore.connect('clicked', cherche)
