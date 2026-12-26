@@ -11,13 +11,20 @@ fabricants=$(for p in /sys/bus/pci/devices/*; do
 done)
 [ -n "$fabricants" ] || exit 0  # rien de reconnu : on garde tout
 
-modules=${DESTDIR:?}/usr/lib/modules/${version:?}/kernel/drivers/gpu/drm
-micros=$DESTDIR/usr/lib/firmware
-sans() { # identifiant du fabricant, puis dossiers
+pilotes=kernel/drivers/gpu/drm
+micros=${DESTDIR:?}/usr/lib/firmware
+sans() { # identifiant du fabricant, dossiers de pilotes, dossiers de micrologiciels
   case $fabricants in *"$1"*) return 0 ;; esac
-  shift
-  rm -rf "$@"
+  for d in $2; do
+    rm -rf "$DESTDIR/usr/lib/modules/${version:?}/$pilotes/$d"
+    # Debian copie encore, après ce script, les pilotes notés dans cette liste.
+    [ -d "/lib/modules/$version/$pilotes/$d" ] && [ -f "${__MODULES_TO_ADD:-}" ] || continue
+    find "/lib/modules/$version/$pilotes/$d" -name '*.ko*' | sed 's|.*/||;s|\.ko.*||' | while read -r m; do
+      sed -i "/^$(echo "$m" | sed 's/[-_]/[-_]/g')\$/d;/\/$m\.ko/d" "$__MODULES_TO_ADD"
+    done
+  done
+  for d in $3; do rm -rf "${micros:?}/$d"; done
 }
-sans 0x1002 "$modules/amd" "$modules/radeon" "$micros/amdgpu" "$micros/radeon"
-sans 0x10de "$modules/nouveau" "$micros/nvidia" "$micros/nouveau"
-sans 0x8086 "$modules/i915" "$modules/xe" "$micros/i915" "$micros/xe"
+sans 0x1002 "amd radeon" "amdgpu radeon"
+sans 0x10de "nouveau" "nvidia nouveau"
+sans 0x8086 "i915 xe" "i915 xe"
