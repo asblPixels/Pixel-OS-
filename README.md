@@ -179,7 +179,7 @@ Les mises à jour se font seules, chaque jour.
 
 ### Avec une clé USB
 
-> **L'installation efface tout le contenu de l'ordinateur.** Sauvegardez d'abord vos fichiers.
+> **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows à côté](docs/installation.md#garder-windows-à-côté). Sauvegardez d'abord vos fichiers.
 
 Tout se prépare depuis **Windows**, Mac ou Linux. Il faut une clé USB de 4 Go ou plus : elle sera effacée.
 
@@ -189,7 +189,7 @@ Tout se prépare depuis **Windows**, Mac ou Linux. Il faut une clé USB de 4 Go 
 
 <img src="docs/installation.png" width="800" alt="Trois temps de l'installation : Pix invite à appuyer sur Enter, la barre de progression avance, puis « C'est prêt ! Retirez la clé »">
 
-C'est tout : ni question, ni compte, ni Internet. L'ordinateur s'éteint quand il est prêt. Retirez la clé et rallumez-le.
+C'est tout : ni compte, ni Internet. Si Windows est là, Pix demande d'abord s'il faut le garder. L'ordinateur s'éteint quand il est prêt. Retirez la clé et rallumez-le.
 
 L'identifiant est `pixel` et le mot de passe `pixel`. **Changez ce mot de passe** : Pix vous le propose à la première ouverture.
 

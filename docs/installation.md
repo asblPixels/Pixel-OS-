@@ -1,8 +1,8 @@
 # L'installation, étape par étape
 
-Un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet et sans question. Le [README](../README.md#installer) résume tout en trois étapes.
+Un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet. Il ne pose une question que si Windows est là ou s'il y a plusieurs disques. Le [README](../README.md#installer) résume tout en trois étapes.
 
-> **L'installation efface tout le contenu de l'ordinateur.** Sauvegardez d'abord vos fichiers. Sur un portable, branchez le secteur.
+> **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows](#garder-windows-à-côté). Dans les deux cas, sauvegardez d'abord vos fichiers. Sur un portable, branchez le secteur.
 
 ## 1. Avec la clé USB
 
@@ -30,7 +30,23 @@ Pour vérifier le téléchargement, dans PowerShell : `Get-FileHash pixel-os.iso
 | Installation, avec une barre de progression | Rien |
 | « C'est prêt ! », puis l'ordinateur s'éteint | Retirez la clé et rallumez |
 
-Seule exception : si l'ordinateur a plusieurs disques internes, Pix demande lequel effacer. Il ne devine pas, pour ne pas effacer vos photos par erreur. Les disques USB ne sont jamais proposés.
+Si l'ordinateur a plusieurs disques internes, Pix demande lequel effacer. Il ne devine pas, pour ne pas effacer vos photos par erreur. Les disques USB ne sont jamais proposés.
+
+### Garder Windows à côté
+
+Pixel OS s'installe alors dans une place vide du disque et ne touche à aucune partition de Windows. Au démarrage, un menu propose Pixel OS ou Windows. Il faut un PC récent (UEFI, presque tous depuis 2012).
+
+**D'abord, dans Windows :**
+
+1. **Copiez vos fichiers importants ailleurs**, sur un disque externe par exemple.
+2. **Notez la clé de récupération BitLocker** si votre disque est chiffré, ce qui est fréquent avec Windows 11 : elle se trouve sur [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey). Windows peut la demander après l'installation.
+3. **Faites de la place** : clic droit sur le bouton Démarrer, « Gestion des disques », clic droit sur `C:`, « Réduire le volume ». Entrez `60000` pour libérer environ 60 Go. Il en faut 25 au minimum.
+4. **Laissez cette place « Non allouée »** : n'y créez pas de volume.
+5. **Éteignez complètement** : maintenez Maj en cliquant sur « Arrêter ».
+
+**Ensuite, avec la clé :** Pix écrit « 1 = garder Windows » et la place trouvée. **Tapez 1, puis Enter.** S'il ne propose pas ce choix, éteignez l'ordinateur : rien n'a été modifié. Vérifiez la place libre, puis recommencez.
+
+Si le PC démarre toujours Windows sans montrer le menu, choisissez `debian` avec la touche de démarrage du PC, souvent F9, F11 ou F12.
 
 ## 2. Premier démarrage
 

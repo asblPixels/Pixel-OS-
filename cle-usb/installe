@@ -1,6 +1,6 @@
 #!/bin/sh
 # Lancé par la clé : copie Pixel OS sur l'ordinateur, sans question ni Internet.
-# Seule exception : plusieurs disques internes, car deviner effacerait peut-être des photos.
+# Deux exceptions : Windows est là, ou il y a plusieurs disques internes. Deviner effacerait peut-être des photos.
 set -eu
 etape="préparation"
 dis() { plymouth display-message --text="$1" || true; }
@@ -20,35 +20,82 @@ cle=$(lsblk -nro PKNAME "$cle" | grep . || basename "$cle")
 # Disques internes d'au moins 15 Go, jamais la clé ni un disque USB.
 disques=$(lsblk -dbno NAME,TYPE,RM,RO,SIZE,TRAN | awk -v cle="$cle" \
   '$2=="disk" && $3==0 && $4==0 && $5>=15e9 && $6!="usb" && $1!=cle && $1!~/^(zram|loop|nbd)/ {print $1}')
-nombre=$(echo "$disques" | grep -c . || true)
 etape="aucun disque interne trouvé"
-[ "$nombre" -ge 1 ]
-disque=$disques
-if [ "$nombre" -gt 1 ]; then
+[ -n "$disques" ]
+
+# Plus grande place libre d'un disque : premier secteur et nombre de secteurs, alignés sur 1 Mio.
+# sfdisk -F affiche toujours : premier secteur, dernier secteur, nombre, taille.
+place_libre() {
+  LC_ALL=C sfdisk -qF "/dev/$1" 2>/dev/null | awk -v m=$((1048576 / $(blockdev --getss "/dev/$1"))) '
+    $1 ~ /^[0-9]+$/ { d = int(($1 + m - 1) / m) * m; n = int(($2 + 1 - d) / m) * m; if (n > max) { max = n; debut = d } }
+    END { if (max) printf "%d %d\n", debut, max }'
+}
+# Un choix par ligne : garder Windows (récents PC, au moins 25 Go vides à côté) ou tout effacer.
+choix='' textes='' avec_windows=' ' n=0
+propose() { n=$((n + 1)); choix="$choix$2 $3
+"; textes="$textes$n = $1     "; }
+for d in $disques; do
+  lsblk -nro FSTYPE "/dev/$d" | grep -qiE 'ntfs|bitlocker' || continue
+  avec_windows="$avec_windows$d "
+  libre=$(place_libre "$d")
+  octets=$((${libre#* } + 0)); octets=$((octets * $(blockdev --getss "/dev/$d")))
+  if [ -d /sys/firmware/efi ] && [ "$(blkid -p -s PTTYPE -o value "/dev/$d")" = gpt ] && [ $octets -ge 25000000000 ]; then
+    propose "garder Windows ($((octets / 1000000000)) Go libres)" garde "$d"
+  fi
+done
+# La notice dit « tapez 1 pour garder Windows » : le 1 ne doit jamais effacer un Windows.
+if [ "$avec_windows" != ' ' ] && [ $n = 0 ]; then n=1; choix='
+'; fi
+for d in $disques; do
+  nom=$(lsblk -dno SIZE,MODEL "/dev/$d" | awk '{$1=$1; print}')
+  case $avec_windows in *" $d "*) nom="$nom et son Windows" ;; esac
+  propose "effacer $nom" efface "$d"
+done
+retenu=$(echo "$choix" | head -n 1)
+# Jamais d'effacement sans demander si Windows est là, ou s'il y a plusieurs disques.
+if [ $n -gt 1 ]; then
   etape="choix du disque"
-  dis "$(for d in $disques; do lsblk -dno SIZE,MODEL "/dev/$d"; done | awk '{$1=$1; printf "%d = %s     ", NR, $0}')"
-  disque=
-  while [ -z "$disque" ]; do
-    choix=$(plymouth ask-question --prompt="Quel disque effacer ? Tapez son numéro puis Enter :" |
-      sed -e 's/&/1/' -e 's/é/2/' -e 's/"/3/' -e "s/'/4/" | tr -cd 0-9) # chiffres belges sans Maj
-    disque=$(echo "$disques" | sed -n "${choix:-99}p")
+  case "$avec_windows|$choix" in
+    *garde*) question="Garder Windows ou effacer ? Tapez le numéro puis Enter :" ;;
+    " |"*) question="Quel disque effacer ? Tapez son numéro puis Enter :" ;;
+    *) question="Pas de place à côté de Windows : éteignez pour le garder, ou tapez le numéro puis Enter :" ;;
+  esac
+  dis "$textes"
+  retenu=
+  while [ -z "$retenu" ]; do
+    numero=$(plymouth ask-question --prompt="$question" |
+      sed "s/[&!]/1/;s/é\\|@/2/;s/[\"#]/3/;s/['\$]/4/;s/[(%]/5/" | tr -cd 1-9) # touches du haut d'un clavier belge, sans ou avec Maj
+    retenu=$(echo "$choix" | sed -n "${numero:-99}p")
   done
 fi
-disque=/dev/$disque
+mode=${retenu% *}
+disque=/dev/${retenu#* }
 
 etape="préparation du disque"
 barre 3
 dis "Préparation du disque"
-# Démarre sur les anciens PC (BIOS) comme sur les récents (UEFI).
-sfdisk -q --wipe always --wipe-partitions always "$disque" <<'FIN'
+id_esp=$(cat /proc/sys/kernel/random/uuid)
+id_racine=$(cat /proc/sys/kernel/random/uuid)
+if [ "$mode" = garde ]; then
+  # Uniquement dans la place vide : aucune partition existante n'est déplacée, réduite ni réutilisée.
+  libre=$(place_libre "${disque#/dev/}")
+  debut=${libre% *}
+  esp=$((512 * 1048576 / $(blockdev --getss "$disque")))
+  printf 'start=%d, size=%d, type=uefi, uuid=%s\nstart=%d, size=%d, type=linux, uuid=%s\n' \
+    "$debut" $esp "$id_esp" $((debut + esp)) $((${libre#* } - esp)) "$id_racine" |
+    sfdisk -q --append --wipe never --wipe-partitions always "$disque"
+else
+  # Démarre sur les anciens PC (BIOS) comme sur les récents (UEFI).
+  sfdisk -q --wipe always --wipe-partitions always "$disque" <<FIN
 label: gpt
 size=1MiB, type=21686148-6449-6E6F-744E-656564454649
-size=512MiB, type=uefi
-type=linux
+size=512MiB, type=uefi, uuid=$id_esp
+type=linux, uuid=$id_racine
 FIN
+fi
 udevadm settle
-esp=$(lsblk -lnpo NAME "$disque" | sed -n 3p)
-racine=$(lsblk -lnpo NAME "$disque" | sed -n 4p)
+esp=$(readlink -e "/dev/disk/by-partuuid/$id_esp")
+racine=$(readlink -e "/dev/disk/by-partuuid/$id_racine")
 mkfs.vfat -F 32 "$esp"
 mkfs.ext4 -qF -L pixel-os "$racine"
 cible=/mnt
@@ -83,12 +130,34 @@ ls /sys/class/power_supply/BAT* >/dev/null 2>&1 || echo 'enableBatteryWatcher=fa
 etape="programme de démarrage"
 barre 94
 for d in dev proc sys; do mount --rbind /$d $cible/$d; done
-chroot $cible grub-install --target=i386-pc "$disque"
+[ "$mode" = garde ] || chroot $cible grub-install --target=i386-pc "$disque"
 # Chemin de secours : certains PC ignorent l'entrée normale.
 chroot $cible grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=debian --no-nvram --removable
 if [ -d /sys/firmware/efi ]; then
   chroot $cible grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=debian
 fi
+# Windows sur ce PC : un menu au démarrage pour choisir, et la même heure pour les deux.
+mkdir -p /run/autre
+for p in $(lsblk -nrpo NAME,PARTTYPE | awk 'tolower($2)=="c12a7328-f81f-11d2-ba4b-00a0c93ec93b" {print $1}'); do
+  if [ "$p" = "$esp" ] || ! mount -o ro "$p" /run/autre 2>/dev/null; then continue; fi
+  if [ -e /run/autre/EFI/Microsoft/Boot/bootmgfw.efi ]; then
+    cat > $cible/etc/grub.d/35_windows <<FIN
+#!/bin/sh
+cat <<'MENU'
+menuentry 'Windows' --class windows {
+  insmod part_gpt
+  insmod fat
+  search --no-floppy --fs-uuid --set=root $(blkid -s UUID -o value "$p")
+  chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+}
+MENU
+FIN
+    chmod 755 $cible/etc/grub.d/35_windows
+    printf 'GRUB_TIMEOUT_STYLE=menu\nGRUB_TIMEOUT=10\n' > $cible/etc/default/grub.d/pixel-os-menu.cfg
+    printf '0.0 0 0.0\n0\nLOCAL\n' > $cible/etc/adjtime
+  fi
+  umount /run/autre
+done
 barre 97
 # Le démarrage de ce PC, sans les pilotes graphiques des autres. En cas d'échec, celui de la clé reste.
 chroot $cible env PIXEL_OS_PC=1 update-initramfs -u || cp /run/live/medium/live/initrd "$cible/boot/initrd.img-$noyau"

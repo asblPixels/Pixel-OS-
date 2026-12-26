@@ -102,7 +102,7 @@ fun avance(pour_cent) {
                             Window.GetY() + (Window.GetHeight() - 900 * ech) / 2 + 748 * ech, 10);
     global.rail.SetOpacity(0.2);
     global.turquoise = charge("jauge");
-    if (mode != "updates" && mode != "system-upgrade") place(ligne, charge("installe"), 795);
+    if (mode != "updates" && mode != "system-upgrade") { global.phrase = charge("installe"); place(ligne, phrase, 795); }
   }
   if (pour_cent >= 100 && mode != "updates" && mode != "system-upgrade") place(ligne, charge("pret"), 795);
   global.saisie = 1;

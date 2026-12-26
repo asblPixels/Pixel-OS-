@@ -123,7 +123,7 @@ for nom, y, taille in (("coucou3", 20, 0.72), ("titre", 385, 0.75)):
 ecrit = ImageDraw.Draw(menu)
 police = ImageFont.truetype(str(POLICES / "Exo2-Medium.ttf"), 18)
 ecrit.text((400, 515), "Appuyez sur Enter, Pix s’occupe du reste.", font=police, fill="#F3F6F5", anchor="mm")
-ecrit.text((400, 545), "Tout le contenu de cet ordinateur sera effacé.", font=police, fill="#C3CCD5", anchor="mm")
+ecrit.text((400, 545), "Windows présent ? Pix vous demande avant. Sinon, tout le contenu est effacé.", font=police, fill="#C3CCD5", anchor="mm")
 menu.save(ICI.parents[1] / "cle-usb/menu.png", optimize=True)
 
 # Fond d'écran et de connexion : halos de couleur, quelques pixels arrondis, Pix dans un coin.
