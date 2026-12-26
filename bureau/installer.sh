@@ -1,6 +1,7 @@
 #!/bin/sh
 # Installe le bureau Pixel OS (LXQt habillé, en français de Belgique) sur Debian 13.
 # Retour aux réglages d'origine (les logiciels restent) : sudo ./installer.sh --retirer
+# --fichiers : l'habillage seul, pour les mises à jour (maj/). Ni paquet, ni Internet, ni langue, clavier ou fuseau.
 set -eu
 [ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
 export DEBIAN_FRONTEND=noninteractive
@@ -59,6 +60,7 @@ if [ "${1:-}" = --retirer ]; then
   exit 0
 fi
 
+if [ "${1:-}" != --fichiers ]; then
 # Brave n'est pas dans Debian : sa source officielle, qui le tient aussi à jour.
 apt-get install -y ca-certificates curl
 cle=/usr/share/keyrings/brave-browser-archive-keyring.gpg
@@ -111,6 +113,7 @@ update-locale LANG=fr_BE.UTF-8
 printf 'XKBMODEL="pc105"\nXKBLAYOUT="be"\nXKBVARIANT=""\nXKBOPTIONS=""\nBACKSPACE="guess"\n' > /etc/default/keyboard
 ln -sf /usr/share/zoneinfo/Europe/Brussels /etc/localtime
 echo Europe/Brussels > /etc/timezone
+fi
 
 mkdir -p "$reglages" "$nous/applications" "$nous/barre" "$nous/menu" "${connexion%/*}" \
   "$icones/apps" "$icones/places" "$icones-barre"
@@ -149,8 +152,9 @@ glib-compile-schemas "${gnome%/*}"
 fc-cache
 
 # Brave et Thunderbird : accueil sobre. Ce sont des valeurs par défaut, tout reste modifiable.
-cp "$ici/brave.json" /opt/brave.com/brave/initial_preferences
-cp "$ici/libreoffice.xcd" /usr/lib/libreoffice/share/registry/pixel-os.xcd
+# Un logiciel que l'utilisateur a retiré ne bloque pas une mise à jour.
+[ ! -d /opt/brave.com/brave ] || cp "$ici/brave.json" /opt/brave.com/brave/initial_preferences
+[ ! -d /usr/lib/libreoffice/share/registry ] || cp "$ici/libreoffice.xcd" /usr/lib/libreoffice/share/registry/pixel-os.xcd
 mkdir -p /etc/thunderbird/policies
 cp "$ici/thunderbird.json" /etc/thunderbird/policies/policies.json
 
@@ -160,8 +164,10 @@ printf '[Unit]\nDescription=Mise à jour des applications Flatpak\nWants=network
   > /etc/systemd/system/pixel-os-flatpak.service
 printf '[Unit]\nDescription=Mise à jour quotidienne des applications Flatpak\n\n[Timer]\nOnCalendar=daily\nRandomizedDelaySec=1h\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n' \
   > /etc/systemd/system/pixel-os-flatpak.timer
-systemctl enable pixel-os-flatpak.timer
-flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+if [ "${1:-}" != --fichiers ]; then
+  systemctl enable pixel-os-flatpak.timer
+  flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+fi
 
 grep -qxF '[Default Applications]' "$defauts" 2>/dev/null || echo '[Default Applications]' >> "$defauts"
 sed -i "/^\[Default Applications\]\$/r $ici/associations.txt" "$defauts"

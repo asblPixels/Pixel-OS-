@@ -13,7 +13,7 @@ if [ "${1:-}" = --retirer ]; then
   exit 0
 fi
 
-DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-gi gir1.2-gtk-3.0
+[ "${1:-}" = --fichiers ] || DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-gi gir1.2-gtk-3.0
 install -m 755 "$ici/pixel-os-bienvenue" /usr/local/bin/pixel-os-bienvenue
 mkdir -p "$nous"
 cp -r "$ici/images" "$nous/bienvenue"

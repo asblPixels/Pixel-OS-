@@ -16,8 +16,15 @@ mise_a_jour() {
   tar -xzf "$d/pixel-os.tar.gz" -C "$d/source" --strip-components=1
   echo "== Belgique : carte d'identité, signature et favoris =="
   sh "$d/source/belgique/installer.sh"
-  # Pour que « installer.sh --retirer » connaisse aussi cette étape
-  if [ -d /opt/pixel-os ]; then cp -r "$d/source/installer.sh" "$d/source/belgique" /opt/pixel-os/; fi
-  echo "Pixel OS est à jour. Ouvrez Brave : vos favoris y sont."
+  echo "== Mises à jour automatiques de Plume et de l'habillage =="
+  mkdir -p /opt/pixel-os
+  # Pour que « installer.sh --retirer » connaisse aussi ces étapes
+  cp -r "$d/source/installer.sh" "$d/source/belgique" "$d/source/maj" "$d/source/plume" /opt/pixel-os/
+  sh "$d/source/maj/installer.sh"
+  systemctl daemon-reload
+  systemctl start pixel-os-maj.timer
+  sh "$d/source/maj/prepare"
+  pixel-os-maj || echo "Plume se mettra à jour plus tard, toute seule."
+  echo "Pixel OS est à jour. Au prochain allumage, vous verrez aussi son nouvel habillage."
 }
 mise_a_jour

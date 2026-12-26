@@ -54,7 +54,7 @@ dans apt-get install -y --no-install-recommends linux-image-amd64 initramfs-tool
 
 echo "== Pixel OS =="
 mkdir -p $r/opt/pixel-os
-cp -r installer.sh LICENSE systeme logiciels bureau belgique bienvenue plume infos plymouth $r/opt/pixel-os/
+cp -r installer.sh LICENSE version systeme logiciels bureau belgique bienvenue plume infos maj plymouth $r/opt/pixel-os/
 dans sh /opt/pixel-os/installer.sh
 # Après nos modules : ils lanceraient update-grub, impossible sans vrai disque.
 echo 'grub-efi-amd64 grub2/force_efi_extra_removable boolean true' | dans debconf-set-selections
@@ -90,7 +90,7 @@ options="boot=live $commun systemd.run_success_action=none systemd.run=/run/live
 # À l'essai, rien ne doit changer sur l'ordinateur. Sans live-media, la clé se cherche aussi sur les disques internes
 # et répare au passage un Linux mal éteint. Réservé à l'essai : une clé renommée ne le trouverait pas.
 # Tout vit en mémoire : les mises à jour automatiques la rempliraient pour rien.
-essai="boot=live live-media=/dev/disk/by-label/PIXEL_OS $commun systemd.mask=apt-daily.timer systemd.mask=apt-daily-upgrade.timer systemd.mask=pixel-os-flatpak.timer"
+essai="boot=live live-media=/dev/disk/by-label/PIXEL_OS $commun systemd.mask=apt-daily.timer systemd.mask=apt-daily-upgrade.timer systemd.mask=pixel-os-flatpak.timer systemd.mask=pixel-os-maj.timer"
 # Avec Secure Boot, seule la police intégrée à GRUB est acceptée ; sans elle, le menu perd son décor.
 cat > travail/grub.cfg <<FIN
 if loadfont unicode; then decor=oui; elif loadfont \$prefix/font.pf2; then decor=oui; fi

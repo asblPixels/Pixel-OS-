@@ -7,8 +7,8 @@ set -eu
   { echo "Pixel OS demande Debian 13 en 64 bits. Rien n'a été modifié." >&2; exit 1; }
 cd "$(dirname "$0")"
 
-modules="systeme logiciels bureau belgique bienvenue plume infos plymouth"
-[ "${1:-}" != --retirer ] || modules="plymouth infos plume bienvenue belgique bureau logiciels systeme"
+modules="systeme logiciels bureau belgique bienvenue plume infos maj plymouth"
+[ "${1:-}" != --retirer ] || modules="plymouth maj infos plume bienvenue belgique bureau logiciels systeme"
 for m in $modules; do
   echo "== Pixel OS : $m =="
   "./$m/installer.sh" "$@" || { echo "Arrêt pendant « $m ». Corrigez puis relancez : les étapes faites peuvent être refaites sans risque." >&2; exit 1; }
