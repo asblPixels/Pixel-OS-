@@ -1,17 +1,20 @@
 #!/bin/sh
-# Accueil du Terminal de Pixel OS : un P teal, puis le terminal habituel. Sans accueil : touch ~/.hushlogin
+# Accueil du Terminal de Pixel OS : un P teal au liseré blanc, puis le terminal habituel. Sans accueil : touch ~/.hushlogin
 if [ ! -e "$HOME/.hushlogin" ]; then
   memoire=$(awk '/^MemTotal/ { t = $2 } /^MemAvailable/ { d = $2 } END { printf "%.1f Go libres sur %.1f Go", d / 1048576, t / 1048576 }' /proc/meminfo | tr . ,)
   disque=$(df -BG --output=avail,size / | awk 'NR == 2 { gsub("G", ""); print $1 " Go libres sur " $2 " Go" }')
   t=$(printf '\033[1;38;2;47;211;184m') b=$(printf '\033[1;37m') g=$(printf '\033[90m') n=$(printf '\033[0m')
+  # G, D, S : liseré à gauche, à droite et sous la boucle.
+  l=$(printf '\033[0;38;2;255;255;255m') f=$(printf '\033[0;48;2;47;211;184m')
+  G="$f$(printf '\033[38;2;255;255;255m')▎" D="$l▎$n" S=$(printf '\033[38;2;255;255;255m')
   cat <<P
-
-  $t██████▄$n
-  $t██   ██$n    ${b}Pixel OS$n  ${g}sur Debian $(cat /etc/debian_version)$n
-  $t██████▀$n
-  $t██$n         ${t}Mémoire$n   $memoire
-  $t██$n         ${t}Disque$n    $disque
-
+   $l▁▁▁▁▁▁▁$n
+   $G      $D
+   $G $n   $f  $D   ${b}Pixel OS$n  ${g}sur Debian $(cat /etc/debian_version)$n
+   $G $S▁▁▁▁▁$D
+   $G $D        ${t}Mémoire$n   $memoire
+   $G $D        ${t}Disque$n    $disque
+   $l▔▔$n
 P
 fi
 exec "${SHELL:-/bin/bash}"
