@@ -85,9 +85,16 @@ mksquashfs $r travail/live/filesystem.squashfs -one-file-system -comp zstd -Xcom
   -ef travail/exclus -wildcards -e 'var/lib/apt/lists/*' 'var/cache/apt/*.bin' 'var/cache/apt/archives/*.deb' \
   'opt/pixel-os/plume/*.deb' usr/sbin/policy-rc.d etc/resolv.conf 'tmp/*' 'var/tmp/*' 'boot/vmlinuz-*' 'boot/initrd.img-*'
 
-options='boot=live quiet splash loglevel=3 vt.global_cursor_default=0 systemd.run_success_action=none systemd.run=/run/live/medium/live/installe'
+commun='quiet splash loglevel=3 vt.global_cursor_default=0'
+options="boot=live $commun systemd.run_success_action=none systemd.run=/run/live/medium/live/installe"
+# À l'essai, rien ne doit changer sur l'ordinateur. Sans live-media, la clé se cherche aussi sur les disques internes
+# et répare au passage un Linux mal éteint. Réservé à l'essai : une clé renommée ne le trouverait pas.
+# Tout vit en mémoire : les mises à jour automatiques la rempliraient pour rien.
+essai="boot=live live-media=/dev/disk/by-label/PIXEL_OS $commun systemd.mask=apt-daily.timer systemd.mask=apt-daily-upgrade.timer systemd.mask=pixel-os-flatpak.timer"
+# Avec Secure Boot, seule la police intégrée à GRUB est acceptée ; sans elle, le menu perd son décor.
 cat > travail/grub.cfg <<FIN
-if loadfont \$prefix/font.pf2; then
+if loadfont unicode; then decor=oui; elif loadfont \$prefix/font.pf2; then decor=oui; fi
+if [ "\$decor" = oui ]; then
   set gfxmode=800x600
   set gfxpayload=keep
   insmod efi_gop
@@ -101,12 +108,16 @@ menuentry 'Installer Pixel OS' {
   linux /live/vmlinuz $options
   initrd /live/initrd
 }
+menuentry 'Essayer sans installer' {
+  linux /live/vmlinuz $essai
+  initrd /live/initrd
+}
 FIN
 cat > travail/pixel-os.txt <<'FIN'
 title-text: ""
 desktop-image: "/isolinux/menu.png"
 desktop-color: "black"
-+ boot_menu { left = 35% width = 40% top = 76% height = 10% item_color = "#00e0bb" selected_item_color = "#00e0bb" }
++ boot_menu { left = 35% width = 40% top = 73% height = 12% item_height = 24 item_spacing = 2 item_color = "#9aa5b1" selected_item_color = "#00e0bb" }
 FIN
 cat > travail/isolinux.cfg <<FIN
 path
@@ -119,18 +130,23 @@ menu background menu.png
 menu tabmsg
 menu width 30
 menu margin 0
-menu rows 1
+menu rows 2
 menu hshift 38
 menu vshift 26
 menu color screen 37;40 #00000000 #00000000 none
 menu color border 37;40 #00000000 #00000000 none
 menu color title 37;40 #00000000 #00000000 none
 menu color sel 7;36;40 #ff00e0bb #00000000 none
+menu color unsel 37;40 #ff9aa5b1 #00000000 none
 label pixel
   menu label Installer Pixel OS
   menu default
   kernel /live/vmlinuz
   append initrd=/live/initrd $options
+label essai
+  menu label Essayer sans installer
+  kernel /live/vmlinuz
+  append initrd=/live/initrd $essai
 FIN
 [ ! -e pixel-os.iso ] || mv pixel-os.iso travail/ancienne.iso
 xorriso -indev "$debian" -outdev pixel-os.iso -volid PIXEL_OS \

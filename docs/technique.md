@@ -160,7 +160,7 @@ Pour proposer un logiciel de plus, ajoutez une ligne à [`logiciels/liste.txt`](
 
 ## Ce que fait la clé
 
-1. Elle démarre Pixel OS depuis la clé et affiche Pix.
+1. Elle démarre Pixel OS depuis la clé et affiche Pix. « Essayer sans installer » s'arrête là : le bureau tourne en mémoire, et les étapes suivantes n'ont pas lieu.
 2. Elle cherche les disques internes. Les disques USB ne sont jamais proposés.
 3. **Sans Windows et avec un seul disque**, elle l'efface et crée les partitions de démarrage et du système.
 4. **Avec Windows**, elle demande quoi faire. S'il est gardé, elle crée ses partitions dans la place vide, dont une partition de démarrage à elle, puis ajoute Windows à son menu.

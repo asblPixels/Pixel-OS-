@@ -1,29 +1,76 @@
-[Documentation de Pixel OS](../README.md) › **Utiliser Pixel OS**
+[Documentation de Pixel OS](../README.md) › **Pixel OS au quotidien**
 
-# Utiliser Pixel OS
+# Pixel OS au quotidien
 
 <sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
 
 **Contenu**
 
-- [Pix vous accueille](#pix-vous-accueille)
-- [Que voulez-vous faire ?](#que-voulez-vous-faire-)
-- [Les applications d'office](#les-applications-doffice)
-- [Ajouter des logiciels d'un coup](#ajouter-des-logiciels-dun-coup)
-- [Les raccourcis du clavier](#les-raccourcis-du-clavier)
-- [Les mises à jour](#les-mises-à-jour)
-- [Protéger ses documents](#protéger-ses-documents)
-- [Vie privée](#vie-privée)
+- [S'y retrouver sur le bureau](#sy-retrouver-sur-le-bureau)
+  - [Le bureau LXQt](#le-bureau-lxqt)
+  - [Les réglages](#les-réglages)
+  - [Les raccourcis du clavier](#les-raccourcis-du-clavier)
+- [Trouver un geste](#trouver-un-geste)
+- [Mieux voir et mieux lire](#mieux-voir-et-mieux-lire)
+- [Ajouter des logiciels](#ajouter-des-logiciels)
+  - [Supprimer un logiciel](#supprimer-un-logiciel)
+- [Écrire et calculer](#écrire-et-calculer)
+- [Internet et courrier](#internet-et-courrier)
+- [Imprimer et numériser](#imprimer-et-numériser)
+- [Musique, vidéos et photos](#musique-vidéos-et-photos)
+  - [Pour créer](#pour-créer)
+- [Jouer](#jouer)
+- [Clés USB et disques externes](#clés-usb-et-disques-externes)
+- [Échanger avec son téléphone](#échanger-avec-son-téléphone)
+- [Sauvegarder](#sauvegarder)
+  - [Vos documents](#vos-documents)
+  - [Le système](#le-système)
+- [Cartes graphiques NVIDIA](#cartes-graphiques-nvidia)
+- [Entretenir Pixel OS](#entretenir-pixel-os)
+  - [Les mises à jour](#les-mises-à-jour)
+  - [Les nouvelles versions de Pixel OS](#les-nouvelles-versions-de-pixel-os)
+  - [Vie privée](#vie-privée)
+- [Obtenir de l'aide](#obtenir-de-laide)
 
-Pixel OS est installé. Ce chapitre montre les gestes de tous les jours, sans rien connaître à l'informatique : le premier démarrage, les applications, les mises à jour et la protection de vos documents.
+Pixel OS est installé. Ce chapitre vous accompagne ensuite : trouver ses repères, écrire, imprimer, écouter, jouer, sauvegarder. Lisez ce qui vous sert, quand vous en avez besoin.
 
-## Pix vous accueille
+## S'y retrouver sur le bureau
 
-À la première ouverture, [Pix](../bienvenue/) présente les réglages, étape par étape : mot de passe, Internet, apparence, confort, énergie, outils et logiciels. Chaque option dit à quoi elle sert et ce qu'il faut savoir avant de l'activer. Rien n'est obligatoire, et on va d'une étape à l'autre dans l'ordre que l'on veut.
+<img src="bureau.png" width="800" alt="Bureau de Pixel OS : une barre fine en haut avec Activités, l'heure et les icônes, et un dock arrondi en bas">
 
-« Plus tard » le fait revenir à la prochaine ouverture. Pour le revoir ensuite : Réglages, puis « Premiers réglages ».
+| Où | Quoi |
+|---|---|
+| En haut à gauche, « Activités » | Toutes les applications, avec une recherche. La touche Windows fait la même chose |
+| En haut au milieu | La date et l'heure |
+| En haut à droite | Le réseau, le son et le bouton pour éteindre |
+| En bas, le dock | Vos applications préférées, et celles qui sont ouvertes |
+| Sur le bureau | La corbeille et votre dossier personnel |
 
-## Que voulez-vous faire ?
+Avec l'apparence Windows 10, le menu est en bas à gauche. Avec l'apparence Mac, il est en haut à gauche. [Voyez les trois](decouvrir.md#trois-apparences).
+
+### Le bureau LXQt
+
+Sous l'habillage de Pixel OS se trouve **[LXQt](https://lxqt-project.org)**, un bureau léger, né de la réunion de deux projets, LXDE-Qt et Razor-qt. Il est fait de petites pièces indépendantes : la barre, le gestionnaire de fichiers, les réglages, le terminal. Il demande peu de mémoire, et c'est ce qui le rend adapté aux ordinateurs plus anciens.
+
+Pixel OS utilise la version de Debian, la 2.1. Des versions plus récentes existent : elles viendront avec une prochaine Debian. Le [wiki de LXQt](https://lxqt-project.org/wiki/) détaille chaque pièce, en anglais.
+
+### Les réglages
+
+« Réglages », dans le dock, rassemble tout : écran, clavier, souris, son, énergie, apparence. Les réglages techniques sont rangés à part : « Outils avancés » les fait revenir.
+
+> [!TIP]
+> Explorez sans crainte. Ce qui touche au système demande votre mot de passe : il est difficile de casser quelque chose par accident.
+
+### Les raccourcis du clavier
+
+| Touche | Effet |
+|---|---|
+| Windows | Toutes les applications |
+| Impr. écran | Capture d'écran |
+| Ctrl + Alt + T | Terminal |
+| Luminosité + ou − | Règle l'écran d'un portable |
+
+## Trouver un geste
 
 | Pour… | Faites |
 |---|---|
@@ -45,53 +92,144 @@ Pixel OS est installé. Ce chapitre montre les gestes de tous les jours, sans ri
 | Retrouver le terminal, le dessin ou les réglages techniques | Réglages, « Outils avancés » |
 | Éteindre | Bouton en haut à droite (Pixel OS), logo en haut à gauche (Mac), menu Démarrer (Windows 10) |
 
-## Les applications d'office
+## Mieux voir et mieux lire
 
-| Pour… | Application |
+Ouvrez « Aide à la vue ». Chaque ligne allume ou éteint une aide, qui revient aux prochaines ouvertures :
+
+- **Lumière douce** : des couleurs plus chaudes le soir ;
+- **Loupe** : agrandit une partie de l'écran ;
+- **Clavier à l'écran** : pour écrire à la souris ;
+- **Lire l'écran à voix haute** : avec Orca et une voix de synthèse.
+
+Plume contient aussi des polices pensées pour la lecture, comme OpenDyslexic, Atkinson Hyperlegible et Andika. Ces aides ont leurs limites : [essayez-les depuis la clé](essayer.md) avant d'installer.
+
+## Ajouter des logiciels
+
+- **« Ajouter des logiciels »** : une courte liste choisie par Pixel's. Cochez, puis « Installer ». Aujourd'hui : qBittorrent et Bitwarden.
+- **« Logithèque »** : tout le reste, des milliers d'applications de Debian et de Flathub.
+
+Une application existe parfois deux fois dans la Logithèque. Celle de **Debian** prend moins de place et suit le système. Celle de **Flathub** est souvent plus récente. Si vous hésitez, prenez celle de Debian.
+
+Les programmes Windows (`.exe`) ne s'installent pas : cherchez un équivalent.
+
+### Supprimer un logiciel
+
+Dans la Logithèque, ouvrez « Installées », choisissez l'application, puis « Supprimer ».
+
+## Écrire et calculer
+
+- **Plume** pour les lettres, les documents Word et OpenDocument, les textes et les PDF. Il sait aussi dicter et scanner.
+- **LibreOffice** pour les tableaux (« Tableur ») et les diaporamas (« Présentations »). Il ouvre les fichiers Excel et PowerPoint.
+
+Un document venu de Microsoft Office peut changer un peu d'aspect : relisez-le avant de l'imprimer ou de l'envoyer. Pour que votre destinataire voie exactement la même chose, envoyez un PDF.
+
+## Internet et courrier
+
+**Brave** ouvre les sites et bloque les publicités. Vous veniez de Chrome, d'Edge ou de Firefox ? Exportez vos favoris dans un fichier depuis l'ancien navigateur, puis importez-les dans les paramètres de Brave.
+
+**Thunderbird** (« Courriel ») rassemble vos adresses électroniques. À la première ouverture, tapez votre nom, votre adresse et votre mot de passe : il trouve le plus souvent les réglages tout seul. Mozilla propose une [aide en français](https://support.mozilla.org/fr/products/thunderbird).
+
+## Imprimer et numériser
+
+**Imprimer.** Branchez l'imprimante en USB, ou connectez-la au même réseau, puis allumez-la. Les modèles récents apparaissent souvent seuls. Sinon : « Imprimantes », puis « Ajouter ».
+
+**Numériser.** Ouvrez « Numériser », posez la feuille et cliquez sur « Numériser ». Vous pouvez enchaîner les pages et tout enregistrer dans un seul PDF. Plume sait aussi le faire.
+
+Votre modèle n'est pas reconnu ? Écrivez-nous avec sa référence exacte.
+
+## Musique, vidéos et photos
+
+- **« Musique et vidéos »** (VLC) lit les formats courants, dont le MP3 et le MP4, sans rien ajouter.
+- **« Photos »** affiche vos images. Un double-clic suffit.
+- **« Appareil photo »** utilise la webcam.
+- **Impr. écran** fait une capture de l'écran.
+
+### Pour créer
+
+Ces logiciels gratuits se trouvent dans la Logithèque. Ils demandent plus de puissance, et nous ne les avons pas tous essayés sur Pixel OS.
+
+| Pour… | Cherchez |
 |---|---|
-| Écrire, dicter, scanner, modifier un PDF | Plume |
-| Tableaux et présentations | LibreOffice |
-| Internet | Brave, qui bloque les publicités |
-| Courrier | Thunderbird |
-| Musique et vidéos | VLC |
-| Ranger ses documents | Fichiers |
-| Sauvegarder | Déjà Dup |
-| Remettre le système comme avant | Timeshift |
-| Échanger avec son téléphone | KDE Connect |
-| Ajouter une application | Logithèque |
+| Retoucher une photo | GIMP |
+| Dessiner et peindre | Krita |
+| Créer un logo ou une affiche | Inkscape |
+| Enregistrer et couper du son | Audacity |
+| Composer de la musique | LMMS |
+| Monter une vidéo | Kdenlive |
 
-## Ajouter des logiciels d'un coup
+## Jouer
 
-« Ajouter des logiciels » montre une liste. On coche, on clique sur « Installer », on tape son mot de passe, et tout s'installe seul. Aujourd'hui, la liste propose qBittorrent et Bitwarden.
+La Logithèque propose des jeux libres et gratuits : **SuperTuxKart** (course), **0 A.D.** (stratégie), **Luanti** (construction), **Xonotic** (tir).
 
-Pour utiliser cette liste dans un terminal, voyez le [guide technique](technique.md#ajouter-un-logiciel-à-la-liste).
+Certains jeux Windows fonctionnent sous Linux avec Steam ou Lutris, d'autres non. Nous ne les avons pas essayés sur Pixel OS, et un ordinateur ancien sera vite dépassé.
 
-## Les raccourcis du clavier
+## Clés USB et disques externes
 
-| Touche | Effet |
-|---|---|
-| Windows | Toutes les applications |
-| Impr. écran | Capture d'écran |
-| Ctrl + Alt + T | Terminal |
-| Luminosité + ou − | Règle l'écran d'un portable |
+Branchez : le disque apparaît dans « Fichiers ». **Éjectez-le toujours avant de le retirer**, sinon une copie peut rester inachevée.
 
-## Les mises à jour
+| Format | Windows | Mac | Pixel OS | Conseillé pour |
+|---|---|---|---|---|
+| exFAT | ✅ | ✅ | ✅ | **Échanger avec d'autres ordinateurs** |
+| NTFS | ✅ | Lecture seule | ✅ | Un disque venu de Windows |
+| ext4 | ❌ | ❌ | ✅ | Un disque réservé à Linux |
 
-Elles se font seules, chaque jour, pendant que vous travaillez. Pixel OS n'impose jamais de redémarrage : celles qui en ont besoin servent au prochain allumage. Plume est la seule exception, [sa mise à jour](technique.md#plume) se fait encore à la main.
+## Échanger avec son téléphone
 
-## Protéger ses documents
+Installez l'application **KDE Connect** sur le téléphone, mettez-le sur le même Wi-Fi, puis ouvrez « Mon téléphone » et associez les deux. Vous pouvez envoyer des photos et des fichiers dans les deux sens.
 
-Deux outils, pour deux usages différents. **Aucun ne travaille tant que vous ne l'avez pas réglé.**
+Pour garder un dossier synchronisé avec un service en ligne, cherchez **Nextcloud** dans la Logithèque.
 
-- **« Sauvegarder mes documents »** copie vos fichiers sur un disque externe ou ailleurs. C'est lui qui vous sauve si l'ordinateur tombe en panne.
-- **« Remettre le système comme avant »** ramène les réglages et les logiciels à un point enregistré. Il ne remplace pas une sauvegarde.
+## Sauvegarder
 
-## Vie privée
+Un disque finit toujours par tomber en panne. Pixel OS a deux outils, pour deux usages. **Aucun ne travaille tant que vous ne l'avez pas réglé.**
+
+### Vos documents
+
+« Sauvegarder mes documents » (Déjà Dup) copie vos fichiers :
+
+1. Branchez un disque externe.
+2. Ouvrez « Sauvegarder mes documents » et créez la première sauvegarde.
+3. Gardez votre dossier personnel dans la liste, et choisissez le disque externe comme emplacement.
+4. Si vous protégez la sauvegarde par un mot de passe, **notez-le** : sans lui, elle est perdue.
+
+Rangez ensuite le disque ailleurs que dans le sac de l'ordinateur : un vol emporterait les deux.
+
+**Pour récupérer un fichier**, ouvrez la même application, puis « Restaurer ». Faites l'essai une fois : une sauvegarde jamais testée n'en est pas une.
+
+### Le système
+
+« Remettre le système comme avant » (Timeshift) enregistre un point de retour. Si un réglage ou un logiciel pose problème, vous y revenez. Il ne garde pas vos documents.
+
+## Cartes graphiques NVIDIA
+
+Les cartes Intel et AMD marchent avec leurs pilotes libres, sans réglage. Pour NVIDIA, la clé installe le pilote libre, `nouveau`, suffisant pour la bureautique et les vidéos.
+
+Le pilote officiel est plus rapide dans les jeux. Pour l'ajouter, avec Internet : `sudo sh /opt/pixel-os/systeme/installer.sh`. Il ne s'installe que si Debian le recommande pour votre carte et si Secure Boot est inactif. Nous ne l'avons pas encore essayé sur une vraie carte.
+
+## Entretenir Pixel OS
+
+### Les mises à jour
+
+Elles se font seules, chaque jour, pendant que vous travaillez. Pixel OS n'impose jamais de redémarrage : celles qui en ont besoin servent au prochain allumage.
+
+### Les nouvelles versions de Pixel OS
+
+Les mises à jour automatiques concernent Debian, Brave et les applications de Flathub. **L'habillage de Pixel OS et Plume ne se mettent pas encore à jour seuls** : les [notes de version](versions.md) disent ce qui change.
+
+Debian 13 est suivie par le projet Debian jusqu'en août 2028, puis par son équipe de support prolongé jusqu'en juin 2030.
+
+### Vie privée
 
 Pas de compte à créer, et Pixel OS n'envoie aucune donnée à l'ASBL. L'ordinateur contacte les serveurs de Debian, de Brave et de Flathub pour ses mises à jour. Les applications, comme Brave ou Plume, peuvent contacter les services de leur propre éditeur.
 
+## Obtenir de l'aide
+
+Regardez d'abord le [dépannage](depannage.md). Ensuite, « Aide et contact », dans les applications, donne nos coordonnées. Précisez toujours la version de Pixel OS, le modèle de l'ordinateur, ce que vous faisiez et ce qui s'est passé.
+
+**Vous voilà utilisateur de Linux !** Fermez ce guide, regardez un film ou écrivez une lettre. Il sera encore là quand vous aurez une question.
+
 ---
 
-**← [Installer Pixel OS](installation.md)  |  [Dépannage](depannage.md) →**
+**← [Installer définitivement](installation.md)  |  [Dépannage](depannage.md) →**
 
 Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/utiliser.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).

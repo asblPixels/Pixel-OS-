@@ -1,65 +1,61 @@
-[Documentation de Pixel OS](../README.md) › **Installer**
+[Documentation de Pixel OS](../README.md) › **Installer définitivement**
 
-# Installer Pixel OS
+# Installer définitivement
 
 <sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
 
 **Contenu**
 
-- [Avant de commencer](#avant-de-commencer)
-- [1. Avec la clé USB](#1-avec-la-clé-usb)
-- [2. Premier démarrage](#2-premier-démarrage)
+- [Étape 1 : sauvegardez vos données](#étape-1--sauvegardez-vos-données)
+- [Étape 2 : vérifiez votre sauvegarde](#étape-2--vérifiez-votre-sauvegarde)
+- [Étape 3 : installez](#étape-3--installez)
+  - [Remplacer tout le contenu](#remplacer-tout-le-contenu)
+  - [Garder Windows à côté](#garder-windows-à-côté)
+  - [Et le chiffrement ?](#et-le-chiffrement-)
+- [Étape 4 : personnalisez votre compte](#étape-4--personnalisez-votre-compte)
+- [Étape 5 : Internet et mises à jour](#étape-5--internet-et-mises-à-jour)
 - [Revenir en arrière](#revenir-en-arrière)
 
-Ce chapitre vous mène d'un PC sous Windows à un PC sous Pixel OS. Il y a trois temps : préparer une clé USB, démarrer dessus, puis attendre.
+Ce chapitre met Pixel OS sur votre ordinateur, à la place de Windows ou à côté. Vous avez déjà [préparé la clé USB](essayer.md#préparer-la-clé-usb), et si possible [essayé Pixel OS](essayer.md).
 
-L'installation elle-même demande un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet. Il ne pose une question que si Windows est là ou s'il y a plusieurs disques.
+> [!CAUTION]
+> **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows](#garder-windows-à-côté). C'est définitif.
 
-> **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows](#garder-windows-à-côté). Dans les deux cas, sauvegardez d'abord vos fichiers. Sur un portable, branchez le secteur.
+## Étape 1 : sauvegardez vos données
 
-## Avant de commencer
+Copiez tout ce que vous voulez garder sur un disque externe ou une autre clé USB, **pas sur celle de Pixel OS**. Pensez à :
 
-| | |
-|---|---|
-| Processeur | Intel ou AMD, 64 bits |
-| Mémoire | 3 Go pour nos essais ; nous n'avons pas essayé avec moins |
-| Disque | 15 Go au minimum, ou 25 Go libres à côté de Windows |
-| Clé USB | 4 Go ou plus |
-| Internet | Pour télécharger l'image, pas pour l'installer |
+- vos documents, photos, musiques et vidéos, y compris ceux du Bureau et des Téléchargements ;
+- vos favoris et vos mots de passe enregistrés dans le navigateur ;
+- vos courriels, s'ils sont dans un logiciel et pas seulement sur Internet ;
+- les clés de vos logiciels payants.
 
-| Votre situation | Allez à |
-|---|---|
-| Remplacer tout ce qu'il y a sur le PC | [Préparer la clé](#préparer-la-clé-sous-windows), puis [Installer](#installer) |
-| Garder Windows | [Garder Windows à côté](#garder-windows-à-côté) d'abord, puis la clé |
-| Une Debian 13 est déjà installée | [Guide technique](technique.md#installer-sur-une-debian-13-déjà-installée) |
+## Étape 2 : vérifiez votre sauvegarde
 
-## 1. Avec la clé USB
+Ouvrez plusieurs fichiers **depuis le disque de sauvegarde**, si possible sur un autre ordinateur. Débranchez ensuite ce disque avant d'installer.
 
-### Préparer la clé sous Windows
+> [!WARNING]
+> Relisez l'étape 1. Une fois l'ordinateur effacé, nous ne pouvons pas garantir de retrouver vos fichiers.
 
-Il faut une clé USB de 4 Go ou plus. **Elle sera effacée**, elle aussi.
+## Étape 3 : installez
 
-1. **Téléchargez** [pixel-os.iso](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/pixel-os.iso). Ne l'ouvrez pas et ne copiez pas le fichier sur la clé : cela ne suffit pas.
-2. **Installez** [balenaEtcher](https://etcher.balena.io), un logiciel gratuit.
-3. **Écrivez la clé** : « Flash from file » et choisissez `pixel-os.iso`, « Select target » et choisissez la clé, puis « Flash ». Etcher vérifie la copie à la fin.
-4. **Windows propose de formater la clé ? Cliquez sur Annuler.** Il ne sait pas la lire, c'est normal.
+Il faut un disque interne d'au moins 15 Go. Sur un portable, branchez le secteur. Internet n'est pas nécessaire.
 
-Pour démarrer dessus depuis Windows 10 ou 11 : maintenez **Maj** en cliquant sur Redémarrer, puis « Utiliser un périphérique » et choisissez la clé.
+### Remplacer tout le contenu
 
-Pour vérifier le téléchargement, dans PowerShell : `Get-FileHash pixel-os.iso`. Le résultat doit être le même que dans [pixel-os.iso.sha256](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/pixel-os.iso.sha256).
-
-### Installer
+[Démarrez sur la clé](essayer.md#démarrer-sur-la-clé), laissez « Installer Pixel OS » et appuyez sur **Enter**. C'est tout.
 
 <img src="installation.png" width="800" alt="Trois temps de l'installation : Pix invite à appuyer sur Enter, la barre de progression avance, puis « C'est prêt ! Retirez la clé »">
 
-| Étape | Ce que vous faites |
+| Ce que vous voyez | Ce que vous faites |
 |---|---|
-| Allumez l'ordinateur avec la clé branchée | Si Windows démarre, éteignez, puis rallumez en appuyant sur la touche de choix du démarrage, souvent F9, F11 ou F12 |
-| Pix vous accueille | **Appuyez sur Enter.** C'est le dernier moment pour annuler : éteignez si vous hésitez |
-| Installation, avec une barre de progression | Rien |
+| Le menu avec Pix | **Appuyez sur Enter.** C'est le dernier moment pour changer d'avis : éteignez si vous hésitez |
+| Une barre de progression | Rien |
 | « C'est prêt ! », puis l'ordinateur s'éteint | Retirez la clé et rallumez |
 
-Si l'ordinateur a plusieurs disques internes, Pix demande lequel effacer. Il ne devine pas, pour ne pas effacer vos photos par erreur. Les disques USB ne sont jamais proposés.
+Pix ne pose une question que dans deux cas : si Windows est là, ou s'il y a plusieurs disques internes. Il ne devine pas, pour ne pas effacer vos photos par erreur. Les disques USB ne sont jamais proposés.
+
+L'installation s'arrête en route ? Voyez le [dépannage](depannage.md#si-linstallation-sarrête).
 
 ### Garder Windows à côté
 
@@ -81,30 +77,41 @@ Au démarrage, choisissez avec les flèches, puis Enter. Sans choix, Pixel OS d�
 
 Si le PC démarre toujours Windows sans montrer le menu, choisissez `debian` avec la touche de démarrage du PC, souvent F9, F11 ou F12.
 
-## 2. Premier démarrage
+### Et le chiffrement ?
 
-Pix vous salue, puis le bureau s'ouvre directement. Aucun compte à créer.
+Pixel OS ne chiffre pas le disque. Si l'ordinateur est volé, vos fichiers peuvent être lus. Sur un portable qui voyage, gardez les documents sensibles ailleurs.
+
+## Étape 4 : personnalisez votre compte
+
+Pix vous salue, puis le bureau s'ouvre directement. Le compte existe déjà :
 
 | | |
 |---|---|
 | Identifiant | `pixel` |
 | Mot de passe | `pixel` |
 | Langue et clavier | Français de Belgique, clavier belge |
-| Réseau par câble | Automatique |
-| Wi-Fi | Cliquez sur l'icône réseau, près de l'heure, et choisissez votre Wi-Fi |
 
+> [!IMPORTANT]
 > **Changez le mot de passe.** Tout le monde peut lire celui-ci sur cette page. Pix vous le propose à la première ouverture. Plus tard : « Premiers réglages », puis « Mot de passe ».
+
+Pix présente ensuite Internet, l'apparence, le confort, l'énergie, les outils et les logiciels. Rien n'est obligatoire, et l'on va d'une étape à l'autre dans l'ordre que l'on veut.
 
 La session s'ouvre sans demander de mot de passe. C'est pratique à la maison, moins sur un portable qui voyage.
 
-Il s'arrête en route ? Voyez le [dépannage](depannage.md#si-linstallation-sarrête).
+## Étape 5 : Internet et mises à jour
+
+[Connectez-vous](essayer.md#se-connecter-à-internet), par câble ou en Wi-Fi. **Les mises à jour se font ensuite seules, chaque jour**, sans redémarrage imposé. Vous n'avez rien à lancer.
+
+La première fois, laissez l'ordinateur allumé un moment : il rattrape tout ce qui a changé depuis la fabrication de la clé.
+
+**C'est fini, bienvenue chez vous !**
 
 ## Revenir en arrière
 
-`sudo sh /opt/pixel-os/installer.sh --retirer` défait les sept étapes. L'habillage et les réglages partent et Plume est désinstallé, mais vos documents et les autres logiciels restent.
+`sudo sh /opt/pixel-os/installer.sh --retirer` enlève l'habillage, les réglages et Plume. Il reste une Debian, avec vos documents et les autres logiciels. Pour retrouver Windows après l'avoir effacé, il faut le réinstaller avec sa propre clé USB.
 
 ---
 
-**← [Découvrir le bureau](decouvrir.md)  |  [Utiliser Pixel OS](utiliser.md) →**
+**← [Essayer Pixel OS](essayer.md)  |  [Pixel OS au quotidien](utiliser.md) →**
 
 Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/installation.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).

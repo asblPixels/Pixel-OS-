@@ -1,6 +1,6 @@
-[Documentation de Pixel OS](../README.md) › **Découvrir le bureau**
+[Documentation de Pixel OS](../README.md) › **Visite en images**
 
-# Découvrir le bureau
+# Visite en images
 
 <sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
 
@@ -15,7 +15,7 @@
 - [Et le reste](#et-le-reste)
 - [Ce que Pixel OS ajoute à Debian](#ce-que-pixel-os-ajoute-à-debian)
 
-Avant d'installer, voici à quoi ressemble Pixel OS et ce qu'il contient. Tout ce que vous voyez ici est prêt dès le premier démarrage.
+Voici à quoi ressemble Pixel OS et ce qu'il contient. Tout ce que vous voyez ici est prêt dès le premier démarrage.
 
 ## Le bureau
 
@@ -94,7 +94,5 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 **Ce n'est pas le bon choix** si vous dépendez d'un logiciel réservé à Windows, comme Photoshop ou certains jeux.
 
 ---
-
-**← [Introduction](../README.md)  |  [Installer Pixel OS](installation.md) →**
 
 Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/decouvrir.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).

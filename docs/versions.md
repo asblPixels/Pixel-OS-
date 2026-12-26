@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.4](#pixel-os-094)
 - [Pixel OS 0.9.3](#pixel-os-093)
 - [Pixel OS 0.9.2](#pixel-os-092)
 - [Pixel OS 0.9.1](#pixel-os-091)
@@ -13,6 +14,14 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.4
+
+**Pixel OS s'essaie sans rien installer.** [Suivez le guide](essayer.md).
+
+- Le menu de la clé propose « Installer Pixel OS » ou « Essayer sans installer ».
+- La clé ne parcourt plus les disques internes pour démarrer.
+- Le menu garde son décor avec Secure Boot.
 
 ## Pixel OS 0.9.3
 

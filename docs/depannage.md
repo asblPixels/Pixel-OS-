@@ -21,7 +21,8 @@ Trouvez votre situation, puis suivez la solution. Rien ne marche ? [Appelez Pixe
 | L'outil refuse `pixel-os.iso` | Utilisez [balenaEtcher](https://etcher.balena.io). Certains outils, comme hop, n'acceptent que les images d'Ubuntu |
 | Windows veut formater la clé | Cliquez sur **Annuler**. Il ne sait pas la lire, c'est normal |
 | Le PC démarre Windows au lieu de la clé | Rallumez en appuyant sur la touche de choix du démarrage, souvent F9, F11 ou F12. Ou, dans Windows : Maj + Redémarrer, puis « Utiliser un périphérique » |
-| La clé ne démarre pas du tout | [Vérifiez le téléchargement](installation.md#préparer-la-clé-sous-windows), puis écrivez-la à nouveau |
+| « Essayer » s'arrête sur `(initramfs)` | La clé a été renommée. Écrivez-la à nouveau avec balenaEtcher, sans changer son nom |
+| La clé ne démarre pas du tout | [Vérifiez le téléchargement](essayer.md#préparer-la-clé-usb), puis écrivez-la à nouveau |
 
 ## Si l'installation s'arrête
 
@@ -64,6 +65,6 @@ journalctl -b -p err  # erreurs depuis le démarrage
 
 ---
 
-**← [Utiliser Pixel OS](utiliser.md)**
+**← [Pixel OS au quotidien](utiliser.md)**
 
 Envie d'aider ? [Corrigez cette page](https://github.com/asblPixels/Pixel-OS-/edit/main/docs/depannage.md), [signalez une erreur](contribuer.md#signaler-un-problème) ou voyez [comment contribuer](contribuer.md).
