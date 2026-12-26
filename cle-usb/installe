@@ -62,6 +62,11 @@ echec=/run/copie-echouee
     case $p in ''|*[!0-9]*) ;; *) barre $((5 + p * 85 / 100)) ;; esac # il écrit aussi des phrases
   done
 [ ! -e $echec ]
+# Le noyau n'est qu'une fois sur la clé, à côté du système (voir fabriquer.sh).
+noyau=$(ls $cible/lib/modules)
+cp /run/live/medium/live/vmlinuz "$cible/boot/vmlinuz-$noyau"
+cp /run/live/medium/live/initrd "$cible/boot/initrd.img-$noyau"
+chmod 644 "$cible/boot/vmlinuz-$noyau" "$cible/boot/initrd.img-$noyau"
 
 etape="réglages"
 barre 91

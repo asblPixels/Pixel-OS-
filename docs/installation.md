@@ -1,10 +1,25 @@
 # L'installation, étape par étape
 
-Un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet et sans question. Le [README](../README.md#installer) explique comment fabriquer la clé USB.
+Un seul geste : appuyer sur Enter. Pix fait le reste, sans Internet et sans question. Le [README](../README.md#installer) résume tout en trois étapes.
 
 > **L'installation efface tout le contenu de l'ordinateur.** Sauvegardez d'abord vos fichiers. Sur un portable, branchez le secteur.
 
 ## 1. Avec la clé USB
+
+### Préparer la clé sous Windows
+
+Il faut une clé USB de 4 Go ou plus. **Elle sera effacée**, elle aussi.
+
+1. **Téléchargez** [pixel-os.iso](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/pixel-os.iso). Ne l'ouvrez pas et ne copiez pas le fichier sur la clé : cela ne suffit pas.
+2. **Installez** [balenaEtcher](https://etcher.balena.io), un logiciel gratuit.
+3. **Écrivez la clé** : « Flash from file » et choisissez `pixel-os.iso`, « Select target » et choisissez la clé, puis « Flash ». Etcher vérifie la copie à la fin.
+4. **Windows propose de formater la clé ? Cliquez sur Annuler.** Il ne sait pas la lire, c'est normal.
+
+Pour démarrer dessus depuis Windows 10 ou 11 : maintenez **Maj** en cliquant sur Redémarrer, puis « Utiliser un périphérique » et choisissez la clé.
+
+Pour vérifier le téléchargement, dans PowerShell : `Get-FileHash pixel-os.iso`. Le résultat doit être le même que dans [pixel-os.iso.sha256](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/pixel-os.iso.sha256).
+
+### Installer
 
 <img src="installation.png" width="800" alt="Trois temps de l'installation : Pix invite à appuyer sur Enter, la barre de progression avance, puis « C'est prêt ! Retirez la clé »">
 

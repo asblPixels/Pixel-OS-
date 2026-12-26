@@ -155,12 +155,10 @@ Les mises à jour se font seules, chaque jour.
 
 > **L'installation efface tout le contenu de l'ordinateur.** Sauvegardez d'abord vos fichiers.
 
-1. Sur un PC Debian ou Ubuntu avec 15 Go libres, dans le dossier de Pixel OS, fabriquez l'image :
-   ```sh
-   sudo apt install debootstrap squashfs-tools xorriso curl
-   sudo ./cle-usb/fabriquer.sh
-   ```
-2. Écrivez `pixel-os.iso` sur une clé USB de 4 Go ou plus, par exemple avec [balenaEtcher](https://etcher.balena.io). La clé est effacée.
+Tout se prépare depuis **Windows**, Mac ou Linux. Il faut une clé USB de 4 Go ou plus : elle sera effacée.
+
+1. Téléchargez **[pixel-os.iso](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/pixel-os.iso)**. Tout est dedans, Debian compris.
+2. Installez [balenaEtcher](https://etcher.balena.io), choisissez le fichier, puis la clé, et cliquez sur « Flash ». Si Windows propose ensuite de formater la clé, répondez **Annuler**.
 3. Démarrez l'ordinateur sur la clé et appuyez sur Enter.
 
 <img src="docs/installation.png" width="800" alt="Trois temps de l'installation : Pix invite à appuyer sur Enter, la barre de progression avance, puis « C'est prêt ! Retirez la clé »">
@@ -169,7 +167,16 @@ C'est tout : ni question, ni compte, ni Internet. L'ordinateur s'éteint quand i
 
 L'identifiant est `pixel` et le mot de passe `pixel`. **Changez ce mot de passe** : la marche à suivre est dans les applications, « Aide et contact ».
 
-Chaque étape est détaillée dans [L'installation, étape par étape](docs/installation.md).
+Chaque étape est détaillée dans [L'installation, étape par étape](docs/installation.md), avec [la préparation de la clé sous Windows](docs/installation.md#préparer-la-clé-sous-windows).
+
+### Fabriquer l'image vous-même
+
+GitHub fabrique `pixel-os.iso` à chaque version publiée ([`iso.yml`](.github/workflows/iso.yml)). Pour la refaire sur un PC Debian ou Ubuntu avec 15 Go libres, dans le dossier de Pixel OS :
+
+```sh
+sudo apt install debootstrap debian-archive-keyring squashfs-tools xorriso curl
+sudo ./cle-usb/fabriquer.sh
+```
 
 ### Sur une Debian 13 déjà installée
 

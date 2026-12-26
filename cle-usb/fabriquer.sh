@@ -6,8 +6,11 @@ set -eu
 cd "$(dirname "$0")/.."
 [ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
 for outil in debootstrap mksquashfs xorriso curl; do
-  command -v $outil >/dev/null || { echo "Il manque $outil : sudo apt install debootstrap squashfs-tools xorriso curl" >&2; exit 1; }
+  command -v $outil >/dev/null || { echo "Il manque $outil : sudo apt install debootstrap debian-archive-keyring squashfs-tools xorriso curl" >&2; exit 1; }
 done
+# Sans ces clés, debootstrap ne vérifierait pas la signature de Debian.
+[ -f /usr/share/keyrings/debian-archive-keyring.gpg ] ||
+  { echo "Il manque les clés de Debian : sudo apt install debian-archive-keyring" >&2; exit 1; }
 [ ! -e travail ] || { echo "Le dossier travail/ existe déjà : supprimez-le puis relancez." >&2; exit 1; }
 # Montages privés : ils disparaissent avec ce script, même s'il est interrompu.
 [ -n "${PIXEL_OS_ISOLE:-}" ] || PIXEL_OS_ISOLE=1 exec unshare -m "./cle-usb/$(basename "$0")"
@@ -71,9 +74,10 @@ echo "== Image =="
 cp $r/boot/vmlinuz-* travail/live/vmlinuz
 cp $r/boot/initrd.img-* travail/live/initrd
 cp cle-usb/installe travail/live/
-mksquashfs $r travail/live/filesystem.squashfs -one-file-system -comp zstd -Xcompression-level 19 -no-progress \
+# Sans le noyau ni son initrd, déjà à côté : cle-usb/installe les remet en place. GitHub limite l'image à 2 Gio.
+mksquashfs $r travail/live/filesystem.squashfs -one-file-system -comp zstd -Xcompression-level 19 -b 1M -no-progress \
   -wildcards -e 'var/lib/apt/lists/*' 'var/cache/apt/*.bin' 'var/cache/apt/archives/*.deb' \
-  'opt/pixel-os/plume/*.deb' usr/sbin/policy-rc.d etc/resolv.conf 'tmp/*' 'var/tmp/*'
+  'opt/pixel-os/plume/*.deb' usr/sbin/policy-rc.d etc/resolv.conf 'tmp/*' 'var/tmp/*' 'boot/vmlinuz-*' 'boot/initrd.img-*'
 
 options='boot=live quiet splash loglevel=3 vt.global_cursor_default=0 systemd.run_success_action=none systemd.run=/run/live/medium/live/installe'
 cat > travail/grub.cfg <<FIN
