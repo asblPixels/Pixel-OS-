@@ -1,0 +1,45 @@
+# Compile Pixel Duo et le contrôle sur un vrai Windows. Le fichier obtenu se recopie dans pixel-duo/Pixel-Duo.exe.
+name: Pixel Duo
+on:
+  push:
+    branches: ['**']
+    paths: ['pixel-duo/**', 'cle-usb/installe', '.github/workflows/pixel-duo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Contrôles
+        shell: powershell
+        run: .\pixel-duo\verifier.ps1
+      - name: Compilation
+        run: dotnet build pixel-duo/PixelDuo.csproj -c Release
+      - name: Ouverture, sans cliquer sur rien
+        shell: powershell
+        run: |
+          # Le logiciel ne fait que lire le PC tant que personne ne clique sur Installer.
+          # C'est le fichier que les gens téléchargent qui est essayé ici.
+          $p = Start-Process pixel-duo/Pixel-Duo.exe -PassThru
+          Start-Sleep 60
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $e = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $b = New-Object Drawing.Bitmap $e.Width, $e.Height
+          [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size)
+          $b.Save("$PWD\ecran.png")
+          Get-ChildItem C:\ProgramData\hop\logs -ErrorAction SilentlyContinue | Get-Content -Encoding UTF8
+          if ($p.HasExited) { throw "Pixel Duo s'est fermé tout seul (code $($p.ExitCode))" }
+          $p.Refresh(); "Fenêtre : $($p.MainWindowTitle)"
+          Stop-Process $p
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: Pixel-Duo
+          path: |
+            pixel-duo/bin/Release/Pixel-Duo.exe
+            ecran.png

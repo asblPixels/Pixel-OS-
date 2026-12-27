@@ -8,7 +8,7 @@
 
 Version 0.9, phase alpha · Basé sur Debian 13 « Trixie » · En français · Gratuit, code libre
 
-**[Télécharger](https://github.com/asblPixels/Pixel-OS-/releases/latest) · [Essayer](docs/essayer.md) · [Installer](docs/installation.md) · [Obtenir de l'aide](#aide-et-contact)**
+**[Télécharger](https://github.com/asblPixels/Pixel-OS-/releases/latest) · [Essayer](docs/essayer.md) · [Installer](docs/installation.md) · [Sans clé USB](#pixel-duo--installer-sans-clé-usb) · [Obtenir de l'aide](#aide-et-contact)**
 
 </div>
 
@@ -21,6 +21,7 @@ Version 0.9, phase alpha · Basé sur Debian 13 « Trixie » · En français · 
   - [Fait pour la Belgique](#fait-pour-la-belgique)
 - [Suivre le guide](#suivre-le-guide)
 - [Installer en trois étapes](#installer-en-trois-étapes)
+- [Pixel Duo : installer sans clé USB](#pixel-duo--installer-sans-clé-usb)
 - [État du projet](#état-du-projet)
 - [Aide et contact](#aide-et-contact)
 - [Crédits et remerciements](#crédits-et-remerciements)
@@ -140,14 +141,43 @@ Pour aller plus loin : [Visite en images](docs/decouvrir.md) · [Guide technique
 
 L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier démarrage. Tout est détaillé dans [Installer définitivement](docs/installation.md).
 
+## Pixel Duo : installer sans clé USB
+
+**Pas de clé sous la main ?** Pixel Duo est un petit logiciel Windows qui installe Pixel OS **à côté de Windows**, sans clé, sans DVD et sans réglage du BIOS dans la plupart des cas. À chaque démarrage, vous choisissez l'un ou l'autre.
+
+<img src="docs/pixel-duo.png" width="700" alt="Fenêtre de Pixel Duo : « Installer Pixel OS à côté de Windows, avec 100 Go », et une barre qui partage le disque entre Windows et Pixel OS">
+
+**[Télécharger Pixel-Duo.exe](https://github.com/asblPixels/Pixel-OS-/raw/main/pixel-duo/Pixel-Duo.exe)** (moins de 1 Mo)
+
+Ce qu'il fait pour vous :
+
+- **Il télécharge Pixel OS** et contrôle que le fichier est intact. Il accepte aussi un `pixel-os.iso` déjà présent.
+- **Il fait de la place.** Vous glissez une barre pour choisir la taille, il réduit Windows sans toucher à vos fichiers.
+- **Il ne change rien avant votre accord.** Il vérifie d'abord le PC, et s'arrête s'il ne convient pas.
+- **Il prépare le redémarrage.** Pix installe ensuite Pixel OS tout seul, uniquement dans la place réservée.
+- **Il annule tout** tant que Pixel OS n'est pas installé. Une fois Pixel OS en place, il retire l'installateur et rend son espace à Windows quand c'est possible.
+
+En quatre étapes : ouvrez le logiciel, choisissez la taille, cliquez sur « Installer », redémarrez. [Le mode d'emploi complet](docs/installation.md#sans-clé-usb-avec-pixel-duo).
+
+| Il vous faut | |
+|---|---|
+| Windows | 10 (version 1803 ou plus récente) ou 11 |
+| Ordinateur | Démarrage UEFI et disque GPT, presque tous depuis 2012. Les plus anciens demandent une clé |
+| Place libre | Environ 47 Go sur `C:` |
+
+> [!WARNING]
+> **Pixel Duo est en version d'essai.** L'installation est vérifiée sur PC virtuel avec un Windows simulé, pas encore sur un vrai PC. Sauvegardez vos fichiers, et commencez par un ordinateur de test.
+
+Pixel Duo est une version modifiée de [hop](https://github.com/Arjun-Ingole/hop), d'Arjun Ingole. [Son code](pixel-duo/).
+
 ## État du projet
 
 Pixel OS est en **phase alpha** : il est complet, et il se teste. [Dites-nous ce qui ne va pas](docs/contribuer.md#signaler-un-problème), c'est ainsi qu'il arrivera à la version 1.0.
 
 | | |
 |---|---|
-| ✅ Vérifié sur PC virtuels | Fabrication de la clé, essai sans installer, installation et premier démarrage (BIOS, UEFI et Secure Boot), installation à côté d'un Windows simulé, bureau, trois apparences, applications d'office |
-| ⏳ Essais en cours sur PC fixes et portables | Un vrai Windows à côté, BitLocker, Wi-Fi, son, veille, batterie et modes d'énergie, liaison avec un téléphone, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, lecteur de carte d'identité, pilote NVIDIA |
+| ✅ Vérifié sur PC virtuels | Fabrication de la clé, essai sans installer, installation et premier démarrage (BIOS, UEFI et Secure Boot), installation à côté d'un Windows simulé, avec ou sans clé, bureau, trois apparences, applications d'office |
+| ⏳ Essais en cours sur PC fixes et portables | Pixel Duo, un vrai Windows à côté, BitLocker, Wi-Fi, son, veille, batterie et modes d'énergie, liaison avec un téléphone, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, lecteur de carte d'identité, pilote NVIDIA |
 
 ## Aide et contact
 
@@ -243,6 +273,8 @@ La clé USB est fabriquée avec [debootstrap](https://wiki.debian.org/Debootstra
 
 </details>
 
+**Pixel Duo** est une version modifiée de [hop](https://github.com/Arjun-Ingole/hop), créé par **Arjun Ingole** et publié sous licence MIT. Il utilise la police [Instrument Sans](https://github.com/Instrument/instrument-sans) (SIL OFL 1.1). hop n'est pas associé à Pixel OS.
+
 ### La liste complète
 
 **[Tous les paquets installés, avec leurs auteurs et leurs licences](docs/licences.md)** : 1 615 paquets, issus de 952 projets. Sur un ordinateur Pixel OS, le texte d'origine de chaque licence se trouve dans `/usr/share/doc/`.
@@ -260,7 +292,7 @@ Un oubli ou une erreur dans ces crédits ? [Dites-le-nous](#aide-et-contact), no
 
 ## Licence
 
-Le code de Pixel OS est sous [GNU GPL version 3](LICENSE). Chaque logiciel installé garde [sa propre licence](docs/licences.md). La police Exo 2, fournie avec Pixel OS, est sous licence [SIL Open Font 1.1](bureau/partage/fonts/truetype/pixel-os/OFL-Exo2.txt).
+Le code de Pixel OS est sous [GNU GPL version 3](LICENSE), sauf Pixel Duo, sous [licence MIT](pixel-duo/LICENSE). Chaque logiciel installé garde [sa propre licence](docs/licences.md). La police Exo 2, fournie avec Pixel OS, est sous licence [SIL Open Font 1.1](bureau/partage/fonts/truetype/pixel-os/OFL-Exo2.txt).
 
 Pixel OS repose sur Debian, mais n'est ni édité ni approuvé par le projet Debian. Debian est une marque de Software in the Public Interest, Inc. GNOME, Windows et Mac appartiennent à leurs propriétaires : les apparences s'en inspirent, sans reprendre leurs logos ni leurs images.
 

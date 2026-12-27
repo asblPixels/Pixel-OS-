@@ -2,3 +2,5 @@
 *.deb
 travail/
 !belgique/beidconnect.deb
+pixel-duo/bin/
+pixel-duo/obj/

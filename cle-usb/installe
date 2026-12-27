@@ -16,10 +16,15 @@ barre 1
 dis "Préparation du disque"
 udevadm settle
 cle=$(findmnt -nro SOURCE /run/live/medium)
+# Sans clé : Pixel Duo a copié l'image sur une partition HOPINSTALL, à côté de Windows, et libéré de la place.
+# Le choix est déjà fait sous Windows : uniquement cette place vide, sur ce disque, sans jamais rien effacer.
+duo=
+[ "$(blkid -p -s LABEL -o value "$cle")" != HOPINSTALL ] || duo=oui
 cle=$(lsblk -nro PKNAME "$cle" | grep . || basename "$cle")
 # Disques internes d'au moins 15 Go, jamais la clé ni un disque USB.
 disques=$(lsblk -dbno NAME,TYPE,RM,RO,SIZE,TRAN | awk -v cle="$cle" \
   '$2=="disk" && $3==0 && $4==0 && $5>=15e9 && $6!="usb" && $1!=cle && $1!~/^(zram|loop|nbd)/ {print $1}')
+[ -z "$duo" ] || disques=$cle
 etape="aucun disque interne trouvé"
 [ -n "$disques" ]
 
@@ -44,14 +49,18 @@ for d in $disques; do
   fi
 done
 # La notice dit « tapez 1 pour garder Windows » : le 1 ne doit jamais effacer un Windows.
-if [ "$avec_windows" != ' ' ] && [ $n = 0 ]; then n=1; choix='
+if [ -z "$duo" ] && [ "$avec_windows" != ' ' ] && [ $n = 0 ]; then n=1; choix='
 '; fi
-for d in $disques; do
+for d in $([ -n "$duo" ] || echo "$disques"); do
   nom=$(lsblk -dno SIZE,MODEL "/dev/$d" | awk '{$1=$1; print}')
   case $avec_windows in *" $d "*) nom="$nom et son Windows" ;; esac
   propose "effacer $nom" efface "$d"
 done
 retenu=$(echo "$choix" | head -n 1)
+if [ -n "$duo" ]; then
+  etape="pas assez de place libre à côté de Windows, rien n'a été modifié"
+  [ "${retenu% *}" = garde ]
+fi
 # Jamais d'effacement sans demander si Windows est là, ou s'il y a plusieurs disques.
 if [ $n -gt 1 ]; then
   etape="choix du disque"
@@ -83,7 +92,9 @@ if [ "$mode" = garde ]; then
   esp=$((512 * 1048576 / $(blockdev --getss "$disque")))
   printf 'start=%d, size=%d, type=uefi, uuid=%s\nstart=%d, size=%d, type=linux, uuid=%s\n' \
     "$debut" $esp "$id_esp" $((debut + esp)) $((${libre#* } - esp)) "$id_racine" |
-    sfdisk -q --append --wipe never --wipe-partitions always "$disque"
+    sfdisk -q --append --wipe never --wipe-partitions always ${duo:+--no-reread} "$disque"
+  # Le disque sert déjà à l'installation : le système ne relit pas toute sa table, il faut lui montrer les nouvelles.
+  [ -z "$duo" ] || partx -u "$disque" || true
 else
   # Démarre sur les anciens PC (BIOS) comme sur les récents (UEFI).
   sfdisk -q --wipe always --wipe-partitions always "$disque" <<FIN
@@ -172,7 +183,8 @@ barre 97
 chroot $cible env PIXEL_OS_PC=1 update-initramfs -u || cp /run/live/medium/live/initrd "$cible/boot/initrd.img-$noyau"
 chroot $cible update-grub
 sync
-barre 100
-dis " "
+# À 100 %, Pix demande de retirer la clé : sans clé, on s'arrête juste avant.
+if [ -n "$duo" ]; then barre 99; dis "C'est prêt ! L'ordinateur redémarre tout seul."; else barre 100; dis " "; fi
 sleep 15
-systemctl poweroff
+# Pas de clé à retirer : on redémarre directement sur le choix entre Pixel OS et Windows.
+if [ -n "$duo" ]; then systemctl reboot; else systemctl poweroff; fi
