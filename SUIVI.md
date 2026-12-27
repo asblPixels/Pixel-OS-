@@ -45,9 +45,9 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |
 | Installation sans clé (partition HOPINSTALL), Secure Boot, Windows simulé | ✅ jusqu'à l'accueil ; Windows, récupération et 2e disque identiques au bit près ; menu après retrait de l'installateur | image 0.9.5 + nouveau `installe` | `cle-usb/installe`, `pixel-duo/engine/Catalog.ps1` |
 | Sans clé, place insuffisante | ✅ s'arrête, table du disque inchangée | idem | `cle-usb/installe` |
-| Installation par clé avec le nouveau `installe`, disque vide, Secure Boot | ⏳ en cours | idem | `cle-usb/installe` |
-| Pixel Duo : contrôles, compilation et ouverture sur un vrai Windows | ⏳ en cours | 0.1.0 | `pixel-duo/` |
-| Pixel Duo : installation complète depuis un vrai Windows | ❌ | | |
+| Installation par clé avec le nouveau `installe`, disque vide, Secure Boot | ✅ jusqu'à l'accueil | idem | `cle-usb/installe` |
+| Pixel Duo : contrôles, compilation et ouverture sur un vrai Windows | ✅ Windows Server 2025 : lecture du disque, téléchargement, empreinte, refus faute de place | 0.1.0 | `pixel-duo/` |
+| Pixel Duo : réduction de Windows, copie et menu de démarrage sur un vrai Windows | ❌ pas assez de place sur la machine de GitHub | | |
 | Vrai PC, vrai Windows, BitLocker | ❌ | | |
 | Windows lancé depuis le menu avec Secure Boot | ❌ | | |
 | Son, veille, batterie, luminosité, webcam, scanner, téléphone | ❌ | | |
