@@ -12,7 +12,7 @@
     <AssemblyName>Pixel-Duo</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>assets\pixel-duo.ico</ApplicationIcon>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Product>Pixel Duo</Product>
     <!-- Filled in so the file's properties say who made it, which security software also looks at. -->
     <Company>Pixel's ASBL</Company>

@@ -222,3 +222,35 @@ function Repair-PixelInstaller($Distro, [string]$Root) {
     if ((Get-PixelInstallerKind $Root) -ne 'duo') { throw "Le script d'installation de Pixel OS n'a pas pu être préparé." }
     Write-Log "Script d'installation de Pixel OS préparé pour démarrer sans clé."
 }
+
+# Sans noms Joliet, Windows lit l'image avec ses noms ISO 9660 : majuscules, et _DISK pour .disk. GRUB cherche
+# /.disk/info et s'arrête sinon sur « grub> » ; le système vivant cherche *.squashfs en minuscules. Les images jusqu'à la
+# 0.9.5 sont dans ce cas. Les vrais noms sont donc remis sur la partition. Recommencer ne change rien.
+$PixelRealNames = @{ '_disk' = '.disk'; 'x86_64_efi' = 'x86_64-efi'; 'pixel_os.txt' = 'pixel-os.txt' }
+$PixelNeededFiles = @('.disk/info', 'boot/grub/grub.cfg', 'boot/grub/pixel-os.txt', 'live/vmlinuz', 'live/initrd', 'live/installe', 'live/filesystem.squashfs')
+
+function Repair-PixelNames($Distro, [string]$Root) {
+    if ($Distro.Id -ne 'pixel-os') { return }
+    foreach ($top in @(Get-ChildItem -LiteralPath $Root -Force | Where-Object { $_.Name -match '^(_disk|\.disk|boot|live|isolinux)$' })) {
+        # Du plus profond au moins profond, pour que les chemins restent bons.
+        $items = @($top) + @(if ($top.PSIsContainer) { Get-ChildItem -LiteralPath $top.FullName -Recurse -Force })
+        foreach ($item in @($items | Sort-Object { $_.FullName.Length } -Descending)) {
+            $name = $item.Name.ToLowerInvariant().TrimEnd('.')
+            if ($PixelRealNames.ContainsKey($name)) { $name = $PixelRealNames[$name] }
+            if ($name -ceq $item.Name) { continue }
+            # En deux fois : FAT32 ne voit pas de différence entre deux noms qui ne changent que de casse.
+            $parent = Split-Path $item.FullName -Parent
+            $between = Join-Path $parent "pixel-duo-$([guid]::NewGuid().ToString('N')).tmp"
+            if ($item.PSIsContainer) { [IO.Directory]::Move($item.FullName, $between); [IO.Directory]::Move($between, (Join-Path $parent $name)) }
+            else { [IO.File]::Move($item.FullName, $between); [IO.File]::Move($between, (Join-Path $parent $name)) }
+        }
+    }
+    foreach ($needed in $PixelNeededFiles) {
+        $folder = $Root
+        foreach ($part in $needed.Split('/')) {
+            $found = @([IO.Directory]::GetFileSystemEntries($folder) | Where-Object { [IO.Path]::GetFileName($_) -ceq $part })
+            if (-not $found.Count) { throw "L'installateur est incomplet : il manque $needed. Annulez tout et recommencez." }
+            $folder = $found[0]
+        }
+    }
+}
