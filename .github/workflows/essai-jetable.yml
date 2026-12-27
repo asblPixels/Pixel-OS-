@@ -7,15 +7,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
-      - shell: powershell
+      - shell: cmd
         run: |
-          [Console]::OutputEncoding=[Text.Encoding]::UTF8
-          $p = Start-Process pixel-duo/Pixel-Duo.exe -PassThru; Start-Sleep 75
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          $e=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$b=New-Object Drawing.Bitmap $e.Width,$e.Height;[Drawing.Graphics]::FromImage($b).CopyFromScreen(0,0,0,0,$b.Size)
-          $m=New-Object IO.MemoryStream;$b.Save($m,[Drawing.Imaging.ImageFormat]::Jpeg);$t=[Convert]::ToBase64String($m.ToArray())
-          for($i=0;$i -lt $t.Length;$i+=4000){"IMG:"+$t.Substring($i,[Math]::Min(4000,$t.Length-$i))}
-          "ferme: $($p.HasExited)"; if(!$p.HasExited){Stop-Process $p}
+          for %%d in ("C:\Android" "C:\hostedtoolcache" "C:\Program Files (x86)\Android" "C:\Program Files\Microsoft Visual Studio" "C:\Program Files (x86)\Microsoft Visual Studio" "C:\Program Files (x86)\Windows Kits" "C:\tools" "C:\vcpkg" "C:\msys64" "C:\Program Files\Docker" "C:\ProgramData\docker" "C:\ghcup" "C:\Strawberry" "C:\Miniconda" "C:\Julia" "C:\SeleniumWebDrivers" "C:\Program Files\MongoDB" "C:\Program Files\PostgreSQL" "C:\Program Files\Microsoft SQL Server" "C:\ProgramData\Package Cache" "C:\ProgramData\chocolatey\lib") do rmdir /s /q %%d 2>nul
+          defrag C: /X
+          exit 0
       - shell: powershell
         run: |
           [Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'
