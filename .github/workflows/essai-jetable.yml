@@ -1,0 +1,38 @@
+name: Essai jetable
+on: {push: {branches: [essai-jetable]}}
+permissions: {contents: read}
+jobs:
+  essai:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - shell: powershell
+        run: |
+          [Console]::OutputEncoding=[Text.Encoding]::UTF8
+          $p = Start-Process pixel-duo/Pixel-Duo.exe -PassThru; Start-Sleep 75
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $e=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$b=New-Object Drawing.Bitmap $e.Width,$e.Height;[Drawing.Graphics]::FromImage($b).CopyFromScreen(0,0,0,0,$b.Size)
+          $m=New-Object IO.MemoryStream;$b.Save($m,[Drawing.Imaging.ImageFormat]::Jpeg);$t=[Convert]::ToBase64String($m.ToArray())
+          for($i=0;$i -lt $t.Length;$i+=4000){"IMG:"+$t.Substring($i,[Math]::Min(4000,$t.Length-$i))}
+          "ferme: $($p.HasExited)"; if(!$p.HasExited){Stop-Process $p}
+      - shell: powershell
+        run: |
+          [Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'
+          [void][Reflection.Assembly]::LoadFrom("$PWD\pixel-duo\Pixel-Duo.exe")
+          $Sync=[hashtable]::Synchronized(@{Log=[Collections.ArrayList]::Synchronized([Collections.ArrayList]::new());Gate=[Hop.CancelGate]::new();Status='';Percent=-1;Stage=0;Bytes=0L;TotalBytes=0L;Version='0.1.0'})
+          $f=Get-ChildItem pixel-duo/engine/*.ps1|Sort-Object {$_.Name -ne 'Common.ps1'},Name
+          . ([scriptblock]::Create((($f|%{[IO.File]::ReadAllText($_.FullName)}) -join "`n")))
+          function Montre { Get-Partition | Sort-Object DiskNumber,Offset | Format-Table DiskNumber,PartitionNumber,DriveLetter,Offset,Size,Type | Out-String -Width 200 }
+          "UEFI: $(Test-Uefi)  SecureBoot: $(Test-SecureBoot)"; Montre
+          try { Test-System; "PC accepte"; Get-DriveSpace '' | Format-List | Out-String
+            Invoke-Install 'pixel-os' '' 30 '' ''
+            "ETAT: $(Get-InstallStatus)"; Montre
+            $h=Get-HopPartitions|Select-Object -First 1; $l=Get-DriveLetter $h.Partition
+            Get-ChildItem "$($l):\" -Recurse -File -Force|%{"$($_.Length) $($_.FullName)"}|Select-String 'live|grub.cfg|EFI|disk'|Select-Object -First 25
+            Get-Content "$($l):\boot\grub\grub.cfg"; "SCRIPT: $(Get-PixelInstallerKind "$($l):\") $((Get-FileHash "$($l):\live\installe").Hash)"
+            (Get-StateSteps).Steps
+            Get-BootEntries|%{"entree $($_.Number) $($_.Description) $($_.Path)"}
+          } catch { "ERREUR: $_"; $_.ScriptStackTrace }
+          try { Invoke-Cleanup; "APRES ANNULATION: $(Get-InstallStatus) note=$($Sync.SpaceNote) problemes=$($Sync.CleanupProblems -join '|')"; Montre } catch { "ERREUR ANNULATION: $_"; $_.ScriptStackTrace }
+          "---- JOURNAL"; $Sync.Log
