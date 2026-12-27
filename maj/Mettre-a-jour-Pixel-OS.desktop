@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Mettre à jour Pixel OS
+Comment=Ajoute les nouveautés à un Pixel OS déjà installé
+Exec=sh -c "curl -fsSL https://raw.githubusercontent.com/asblPixels/Pixel-OS-/main/maj/lanceur.sh | sh"
+Icon=system-software-update
+Terminal=false

@@ -1,7 +1,8 @@
 #!/bin/sh
-# Mises à jour automatiques de Plume et de l'habillage de Pixel OS, lancées par systemd.
+# Mises à jour automatiques de Pixel OS : habillage, outils belges et Plume. Lancées par systemd.
 #   pixel-os-maj              cherche les versions publiées ; met Plume à jour, prépare l'habillage
 #   pixel-os-maj --demarrage  pose l'habillage préparé, avant l'ouverture du bureau
+#   pixel-os-maj --maintenant le bouton de Pix : lance le même service, attend, puis dit le résultat en une phrase
 # Code 75 : à retenter dans une heure (pas d'Internet, Plume ouvert). Autre erreur : à retenter demain.
 set -eu
 [ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
@@ -9,17 +10,32 @@ opt=/opt/pixel-os
 attente=/var/lib/pixel-os/maj
 prepare=$attente/source
 mkdir -p "$attente"
+if [ "${1:-}" = --maintenant ]; then
+  # Par le service : fermer la fenêtre de Pix ne coupe pas une installation en route.
+  code=0
+  systemctl start pixel-os-maj.service || code=1
+  cat "$attente/message"
+  exit $code
+fi
 exec 9> "$attente/verrou"
 flock -n 9 || { echo "Une mise à jour est déjà en cours." >&2; exit 75; }
 
+limite=300 # secondes par étape : large, pour un vieux disque dur
 habille() { # dossier source : seulement des fichiers, ni paquet, ni Internet, ni réglage de l'utilisateur
-  for m in bureau bienvenue infos maj; do timeout 60 sh "$1/$m/installer.sh" --fichiers || return 1; done
+  for m in bureau belgique bienvenue infos maj; do timeout "$limite" sh "$1/$m/installer.sh" --fichiers || return 1; done
 }
 
 if [ "${1:-}" = --demarrage ]; then
   # « pret » reste jusqu'au bout : après une coupure de courant, tout recommence au prochain allumage.
   [ -e "$attente/pret" ] || exit 0
-  if habille "$prepare"; then
+  pose=non
+  if habille "$prepare"; then pose=oui
+  elif ! grep -q -e --fichiers "$opt/bureau/installer.sh" 2>/dev/null; then
+    # Une 0.9.5 ne sait pas se remettre ainsi : mieux vaut finir la nouvelle, sans limite de temps, qu'un bureau nu.
+    limite=0
+    if habille "$prepare"; then pose=oui; fi
+  fi
+  if [ $pose = oui ]; then
     rm -rf "$opt.ancien"
     if [ -d "$opt" ]; then mv "$opt" "$opt.ancien"; fi
     mv "$prepare" "$opt"
@@ -28,7 +44,8 @@ if [ "${1:-}" = --demarrage ]; then
   else
     echo "Nouvel habillage refusé : retour au précédent." >&2
     cp "$prepare/version" "$attente/refusee"
-    habille "$opt" || true
+    limite=0
+    if grep -q -e --fichiers "$opt/bureau/installer.sh" 2>/dev/null; then habille "$opt" || true; fi
     rm -rf "$prepare"
   fi
   rm -f "$attente/pret"
@@ -42,9 +59,12 @@ derniere() { # dépôt : numéro de la dernière version publiée
   echo "$v"
 }
 lis() { cat "$1" 2>/dev/null || echo 0; }
+dis() { echo "$1"; echo "$1" > "$attente/message"; } # lu par Pix, donc écrit pour tout le monde
+bilan='' tard=''
+dis "La mise à jour n'a pas abouti. Elle recommencera toute seule."
 
 # Habillage
-version=$(derniere Pixel-OS-) || { echo "GitHub ne répond pas : nouvel essai plus tard." >&2; exit 75; }
+version=$(derniere Pixel-OS-) || { dis "Internet ne répond pas. Vérifiez la connexion : la mise à jour recommencera toute seule."; exit 75; }
 connue=$(lis "$opt/version")
 [ ! -e "$attente/pret" ] || connue=$(lis "$prepare/version")
 if dpkg --compare-versions "$version" gt "$connue" && [ "$version" != "$(lis "$attente/refusee")" ]; then
@@ -53,16 +73,31 @@ if dpkg --compare-versions "$version" gt "$connue" && [ "$version" != "$(lis "$a
   curl -fsSL --retry 3 -o "$attente/recu.tar.gz" "https://codeload.github.com/asblPixels/Pixel-OS-/tar.gz/refs/tags/v$version" || exit 75
   tar -xzf "$attente/recu.tar.gz" -C "$attente/recu" --strip-components=1
   rm "$attente/recu.tar.gz"
-  sh "$attente/recu/maj/prepare"
+  # Les versions 0.9.5 et précédentes ne savent pas se poser ainsi.
+  if [ -f "$attente/recu/maj/prepare" ]; then sh "$attente/recu/maj/prepare"; else rm -rf "$attente/recu"; fi
+fi
+[ ! -e "$attente/pret" ] || bilan="Pixel OS $(lis "$prepare/version") est prêt : il s'installera au prochain allumage. "
+
+# Outils belges, sur un Pixel OS d'avant la 0.9.5. Jamais s'ils ont été retirés exprès.
+source=$opt
+[ ! -e "$attente/pret" ] || source=$prepare
+if [ -f "$source/belgique/installer.sh" ] && [ ! -e /var/lib/pixel-os/sans-belgique ] && ! dpkg -s eid-mw >/dev/null 2>&1; then
+  if pgrep -x brave >/dev/null; then tard="Fermez Brave pour recevoir les favoris belges et la carte d'identité. "
+  elif sh "$source/belgique/installer.sh"; then bilan="${bilan}Les favoris belges et la carte d'identité sont ajoutés. "
+  else tard="Les outils belges seront ajoutés plus tard. "; fi
 fi
 
 # Plume : jamais pendant qu'on écrit, et jamais si l'utilisateur l'a retirée.
 installee=$(dpkg-query -W -f='${db:Status-Abbrev}${Version}' plume 2>/dev/null | sed -n 's/^ii //p')
-[ -n "$installee" ] || exit 0
-version=$(derniere Plume) || exit 75
-dpkg --compare-versions "$version" gt "$installee" || exit 0
-if pgrep -f '^/opt/Plume/' >/dev/null; then echo "Plume est ouverte : sa mise à jour attendra." >&2; exit 75; fi
-somme=$(curl -fsSL --retry 3 "https://github.com/asblPixels/Plume/releases/download/v$version/SHA256SUMS.txt" |
-  awk -v f="plume_${version}_amd64.deb" '{ sub(/^\*/, "", $2) } $2 == f { print $1 }')
-[ -n "$somme" ] || { echo "Plume $version n'est pas encore complète sur GitHub." >&2; exit 75; }
-PLUME_VERSION=$version PLUME_SOMME=$somme sh "$opt/plume/installer.sh" || exit 1
+if [ -n "$installee" ] && version=$(derniere Plume) && dpkg --compare-versions "$version" gt "$installee"; then
+  somme=$(curl -fsSL --retry 3 "https://github.com/asblPixels/Plume/releases/download/v$version/SHA256SUMS.txt" |
+    awk -v f="plume_${version}_amd64.deb" '{ sub(/^\*/, "", $2) } $2 == f { print $1 }')
+  if pgrep -f '^/opt/Plume/' >/dev/null; then tard="${tard}Fermez Plume pour recevoir sa nouvelle version. "
+  elif [ -z "$somme" ]; then tard="${tard}La nouvelle version de Plume arrive bientôt. "
+  elif PLUME_VERSION=$version PLUME_SOMME=$somme sh "$opt/plume/installer.sh"; then bilan="${bilan}Plume est à jour. "
+  else dis "${bilan}Plume n'a pas pu se mettre à jour. Nouvel essai demain."; exit 1; fi
+fi
+
+[ -n "$bilan$tard" ] || bilan="Pixel OS est à jour. Rien à faire."
+dis "$bilan$tard"
+[ -z "$tard" ] || exit 75

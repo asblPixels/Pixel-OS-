@@ -80,13 +80,14 @@ La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà inst
 - Le logiciel eID vient du dépôt officiel de l'État, `files.eid.belgium.be`, et se met à jour avec le système. `eid.gpg` est la copie de sa clé, qui sert à vérifier le premier paquet.
 - `beidconnect.deb` est le module de signature de l'État. Il n'existe pas encore en paquet Debian officiel : nous le compilons depuis [son code](https://github.com/Fedict/fts-beidconnect), sans le modifier. `belgique/beidconnect.sh` permet de le refaire. L'extension vient du Chrome Web Store.
 - `favoris.txt` contient les favoris. Ils sont ajoutés une seule fois, sans toucher à ceux qui existent.
-- `mise-a-jour.sh`, à la racine, installe cette étape sur un Pixel OS déjà en place.
+- `maj/Mettre-a-jour-Pixel-OS.desktop`, joint à chaque version, met à jour un Pixel OS d'avant la 0.9.6. Il lance `maj/lanceur.sh`, puis `mise-a-jour.sh`.
 
 ### Bureau (`bureau/`)
 
 - Internet (Brave), courriel, tableur et présentations (LibreOffice), photos, musique, vidéos, appareil photo, scanner, imprimantes, Bluetooth et captures d'écran.
 - La Logithèque, avec les applications de Debian et de Flathub (Flatpak), mises à jour toutes seules.
 - Trois apparences (Pixel OS, façon Windows 10, façon Mac) en clair ou en sombre, et vingt et un fonds d'écran : Réglages, puis « Apparence », « Clair ou sombre » ou « Fonds d'écran ».
+- Pas de mot de passe pour les gestes courants : la liste est dans `40-pixel-os.rules`. Elle ne vaut que devant l'écran, pour un compte administrateur. Un programme malveillant déjà lancé dans la session pourrait donc installer un logiciel de Debian ou de Flathub sans le demander.
 - Un menu réduit à l'essentiel. Terminal, dessin, archives, lecteur PDF et réglages techniques reviennent avec Réglages, « Outils avancés ».
 - Les couleurs, les polices et les icônes de Pixel OS, sans modifier les fichiers des paquets Debian.
 

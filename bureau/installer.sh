@@ -28,7 +28,7 @@ rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directorie
   "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" /usr/local/bin/pixel-os \
   /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
   /usr/share/plank/themes/Pixel-OS /usr/share/plank/themes/Pixel-OS-clair /opt/brave.com/brave/initial_preferences \
-  /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about "$reglages" "$session" "$connexion" \
+  /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about /usr/local/bin/lxqt-config /usr/share/polkit-1/rules.d/40-pixel-os.rules "$reglages" "$session" "$connexion" \
   "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
   /usr/share/sddm/themes/pixel-os "$kvantum"
 
@@ -124,6 +124,8 @@ cp -r "$ici"/partage/. /usr/share/
 cp "$ici/pixel-os" /usr/local/bin/pixel-os
 chmod 755 /usr/local/bin/pixel-os
 install -m 755 "$ici/pixel-os-terminal" /usr/local/bin/pixel-os-terminal
+# Les gestes courants sans mot de passe
+install -D -m 644 "$ici/40-pixel-os.rules" /usr/share/polkit-1/rules.d/40-pixel-os.rules
 cp -r "$ici/apparences" "$nous/apparences"
 cp "$reglages/lxqt/panel.conf" "$nous/apparences/gnome/panel.conf"
 sed 's/^corner-radius = .*/corner-radius = 0;/' "$reglages/picom.conf" > "$nous/apparences/windows/picom.conf"
@@ -329,6 +331,12 @@ do printf '[Desktop Entry]\nType=Application\nName=%s\nNoDisplay=true\n' "$f" > 
 # Le logo en bas du menu ouvre notre page « À propos », pas celle de LXQt.
 printf '#!/bin/sh\nexec xdg-open %s/a-propos.html\n' "$nous" > /usr/local/bin/lxqt-about
 chmod +x /usr/local/bin/lxqt-about
+
+# Réglages : un seul clic ouvre. Pour eux seuls ; le bureau et les fichiers gardent le double-clic, comme sous Windows.
+mkdir -p "$reglages/clic-simple/lxqt"
+printf '[General]\nsingle_click_activate=true\n' > "$reglages/clic-simple/lxqt/lxqt.conf"
+printf '#!/bin/sh\nXDG_CONFIG_DIRS=%s:${XDG_CONFIG_DIRS:-/etc/xdg} exec /usr/bin/lxqt-config "$@"\n' "$reglages/clic-simple" > /usr/local/bin/lxqt-config
+chmod +x /usr/local/bin/lxqt-config
 
 # Lanceurs de la barre et des favoris du menu.
 # Un programme absent n'apparaît simplement pas (TryExec).

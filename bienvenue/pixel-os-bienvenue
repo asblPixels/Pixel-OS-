@@ -10,6 +10,7 @@ NOUS = '/usr/share/pixel-os'
 IMAGES = os.environ.get('PIXEL_OS_BIENVENUE', f'{NOUS}/bienvenue')
 CONFIG = os.path.join(GLib.get_user_config_dir(), 'pixel-os')
 FAIT = os.path.join(CONFIG, 'bienvenue')
+MAJ = '/usr/local/sbin/pixel-os-maj'
 
 CLAIR = dict(surface='#FAFBFC', creux='#EDF1F5', trait='#D3DAE1', encre='#2A323C', doux='#55616E', fort='#0A7C6A', choisi='#DDF3EE', uni='#C9D6E2')
 SOMBRE = dict(surface='#212A35', creux='#2B3643', trait='#425060', encre='#E9EDF1', doux='#B4BFCA', fort='#2FD3B8', choisi='#1F4746', uni='#141B23')
@@ -165,8 +166,9 @@ class Accueil(Gtk.Window):
 
         # nom de l'étape, pose de Pix, ce qu'il dit, contenu
         etapes = [('Bienvenue', 'salut', 'Bonjour, moi c’est Pix ! Je vous accompagne pour vos premiers réglages.\n\nJe vous explique chaque chose, et c’est vous qui décidez.', self.debut),
-                  ('Mot de passe', 'ecoute', 'Au départ, le mot de passe de tous les Pixel OS est « pixel ». Tout le monde le connaît !\n\nChoisissez le vôtre : il protège vos installations et votre écran verrouillé.', self.passe),
+                  ('Mot de passe', 'ecoute', 'Au départ, le mot de passe de tous les Pixel OS est « pixel ». Tout le monde le connaît !\n\nChoisissez le vôtre : il protège votre ordinateur et votre écran verrouillé.', self.passe),
                   ('Internet', 'montre', 'Avec Internet, l’ordinateur se met à jour tout seul, chaque jour, sans vous déranger.\n\nVoyons si vous êtes connecté.', self.internet),
+                  *([('Mises à jour', 'content', 'Je reçois les nouveautés tout seul, chaque jour. Vous n’avez rien à faire.\n\nVous êtes pressé ? Un clic, et je m’en occupe tout de suite.', self.mises_a_jour)] if os.path.exists(MAJ) else []),
                   ('Apparence', 'content', 'Clair ou sombre ? Et la barre, plutôt en haut, façon Windows ou façon Mac ?\n\nCliquez : vous verrez le résultat en fermant cet accueil.', self.apparence),
                   ('Confort', 'ecoute', 'Vos yeux se fatiguent ? Le clavier vous gêne ?\n\nActivez une aide, elle démarre tout de suite. Vous pouvez l’arrêter ici même.', self.confort)]
         if len(self.modes) > 1:
@@ -226,7 +228,7 @@ class Accueil(Gtk.Window):
         self.connect('key-press-event', self.touche)
         self.connect('destroy', Gtk.main_quit)
         self.show_all()
-        self.va(0)
+        self.va(self.noms.index('Mises à jour') if '--maj' in sys.argv and 'Mises à jour' in self.noms else 0)
         self.fullscreen()
 
     # --- navigation ---
@@ -352,7 +354,7 @@ class Accueil(Gtk.Window):
             vieux = ancien.get_text() or 'pixel'
             au_calme(lambda: change_passe(vieux, a), fini)
         bouton.connect('clicked', change)
-        return self.page('Votre mot de passe', texte('Vous en aurez besoin pour installer un logiciel ou déverrouiller l’écran. À l’allumage, Pixel OS s’ouvre sans le demander.', 'texte'),
+        return self.page('Votre mot de passe', texte('Vous le taperez rarement : pour déverrouiller l’écran, supprimer un logiciel ou restaurer une sauvegarde. Ni à l’allumage, ni pour installer un logiciel.', 'texte'),
                          l_ancien, l_un, l_deux, voir, bouton, etat)
 
     def internet(self):
@@ -413,6 +415,27 @@ class Accueil(Gtk.Window):
         encore.connect('clicked', cherche)
         cherche()
         return self.page('Internet', etat, liste, ligne, encore)
+
+    def mises_a_jour(self):
+        etat, attente = texte('', 'etat'), Gtk.Spinner(halign=Gtk.Align.START)
+        bouton = classe(Gtk.Button(label='Mettre à jour maintenant', halign=Gtk.Align.START), 'principal')
+        def fini(r):
+            attente.stop()
+            bouton.set_sensitive(True)
+            dit = r[1].split('\n')[-1] if r[1] else 'La mise à jour n’a pas abouti. Elle recommencera toute seule.'
+            etat.set_text(dit)
+            if r[0]: self.regles['maj'] = dit
+        def lance(_):
+            bouton.set_sensitive(False)
+            attente.start()
+            etat.set_text('Je m’en occupe. Cela peut prendre quelques minutes : continuez les autres étapes, ou fermez cet accueil.')
+            au_calme(lambda: sortie('pkexec', MAJ, '--maintenant', delai=3600), fini)
+        bouton.connect('clicked', lance)
+        version = lit('/opt/pixel-os/version')
+        return self.page('Vos mises à jour',
+                         texte(f'Votre version : Pixel OS {version}.' if version else 'Votre Pixel OS peut recevoir des nouveautés.', 'nom'),
+                         texte('Les nouveautés de Pixel OS, Plume, les favoris belges et la carte d’identité arrivent ici. Vos fichiers et vos réglages ne changent pas.', 'texte'),
+                         bouton, attente, etat, texte('Il faut Internet. Pour y revenir : Réglages, puis « Mettre à jour Pixel OS ».', 'note'))
 
     def apparence(self):
         def teinte(v, nom):
@@ -487,7 +510,7 @@ class Accueil(Gtk.Window):
             return f
         icones = {'bitwarden': 'com.bitwarden.desktop'}
         return self.page('Vos logiciels', *[self.option(icones.get(c[0], c[0]), c[3], c[4] + '.', '', False, change(c)) for c in self.a_ajouter],
-                         texte('Il faut Internet, et votre mot de passe pour confirmer.', 'note'))
+                         texte('Il faut Internet.', 'note'))
 
     def fin(self):
         self.bilan = boite(True, 8)

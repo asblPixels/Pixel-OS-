@@ -17,7 +17,8 @@
 2. ⏳ Essayer sur le PC Windows du président : « Essayer » d'abord, puis « 1 = garder Windows ».
 3. ⏳ Essayer Pixel Duo sur un vrai PC de test : réduction de Windows, redémarrage, installation, retrait de l'installateur.
 4. Corriger ce que ces essais révèlent, puis publier la 1.0.
-5. Rendre automatiques les mises à jour de Plume et de l'habillage de Pixel OS.
+5. ⏳ Publier la 0.9.6 : les mises à jour automatiques et le fichier « Mettre-a-jour-Pixel-OS » n'apportent les nouveautés qu'après.
+6. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
 
 En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
@@ -40,6 +41,10 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Imprimantes | ⚠️ liste des modèles seulement | 0.9.2 | `bureau/installer.sh` |
 | Clé 0.9.5 publiée | ✅ empreinte, menu, essai jusqu'au bureau, 0 écriture | 0.9.5 | jamais |
 | `mise-a-jour.sh` sur une 0.9.4 | ✅ compte neuf, compte avec favoris, relance, retrait | après 0.9.4 | `belgique/`, `mise-a-jour.sh` |
+| 0.9.5 vers 0.9.6 par `Mettre-a-jour-Pixel-OS.desktop`, à la souris | ✅ favoris, redémarrage, bureau complet ; téléchargements simulés | avant 0.9.6 | `maj/`, `mise-a-jour.sh`, `bureau/installer.sh` |
+| Bouton « Mettre à jour maintenant » de Pix | ⚠️ sans mot de passe, répond « à jour » ; nouvelle version pas essayée | avant 0.9.6 | `maj/`, `bienvenue/` |
+| Un clic dans les Réglages, deux sur le bureau | ✅ | avant 0.9.6 | `bureau/installer.sh` |
+| Gestes sans mot de passe | ✅ règles contrôlées avec `pkcheck` dans la session | avant 0.9.6 | `bureau/40-pixel-os.rules` |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |
@@ -76,6 +81,9 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).
 - Belgique : logiciels officiels de l'État seulement, favoris aux adresses exactes, contrôlées une par une.  La liste de l'accueil doit suivre `belgique/favoris.txt` : `essais/liens.py` le vérifie.
 - Mises à jour automatiques, jamais de redémarrage imposé.
+- **Jamais de ligne de commande pour les utilisateurs** : une fenêtre, un bouton ou un fichier à ouvrir.
+- **Un clic dans les Réglages et les menus, double-clic sur le bureau et dans les fichiers**, pour ne pas changer les habitudes.
+- Pas de mot de passe pour les gestes courants. Il reste pour supprimer un logiciel, un paquet venu d'ailleurs, les sauvegardes et le Terminal.
 - Documentation sur le modèle du guide Fedora, avec nos propres phrases. Crédits et licences sur l'accueil.
 
 ## Pièges connus
@@ -85,6 +93,8 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **`xserver-xorg-input-libinput` doit rester installé** : sans lui, ni clavier ni souris.
 - **Secure Boot** : GRUB n'accepte que sa police intégrée (`loadfont unicode`).
 - **`sfdisk -F` ignore l'option `-o`** : la place libre se calcule avec le début et la fin.
+- **Pose d'une mise à jour au démarrage** : ne pas serrer sa limite de temps. À 60 s, un PC lent se retrouvait avec un bureau nu.
+- **`pkexec` ne connaît pas `/usr/local`** : y écrire les chemins en entier.
 - **L'image doit rester sous 2 Gio**, limite de GitHub.
 - **Les versions se publient à la main** : les sessions Claude ne peuvent ni créer de version, ni changer la description ou les mots-clés du dépôt. Préparer un lien prérempli `releases/new?tag=…`.
 - **Pendant environ 20 minutes après une publication**, le lien de téléchargement ne marche pas : GitHub fabrique la clé.
