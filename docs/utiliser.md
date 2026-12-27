@@ -63,10 +63,10 @@ Pixel OS utilise la version de Debian, la 2.1. Des versions plus récentes exist
 
 ### Les réglages
 
-« Réglages », dans le dock, rassemble tout : écran, clavier, souris, son, énergie, apparence. Les réglages techniques sont rangés à part : « Outils avancés » les fait revenir.
+« Réglages », dans le dock, rassemble tout : écran, clavier, souris, son, énergie, apparence. Un seul clic ouvre un réglage. Sur le bureau et dans « Fichiers », c'est un double-clic, comme sous Windows. Les réglages techniques sont rangés à part : « Outils avancés » les fait revenir.
 
 > [!TIP]
-> Explorez sans crainte. Ce qui touche au système demande votre mot de passe : il est difficile de casser quelque chose par accident.
+> Explorez sans crainte. Installer un logiciel, une imprimante ou une mise à jour ne demande pas de mot de passe. Il reste demandé pour ce qui peut abîmer l'ordinateur, comme supprimer un logiciel.
 
 ### Les raccourcis du clavier
 
@@ -183,7 +183,7 @@ Le site de votre banque s'ouvre dans Brave, comme sous Windows. Avec itsme, ou a
 
 ### Les favoris
 
-Brave contient une cinquantaine de sites officiels belges, rangés par thème : administration, santé, travail et pension, banques, urgences, vie pratique. Ils apparaissent sous la barre d'adresse à l'ouverture d'un nouvel onglet. **Passer par eux évite les faux sites reçus par courriel ou SMS.** Vous pouvez les modifier ou les supprimer.
+Brave contient une cinquantaine de sites officiels belges, rangés par thème : administration, santé, travail et pension, banques, urgences, vie pratique. Ils restent toujours visibles sous la barre d'adresse. **Passer par eux évite les faux sites reçus par courriel ou SMS.** Vous pouvez les modifier ou les supprimer.
 
 > [!WARNING]
 > Ni votre banque, ni l'État, ni Pixel's ne demandent un code PIN par téléphone, courriel ou SMS. Carte volée ou code donné : **Card Stop, 078 170 170**, jour et nuit.
@@ -273,15 +273,16 @@ Elles se font seules, chaque jour, pendant que vous travaillez. Pixel OS n'impos
 
 ### Les nouvelles versions de Pixel OS
 
-Les mises à jour automatiques concernent Debian, Brave et les applications de Flathub. **L'habillage de Pixel OS et Plume ne se mettent pas encore à jour seuls** : les [notes de version](versions.md) disent ce qui change.
+À partir de la version 0.9.6, **elles arrivent toutes seules** : Pixel OS les prépare pendant la journée et les installe au prochain allumage. Pressé ? Dans « Réglages », ouvrez « Mettre à jour Pixel OS » et cliquez sur « Mettre à jour maintenant ».
 
-Pour ajouter les nouveautés sans réinstaller et sans perdre vos fichiers, fermez Brave, ouvrez le terminal avec **Ctrl + Alt + T**, collez cette ligne avec **Ctrl + Maj + V**, puis appuyez sur Enter :
+**Vous avez la 0.9.5 ou une version plus ancienne ?** Une seule fois, sans perdre vos fichiers :
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/asblPixels/Pixel-OS-/main/mise-a-jour.sh | sudo sh
-```
+1. [Téléchargez la mise à jour](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/Mettre-a-jour-Pixel-OS.desktop).
+2. Fermez Brave. Dans « Fichiers », ouvrez « Téléchargements », puis double-cliquez sur « Mettre-a-jour-Pixel-OS ».
+3. Cliquez sur « Exécuter », puis sur « Mettre à jour ».
+4. Tapez votre mot de passe. Au départ, c'est `pixel`.
 
-Tapez votre mot de passe quand il est demandé : rien ne s'affiche pendant la frappe, c'est normal. Attendez « Pixel OS est à jour ».
+Attendez « C'est fait ! ». Les suivantes viendront sans vous.
 
 Debian 13 est suivie par le projet Debian jusqu'en août 2028, puis par son équipe de support prolongé jusqu'en juin 2030.
 

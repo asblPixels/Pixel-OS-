@@ -1,4 +1,7 @@
 {
+  "bookmark_bar": {
+    "show_on_all_tabs": true
+  },
   "browser": {
     "custom_chrome_frame": false,
     "check_default_browser": false,

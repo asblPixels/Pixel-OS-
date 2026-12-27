@@ -103,11 +103,7 @@ Impôts, pension, santé, banque : les démarches belges sont prêtes dès le pr
 
 Pixel's ASBL n'est liée ni à ces institutions, ni à ces banques. Un lien ne marche plus ? [Signalez-le](docs/contribuer.md#signaler-un-problème).
 
-Ces outils sont dans la clé depuis la **version 0.9.5**. Sur un Pixel OS plus ancien, fermez Brave et tapez dans le terminal :
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/asblPixels/Pixel-OS-/main/mise-a-jour.sh | sudo sh
-```
+Ces outils sont dans la clé depuis la **version 0.9.5**. Sur un Pixel OS plus ancien : [téléchargez la mise à jour](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/Mettre-a-jour-Pixel-OS.desktop), ouvrez-la et cliquez sur « Exécuter ». [Pas à pas](docs/utiliser.md#les-nouvelles-versions-de-pixel-os).
 
 Le lecteur de cartes n'a pas encore été essayé avec une vraie carte. [Le mode d'emploi complet](docs/utiliser.md#carte-didentité-banque-et-administration).
 

@@ -1,0 +1,29 @@
+// Pas de mot de passe pour les gestes de tous les jours, si la personne est devant l'écran et administre l'ordinateur.
+// Il reste demandé pour ce qui peut abîmer ou espionner : supprimer un logiciel, paquet venu d'ailleurs, sauvegardes, Terminal.
+polkit.addRule(function(action, subject) {
+    var gestes = [
+        "be.asblpixels.pixel-os.logiciels", // n'installe que les noms de liste.txt
+        "org.freedesktop.packagekit.package-install", // Logithèque : seulement les dépôts signés
+        "org.freedesktop.packagekit.system-update",
+        "org.freedesktop.packagekit.system-sources-refresh",
+        "org.freedesktop.Flatpak.app-install",
+        "org.freedesktop.Flatpak.runtime-install",
+        "org.freedesktop.Flatpak.app-update",
+        "org.freedesktop.Flatpak.runtime-update",
+        "org.freedesktop.Flatpak.appstream-update",
+        "org.freedesktop.Flatpak.metadata-update",
+        "org.freedesktop.NetworkManager.settings.modify.system", // Wi-Fi
+        "org.freedesktop.udisks2.filesystem-mount-system", // ouvrir le disque de Windows
+        "org.freedesktop.timedate1.set-time",
+        "org.freedesktop.timedate1.set-timezone",
+        "org.freedesktop.timedate1.set-ntp",
+        "org.opensuse.cupspkhelper.mechanism.devices-get", // imprimantes
+        "org.opensuse.cupspkhelper.mechanism.printer-set-default",
+        "org.opensuse.cupspkhelper.mechanism.printer-enable",
+        "org.opensuse.cupspkhelper.mechanism.printer-local-edit",
+        "org.opensuse.cupspkhelper.mechanism.printer-remote-edit",
+        "org.opensuse.cupspkhelper.mechanism.printeraddremove",
+        "org.opensuse.cupspkhelper.mechanism.job-edit"
+    ];
+    if (subject.local && subject.active && subject.isInGroup("sudo") && gestes.indexOf(action.id) >= 0) return polkit.Result.YES;
+});

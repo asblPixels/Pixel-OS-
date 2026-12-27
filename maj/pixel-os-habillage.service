@@ -6,7 +6,7 @@ Before=display-manager.service
 [Service]
 Type=oneshot
 ExecStart=/usr/local/sbin/pixel-os-maj --demarrage
-TimeoutStartSec=10min
+TimeoutStartSec=30min
 
 [Install]
 WantedBy=graphical.target

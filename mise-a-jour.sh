@@ -1,6 +1,6 @@
 #!/bin/sh
-# Met à jour un ordinateur où Pixel OS est déjà installé, sans rien effacer. Dans le Terminal :
-#   curl -fsSL https://raw.githubusercontent.com/asblPixels/Pixel-OS-/main/mise-a-jour.sh | sudo sh
+# Met à jour un ordinateur où Pixel OS est déjà installé, sans rien effacer.
+# Lancé par maj/lanceur.sh, avec des fenêtres. Dépannage à la main : curl -fsSL <ce fichier> | sudo sh
 set -eu
 # Dans une fonction : un téléchargement coupé en route ne lance rien.
 mise_a_jour() {
@@ -15,7 +15,8 @@ mise_a_jour() {
   mkdir "$d/source"
   tar -xzf "$d/pixel-os.tar.gz" -C "$d/source" --strip-components=1
   echo "== Belgique : carte d'identité, signature et favoris =="
-  sh "$d/source/belgique/installer.sh"
+  # Déjà là : seuls les favoris sont revus, sans dépendre des dépôts.
+  if dpkg -s eid-mw >/dev/null 2>&1; then sh "$d/source/belgique/installer.sh" --fichiers; else sh "$d/source/belgique/installer.sh"; fi
   echo "== Mises à jour automatiques de Plume et de l'habillage =="
   mkdir -p /opt/pixel-os
   # Pour que « installer.sh --retirer » connaisse aussi ces étapes
@@ -24,7 +25,7 @@ mise_a_jour() {
   systemctl daemon-reload
   systemctl start pixel-os-maj.timer
   sh "$d/source/maj/prepare"
-  pixel-os-maj || echo "Plume se mettra à jour plus tard, toute seule."
+  /usr/local/sbin/pixel-os-maj || echo "Plume se mettra à jour plus tard, toute seule."
   echo "Pixel OS est à jour. Au prochain allumage, vous verrez aussi son nouvel habillage."
 }
 mise_a_jour
