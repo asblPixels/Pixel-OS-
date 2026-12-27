@@ -19,7 +19,7 @@ Trouvez votre situation, puis suivez la solution. Rien ne marche ? [Appelez Pixe
 
 | Problème | Solution |
 |---|---|
-| L'outil refuse `pixel-os.iso` | Utilisez [balenaEtcher](https://etcher.balena.io). Certains outils, comme hop, n'acceptent que les images d'Ubuntu |
+| L'outil refuse `pixel-os.iso` | Utilisez [balenaEtcher](https://etcher.balena.io). Pour installer sans clé, prenez [Pixel Duo](installation.md#sans-clé-usb-avec-pixel-duo) et non hop, qui ne connaît pas Pixel OS |
 | Windows veut formater la clé | Cliquez sur **Annuler**. Il ne sait pas la lire, c'est normal |
 | Le PC démarre Windows au lieu de la clé | Rallumez en appuyant sur la touche de choix du démarrage, souvent F9, F11 ou F12. Ou, dans Windows : Maj + Redémarrer, puis « Utiliser un périphérique » |
 | « Essayer » s'arrête sur `(initramfs)` | La clé a été renommée. Écrivez-la à nouveau avec balenaEtcher, sans changer son nom |

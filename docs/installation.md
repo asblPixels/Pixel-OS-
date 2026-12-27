@@ -11,12 +11,13 @@
 - [Étape 3 : installez](#étape-3--installez)
   - [Remplacer tout le contenu](#remplacer-tout-le-contenu)
   - [Garder Windows à côté](#garder-windows-à-côté)
+  - [Sans clé USB, avec Pixel Duo](#sans-clé-usb-avec-pixel-duo)
   - [Et le chiffrement ?](#et-le-chiffrement-)
 - [Étape 4 : personnalisez votre compte](#étape-4--personnalisez-votre-compte)
 - [Étape 5 : Internet et mises à jour](#étape-5--internet-et-mises-à-jour)
 - [Revenir en arrière](#revenir-en-arrière)
 
-Ce chapitre met Pixel OS sur votre ordinateur, à la place de Windows ou à côté. Vous avez déjà [préparé la clé USB](essayer.md#préparer-la-clé-usb), et si possible [essayé Pixel OS](essayer.md).
+Ce chapitre met Pixel OS sur votre ordinateur, à la place de Windows ou à côté. Vous avez déjà [préparé la clé USB](essayer.md#préparer-la-clé-usb), et si possible [essayé Pixel OS](essayer.md). Pas de clé ? Voyez [Pixel Duo](#sans-clé-usb-avec-pixel-duo).
 
 > [!CAUTION]
 > **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows](#garder-windows-à-côté). C'est définitif.
@@ -76,6 +77,26 @@ Pixel OS s'installe alors dans une place vide du disque et ne touche à aucune p
 Au démarrage, choisissez avec les flèches, puis Enter. Sans choix, Pixel OS démarre après 10 secondes.
 
 Si le PC démarre toujours Windows sans montrer le menu, choisissez `debian` avec la touche de démarrage du PC, souvent F9, F11 ou F12.
+
+### Sans clé USB, avec Pixel Duo
+
+Pixel Duo installe Pixel OS à côté de Windows, depuis Windows. Il ne sait pas remplacer Windows : pour cela, il faut une clé.
+
+> [!WARNING]
+> Version d'essai, pas encore vérifiée sur un vrai PC. Faites les étapes 1 et 2, et commencez par un ordinateur de test.
+
+1. **Notez la clé de récupération BitLocker** si votre disque est chiffré : [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey).
+2. **Téléchargez et ouvrez** [Pixel-Duo.exe](https://github.com/asblPixels/Pixel-OS-/raw/main/pixel-duo/Pixel-Duo.exe). Windows peut avertir, car le fichier n'est pas signé : « Informations complémentaires », puis « Exécuter quand même ».
+3. **Choisissez la taille** en glissant la barre : 30 Go au minimum. Cliquez sur « Installer », puis « Démarrer ».
+4. **Redémarrez** quand il vous le propose. Le menu de Pix lance l'installation après 10 secondes. N'éteignez pas l'ordinateur.
+5. **Choisissez Pixel OS ou Windows** dans le menu qui s'affiche ensuite à chaque démarrage.
+6. **De retour dans Windows, rouvrez Pixel Duo** : il retire l'installateur, qui ne sert plus.
+
+| Vous voulez | Faites ceci |
+|---|---|
+| Seulement regarder | Dans le menu de Pix, descendez sur « Essayer sans installer » |
+| Changer d'avis avant l'installation | Dans Pixel Duo, « Tout annuler » |
+| Comprendre un refus | Pixel Duo dit pourquoi, et rien n'est modifié. Sur un PC ancien, prenez une clé |
 
 ### Et le chiffrement ?
 

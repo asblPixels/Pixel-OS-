@@ -1,6 +1,6 @@
 # Suivi de Pixel OS
 
-État au **26 décembre 2026**, version 0.9.5. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **27 décembre 2026**, version 0.9.5. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
@@ -15,8 +15,9 @@
 
 1. ⏳ Essayer un vrai lecteur et une vraie carte d'identité : lecture, connexion CSAM, signature sur esign.belgium.be.
 2. ⏳ Essayer sur le PC Windows du président : « Essayer » d'abord, puis « 1 = garder Windows ».
-3. Corriger ce que cet essai révèle, puis publier la 1.0.
-4. Rendre automatiques les mises à jour de Plume et de l'habillage de Pixel OS.
+3. ⏳ Essayer Pixel Duo sur un vrai PC de test : réduction de Windows, redémarrage, installation, retrait de l'installateur.
+4. Corriger ce que ces essais révèlent, puis publier la 1.0.
+5. Rendre automatiques les mises à jour de Plume et de l'habillage de Pixel OS.
 
 En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
@@ -42,6 +43,11 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |
+| Installation sans clé (partition HOPINSTALL), Secure Boot, Windows simulé | ✅ jusqu'à l'accueil ; Windows, récupération et 2e disque identiques au bit près ; menu après retrait de l'installateur | image 0.9.5 + nouveau `installe` | `cle-usb/installe`, `pixel-duo/engine/Catalog.ps1` |
+| Sans clé, place insuffisante | ✅ s'arrête, table du disque inchangée | idem | `cle-usb/installe` |
+| Installation par clé avec le nouveau `installe`, disque vide, Secure Boot | ⏳ en cours | idem | `cle-usb/installe` |
+| Pixel Duo : contrôles, compilation et ouverture sur un vrai Windows | ⏳ en cours | 0.1.0 | `pixel-duo/` |
+| Pixel Duo : installation complète depuis un vrai Windows | ❌ | | |
 | Vrai PC, vrai Windows, BitLocker | ❌ | | |
 | Windows lancé depuis le menu avec Secure Boot | ❌ | | |
 | Son, veille, batterie, luminosité, webcam, scanner, téléphone | ❌ | | |
@@ -81,4 +87,6 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **L'image doit rester sous 2 Gio**, limite de GitHub.
 - **Les versions se publient à la main** : les sessions Claude ne peuvent ni créer de version, ni changer la description ou les mots-clés du dépôt. Préparer un lien prérempli `releases/new?tag=…`.
 - **Pendant environ 20 minutes après une publication**, le lien de téléchargement ne marche pas : GitHub fabrique la clé.
-- **Écrire la clé avec balenaEtcher** : hop la refuse.
+- **Écrire la clé avec balenaEtcher** : hop la refuse. Pixel Duo, notre version modifiée, l'accepte.
+- **`cle-usb/installe` est recopié dans `pixel-duo/engine/Installe.ps1`** : changer les deux ensemble, `pixel-duo/verifier.ps1` le contrôle. Pixel Duo refuse une image dont le script lui est inconnu.
+- **`pixel-duo/Pixel-Duo.exe` est le fichier que les gens téléchargent** : après un changement, y recopier celui fabriqué par l'action « Pixel Duo ».
