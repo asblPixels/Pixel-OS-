@@ -225,6 +225,7 @@ function Test-FullDiskConfig($Distro, [string]$Root) {
 # signatures of programs, so this is safe with Secure Boot.
 # With -FullDisk it also asks the live system to copy itself to memory, per the catalog.
 function Update-BootConfig($Distro, [string]$Root, [switch]$FullDisk) {
+    Repair-PixelNames $Distro $Root
     Repair-PixelInstaller $Distro $Root
     if ($Distro.BootFiles) {
         foreach ($file in $Distro.BootFiles.GetEnumerator()) { [IO.File]::WriteAllText((Join-Path $Root $file.Key), $file.Value, [Text.Encoding]::ASCII) }

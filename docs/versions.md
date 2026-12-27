@@ -19,7 +19,7 @@ Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versi
 
 ## Prochaine version
 
-- **Pixel Duo 0.1.0**, en version d'essai : [installer sans clé USB](installation.md#sans-clé-usb-avec-pixel-duo), à côté de Windows. Il marche déjà avec la 0.9.5.
+- **Pixel Duo 0.1.1**, en version d'essai : [installer sans clé USB](installation.md#sans-clé-usb-avec-pixel-duo), à côté de Windows. Il marche déjà avec la 0.9.5. La 0.1.0 s'arrêtait sur un écran `grub>` au redémarrage : [que faire](depannage.md#écran-grub-après-pixel-duo).
 - L'installateur reconnaît un démarrage sans clé. Il n'utilise alors que la place réservée et ne propose jamais d'effacer un disque.
 
 ## Pixel OS 0.9.5

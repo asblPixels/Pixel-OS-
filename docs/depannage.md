@@ -9,6 +9,7 @@
 - [La clé USB](#la-clé-usb)
 - [Si l'installation s'arrête](#si-linstallation-sarrête)
 - [Windows à côté](#windows-à-côté)
+- [Écran grub après Pixel Duo](#écran-grub-après-pixel-duo)
 - [Au quotidien](#au-quotidien)
 - [Carte d'identité et signature](#carte-didentité-et-signature)
 - [Avant de nous contacter](#avant-de-nous-contacter)
@@ -41,6 +42,14 @@ Trouvez votre situation, puis suivez la solution. Rien ne marche ? [Appelez Pixe
 | Pix ne propose pas « 1 = garder Windows » | Éteignez : rien n'a été modifié. Il faut un PC UEFI et 25 Go « Non alloués ». [Refaites la préparation](installation.md#garder-windows-à-côté) |
 | Windows demande une clé BitLocker | Elle se trouve sur [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey) |
 | Le menu de choix n'apparaît pas | Choisissez `debian` avec la touche de démarrage du PC |
+
+## Écran grub après Pixel Duo
+
+L'écran noir affiche `grub>` au lieu du menu de Pix ? C'était un défaut de Pixel Duo 0.1.0. Rien n'est installé, et Windows est intact.
+
+1. Appuyez sur **Ctrl + Alt + Suppr**, ou éteignez puis rallumez : Windows revient.
+2. Téléchargez [Pixel Duo 0.1.1](https://github.com/asblPixels/Pixel-OS-/raw/main/pixel-duo/Pixel-Duo.exe) ou plus récent, et ouvrez-le.
+3. Cliquez sur **Réessayer** ou **Redémarrer** : il répare l'installateur déjà copié, sans retéléchargement.
 
 ## Au quotidien
 

@@ -46,8 +46,9 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Installation sans clé (partition HOPINSTALL), Secure Boot, Windows simulé | ✅ jusqu'à l'accueil ; Windows, récupération et 2e disque identiques au bit près ; menu après retrait de l'installateur | image 0.9.5 + nouveau `installe` | `cle-usb/installe`, `pixel-duo/engine/Catalog.ps1` |
 | Sans clé, place insuffisante | ✅ s'arrête, table du disque inchangée | idem | `cle-usb/installe` |
 | Installation par clé avec le nouveau `installe`, disque vide, Secure Boot | ✅ jusqu'à l'accueil | idem | `cle-usb/installe` |
-| Pixel Duo : contrôles, compilation et ouverture sur un vrai Windows | ✅ Windows Server 2025 : lecture du disque, téléchargement, empreinte, refus faute de place | 0.1.0 | `pixel-duo/` |
+| Pixel Duo : contrôles, compilation et ouverture sur un vrai Windows | ✅ Windows Server 2025 : lecture du disque, téléchargement, empreinte, refus faute de place | 0.1.1 | `pixel-duo/` |
 | Pixel Duo : réduction de Windows, copie et menu de démarrage sur un vrai Windows | ❌ pas assez de place sur la machine de GitHub | | |
+| Pixel Duo 0.1.0 sur un PC du président | ❌ `grub>` au redémarrage, reproduit puis corrigé en 0.1.1 | 0.1.0 | à refaire en 0.1.1 |
 | Vrai PC, vrai Windows, BitLocker | ❌ | | |
 | Windows lancé depuis le menu avec Secure Boot | ❌ | | |
 | Son, veille, batterie, luminosité, webcam, scanner, téléphone | ❌ | | |
@@ -88,5 +89,6 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Les versions se publient à la main** : les sessions Claude ne peuvent ni créer de version, ni changer la description ou les mots-clés du dépôt. Préparer un lien prérempli `releases/new?tag=…`.
 - **Pendant environ 20 minutes après une publication**, le lien de téléchargement ne marche pas : GitHub fabrique la clé.
 - **Écrire la clé avec balenaEtcher** : hop la refuse. Pixel Duo, notre version modifiée, l'accepte.
+- **Noms de fichiers sous Windows** : jusqu'à la 0.9.5, l'image n'a pas Joliet. Windows lit `_DISK` pour `.disk`, et GRUB s'arrête sur `grub>`. Pixel Duo 0.1.1 remet les vrais noms ; l'image a Joliet à partir de la suivante. Toujours essayer avec une copie faite **par Windows**.
 - **`cle-usb/installe` est recopié dans `pixel-duo/engine/Installe.ps1`** : changer les deux ensemble, `pixel-duo/verifier.ps1` le contrôle. Pixel Duo refuse une image dont le script lui est inconnu.
 - **`pixel-duo/Pixel-Duo.exe` est le fichier que les gens téléchargent** : après un changement, y recopier celui fabriqué par l'action « Pixel Duo ».

@@ -2,7 +2,7 @@
 
 Installe Pixel OS à côté de Windows, sans clé USB.
 
-> **Version d'essai 0.1.0.** L'installation a été vérifiée sur un PC virtuel avec un Windows simulé. Le logiciel n'a encore jamais tourné sur un vrai Windows. Commencez par un PC de test, sans données importantes, et sauvegardez toujours vos fichiers.
+> **Version d'essai 0.1.1.** L'installation a été vérifiée sur un PC virtuel avec un Windows simulé. Le logiciel n'a encore jamais tourné sur un vrai Windows. Commencez par un PC de test, sans données importantes, et sauvegardez toujours vos fichiers.
 
 ## Ce qu'il faut
 

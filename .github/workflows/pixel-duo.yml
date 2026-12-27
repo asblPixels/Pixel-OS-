@@ -18,6 +18,23 @@ jobs:
       - name: Contrôles
         shell: powershell
         run: .\pixel-duo\verifier.ps1
+      - name: Vraie image copiée par Windows sur une partition FAT32
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          [void][Reflection.Assembly]::LoadFrom("$PWD\pixel-duo\Pixel-Duo.exe")
+          $Sync = [hashtable]::Synchronized(@{ Log = [Collections.ArrayList]::Synchronized([Collections.ArrayList]::new()) })
+          $f = Get-ChildItem pixel-duo/engine/*.ps1 | Sort-Object { $_.Name -ne 'Common.ps1' }, Name
+          . ([scriptblock]::Create((($f | ForEach-Object { [IO.File]::ReadAllText($_.FullName) }) -join "`n")))
+          curl.exe -sfLo D:\pixel-os.iso https://github.com/asblPixels/Pixel-OS-/releases/latest/download/pixel-os.iso
+          "create vdisk file=D:\essai.vhd maximum=5000 type=expandable`nattach vdisk`ncreate partition primary`nformat fs=fat32 label=HOPINSTALL quick`nassign letter=P" | diskpart
+          $pixel = Get-Catalog
+          $iso = Read-Iso 'D:\pixel-os.iso' $pixel
+          Copy-Installer $iso 'P'
+          "Lu par Windows : $((Get-ChildItem "$($iso.Letter):\" -Force).Name -join ', ')"
+          Update-BootConfig $pixel 'P:\'
+          "Sur la partition : $((Get-ChildItem P:\ -Recurse -Force -File | ForEach-Object { $_.FullName.Substring(3) }) -join ', ')"
+          if (-not (Test-Path 'P:\.disk\info')) { throw 'GRUB ne trouverait pas .disk/info' }
       - name: Compilation
         run: dotnet build pixel-duo/PixelDuo.csproj -c Release
       - name: Ouverture, sans cliquer sur rien

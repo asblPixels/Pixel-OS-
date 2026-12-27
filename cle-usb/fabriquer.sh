@@ -149,7 +149,8 @@ label essai
   append initrd=/live/initrd $essai
 FIN
 [ ! -e pixel-os.iso ] || mv pixel-os.iso travail/ancienne.iso
-xorriso -indev "$debian" -outdev pixel-os.iso -volid PIXEL_OS \
+# Joliet : sans lui, Windows voit _DISK au lieu de .disk, et une copie faite sous Windows ne démarre pas.
+xorriso -indev "$debian" -outdev pixel-os.iso -volid PIXEL_OS -joliet on \
   -rm_r /install /install.amd /pool /dists /doc /css /pics /firmware /debian '/README*' /md5sum.txt -- \
   -map travail/live /live -map cle-usb/menu.png /isolinux/menu.png -map LICENSE /LICENSE \
   -map travail/pixel-os.txt /boot/grub/pixel-os.txt -map travail/grub.cfg /boot/grub/grub.cfg \
