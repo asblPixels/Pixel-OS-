@@ -12,7 +12,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Contrôles
@@ -24,7 +24,8 @@ jobs:
         shell: powershell
         run: |
           # Le logiciel ne fait que lire le PC tant que personne ne clique sur Installer.
-          $p = Start-Process pixel-duo/bin/Release/Pixel-Duo.exe -PassThru
+          # C'est le fichier que les gens téléchargent qui est essayé ici.
+          $p = Start-Process pixel-duo/Pixel-Duo.exe -PassThru
           Start-Sleep 60
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $e = [Windows.Forms.Screen]::PrimaryScreen.Bounds
@@ -35,7 +36,7 @@ jobs:
           if ($p.HasExited) { throw "Pixel Duo s'est fermé tout seul (code $($p.ExitCode))" }
           $p.Refresh(); "Fenêtre : $($p.MainWindowTitle)"
           Stop-Process $p
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: Pixel-Duo

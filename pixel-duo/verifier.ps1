@@ -1,4 +1,4 @@
-# Contrôles sans danger : rien n'est modifié sur le PC. À lancer avec Windows PowerShell : .\pixel-duo\verifier.ps1
+﻿# Contrôles sans danger : rien n'est modifié sur le PC. À lancer avec Windows PowerShell : .\pixel-duo\verifier.ps1
 $ErrorActionPreference = 'Stop'
 $ici = $PSScriptRoot
 function Verifie([string]$Quoi, [bool]$Bon) { if (-not $Bon) { throw "ÉCHEC : $Quoi" }; Write-Host "ok : $Quoi" }
