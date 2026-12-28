@@ -82,8 +82,8 @@ Si le PC démarre toujours Windows sans montrer le menu, choisissez `debian` ave
 
 Pixel Duo installe Pixel OS à côté de Windows, depuis Windows. Il ne sait pas remplacer Windows : pour cela, il faut une clé.
 
-> [!WARNING]
-> Version d'essai, pas encore vérifiée sur un vrai PC. Faites les étapes 1 et 2, et commencez par un ordinateur de test.
+> [!IMPORTANT]
+> Utilisez la version 0.1.1 ou une plus récente : la 0.1.0 s'arrêtait sur l'écran `grub>` au redémarrage. Faites d'abord les étapes 1 et 2.
 
 1. **Notez la clé de récupération BitLocker** si votre disque est chiffré : [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey).
 2. **Téléchargez et ouvrez** [Pixel-Duo.exe](https://github.com/asblPixels/Pixel-OS-/raw/main/pixel-duo/Pixel-Duo.exe). Windows peut avertir, car le fichier n'est pas signé : « Informations complémentaires », puis « Exécuter quand même ».
