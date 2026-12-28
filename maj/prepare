@@ -11,7 +11,7 @@ cp -r installer.sh LICENSE version systeme logiciels bureau belgique bienvenue p
 rm -rf "$attente/recu"
 # L'écran de démarrage est rangé avec le noyau, ce qui prend du temps : tout de suite, et seulement s'il change.
 if [ -d /opt/pixel-os/plymouth ] && ! diff -rq /opt/pixel-os/plymouth/pixel-os "$attente/source/plymouth/pixel-os" >/dev/null; then
-  sh "$attente/source/plymouth/installer.sh" --fichiers
+  sh "$attente/source/plymouth/installer.sh" --fichiers || echo "Écran de démarrage inchangé : le reste de la mise à jour continue." >&2
 fi
 sync
 touch "$attente/pret"

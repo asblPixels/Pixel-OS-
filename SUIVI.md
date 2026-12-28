@@ -45,6 +45,9 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Un clic dans les Réglages, deux sur le bureau | ✅ | avant 0.9.6 | `bureau/installer.sh` |
 | Gestes sans mot de passe | ✅ règles contrôlées avec `pkcheck` dans la session | avant 0.9.6 | `bureau/40-pixel-os.rules` |
 | Fenêtre de mot de passe : polkit et `lxqt-sudo`, bon, faux, annulé, trois faux, huit formats | ⚠️ sur LXQt 2.1 d'Ubuntu, sans ouverture de session réelle ; à revoir sur un PC virtuel Debian | après 0.9.6 | `bureau/ecrans/mot_de_passe.py`, `bureau/lxqt-sudo` |
+| Pose de la 0.9.6.1 sur le système de la clé 0.9.6 (`maj/prepare`, `--demarrage`) | ✅ sur le vrai système Debian, sans démarrage réel | 0.9.6.1 | `maj/`, `*/installer.sh` |
+| Quatre apparences, tuiles, panneau rapide, couleurs, fenêtre « Mises à jour » | ⚠️ sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son, luminosité et veille simulés | 0.9.6.1 | `bureau/` |
+| Double-clic sur `Pixel-OS-mise-a-jour.deb` | ❌ rien ne s'ouvre sur une 0.9.6 : le fichier `.desktop` d'abord | 0.9.6 | `bureau/associations.txt` |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |
@@ -82,6 +85,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).
 - Belgique : logiciels officiels de l'État seulement, favoris aux adresses exactes, contrôlées une par une.  La liste de l'accueil doit suivre `belgique/favoris.txt` : `essais/liens.py` le vérifie.
 - Mises à jour automatiques, jamais de redémarrage imposé.
+- **Ajouts et corrections passent par de petites mises à jour**, jamais par une réinstallation : version à quatre nombres (0.9.6.1). La clé ne se refait que pour une version à trois nombres, ou à la demande.
 - **Jamais de ligne de commande pour les utilisateurs** : une fenêtre, un bouton ou un fichier à ouvrir.
 - **Un clic dans les Réglages et les menus, double-clic sur le bureau et dans les fichiers**, pour ne pas changer les habitudes.
 - Pas de mot de passe pour les gestes courants. Il reste pour supprimer un logiciel, un paquet venu d'ailleurs, les sauvegardes et le Terminal.
