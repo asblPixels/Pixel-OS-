@@ -1,6 +1,7 @@
 """Cinquante fonds de plus, rangés par famille : le logo, le cyberpunk, Pixelle, la Belgique, et Pix avec Pixelle.
 Chaque scène rend (définitions, dessin), comme dans fonds.py qui les fabrique. FAMILLES donne leur ordre dans les Réglages."""
 import math, random
+from famille import BOURGMESTRE, CANNE, burger, gobelet, grospix
 from pantin import pantin
 
 FAMILLES = {}
@@ -448,3 +449,79 @@ def installe(SCENES, degrade, plein, crete, etoiles, foret, sapin, nuage, tr, fo
         fusee = ici(420, 520, fo("M0 -300 C120 -190 110 40 80 170 H-80 C-110 40 -120 -190 0 -300Z", "#F4F7FA") + fo("M0 -300 C60 -246 84 -170 88 -110 H-88 C-84 -170 -60 -246 0 -300Z", "#FF6F91") + ov(0, -20, 46, 46, TURQ) + ov(0, -20, 32, 32, "#12355A") + fo("M-86 40 L-170 190 L-76 160Z M86 40 L170 190 L76 160Z", "#FF6F91") + fo("M-50 176 Q0 360 50 176Z", "#FFB23F") + fo("M-26 176 Q0 280 26 176Z", "#FFF1A8"), 1, 24)
         return (degrade("c", (0, "#0A0F33"), (1, "#3B2478")) + degrade("n", (0, "#FF4FA366"), (1, "#FF4FA300"), rad=(1500, 260, 700)) + degrade("m", (0, "#2FD3B855"), (1, "#2FD3B800"), rad=(300, 860, 700)), plein("url(#c)") + plein("url(#n)") + plein("url(#m)") + etoiles(320, 31) + ov(980, 230, 96, 96, "#FFB36B") + '<ellipse cx="980" cy="230" rx="170" ry="34" fill="none" stroke="#FFE3B0" stroke-width="12" transform="rotate(-16 980 230)"/>' + fusee
                 + pantin(1130, 860, 500, g=dict(main="ouverte"), d=dict(main="ouverte", angle=-30), rire=True, tour=-12, jambes=(12, 20), ombre=0, chapeau=casque) + pantin(1580, 900, 500, g=dict(main="ouverte", angle=-30), d=dict(main="ouverte"), tour=11, jambes=(20, 10), ombre=0, cle="q", qui="pixelle", chapeau=casque))
+
+    # --- Boussu : les vrais bâtiments, schématisés
+
+    def arc(x, y, l, h): return f"M{x - l / 2} {y} V{y - h + l / 2} A{l / 2} {l / 2} 0 0 1 {x + l / 2} {y - h + l / 2} V{y}Z"
+    def baie(x, y, l, h, vitre, pierre="#EFE6D6", bois="#F7F3EA"):
+        return fo(arc(x, y, l + 22, h + 12), pierre) + fo(arc(x, y, l, h), vitre) + tr(f"M{x} {y} V{y - h} M{x - l / 2} {y - h + l / 2} H{x + l / 2}", bois, 4) + fo(f"M{x - l * .4} {y - h * .1} L{x + l * .1} {y - h * .62} h{l * .16} L{x - l * .2} {y - h * .1}Z", "#fff", .22) + bo(x - 11, y - h - 20, 22, 24, pierre, 3) + bo(x - l / 2 - 16, y - 2, l + 32, 10, pierre, 3)
+    def briques(x, y, w, h, c="#B4533A", clair="#C9694C", sombre="#9A4230", graine=1):
+        r = random.Random(graine)
+        return bo(x, y, w, h, c) + "".join(bo(round(r.uniform(x, x + w - 26)), y + 8 + 14 * r.randrange(max(1, int((h - 16) // 14))), 24, 9, r.choice((clair, sombre)), 2, .7) for _ in range(int(w * h / 1900)))
+    def feuillage(x, y, e, teintes, graine=1):
+        r = random.Random(graine)
+        return ici(x, y, bo(-12, -120, 24, 130, "#6B4630", 8) + "".join(ov(r.gauss(0, 58), -205 + r.gauss(0, 48), r.uniform(38, 70), r.uniform(34, 60), t) for t in teintes for _ in range(7)) + "".join(ov(r.gauss(-22, 50), -235 + r.gauss(0, 38), 9, 6, "#fff", .22) for _ in range(20)), e)
+    def cadran(x, y, r): return ov(x, y, r * 1.28, r * 1.28, "#D9CDB8") + ov(x, y, r, r, "#FFFDF4") + "".join(tr(f"M{x + r * .74 * math.sin(a):.1f} {y - r * .74 * math.cos(a):.1f} L{x + r * .88 * math.sin(a):.1f} {y - r * .88 * math.cos(a):.1f}", "#2B333D", 3) for a in (k * math.pi / 6 for k in range(12))) + tr(f"M{x} {y} L{x - r * .4} {y - r * .28} M{x} {y} L{x + r * .3} {y - r * .6}", "#2B333D", 5) + ov(x, y, 4, 4, "#2B333D")
+    LUMIERE = degrade("lum", (0, "#FFF3D058"), (1, "#FFF3D000"), rad=(360, 120, 1300)) + degrade("bas", (0, "#1A234000"), (1, "#1A234055"))
+    ECLAT = plein("url(#lum)") + '<rect y="700" width="1920" height="380" fill="url(#bas)"/>'
+    def trio(a, b, c, x=(1030, 1320, 1690), y=1050): return pantin(x[0], y, 400, cle="t1", **a) + pantin(x[1], y, 400, cle="t2", **b) + pantin(x[2], y + 4, 460, cle="t3", **c)
+    PIX_, PIXELLE_ = dict(g=dict(main="ouverte"), d=dict(angle=-12), rire=True), dict(qui="pixelle", g=dict(main="ouverte"), d=dict(angle=-12), rire=True)
+    PERE = grospix(g=dict(main="ouverte", angle=-10), d=dict(angle=6, objet=CANNE))
+
+    def decapotable(x, y, e):
+        roue = lambda a: ov(a, 0, 62, 62, "#23262D") + ov(a, 0, 40, 40, "#F4F6F8") + ov(a, 0, 26, 26, "#FF7DB8") + ov(a, 0, 9, 9, "#fff")
+        caisse = fo("M-352 -36 C-372 -110 -330 -152 -250 -158 L-196 -160 L-180 -146 H104 L128 -166 C220 -166 330 -142 356 -96 C372 -64 362 -20 344 -8 H-336 Q-350 -14 -352 -36Z", "url(#rose)")
+        return ici(x, y, ov(0, 58, 380, 20, "#101626", .4) + bo(-190, -214, 70, 90, "#FFF0F6", 22) + pantin(-70, -14, 330, cle="bm", ombre=0, **BOURGMESTRE) + tr("M96 -150 L150 -262", "#E8EDF2", 13) + fo("M104 -152 L154 -254 L166 -250 L132 -150Z", "#D9F4FF", .7) + caisse
+                   + tr("M-330 -62 H346", "#fff", 6, .9) + tr("M-320 -126 Q-260 -146 -196 -146 M140 -152 Q250 -150 324 -106", "#fff", 7, .55) + fo("M-246 -8 A74 74 0 0 1 -98 -8Z M150 -8 A74 74 0 0 1 298 -8Z", "#B3216B") + bo(-10, -104, 52, 9, "#fff", 4) + tr("M-92 -140 V-16 M84 -140 V-16", "#D8307F", 4, .7)
+                   + roue(-172) + roue(224) + ov(342, -88, 17, 22, "#FFF6C8") + bo(330, -36, 44, 16, "#E8EDF2", 8) + bo(-372, -36, 44, 16, "#E8EDF2", 8) + ov(-346, -96, 9, 16, "#FF3B3B"), e)
+
+    @scene("Boussu", "Boussu maison communale")
+    def _():
+        P, H = "#E6DCCB", 706; X = [960 + i * 218 for i in range(-3, 4)]; v, v2 = "url(#v1)", "url(#v2)"
+        s = briques(210, 214, 1500, H - 214) + bo(200, 640, 1520, 66, P) + tr("M200 668 H1720", "#C9BCA6", 3)
+        s += "".join(bo(a - 109 - 17, 236, 34, 194, P, 3) + bo(a - 109 - 24, 236, 48, 14, "#D3C6B0", 3) + bo(a - 109 - 17, 460, 34, 184, P, 3) + bo(a - 109 - 24, 460, 48, 14, "#D3C6B0", 3) for a in X + [X[-1] + 218])
+        s += bo(190, 428, 1540, 34, P, 3) + tr("M190 446 H1730", "#C9BCA6", 3) + "".join(baie(a, 416, 104, 158, v2) for a in X) + "".join(baie(a, 626, 104, 146, v) + bo(a - 56, 618, 112, 14, "#6E8F4A", 6) + "".join(ov(a - 48 + k * 14, 616, 7, 7, ("#F2495C", "#FF8FA8", "#FFB25C")[k % 3]) for k in range(8)) for i, a in enumerate(X) if i != 3)
+        s += fo(arc(960, 706, 146, 238), P) + fo(arc(960, 706, 114, 218), "#1D3346") + tr("M960 706 V560 M903 548 H1017", "#5F7C92", 6) + bo(870, 700, 180, 14, "#D3C6B0", 3) + bo(850, 396, 220, 12, P, 3) + "".join(bo(858 + k * 20, 408, 9, 26, P, 2) for k in range(11))
+        toits = fo("M400 176 L420 112 H1500 L1520 176Z", "#4E5866") + "".join(fo(f"M{a - 128} 176 L{a - 88} 66 H{a + 88} L{a + 128} 176Z", "#5B6675") + bo(a - 96, 56, 192, 14, P, 4) + bo(a - 34, 100, 68, 66, P, 6) + bo(a - 19, 114, 38, 44, "#2B4257", 4) for a in (324, 1596))
+        s = toits + bo(196, 196, 1528, 22, P, 3) + bo(206, 172, 1508, 9, P) + "".join(bo(212 + k * 30, 180, 12, 18, P, 2) for k in range(50)) + "".join(bo(a - 109 - 16, 160, 32, 40, P, 3) for a in X + [X[-1] + 218]) + s
+        s += fo("M868 186 V112 Q868 92 890 90 V72 H1030 V90 Q1052 92 1052 112 V186Z", P) + bo(852, 178, 216, 16, "#D3C6B0", 4) + bo(876, 62, 168, 14, "#D3C6B0", 4) + cadran(960, 128, 38) + bo(922, 22, 12, 42, P) + bo(986, 22, 12, 42, P) + fo("M904 24 Q960 -26 1016 24Z", "#4E5866")
+        s += "".join(tr("M1010 470 L1100 420", "#6B5A48", 6) + fo(f"M{1100 + k * 26} 420 h26 v62 h-26Z", c) for k, c in enumerate(("#1E1E26", "#FFD21F", "#E2314F")))
+        cote = briques(0, 330, 196, 376, "#C98F63", "#D9A478", "#B87E54", 4) + briques(1724, 330, 196, 376, "#D3AE86", "#E3C29C", "#BF9870", 5) + "".join(bo(a, b, 54, 84, "#5D7F9C", 5) + bo(a - 5, b + 84, 64, 8, P) for a in (28, 114, 1752, 1838) for b in (390, 540)) + bo(0, 318, 196, 14, "#5B4A44") + bo(1724, 318, 196, 14, "#5B4A44")
+        sol = bo(0, 706, 1920, 60, "#D8CCB9") + tr("M0 766 H1920", "#B7A995", 8) + bo(0, 770, 1920, 310, "#747B88") + "".join(fo(f"M{700 + k * 74} 780 h40 l{-30 + k * 9} 150 h-56Z", "#F6F4EE", .92) for k in range(8))
+        return (degrade("c", (0, "#3F97EA"), (.7, "#BFE3FA")) + degrade("v1", (0, "#4B7596"), (1, "#1F3A50")) + degrade("v2", (0, "#D5EEFF"), (1, "#6FA9D2")) + degrade("rose", (0, "#FF86BE"), (.5, "#FF4FA3"), (1, "#D92C82")) + LUMIERE,
+                plein("url(#c)") + nuage(560, 90, .9) + nuage(1330, 80, .8) + nuage(100, 210, .9) + cote + s + sol + feuillage(70, 790, 1.35, ("#4C8F3D", "#66A94C", "#8CC562"), 3) + feuillage(1880, 790, 1.4, ("#4C8F3D", "#66A94C", "#8CC562"), 6) + ECLAT + decapotable(440, 985, 1.02) + trio(PIX_, PIXELLE_, PERE))
+
+    @scene("Boussu", "Boussu château")
+    def _():
+        P, o = "#CFCBC2", "#A9A59C"; ro = random.Random(6)
+        bosse = lambda x, y, w, h: bo(x, y, w, h, P) + "".join(bo(x + 4 + i * (w - 8) / 3 + (0 if j % 2 else 5), y + 5 + j * 38, (w - 8) / 3 - 7, 31, ro.choice(("#DAD6CD", "#C2BEB4", "#D3CFC6")), 6) for j in range(int(h // 38)) for i in range(3))
+        aile = briques(1010, 270, 640, 520, "#BF6A48", "#D0805C", "#A65539", 2) + bo(1000, 252, 660, 22, P, 3) + "".join(bo(1012 + k * 32, 274, 14, 12, P, 2) for k in range(20)) + bo(1004, 440, 652, 16, P, 3) + "".join(bo(a - (k % 2) * 6, 280 + k * 42, 34 + (k % 2) * 12, 38, "#BDB9B0", 4) for a in (1004, 1616) for k in range(12))
+        aile += "".join(bo(a - 66, 292, 132, 148, P, 5) + bo(a - 46, 306, 92, 122, "url(#v)", 2) + tr(f"M{a} 306 V428 M{a - 46} 356 H{a + 46}", P, 11) + fo(f"M{a - 40} 424 L{a + 20} 312 h16 L{a - 14} 424Z", "#fff", .18) for a in (1190, 1460)) + "".join(fo(f"M{a - 84} 742 Q{a} 640 {a + 84} 742Z", P) + fo(f"M{a - 46} 740 Q{a} 676 {a + 46} 740Z", "#2A211D") for a in (1190, 1460))
+        tour = briques(300, 300, 150, 490, "#BF6A48", "#D0805C", "#A65539", 7) + "".join(bo(296 + (k % 2) * 8, 300 + k * 28, 10, 14, "#A65539", 2) for k in range(17)) + briques(170, 600, 250, 190, "#B9603F", "#CC7B58", "#9F5036", 8)
+        def jambe(x): return bosse(x, 296, 176, 494) + bo(x - 8, 280, 192, 20, P, 4) + bo(x - 4, 462, 184, 14, o, 3) + "".join(fo(f"M{x + 10 + k * 40} 436 l18 -24 l18 24 l-18 22Z", "#E3DFD6") for k in range(4)) + ov(x + 88, 356, 46, 46, o) + ov(x + 88, 356, 32, 32, "#E3DFD6") + ov(x + 88, 356, 18, 18, "#B7B3AA") + fo(arc(x + 88, 706, 96, 196), o) + fo(arc(x + 88, 700, 74, 176), "#8F8B83") + fo(arc(x + 94, 700, 58, 160), "#9F9B92")
+        porche = bo(626, 290, 212, 500, P) + bo(630, 282, 204, 212, "#33424F", 4) + "".join(bo(638 + k * 40, 292, 32, 190, "url(#v)", 2) for k in range(5)) + bo(620, 272, 224, 16, "#3A3F45", 3) + "".join(ov(a, 528, 30, 30, o) + ov(a, 528, 18, 18, "#26333F") for a in (690, 774)) + fo(arc(732, 790, 196, 232), o) + "".join(tr(f"M{732 + 84 * math.cos(t):.0f} {656 - 84 * math.sin(t):.0f} L{732 + 100 * math.cos(t):.0f} {656 - 100 * math.sin(t):.0f}", "#86827A", 4) for t in (k * math.pi / 9 for k in range(10))) + fo(arc(732, 790, 156, 212), "url(#v)") + tr("M732 790 V580 M654 664 H810", "#2E3A44", 7)
+        A = (("#E08A2E", "#F0B03A", "#C9642A"), ("#E7A23A", "#D9742C", "#F4C85A"), ("#B9A33A", "#E0B040", "#C97A2C"))
+        arbres = "".join(feuillage(x, y, e, A[i % 3], i + 3) for i, (x, y, e) in enumerate(((60, 800, 2.1), (250, 790, 1.7), (900, 760, 1.6), (1080, 740, 1.7), (1300, 750, 1.8), (1540, 760, 1.7), (1740, 800, 2.1), (1890, 800, 2))))
+        herbe = fo("M-20 780 Q480 748 960 780 T1940 776 V1100 H-20Z", "url(#h)") + fo("M650 786 H816 C860 860 1000 960 1180 1100 H480 C560 980 640 880 650 786Z", "#E6D5AE") + "".join(ov(600 + (k * 53) % 300 + k * 6, 830 + k * 24, 26, 6, "#CDB98C", .8) for k in range(10))
+        feuilles = seme(90, 4, lambda x, y, r: ici(round(x), round(y), fo("M0 -14 C14 -8 12 10 0 14 C-12 10 -14 -8 0 -14Z", r.choice(("#E08A2E", "#F0B03A", "#C9642A"))), round(r.uniform(.5, 1), 2), round(r.uniform(0, 360))), y=(820, 1070)) + seme(24, 9, lambda x, y, r: ici(round(x), round(y), fo("M0 -14 C14 -8 12 10 0 14 C-12 10 -14 -8 0 -14Z", r.choice(("#F0B03A", "#E08A2E"))), .8, round(r.uniform(0, 360))), y=(120, 800))
+        haies = "".join(ov(a, 792, 46, 26, c) for a, c in ((470, "#6E8F46"), (530, "#7FA04E"), (590, "#6E8F46"), (880, "#7FA04E"), (940, "#6E8F46"), (1004, "#7FA04E")))
+        return (degrade("c", (0, "#6FA6E0"), (.75, "#FFE3BE")) + degrade("v", (0, "#6B8FA8"), (1, "#22384A")) + degrade("h", (0, "#A9BC5A"), (1, "#6F8F3E")) + LUMIERE,
+                plein("url(#c)") + nuage(480, 150, 1.1, .85, "#FFF6E8") + nuage(1420, 120, 1, .85, "#FFF6E8") + arbres + herbe + tour + aile + porche + jambe(450) + jambe(838) + haies + ECLAT + feuilles + trio(PIX_, {**PIXELLE_, "g": dict(angle=-12), "d": dict(main="ouverte")}, PERE, (1060, 1340, 1700)))
+
+    @scene("Boussu", "Boussu gare")
+    def _():
+        P = "#EADFCC"; v = "url(#v)"
+        def fen(x, y, l=62, h=120): return bo(x - l / 2 - 10, y - h - 10, l + 20, h + 16, P, 6) + bo(x - l / 2, y - h, l, h, v, 4) + tr(f"M{x} {y - h} V{y} M{x - l / 2} {y - h * .64} H{x + l / 2}", "#FFF6E4", 5) + bo(x - l / 2 - 16, y, l + 32, 10, P, 3)
+        def pignon(x0, x1, y, h): m = (x0 + x1) / 2; return fo(f"M{x0} {y + 2} L{m} {y - h} L{x1} {y + 2}Z", "#B4533A") + tr(f"M{x0 - 20} {y + 12} L{m} {y - h - 6} L{x1 + 20} {y + 12}", "#4B4657", 20)
+        aile = briques(1020, 460, 860, 290, graine=5) + fo("M1000 470 L1050 380 H1900 V470Z", "#565064") + "".join(fen(a, 690, 66, 130) for a in (1120, 1290, 1460, 1630, 1800)) + bo(1010, 520, 910, 20, "#6B4B45", 4) + "".join(fo(f"M{1012 + k * 26} 540 h22 l-11 18Z", P) for k in range(35)) + "".join(bo(a, 540, 14, 212, "#4B4657", 4) + tr(f"M{a - 34} 542 Q{a + 7} 548 {a + 7} 588 Q{a + 7} 548 {a + 48} 542", "#4B4657", 7) for a in (1200, 1375, 1545, 1715, 1888))
+        petite = briques(250, 500, 330, 250, graine=6) + pignon(250, 580, 500, 130) + fen(340, 690, 66, 124) + fen(480, 690, 66, 124) + bo(300, 372, 44, 80, "#9A4230") + bo(294, 362, 56, 14, P, 3)
+        corps = "".join(bo(a, 118, 46, 110, "#9A4230") + bo(a - 7, 108, 60, 14, P, 3) for a in (610, 944)) + briques(570, 260, 460, 490, graine=7) + pignon(570, 1030, 260, 160) + "".join(bo(a, 262, 28, 488, P, 3) for a in (570, 1002)) + bo(560, 494, 480, 18, P, 3) + bo(560, 722, 480, 30, P, 3) + "".join(fen(a, 452, 62, 126) for a in (670, 800, 930)) + fen(670, 700, 62, 120) + fen(930, 700, 62, 120) + fo(arc(800, 752, 116, 190), P) + fo(arc(800, 752, 90, 172), "#2F6F63") + tr("M800 752 V582 M756 636 H844", "#7FC2B2", 6) + ov(812, 690, 5, 5, "#FFD98A") + cadran(800, 204, 32)
+        plaque = bo(670, 514, 260, 54, "#1F4FA3", 8) + tr("M680 524 H920 M680 558 H920", "#fff", 2, .5) + texte(800, 556, "BOUSSU", 44, "#fff", espace=4)
+        bus = ici(20, 990, ov(250, 8, 330, 20, "#101626", .4) + bo(-60, -300, 610, 286, "url(#j)", 34) + bo(-60, -262, 560, 112, "#24364A", 16) + "".join(bo(k * 108 - 48, -254, 94, 96, "#8FC4E4", 10) + fo(f"M{k * 108 - 36} -164 L{k * 108 + 10} -248 h18 L{k * 108 - 12} -164Z", "#fff", .3) for k in range(4)) + bo(396, -258, 84, 236, "#24364A", 10) + bo(404, -250, 32, 220, "#8FC4E4", 6) + bo(442, -250, 32, 220, "#8FC4E4", 6) + bo(496, -262, 54, 126, "#8FC4E4", 14) + bo(-60, -112, 440, 20, "#E2314F") + bo(150, -294, 230, 28, "#12151B", 6) + texte(265, -272, "BOUSSU", 24, "#FFB52E", espace=5) + "".join(ov(a, -14, 50, 50, "#23262D") + ov(a, -14, 24, 24, "#DDE3EA") for a in (90, 330)) + ov(542, -74, 12, 18, "#FFF3C4") + ov(560, -74, 60, 40, "#FFF3C4", .35))
+        arret = bo(668, 640, 12, 400, "#4B4657", 5) + ov(674, 640, 52, 52, "#fff") + ov(674, 640, 46, 46, "#1F6FD0") + bo(648, 622, 52, 32, "#fff", 8) + bo(653, 627, 42, 13, "#1F6FD0", 3) + ov(660, 655, 5, 5, "#fff") + ov(688, 655, 5, 5, "#fff") + bo(640, 706, 68, 88, "#fff", 8) + "".join(bo(650, 718 + k * 17, 48 - (k % 2) * 14, 7, "#9FB4CC", 3) for k in range(4))
+        banc = "".join(bo(860, 880 + k * 24, 940, 16, "#A8683A", 7) for k in range(3)) + bo(850, 962, 960, 20, "#C07C48", 8) + "".join(bo(a, 975, 18, 76, "#4B4657", 5) for a in (900, 1320, 1750))
+        sac = ici(812, 1046, fo("M-44 -100 H44 L40 0 H-40Z", "#D9A463") + fo("M-44 -100 l11 -12 l11 12 l11 -12 l11 12 l11 -12 l11 12 l11 -12 l11 12Z", "#C48E4E") + "".join(bo(-30 + k * 11, -140 + (k * 17 % 22), 9, 46, "#FFD34D", 2) for k in range(6)) + ici(0, -44, burger(.42)))
+        lampes = "".join(bo(a, 480, 10, 300, "#3F3A4C", 4) + ov(a + 5, 470, 70, 70, "#FFE2A4", .3) + ov(a + 5, 470, 22, 26, "#FFF1C8") for a in (150, 1080))
+        return (degrade("c", (0, "#4A4C9C"), (.6, "#F2A08C"), (1, "#FFD9A6")) + degrade("v", (0, "#FFF0B8"), (1, "#FFB95E")) + degrade("j", (0, "#FFD75A"), (1, "#F2A91E")) + LUMIERE,
+                plein("url(#c)") + etoiles(40, 5, 260) + nuage(380, 150, 1.2, .6, "#FFD3C4") + nuage(1450, 170, 1.4, .6, "#FFD3C4") + tr("M0 250 H1920 M0 300 H1920", "#3F3A55", 3, .6) + feuillage(130, 760, 1.7, ("#3F6A48", "#527F50", "#6C9A5C"), 4) + aile + petite + corps + plaque + bo(0, 750, 1920, 50, "#C9B7A6") + tr("M0 800 H1920", "#A08F82", 8) + bo(0, 804, 1920, 280, "#6A6778") + "".join(bo(40 + k * 260, 900, 130, 12, "#EFE6DA", 4, .8) for k in range(8)) + bo(610, 1010, 1310, 70, "#BFAFA2") + lampes + ECLAT + bus + arret + banc
+                + trio(dict(g=dict(main="ouverte"), d=dict(angle=62, objet=burger(1.1)), rire=True), dict(qui="pixelle", g=dict(main="ouverte"), d=dict(angle=62, objet=gobelet("#FF8FB8")), rire=True, tete=-3), PERE, (1000, 1320, 1700), 1056) + sac)

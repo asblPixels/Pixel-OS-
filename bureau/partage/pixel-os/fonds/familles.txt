@@ -1,3 +1,6 @@
+Boussu|Boussu maison communale
+Boussu|Boussu château
+Boussu|Boussu gare
 Pix en action|Espace
 Pix en action|Montagne
 Pix en action|Plage
@@ -72,6 +75,8 @@ Pix et Pixelle|Anniversaire
 Pix et Pixelle|Nouvel An
 Pix et Pixelle|Saint-Valentin
 Pix et Pixelle|Dans l'espace
+Studio 3D|Pandas roux
+Studio 3D|Studio Pix
 Paysages et couleurs|Pixels
 Paysages et couleurs|Collines
 Paysages et couleurs|Terrils

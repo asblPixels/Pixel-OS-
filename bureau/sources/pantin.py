@@ -36,12 +36,16 @@ def uri(i):
     return f'<image x="{-L / 2}" y="0" width="{L}" height="{H}" href="data:image/png;base64,{base64.b64encode(t.getvalue()).decode()}"/>'
 
 
-def rose(i):
-    """Pixelle : les mêmes pièces que Pix, seul leur turquoise devient rose. L'écran, les yeux et les articulations restent."""
+TEINTES = {"pixelle": (109, .62, 1.06), "grospix": (150, .95, 1.1), "violette": (75, .55, 1.0)}  # rotation de la teinte, saturation, clarté
+
+
+def teint(i, qui):
+    """La famille : les mêmes pièces que Pix, seul leur turquoise change. L'écran, les yeux et les articulations restent."""
+    tour, sat, clair = TEINTES[qui]
     t, s, v = i.convert("RGB").convert("HSV").split()
     turquoise = t.point(lambda x: 255 if 112 <= x <= 142 else 0)
     vif = ImageChops.multiply(turquoise, s.point(lambda x: min(255, max(0, (x - 50) * 4)))).filter(ImageFilter.GaussianBlur(.6))
-    teint = Image.merge("HSV", (t.point(lambda x: (x + 109) % 256), s.point(lambda x: round(x * .62)), v.point(lambda x: min(255, round(x * 1.06))))).convert("RGB")
+    teint = Image.merge("HSV", (t.point(lambda x: (x + tour) % 256), s.point(lambda x: round(x * sat)), v.point(lambda x: min(255, round(x * clair))))).convert("RGB")
     neuf = Image.composite(teint, i.convert("RGB"), vif)
     neuf.putalpha(i.getchannel("A"))
     return neuf
@@ -76,7 +80,7 @@ def pieces(qui="pix"):
     ouverte = coupe([(695, 316), (703, 326), (707, 340), (702, 354), (690, 366), (680, 370), (664, 364), (640, 364), (594, 318), (590, 300), (570, 272), (545, 252), (545, 226), (563, 220), (566, 193),
                      (592, 188), (598, 176), (618, 174), (629, 187), (633, 206), (637, 219), (645, 228), (647, 214), (655, 205), (668, 204), (677, 213), (676, 232),
                      (671, 246), (671, 252), (664, 262), (665, 267), (682, 282), (695, 304)], 688)
-    return {n: uri(i if qui == "pix" else rose(i)) for n, i in {
+    return {n: uri(i if qui == "pix" else teint(i, qui)) for n, i in {
         "corps": corps, "calme": calme, "rire": rire, "ouverte": miroir(ouverte),
         "poing": coupe([(2051, 369), (2060, 368), (2068, 374), (2130, 420), (2130, 545), (2030, 545), (2030, 466), (2024, 440), (2023, 404), (2025, 396), (2025, 389), (2038, 380)]),
         "jambe_d": coupe(jambe), "jambe_g": coupe([(2 * AXE - x, y) for x, y in jambe])}.items()}
@@ -90,15 +94,16 @@ def bras(main="poing", angle=0, objet="", dessus=False, qui="pix"):
     return f'<g transform="rotate({-angle} {COUDE[0]} {COUDE[1]})">{piece + tenu if dessus else tenu + piece}</g>'
 
 
-def pantin(cx, pieds, h=480, g=None, d=None, tete=0, rire=False, jambes=(0, 0), tour=0, habits="", chapeau="", dos="", devant="", ombre=.38, cle="p", qui="pix", noeud=True):
+def pantin(cx, pieds, h=480, g=None, d=None, tete=0, rire=False, jambes=(0, 0), tour=0, habits="", chapeau="", dos="", devant="", ombre=.38, cle="p", qui="pix", noeud=True, couche="tout", large=1):
     """g et d : les réglages de bras(), à gauche et à droite de l'image. habits est limité au torse et laisse voir l'anneau lumineux, chapeau suit la tête."""
     p, e = pieces(qui), h / 616
-    if qui != "pix": chapeau = CILS + NOEUD * noeud + chapeau
+    voir = lambda *c: couche == "tout" or couche in c  # une seule épaisseur, pour travailler les habits à part
+    if qui == "pixelle": chapeau = NOEUD * noeud + chapeau
     s = f'<ellipse cx="{cx}" cy="{pieds - 9}" rx="{h * .29}" ry="{h * .035}" fill="#04101c" opacity="{ombre}" filter="url(#flou8)"/>' if ombre else ""
     hx, hy = HANCHE
     membres = "".join(f'<circle cx="{c * hx}" cy="{hy - 4}" r="21" fill="#10243a"/><g transform="rotate({-c * a} {c * hx} {hy})">{p[n]}</g>' for c, a, n in ((-1, jambes[0], "jambe_g"), (1, jambes[1], "jambe_d")))
-    return s + (f'<g transform="translate({cx} {pieds}) rotate({tour}) scale({e}) translate(0 -640)">{dos}{membres}'
-                f'<ellipse cx="0" cy="322" rx="45" ry="15" fill="#0b1826"/>{p["corps"]}'
-                f'<clipPath id="{cle}"><path clip-rule="evenodd" d="{TORSE}M-35 393 a35 35 0 1 0 70 0 a35 35 0 1 0 -70 0Z"/></clipPath><g clip-path="url(#{cle})">{habits}</g>'
-                f'<g transform="rotate({tete} 0 318)">{p["rire" if rire else "calme"]}{chapeau}</g>{devant}'
-                f'<g transform="scale(-1 1)">{bras(**(g or {}), qui=qui)}</g>{bras(**(d or {}), qui=qui)}</g>')
+    return s + (f'<g transform="translate({cx} {pieds}) rotate({tour}) scale({e}) translate(0 -640)">' + f'{dos if voir("dos") else ""}'
+                + (f'<g transform="scale({large} 1)">{membres}</g><ellipse cx="0" cy="322" rx="45" ry="15" fill="#0b1826"/><g transform="scale({large} 1)">{p["corps"]}</g>' if voir("corps") else "") +
+                f'<clipPath id="{cle}"><path clip-rule="evenodd" d="{TORSE}M-35 393 a35 35 0 1 0 70 0 a35 35 0 1 0 -70 0Z"/></clipPath><g transform="scale({large} 1)"><g clip-path="url(#{cle})">{habits if voir("habits") else ""}</g></g>'
+                f'<g transform="rotate({tete} 0 318)">{p["rire" if rire else "calme"] + CILS * (qui in ("pixelle", "violette")) if voir("corps") else ""}{chapeau if voir("habits") else ""}</g>{devant if voir("habits") else ""}'
+                + (f'<g transform="scale(-1 1) translate({(large - 1) * 108} 0)">{bras(**(g or {}), qui=qui)}</g><g transform="translate({(large - 1) * 108} 0)">{bras(**(d or {}), qui=qui)}</g>' if voir("bras") else "") + "</g>")

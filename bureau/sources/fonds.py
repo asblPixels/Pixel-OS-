@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageFilter
 import scenes
+from famille import bo, fo, ici, ov, tr
 from pantin import pantin
 
 ICI = Path(__file__).parent
@@ -339,13 +340,6 @@ for nom, dessine in {"Pixels": carres, "Aurore": aurore, "Uni": uni, **{n: (lamb
 
 # --- Pix en action : le pantin articulé, habillé et au travail (voir pantin.py)
 
-def tr(d, c, l=8, o=1): return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{l}" stroke-linecap="round" stroke-linejoin="round" opacity="{o}"/>'
-def fo(d, c, o=1): return f'<path d="{d}" fill="{c}" opacity="{o}"/>'
-def bo(x, y, w, h, c, r=0, o=1): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}" opacity="{o}"/>'
-def ov(x, y, a, b, c, o=1): return f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="{c}" opacity="{o}"/>'
-def ici(x, y, s, e=1, r=0): return f'<g transform="translate({x} {y}) rotate({r}) scale({e})">{s}</g>'
-
-
 def echarpe(c, c2): return (fo("M-72 316 Q0 356 72 316 L82 338 Q0 384 -82 338Z", c) + tr("M-40 339 L-46 358 M0 346 V366 M40 339 L46 358", c2, 9) + fo("M30 350 L66 342 L86 432 L50 440Z", c) + fo("M58 384 l19 -4 4 17 -19 4Z M65 414 l19 -4 2 14 -19 4Z", c2))
 
 
@@ -559,9 +553,10 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(4) as e:
         list(e.map(fabrique, sys.argv[1:] or SCENES))
     noms = {f: n for f, n in scenes.FAMILLES.items()}
+    noms["Studio 3D"] = [n for n in ("Pandas roux", "Studio Pix", "Studio Pixelle", "Deux univers", "Couloir cyber", "Mille cubes", "Lettres ballons", "Verre et lumière", "Or et marbre", "Néon sur béton") if (SORTIE / f"{n}.jpg").exists()]  # rendus par studio.py
     sobres = ["Pixels", "Collines", "Terrils", "Vagues", "Aurore", "Uni"]
     ranges = {n for l in noms.values() for n in l} | set(sobres)
-    noms = {"Pix en action": [n for n in SCENES if n not in ranges and not n.endswith(" nuit")], **noms, "Paysages et couleurs": sobres}
+    noms = {"Boussu": noms.pop("Boussu"), "Pix en action": [n for n in SCENES if n not in ranges and not n.endswith(" nuit")], **noms, "Paysages et couleurs": sobres}
     (SORTIE / "familles.txt").write_text("".join(f"{f}|{n}\n" for f, l in noms.items() for n in l), "utf-8")  # lu par les Réglages
     # Versions floutées et assombries, derrière la grille des applications. En 4/3, étirées sur la largeur :
     # elles couvrent ainsi tous les écrans, le flou cache la déformation.

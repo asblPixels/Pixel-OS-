@@ -57,7 +57,7 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Effets riches et légers (`pixel-os effets`) | ⚠️ rendu logiciel seulement, jamais sur une vraie carte graphique | 0.9.6.5 | `bureau/xdg/picom.conf`, `bureau/pixel-os` |
 | Mise à jour posée bureau ouvert, sans redémarrer | ❌ jamais essayée | 0.9.6.6 | `maj/pixel-os-maj`, `bureau/ecrans/avis.py`, `pixel-os rafraichis` |
 | Couleur des dossiers (`pixel-os dossiers`) | ✅ bureau et Fichiers ouverts, clair et sombre, sur LXQt 2.1 d'Ubuntu | 0.9.6.8 | `bureau/ecrans/icones.py`, `bureau/pixel-os` |
-| Fonds avec Pix et Pixelle, page des Réglages par famille | ✅ toutes les images vues | 0.9.6.9 | `bureau/sources/pantin.py`, `fonds.py`, `scenes.py`, `bureau/ecrans/reglages.py` |
+| Fonds avec Pix et Pixelle, page des Réglages par famille | ✅ toutes les images vues | 0.9.6.10 | `bureau/sources/pantin.py`, `fonds.py`, `scenes.py`, `famille.py`, `silhouettes.py`, `studio.py` (3D, à la main, avec `bpy`), `bureau/ecrans/reglages.py` |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |
