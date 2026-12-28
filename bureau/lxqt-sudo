@@ -1,0 +1,9 @@
+#!/bin/sh
+# À la place du sudo visuel de LXQt : le même usage, avec notre fenêtre de mot de passe.
+case ${1:-} in
+  -d | --sudo) shift ;;
+  '' | -*) exec /usr/bin/lxqt-sudo "$@" ;; # aide, su et doas : l'original
+esac
+# Comme l'original : le programme lancé ne reçoit que ce qu'il faut pour s'afficher.
+export SUDO_ASKPASS=/usr/local/bin/pixel-os-sudo
+exec sudo -A --preserve-env=DISPLAY,GDK_DPI_SCALE,GDK_SCALE,LANG,LANGUAGE,LC_ALL,QT_QPA_PLATFORMTHEME,QT_SCALE_FACTOR,XAUTHORITY -- "$@"

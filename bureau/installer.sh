@@ -25,7 +25,8 @@ systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc
 pkill -x plank || true
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
   "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
-  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" /usr/local/bin/pixel-os \
+  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" /usr/local/bin/pixel-os \
+  /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/bin/lxqt-sudo \
   /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
   /usr/share/plank/themes/Pixel-OS /usr/share/plank/themes/Pixel-OS-clair /opt/brave.com/brave/initial_preferences \
   /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about /usr/local/bin/lxqt-config /usr/share/polkit-1/rules.d/40-pixel-os.rules "$reglages" "$session" "$connexion" \
@@ -84,7 +85,7 @@ apt-get install -y --no-install-recommends \
   printer-driver-pnm2ppa printer-driver-postscript-hp printer-driver-ptouch printer-driver-pxljr printer-driver-sag-gdi printer-driver-splix \
   cups-pk-helper system-config-printer-udev libnss-mdns zip unzip eject hunspell-fr gvfs-fuse usbmuxd liblxqt-backlight-helper \
   network-manager nm-tray pipewire-audio pavucontrol-qt cups system-config-printer \
-  modemmanager apparmor pkexec cups-browsed python3-smbc sane-utils printer-driver-c2050 foomatic-db-compressed-ppds openprinting-ppds \
+  modemmanager apparmor pkexec python3-gi gir1.2-gtk-3.0 gir1.2-polkit-1.0 cups-browsed python3-smbc sane-utils printer-driver-c2050 foomatic-db-compressed-ppds openprinting-ppds \
   ffmpegthumbnailer qpdfview-ps-plugin qpdfview-djvu-plugin qps man-db \
   network-manager-l10n lxqt-admin-l10n qt-style-kvantum-l10n \
   brave-browser flatpak plasma-discover-backend-flatpak thunderbird thunderbird-l10n-fr kcalc plasma-discover \
@@ -124,6 +125,12 @@ cp -r "$ici"/partage/. /usr/share/
 cp "$ici/pixel-os" /usr/local/bin/pixel-os
 chmod 755 /usr/local/bin/pixel-os
 install -m 755 "$ici/pixel-os-terminal" /usr/local/bin/pixel-os-terminal
+# Les écrans de Pixel OS, à la forme du thème en cours : la demande de mot de passe, pour polkit et pour sudo
+cp -r "$ici/ecrans" "$nous/ecrans"
+printf '#!/bin/sh\nexec /usr/bin/python3 -I %s/ecrans/ecran.py "$@"\n' "$nous" > /usr/local/bin/pixel-os-ecran
+printf '#!/bin/sh\nexec /usr/local/bin/pixel-os-ecran sudo\n' > /usr/local/bin/pixel-os-sudo
+cp "$ici/lxqt-sudo" /usr/local/bin/lxqt-sudo
+chmod 755 /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/bin/lxqt-sudo
 # Les gestes courants sans mot de passe
 install -D -m 644 "$ici/40-pixel-os.rules" /usr/share/polkit-1/rules.d/40-pixel-os.rules
 cp -r "$ici/apparences" "$nous/apparences"
@@ -178,6 +185,8 @@ cat > "$session" <<'FIN'
 # Pixel OS : nos réglages d'abord, puis ceux de Debian. ~/.config reste prioritaire.
 export XDG_CONFIG_DIRS="/etc/xdg/pixel-os:${XDG_CONFIG_DIRS:-/etc:/etc/xdg:/usr/share}"
 export XDG_DATA_DIRS="/usr/share/pixel-os:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+# Un script sans terminal, ou « sudo -A », ouvre notre fenêtre de mot de passe
+export SUDO_ASKPASS=/usr/local/bin/pixel-os-sudo
 # LibreOffice ne reconnaît pas LXQt : sans cela, son apparence date de 1995
 export SAL_USE_VCLPLUGIN=qt6
 # Documents, Images, Musique… créés avant le bureau, avec leur nom français
