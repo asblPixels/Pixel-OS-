@@ -19,7 +19,6 @@
 4. Corriger ce que ces essais révèlent, puis publier la 1.0.
 5. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
 
-7. Finir la branche `effets` : transparence, flou, animations de picom 12, et choix « Effets de transparence » (`piece_effets` de `reglages.py`, à remettre dans les pages).
 
 En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
@@ -54,6 +53,7 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Icônes : menus, dock, barre, tuiles, dossiers, clair et sombre | ✅ sur LXQt 2.1 d'Ubuntu | 0.9.6.3 | `bureau/ecrans/formes.py`, `bureau/ecrans/icones.py` |
 | Réglages des quatre habillages | ⚠️ pages vues sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son et luminosité pas essayés là | 0.9.6.4 | `bureau/ecrans/reglages.py` |
 | Veille du bureau (`veille_bureau`) | ✅ sur un vrai blocage de `pcmanfm-qt` | 0.9.6.4 | `bureau/pixel-os` |
+| Effets riches et légers (`pixel-os effets`) | ⚠️ rendu logiciel seulement, jamais sur une vraie carte graphique | 0.9.6.4 | `bureau/xdg/picom.conf`, `bureau/pixel-os` |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |

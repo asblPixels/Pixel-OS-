@@ -24,6 +24,7 @@ Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versi
 ## Pixel OS 0.9.6.4
 
 - **Les Réglages suivent votre habillage** : mêmes rubriques, mêmes mots et même disposition que sous Windows 10, Windows 11 ou Mac. Pixel OS a les siens, plus simples.
+- **Transparence, flou et animations** quand le PC a une vraie carte graphique. Les plus anciens gardent des effets légers. Au choix dans les Réglages.
 - **Le bureau se relance tout seul** s'il reste noir à l'allumage.
 
 ## Pixel OS 0.9.6.3
