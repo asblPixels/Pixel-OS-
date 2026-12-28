@@ -266,6 +266,7 @@ case ${1:-} in
     r=$({
       image "À propos de Pixel OS" "$nous/symbole$([ "$teinte" != sombre ] || echo -clair).svg"
       image "Réglages" preferences-system
+      image "Mises à jour" system-software-update
       image "Apparence" preferences-desktop-theme
       image "Passer au thème $(autre)" "$([ "$teinte" = sombre ] && echo "$icones_meteo/weather-clear.svg" || echo "$icones_meteo/weather-clear-night.svg")"
       image "Fonds d'écran" preferences-desktop-wallpaper
@@ -278,6 +279,7 @@ case ${1:-} in
     case $r in
       À*) exec xdg-open "$nous/a-propos.html" ;;
       Rég*) exec lxqt-config ;;
+      Mis*) exec pixel-os-ecran maj ;;
       App*) exec "$0" apparence ;;
       Pas*) exec "$0" theme ;;
       Fonds*) exec "$0" fonds ;;

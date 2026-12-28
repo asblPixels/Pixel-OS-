@@ -18,10 +18,10 @@ fi
 
 install -D -m 755 "$ici/pixel-os-maj" "$commande"
 install -m 644 "$ici"/pixel-os-maj.service "$ici"/pixel-os-maj.timer "$ici"/pixel-os-habillage.service "$unites"/
-# Le bouton de Pix, aussi dans les Réglages. Sans mot de passe : il ne fait que ce qui se fait déjà seul chaque jour.
+# La fenêtre « Mises à jour » des Réglages, et le bouton de Pix. Sans mot de passe : il ne fait que ce qui se fait déjà seul chaque jour.
 install -D -m 644 "$ici/${regle##*/}" "$regle"
 mkdir -p "${lanceur%/*}"
-printf '[Desktop Entry]\nType=Application\nName=Mettre à jour Pixel OS\nComment=Recevoir les nouveautés tout de suite\nExec=pixel-os-bienvenue --maj\nIcon=system-software-update\nCategories=Settings;DesktopSettings;Qt;LXQt;\n' > "$lanceur"
+printf '[Desktop Entry]\nType=Application\nName=Mises à jour\nComment=Voir s’il y a des nouveautés\nExec=pixel-os-ecran maj\nTryExec=pixel-os-ecran\nIcon=system-software-update\nCategories=Settings;DesktopSettings;Qt;LXQt;\n' > "$lanceur"
 # À une mise à jour, on ne rallume pas ce que l'utilisateur a coupé.
 [ "${1:-}" = --fichiers ] || systemctl enable pixel-os-maj.timer pixel-os-habillage.service
 echo "Mises à jour automatiques prêtes."

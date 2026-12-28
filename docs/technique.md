@@ -80,6 +80,8 @@ La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà inst
 - Le logiciel eID vient du dépôt officiel de l'État, `files.eid.belgium.be`, et se met à jour avec le système. `eid.gpg` est la copie de sa clé, qui sert à vérifier le premier paquet.
 - `beidconnect.deb` est le module de signature de l'État. Il n'existe pas encore en paquet Debian officiel : nous le compilons depuis [son code](https://github.com/Fedict/fts-beidconnect), sans le modifier. `belgique/beidconnect.sh` permet de le refaire. L'extension vient du Chrome Web Store.
 - `favoris.txt` contient les favoris. Ils sont ajoutés une seule fois, sans toucher à ceux qui existent.
+- La fenêtre « Mises à jour » est `bureau/ecrans/maj.py`. Elle cherche sans rien changer, et installe par le même service.
+- `Pixel-OS-mise-a-jour.deb`, joint à chaque version et fabriqué par `maj/fabriquer.sh`, contient l'habillage seul, sans Internet, à partir de la 0.9.4.
 - `maj/Mettre-a-jour-Pixel-OS.desktop`, joint à chaque version, met à jour un Pixel OS d'avant la 0.9.6. Il lance `maj/lanceur.sh`, puis `mise-a-jour.sh`.
 
 ### Bureau (`bureau/`)
@@ -154,7 +156,7 @@ La clé USB contient déjà le résultat : Plume y est installé pendant sa fabr
 | Passer à une nouvelle version | Changez `version` et `somme` (dans `SHA256SUMS.txt` de la version publiée), puis relancez le script |
 | Le retirer | `sudo ./plume/installer.sh --retirer` : vos documents ne sont pas touchés |
 
-> Plume n'est pas encore mis à jour automatiquement avec le reste du système : chaque nouvelle version passe par ces deux lignes.
+> Ces deux lignes servent à la clé. Sur un ordinateur installé, `pixel-os-maj` prend chaque jour la dernière version publiée de Plume.
 
 ## Ajouter un logiciel à la liste
 
@@ -177,7 +179,14 @@ Pour proposer un logiciel de plus, ajoutez une ligne à [`logiciels/liste.txt`](
 
 ## Fabriquer l'image vous-même
 
-GitHub fabrique `pixel-os.iso` à chaque version publiée ([`iso.yml`](../.github/workflows/iso.yml)). Pour la refaire sur un PC Debian ou Ubuntu avec 15 Go libres, dans le dossier de Pixel OS :
+Le numéro de l'étiquette choisit ce que GitHub fabrique. Le fichier `version` doit porter le même.
+
+| Étiquette | Exemple | Résultat |
+|---|---|---|
+| Trois nombres | `v0.9.8` | La mise à jour en quelques minutes ([`mise-a-jour.yml`](../.github/workflows/mise-a-jour.yml)), puis une nouvelle clé en moins d'une heure |
+| Quatre nombres | `v0.9.8.1` | La mise à jour seule. La clé de la version d'avant est recopiée, pour que le lien de téléchargement marche toujours |
+
+GitHub fabrique `pixel-os.iso` à chaque version complète ([`iso.yml`](../.github/workflows/iso.yml)). Pour la refaire sur un PC Debian ou Ubuntu avec 15 Go libres, dans le dossier de Pixel OS :
 
 ```sh
 sudo apt install debootstrap debian-archive-keyring squashfs-tools xorriso curl

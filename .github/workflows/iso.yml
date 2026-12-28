@@ -4,7 +4,7 @@
 name: Clé USB
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', '!v*.*.*.*']  # quatre nombres : petite mise à jour, sans nouvelle clé (mise-a-jour.yml)
     branches: ['**']
     paths: ['cle-usb/**', '.github/workflows/iso.yml']  # essai sans publication
   workflow_dispatch:
@@ -48,4 +48,4 @@ jobs:
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
             gh release create "$GITHUB_REF_NAME" --verify-tag --title "Pixel OS ${GITHUB_REF_NAME#v}" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" pixel-os.iso pixel-os.iso.sha256 maj/Mettre-a-jour-Pixel-OS.desktop --clobber
+          gh release upload "$GITHUB_REF_NAME" pixel-os.iso pixel-os.iso.sha256 --clobber
