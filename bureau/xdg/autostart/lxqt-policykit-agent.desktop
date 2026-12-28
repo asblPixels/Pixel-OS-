@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Demande de mot de passe
+# Si la nôtre ne peut pas démarrer, celle de LXQt prend sa place.
+Exec=sh -c "pixel-os-ecran service || exec lxqt-policykit-agent"
+OnlyShowIn=LXQt;
+X-LXQt-Module=true

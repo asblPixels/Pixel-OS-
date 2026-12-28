@@ -45,6 +45,7 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Bouton « Mettre à jour maintenant » de Pix | ⚠️ sans mot de passe, répond « à jour » ; nouvelle version pas essayée | avant 0.9.6 | `maj/`, `bienvenue/` |
 | Un clic dans les Réglages, deux sur le bureau | ✅ | avant 0.9.6 | `bureau/installer.sh` |
 | Gestes sans mot de passe | ✅ règles contrôlées avec `pkcheck` dans la session | avant 0.9.6 | `bureau/40-pixel-os.rules` |
+| Fenêtre de mot de passe : polkit et `lxqt-sudo`, bon, faux, annulé, trois faux, huit formats | ⚠️ sur LXQt 2.1 d'Ubuntu, sans ouverture de session réelle ; à revoir sur un PC virtuel Debian | après 0.9.6 | `bureau/ecrans/mot_de_passe.py`, `bureau/lxqt-sudo` |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |
@@ -84,6 +85,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Jamais de ligne de commande pour les utilisateurs** : une fenêtre, un bouton ou un fichier à ouvrir.
 - **Un clic dans les Réglages et les menus, double-clic sur le bureau et dans les fichiers**, pour ne pas changer les habitudes.
 - Pas de mot de passe pour les gestes courants. Il reste pour supprimer un logiciel, un paquet venu d'ailleurs, les sauvegardes et le Terminal.
+- **La demande de mot de passe est la nôtre** (`bureau/ecrans/`) : elle suit le thème en cours et nomme toujours le programme. Si elle ne démarre pas, celle de LXQt prend sa place.
 - Documentation sur le modèle du guide Fedora, avec nos propres phrases. Crédits et licences sur l'accueil.
 
 ## Pièges connus
