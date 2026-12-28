@@ -3,11 +3,12 @@
 Les réglages sont les mêmes partout (RANGS) ; seuls le plan (PLANS), les mots (MOTS) et la forme changent.
 Un réglage que ce PC n'a pas, ou dont le programme manque, ne s'affiche pas."""
 import os, shutil, socket, threading
-import centre, maj
+import centre, formes, maj
 from centre import Regle, commande, lance
 from commun import CONFIG, COULEURS, FORMES, NOUS, Ecran, Gdk, GdkPixbuf, Gio, GLib, Gtk, apparence, boite, classe, couleur, image, lit, sombre, texte
 from formes import BLEU, CIEL, ENCRE, GRIS, ORANGE, ROSE, ROUGE, VERT, VIOLET
-from logiciels import dessin
+from icones import TEINTES
+from logiciels import dessin, vecteur
 from accueil import simple
 
 CSS = '''
@@ -128,6 +129,7 @@ RANGS = {
     'fonds': ('Choisissez votre image', '', 'photo', CIEL, 'special', 'fonds'),
     'teinte': ('Choisissez votre mode', 'Clair le jour, sombre le soir', 'demi', ENCRE, 'special', 'teinte'),
     'couleurs': ('Couleur d’accentuation', '', 'gouttes', ROSE, 'special', 'couleurs'),
+    'dossiers': ('Couleur des dossiers', 'Celle des dossiers dans Fichiers et sur le bureau', 'dossier', ORANGE, 'special', 'dossiers'),
     'apparences': ('Choisissez votre habillage', '', 'fenetres', BLEU, 'special', 'apparences'),
     'effets': ('Effets de transparence', 'Automatique : selon la force de votre PC', 'gouttes', VIOLET, 'special', 'effets'),
     'verrouiller': ('Verrouiller maintenant', 'Votre mot de passe sera demandé pour revenir', 'cadenas', GRIS, 'vers', ('lxqt-leave', '--lockscreen')),
@@ -158,7 +160,7 @@ MOTS = {
     'windows11': {'douce': 'Éclairage nocturne', 'voix': 'Narrateur', 'teinte': 'Choisir votre mode', 'disque': 'Stockage local'},
     'mac': {'teinte': 'Apparence', 'couleurs': 'Couleur d’accentuation', 'voix': 'Lecture vocale', 'loupe': 'Zoom', 'douce': 'Couleurs chaudes le soir', 'disque': 'Disque interne', 'version': 'Système', 'memoire': 'Mémoire', 'nom': 'Nom',
             'demarrage': 'Ouvrir avec la session', 'sauvegarde': 'Sauvegarde automatique', 'moniteurs': 'Disposition des moniteurs'},
-    'gnome': {'couleurs': 'Ma couleur', 'teinte': 'Clair ou sombre', 'apparences': 'Je me sens chez moi avec', 'fonds': 'Mon fond d’écran', 'effets': 'Beaux effets'},
+    'gnome': {'couleurs': 'Ma couleur', 'dossiers': 'Mes dossiers', 'teinte': 'Clair ou sombre', 'apparences': 'Je me sens chez moi avec', 'fonds': 'Mon fond d’écran', 'effets': 'Beaux effets'},
 }
 
 
@@ -191,7 +193,7 @@ def pages(noms):
         'reseau': ('globe', BLEU, ['wifi', 'wifi_choix', 'avion']),
         'avion': ('fleche', ORANGE, ['avion']),
         'fonds': ('photo', CIEL, ['fonds']),
-        'couleurs': ('gouttes', ROSE, ['teinte', 'couleurs', 'effets']),
+        'couleurs': ('gouttes', ROSE, ['teinte', 'couleurs', 'dossiers', 'effets']),
         'themes': ('fenetres', BLEU, ['apparences']),
         'verrou': ('cadenas', GRIS, ['verrouiller', 'motdepasse', 'veille']),
         'applis': ('fenetres', BLEU, ['retirer', 'ajouter', 'outils']),
@@ -257,14 +259,14 @@ def plan_mac():
                    comptes='Utilisateurs et groupes', clavier='Clavier', souris='Souris', imprimantes='Imprimantes et scanners', telephone='Téléphone', defaut='Ouvrir avec'))
     general = P('general', 'Général', 'Les réglages principaux de cet ordinateur : mises à jour, langue, stockage.', 'roue', GRIS, [p[x] for x in ('infos', 'maj', 'stockage')],
                 [p[x] for x in ('heure', 'langue', 'demarrage', 'applis', 'defaut')], [p[x] for x in ('sauvegarde', 'retour')])
-    apparence = P('couleurs', 'Apparence', '', 'demi', ENCRE, ['teinte', 'couleurs', 'effets'])
+    apparence = P('couleurs', 'Apparence', '', 'demi', ENCRE, ['teinte', 'couleurs', 'dossiers', 'effets'])
     dock = P('themes', 'Bureau et Dock', '', 'fenetres', ENCRE, ['apparences'])
     return [[p['wifi'], p['bluetooth'], p['reseau'], p['energie']], [general, p['vue'], apparence, dock, p['ecran'], p['fonds']], [p['notifs'], p['son']],
             [p['verrou'], p['prive'], p['comptes']], [p['clavier'], p['souris'], p['imprimantes'], p['telephone']]]
 
 
 def plan_pixel():
-    return [[P('perso', 'À ma façon', '', 'gouttes', ROSE, ['apparences'], ['teinte', 'couleurs', 'effets'], ['fonds']),
+    return [[P('perso', 'À ma façon', '', 'gouttes', ROSE, ['apparences'], ['teinte', 'couleurs', 'dossiers', 'effets'], ['fonds']),
              P('reseau', 'Internet', '', 'globe', BLEU, ['wifi', 'wifi_choix', 'avion']),
              P('ecran', 'Son et écran', '', 'son', ORANGE, ['volume', 'son_plus'], ['lumiere', 'douce', 'moniteurs'], ['notifs']),
              P('vue', 'Mieux voir, mieux entendre', '', 'oeil', VIOLET, ['loupe', 'voix', 'clavier_ecran', 'douce']),
@@ -551,6 +553,11 @@ class Reglages(Ecran):
             b.set_tooltip_text(n.capitalize())
             rang.add(b)
         return self.bloc(nom, dit, rang)
+
+    def piece_dossiers(self, nom, dit, *_):
+        choix = [(n, n.capitalize(), vecteur(formes.dossier(base=c))) for n, c in TEINTES.items()]
+        def change(n): au_calme(lambda: lance('pixel-os', 'dossiers', n), lambda _: Reglages.ici is self and self.va(self.page, garde=True))
+        return self.bloc(nom, dit, self.tuiles(choix, lit(f'{CONFIG}/dossiers', 'turquoise'), change, 5))
 
     def choix(self, options, actuel, action, nom):
         """Une liste courte, à droite de la ligne."""

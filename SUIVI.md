@@ -55,6 +55,8 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Veille du bureau (`veille_bureau`) | ✅ sur un vrai blocage de `pcmanfm-qt` | 0.9.6.4 | `bureau/pixel-os` |
 | Effets riches et légers (`pixel-os effets`) | ⚠️ rendu logiciel seulement, jamais sur une vraie carte graphique | 0.9.6.5 | `bureau/xdg/picom.conf`, `bureau/pixel-os` |
 | Mise à jour posée bureau ouvert, sans redémarrer | ❌ jamais essayée | 0.9.6.6 | `maj/pixel-os-maj`, `bureau/ecrans/avis.py`, `pixel-os rafraichis` |
+| Couleur des dossiers (`pixel-os dossiers`) | ⚠️ commande et page des Réglages vues dans trois habillages ; pas encore dans une vraie session ouverte | 0.9.6.7 | `bureau/ecrans/icones.py`, `bureau/pixel-os` |
+| Fonds avec Pix articulé | ✅ les dix images vues | 0.9.6.7 | `bureau/sources/pantin.py`, `bureau/sources/fonds.py` |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |

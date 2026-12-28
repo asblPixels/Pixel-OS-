@@ -1,6 +1,6 @@
 #!/bin/sh
 # Menus et apparence de Pixel OS.
-# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|windows11|mac] | theme [clair|sombre] | couleur [nom] | outils [oui|non] | vue [aide oui|non] | energie [mode] | effets [auto|riches|legers] | habillage (avant l'ouverture, après une mise à jour) | session (à l'ouverture)
+# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|windows11|mac] | theme [clair|sombre] | couleur [nom] | dossiers [nom] | outils [oui|non] | vue [aide oui|non] | energie [mode] | effets [auto|riches|legers] | habillage (avant l'ouverture, après une mise à jour) | session (à l'ouverture)
 set -eu
 cd  # les programmes lancés d'ici s'ouvrent dans le dossier personnel
 nous=/usr/share/pixel-os
@@ -12,6 +12,11 @@ teinte=$(cat "$choix_theme" 2>/dev/null || echo clair)
 couleur=$(cat "$config/pixel-os/couleur" 2>/dev/null || echo turquoise)
 connue() { case $1 in '' | *[!a-z]*) return 1 ;; esac; [ -f "$nous/couleurs/$1.sed" ]; }  # une de nos couleurs, rien d'autre
 connue "$couleur" || couleur=turquoise
+
+# Les dossiers ont leur propre couleur (voir icones.py). Turquoise : ceux d'origine.
+dossiers=$(cat "$config/pixel-os/dossiers" 2>/dev/null || echo turquoise)
+teinte_dossiers() { case $1 in turquoise | bleu | violet | rose | rouge | orange | jaune | vert | gris | noir) ;; *) return 1 ;; esac; }
+teinte_dossiers "$dossiers" || dossiers=turquoise
 
 menu=systeme; [ "$teinte" != sombre ] || menu=systeme-sombre
 rofi_() {
@@ -242,6 +247,8 @@ noms() {
   else
     icones=Pixel-OS qt=kvantum prefere=0 dock=$dock-clair
   fi
+  icones_base=$icones
+  [ "$dossiers" = turquoise ] || icones=$icones-$dossiers
   fenetres=$theme
   if riches; then verre=-Verre; else verre=; fi
   theme=$theme$verre
@@ -262,11 +269,20 @@ teint_themes() {
     sed -f "$nous/couleurs/$couleur.sed" "/usr/share/Kvantum/Pixel-OS/Pixel-OS$([ "$teinte" != sombre ] || echo Dark).$e" > "$config/Kvantum/$kvantum/$kvantum.$e"
   done
 }
+# Un thème d'icônes chez la personne : nos dossiers dans sa couleur, tout le reste vient du nôtre.
+teint_dossiers() {
+  [ "$icones" != "$icones_base" ] || return 0
+  if python3 -I "$nous/ecrans/icones.py" --dossiers "$dossiers" "$chez/icons/$icones"; then
+    printf '[Icon Theme]\nName=%s\nInherits=%s,hicolor\nDirectories=places\n\n[places]\nSize=64\nMinSize=16\nMaxSize=512\nType=Scalable\nContext=Places\n' \
+      "Pixel OS ($dossiers)" "$icones_base" > "$chez/icons/$icones/index.theme"
+  else icones=$icones_base; fi
+}
 # Ceux des choix précédents ne servent plus.
 range_themes() {
   for t in "$chez"/lxqt/themes/Pixel-OS* "$chez"/themes/Pixel-OS* "$config"/Kvantum/Pixel-OS*; do
     case ${t##*/} in "$theme" | "$gtk" | "$kvantum") ;; *) rm -rf "$t" ;; esac
   done
+  for t in "$chez"/icons/Pixel-OS*; do [ "${t##*/}" = "$icones" ] || rm -rf "$t"; done
 }
 
 # La barre et la touche Windows. À écrire quand elles sont fermées : elles enregistrent leurs réglages en partant.
@@ -304,6 +320,7 @@ centre_barre() {
 habille() {
   noms
   teint_themes
+  teint_dossiers
   arrete lxqt-panel lxqt-panel
   arrete lxqt-globalkeyshortcuts lxqt-globalkeys
   barre
@@ -387,6 +404,22 @@ couleur() {
   echo "$couleur" > "$config/pixel-os/couleur"
   habille
   actualise
+}
+dossiers() { # les fenêtres ouvertes suivent, rien ne se relance
+  teinte_dossiers "$1" || { echo "Couleur inconnue. Au choix : turquoise, bleu, violet, rose, rouge, orange, jaune, vert, gris ou noir" >&2; exit 2; }
+  dossiers=$1
+  mkdir -p "$config/pixel-os"
+  echo "$dossiers" > "$config/pixel-os/dossiers"
+  noms
+  teint_dossiers
+  a_soi lxqt/lxqt.conf
+  regle lxqt/lxqt.conf General icon_theme "$icones"
+  for v in 3 4; do
+    a_soi gtk-$v.0/settings.ini
+    regle gtk-$v.0/settings.ini Settings gtk-icon-theme-name "$icones"
+  done
+  gsettings set org.gnome.desktop.interface icon-theme "$icones"
+  range_themes
 }
 autre() { if [ "$teinte" = sombre ]; then echo clair; else echo sombre; fi; }
 
@@ -489,6 +522,7 @@ case ${1:-} in
       rofi_ vignettes -dmenu -i -theme-str "$(flou)" -mesg "Choisissez votre couleur" \
         -theme-str 'listview { columns: 4; lines: 2; } element-icon { size: 96px; }') || exit 0
     couleur "$r" ;;
+  dossiers) dossiers "${2:-turquoise}" ;;
   theme) theme "${2:-$(autre)}" ;;
   outils)
     # Les versions visibles, posées chez l'utilisateur, passent devant celles que Pixel OS masque.

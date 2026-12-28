@@ -5,6 +5,7 @@ import base64, io, math, os, random, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageFilter
+from pantin import pantin
 
 ICI = Path(__file__).parent
 SORTIE = ICI.parent / "partage/pixel-os/fonds"
@@ -333,6 +334,198 @@ for nom, dessine in {"Pixels": carres, "Aurore": aurore, "Uni": uni, **{n: (lamb
             defs, dessin = dessine(nuit)
             return defs, f'<g transform="scale(1.2)">{dessin}</g>'
         SCENES[nom + " nuit" * nuit] = sobre
+
+
+# --- Pix en action : le pantin articulé, habillé et au travail (voir pantin.py)
+
+def tr(d, c, l=8, o=1): return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{l}" stroke-linecap="round" stroke-linejoin="round" opacity="{o}"/>'
+def fo(d, c, o=1): return f'<path d="{d}" fill="{c}" opacity="{o}"/>'
+def bo(x, y, w, h, c, r=0, o=1): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}" opacity="{o}"/>'
+def ov(x, y, a, b, c, o=1): return f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="{c}" opacity="{o}"/>'
+def ici(x, y, s, e=1, r=0): return f'<g transform="translate({x} {y}) rotate({r}) scale({e})">{s}</g>'
+
+
+def echarpe(c, c2): return (fo("M-72 316 Q0 356 72 316 L82 338 Q0 384 -82 338Z", c) + tr("M-40 339 L-46 358 M0 346 V366 M40 339 L46 358", c2, 9) + fo("M30 350 L66 342 L86 432 L50 440Z", c) + fo("M58 384 l19 -4 4 17 -19 4Z M65 414 l19 -4 2 14 -19 4Z", c2))
+
+
+CASQUE = (fo("M-142 118 C-142 -8 142 -8 142 118 Q0 78 -142 118Z", "#FFC629") + fo("M-26 16 Q0 -2 26 16 L30 88 Q0 82 -30 88Z", "#FFD968")
+          + fo("M-164 124 Q0 66 164 124 Q168 138 154 140 Q0 92 -154 140 Q-168 138 -164 124Z", "#F0AE0C"))
+PAILLE = (ov(0, 92, 218, 34, "#D9A648") + fo("M-122 88 C-118 -34 118 -34 122 88 Q0 112 -122 88Z", "#EFC46B") + fo("M-124 62 Q0 90 124 62 L123 88 Q0 114 -123 88Z", "#D8443F") + tr("M-206 92 Q0 142 206 92", "#C08F34", 5, .6))
+TOQUE = (fo("M-104 78 L-112 6 C-186 -18 -160 -112 -88 -98 C-66 -158 66 -158 88 -98 C160 -112 186 -18 112 6 L104 78 Q0 44 -104 78Z", "#FDFEFF") + tr("M-52 22 V-24 M0 14 V-34 M52 22 V-24", "#D5DEE8", 6) + fo("M-106 80 L-109 40 Q0 6 109 40 L106 80 Q0 46 -106 80Z", "#E8EEF5"))
+BERET = fo("M-126 92 C-190 60 -150 -46 10 -42 C150 -38 178 40 126 84 Q0 46 -126 92Z", "#C4373F") + fo("M-126 92 Q0 46 126 84 L122 102 Q0 64 -122 108Z", "#93242C") + tr("M12 -40 q2 -18 14 -24", "#93242C", 10)
+TUQUE = fo("M-140 102 C-140 -30 140 -30 140 102 Q0 58 -140 102Z", "#E2574C") + fo("M-146 78 Q0 30 146 78 L148 118 Q0 70 -148 118Z", "#FFF") + ov(0, -14, 32, 32, "#FFF") + tr("M-92 40 l22 -18 22 14 22 -18 26 12 26 -12 22 18 22 -14 22 18", "#FFD9D4", 7)
+CASQUETTE = fo("M-140 104 C-140 -14 140 -14 140 104 Q0 62 -140 104Z", "#3B4CCA") + fo("M-60 18 Q0 -6 60 18 Q70 50 66 76 Q0 62 -66 76 Q-70 50 -60 18Z", "#FFF", .92) + fo("M20 84 Q118 74 206 120 Q196 138 170 132 Q90 104 20 104Z", "#2B3796") + bo(-16, 26, 32, 32, "#2FD3B8", 7)
+
+
+@scene("Cuisine")
+def _():
+    r = random.Random(4)
+    carreaux = "".join(bo(x * 96 + 3, y * 96 + 3, 90, 90, r.choice(("#FFF6E8", "#FDEFD9", "#FFF1DE")), 8) for x in range(20) for y in range(8))
+    etagere = bo(150, 300, 720, 22, "#A8683A", 6) + "".join(bo(190 + i * 100, 210, 66, 90, c, 12) + bo(196 + i * 100, 194, 54, 22, "#8A5530", 6) + bo(196 + i * 100, 246, 54, 28, "#fff", 4, .8) for i, c in enumerate(("#E2574C", "#F5B84B", "#5BB98B", "#7B8CDE", "#E58FB1")))
+    usten = tr("M720 330 V430 M790 330 V410 M850 330 V430", "#7A8794", 9) + ov(720, 460, 26, 36, "#94A1AE") + bo(768, 405, 44, 70, "#94A1AE", 8) + tr("M836 430 q14 50 28 0 M829 430 q21 66 42 0", "#94A1AE", 5)
+    plan = bo(0, 800, 1920, 40, "#C98B55") + bo(0, 840, 1920, 240, "#5FA79A") + "".join(bo(40 + i * 330, 870, 290, 190, "#74BDAF", 12) + bo(160 + i * 330, 890, 50, 12, "#FFF6E8", 6) for i in range(6))
+    saladier = fo("M260 690 H520 Q510 800 390 800 Q270 800 260 690Z", "#F5B84B") + ov(390, 690, 130, 20, "#FFE9B8") + tr("M430 690 L520 560", "#8A5530", 14)
+    lait = bo(590, 660, 84, 140, "#fff", 10) + fo("M590 662 L632 616 L674 662Z", "#DCE8F5") + bo(590, 710, 84, 40, "#7FB4E6") + "".join(ov(x, 782, 22, 26, "#F3D3B0") for x in (730, 772))
+    poele = tr("M0 0 H70", "#2B333D", 20) + fo("M66 -22 H262 Q256 26 226 26 H102 Q72 26 66 -22Z", "#39434F") + bo(60, -30, 208, 12, "#4D5A68", 6)
+    crepe = ici(1690, 330, ov(0, 0, 92, 24, "#E9A95B") + ov(0, -6, 86, 19, "#F8CE8B") + ov(-24, -8, 22, 6, "#E9A95B", .6) + ov(30, -4, 16, 5, "#E9A95B", .6), 1, -16) + tr("M1610 440 q-16 -26 0 -50 M1690 440 q-16 -26 0 -50 M1770 440 q-16 -26 0 -50", "#fff", 8, .85)
+    tablier = bo(-110, 418, 220, 90, "#FDFEFF") + fo("M-62 330 L-40 330 L-34 420 H-62Z M62 330 L40 330 L34 420 H62Z", "#FDFEFF")
+    return (degrade("l", (0, "#FFE9BE"), (1, "#FFE9BE00"), rad=(1300, 200, 900)),
+            plein("#EBD9BD") + carreaux + plein("url(#l)") + etagere + usten + plan + saladier + lait + crepe
+            + pantin(1330, 1062, 690, g=dict(main="ouverte", angle=12), d=dict(angle=66, objet=poele), rire=True, tete=3, habits=tablier, chapeau=TOQUE,
+                     devant=fo("M-86 466 Q0 510 86 466 L96 560 Q0 590 -96 560Z", "#FDFEFF") + bo(-34, 512, 68, 44, "#E3EBF3", 10) + tr("M-86 466 Q0 510 86 466", "#D5DEE8", 5)))
+
+
+@scene("Skate")
+def _():
+    planche = fo("M-214 634 Q-190 660 -150 660 H150 Q190 660 214 634 L222 642 Q196 680 150 680 H-150 Q-196 680 -222 642Z", "#FF8A3D") + ov(-112, 700, 22, 22, "#FFF3D6") + ov(112, 700, 22, 22, "#FFF3D6") + ov(-112, 700, 8, 8, "#2B333D") + ov(112, 700, 8, 8, "#2B333D")
+    ville = "".join(bo(x, 760 - h, w, h, c, 6) for x, w, h, c in ((40, 120, 250, "#C76B8F"), (190, 90, 330, "#B95D86"), (310, 140, 200, "#C76B8F"), (1010, 110, 230, "#C76B8F"), (1660, 120, 340, "#B95D86"), (1800, 120, 240, "#C76B8F")))
+    return (degrade("c", (0, "#4B3F9E"), (.45, "#E0709A"), (.8, "#FFC27A"), (1, "#FFDFA0")) + degrade("r", (0, "#6E63C9"), (1, "#3C3486")),
+            plein("url(#c)") + ov(720, 560, 150, 150, "#FFF1C4", .95) + ov(720, 560, 230, 230, "#FFF1C4", .22) + nuage(330, 220, 1.1, .5, "#FFD9E2") + nuage(1650, 170, .9, .45, "#FFD9E2") + ville
+            + bo(0, 750, 1920, 330, "#5A4FB3") + fo("M0 560 C260 580 420 880 760 930 H1920 V1080 H0Z", "url(#r)") + tr("M0 560 C260 580 420 880 760 930 H1920", "#B8AFFF", 10)
+            + "".join(tr(f"M{x} {y} l{a} {b}", "#fff", 7, .55) for x, y, a, b in ((930, 720, -110, 60), (960, 800, -140, 70), (1010, 870, -100, 48)))
+            + ov(1390, 1000, 210, 18, "#1d1850", .5)
+            + pantin(1370, 830, 600, g=dict(main="ouverte", angle=-30), d=dict(main="ouverte", angle=30), rire=True, tete=-5, jambes=(16, 16), tour=-16, ombre=0, chapeau=CASQUETTE,
+                     dos=planche, habits=bo(-120, 300, 240, 220, "#FFF") + "".join(bo(-120, y, 240, 20, "#E2574C") for y in (344, 386, 430, 470))))
+
+
+@scene("Jardin")
+def _():
+    r = random.Random(12)
+    def fleur(x, y, e, c): return ici(x, y, tr("M0 0 V-90", "#3E8E4E", 7) + fo("M0 -30 q26 -26 42 -8 q-14 20 -42 8Z", "#4FA85F") + "".join(f'<ellipse cx="0" cy="-116" rx="14" ry="22" fill="{c}" transform="rotate({a} 0 -96)"/>' for a in range(0, 360, 60)) + ov(0, -96, 13, 13, "#FFD34D"), e)
+    rang = "".join(fleur(60 + i * 118 + r.uniform(-18, 18), 960 + r.uniform(-10, 26), r.uniform(.85, 1.25), r.choice(("#FF7B8A", "#FFB2D0", "#B79CFF", "#FFFFFF", "#FF9F55"))) for i in range(9))
+    serre = ici(330, 800, fo("M-210 0 V-190 L0 -320 L210 -190 V0Z", "#DFF6F4", .8) + tr("M-210 0 V-190 L0 -320 L210 -190 V0 M-210 -190 H210 M0 -320 V0 M-105 -255 V0 M105 -255 V0", "#fff", 9))
+    arrosoir = tr("M-6 0 Q-6 -52 44 -44", "#2F8F83", 12) + fo("M-4 -22 H92 L102 88 H-14Z", "#3FB5A5") + tr("M96 60 L176 -14", "#3FB5A5", 18) + fo("M160 -40 L204 2 L190 14 L148 -26Z", "#2F8F83") + bo(-4, 8, 98, 12, "#fff", 0, .35)
+    eau = "".join(tr(f"M{1712 + i * 22} {745 + i * 8} q{20 + i * 5} 70 {22 + i * 6} {130 + i * 8}", "#8ED7F5", 5, .85) for i in range(4))
+    bouquet = "".join(ici(x, 30, f, .85, a) for x, a, f in ((-8, -24, fleur(0, 0, 1.2, "#FF7B8A")), (0, 0, fleur(0, 0, 1.4, "#FFFFFF")), (8, 24, fleur(0, 0, 1.2, "#B79CFF"))))
+    return (degrade("c", (0, "#7CCBF2"), (.7, "#E4F7FB")) + degrade("h", (0, "#8ED081"), (1, "#4FA85F")),
+            plein("url(#c)") + ov(1560, 180, 84, 84, "#FFF0A8") + ov(1560, 180, 140, 140, "#FFF0A8", .35) + nuage(420, 190, 1.2) + nuage(1060, 270, .8) + crete(700, 50, 4, "#A9DDA0", rude=.3) + crete(790, 34, 9, "url(#h)", rude=.3) + serre
+            + "".join(ov(960, 960 + i * 56, 1100, 24, "#8A5B3A", .55) for i in range(3)) + rang + "".join(fleur(x, y, 1.05, c) for x, y, c in ((1760, 985, "#FFB2D0"), (1840, 1005, "#FF9F55"))) + eau
+            + ici(1010, 420, fo("M0 0 C-50 -46 -70 10 0 14 C70 10 50 -46 0 0Z", "#FF9F55") + tr("M0 -6 V20", "#4A3428", 6), .9, 18)
+            + pantin(1340, 1030, 660, g=dict(angle=98, objet=bouquet), d=dict(angle=62, objet=arrosoir), tete=4, chapeau=PAILLE,
+                     habits=bo(-120, 424, 240, 100, "#3E6FB5") + fo("M-70 320 L-46 320 L-44 430 H-68Z M70 320 L46 320 L44 430 H68Z", "#3E6FB5") + ov(-56, 436, 8, 8, "#FFD34D") + ov(56, 436, 8, 8, "#FFD34D")))
+
+
+@scene("Chantier")
+def _():
+    grue = tr("M560 900 V170 M620 900 V170 M560 170 H620 M300 190 H1060 M300 230 H1060 M590 90 L320 190 M590 90 L1040 190 M590 90 V170", "#F2A81D", 11) + tr(" ".join(f"M560 {y} L620 {y + 60} M620 {y} L560 {y + 60}" for y in range(230, 850, 60)) + " " + " ".join(f"M{x} 230 L{x + 40} 190 L{x + 80} 230" for x in range(300, 1000, 80)), "#F2A81D", 6) + bo(310, 230, 90, 70, "#6B7785", 6) + tr("M960 230 V400 l-60 50 M960 400 l60 50", "#39434F", 6) + bo(880, 450, 160, 26, "#D8443F", 4)
+    immeuble = bo(90, 520, 360, 400, "#C9D6E2") + "".join(bo(90, y, 360, 16, "#93A5B6") for y in (520, 650, 780)) + "".join(bo(x, 520, 18, 400, "#93A5B6") for x in (90, 260, 432)) + "".join(bo(x, y, 90, 74, "#8FD0EA", 4) for x in (140, 316) for y in (560, 690, 820))
+    cle = ici(0, 0, bo(-13, -130, 26, 210, "#AEBBC8", 12) + fo("M-40 -190 Q-52 -120 0 -116 Q52 -120 40 -190 L18 -196 V-156 H-18 V-196Z", "#C7D2DC") + ov(0, 74, 20, 20, "#C7D2DC") + ov(0, 74, 9, 9, "#6B7785"), 1, 12)
+    gilet = fo("M-120 300 H-34 Q-46 400 -30 520 H-120Z M120 300 H34 Q46 400 30 520 H120Z", "#FF7A1F") + bo(-120, 440, 240, 20, "#FFF3B0") + fo("M-84 300 h18 l-4 220 h-18Z M84 300 h-18 l4 220 h18Z", "#FFF3B0")
+    cone = lambda x, y, e: ici(x, y, fo("M-34 0 L-10 -100 H10 L34 0Z", "#FF6B2C") + fo("M-26 -34 L-19 -62 H19 L26 -34Z", "#fff") + bo(-50, -6, 100, 16, "#D9521B", 6), e)
+    return (degrade("c", (0, "#5FB4E8"), (.6, "#CBEAF7"), (1, "#FFE9C4")),
+            plein("url(#c)") + nuage(1240, 170, 1.2) + nuage(1700, 260, .9) + nuage(180, 260, .9) + "".join(bo(x, 860 - h, 100, h, "#A8C6DA", 4, .7) for x, h in ((700, 170), (820, 250), (1080, 190), (1640, 260), (1770, 180))) + grue + immeuble
+            + crete(870, 16, 3, "#C79A63", rude=.3) + crete(960, 12, 8, "#AE8150", rude=.3) + cone(880, 1000, 1.2) + cone(1720, 1010, 1.4)
+            + "".join(bo(1080 + i % 3 * 0 + j * 74 - (i % 2) * 34, 962 - i * 38, 70, 34, c, 4) for i in range(2) for j, c in enumerate(("#C4573A", "#D2684A")))
+            + pantin(1430, 1046, 680, g=dict(main="ouverte", angle=-14), d=dict(angle=112, objet=cle), tete=-3, rire=True, chapeau=CASQUE, habits=gilet))
+
+
+@scene("Lecture")
+def _():
+    r = random.Random(7)
+    livres = ""
+    for y in (170, 370, 570, 770):
+        x = 96
+        while x < 640:
+            w, h = r.randint(22, 46), r.randint(96, 146)
+            livres += bo(x, y - h + 10, w, h, r.choice(("#C4573A", "#E0A53F", "#3E8E7E", "#5B6BC0", "#A65B8E", "#D9CBB2", "#3C6E9E")), 4) + bo(x, y - h + 30, w, 8, "#fff", 0, .3)
+            x += w + 4
+        livres += bo(76, y + 10, 600, 20, "#6E4429")
+    fenetre = bo(780, 130, 360, 420, "#5C3A26", 14) + bo(800, 150, 320, 380, "#13204A", 6) + ov(1040, 240, 44, 44, "#FFF2C6") + "".join(ov(r.uniform(810, 1110), r.uniform(160, 500), 2.4, 2.4, "#fff", .8) for _ in range(26)) + fo("M800 530 V460 Q880 410 960 456 T1120 440 V530Z", "#1E3264") + tr("M960 150 V530 M800 340 H1120", "#5C3A26", 12)
+    fauteuil = fo("M-250 250 C-280 60 -190 -10 0 -10 C190 -10 280 60 250 250 L240 660 H-240Z", "#8E3B46") + bo(-330, 380, 130, 290, "#A64753", 56) + bo(200, 380, 130, 290, "#A64753", 56) + "".join(ov(x, y, 9, 9, "#6E2A34") for x in (-120, 0, 120) for y in (70, ))
+    lampe = tr("M1760 960 V480", "#C99A3E", 12) + fo("M1670 500 L1712 360 H1808 L1850 500Z", "#FFE3A0") + ov(1760, 964, 80, 16, "#A87C2C")
+    livre = fo("M0 398 Q-54 368 -122 384 V500 Q-54 486 0 512 Q54 486 122 500 V384 Q54 368 0 398Z", "#2F6FB0") + fo("M0 392 Q-54 362 -112 376 V488 Q-54 476 0 502 Q54 476 112 488 V376 Q54 362 0 392Z", "#FFF9EC") + tr("M0 392 V502", "#D8CDB8", 5) + bo(-1, 0, 0, 0, "none")
+    couverture = fo("M0 398 Q-54 368 -122 384 V500 Q-54 486 0 512 Q54 486 122 500 V384 Q54 368 0 398Z", "#D8763A") + tr("M0 398 V512", "#A9551F", 8) + ov(62, 438, 22, 22, "#FFE3A0") + bo(-92, 416, 60, 10, "#FFE3A0", 5) + bo(-92, 438, 44, 10, "#FFE3A0", 5)
+    lunettes = "".join(f'<circle cx="{x}" cy="203" r="54" fill="none" stroke="#F2B544" stroke-width="9"/>' for x in (-68, 68)) + tr("M-14 200 Q0 190 14 200", "#F2B544", 9)
+    return (degrade("m", (0, "#3B2A44"), (1, "#4E3550")) + degrade("l", (0, "#FFD98Acc"), (.5, "#FFB45A55"), (1, "#FFB45A00"), rad=(1700, 460, 900)),
+            plein("url(#m)") + bo(56, 40, 640, 860, "#4F301D", 12) + livres + fenetre + bo(0, 900, 1920, 180, "#7A4C2E") + "".join(bo(0, y, 1920, 4, "#5E3820") for y in (940, 1000)) + ov(1340, 1000, 520, 62, "#2F6F73") + ov(1340, 1000, 440, 46, "#3F8A8C")
+            + ici(1340, 350, fauteuil) + lampe + plein("url(#l)")
+            + pantin(1340, 1020, 620, g=dict(angle=-34), d=dict(angle=-34), tete=0, jambes=(10, 10), chapeau=lunettes, devant=couverture))
+
+
+@scene("Super-héros")
+def _():
+    r = random.Random(21)
+    def rangee(y, c, n, g):
+        q, s, x = random.Random(g), "", -20
+        while x < 1940:
+            w, h = q.randint(80, 150), q.randint(120, 330)
+            s += bo(x, y - h, w, h + 400, c, 4) + "".join(bo(x + 14 + i * 26, y - h + 20 + j * 34, 12, 18, "#FFD98A", 2, q.choice((.15, .5, .95)) * n) for i in range((w - 20) // 26) for j in range(h // 34 + 2))
+            x += w + q.randint(4, 20)
+        return s
+    cape = fo("M-66 324 C-170 360 -330 470 -420 700 C-330 650 -290 740 -230 760 C-180 690 -120 720 -70 700 C0 640 60 560 66 324Z", "#D8323C") + fo("M-66 324 C-130 420 -230 540 -290 700 C-200 600 -110 520 -40 470Z", "#A9202B") + fo("M10 470 C-10 560 -60 640 -110 690 C-20 650 50 560 60 440Z", "#A9202B", .7)
+    return (degrade("c", (0, "#0B1440"), (.6, "#2E3C8F"), (1, "#7A5BB8")) + degrade("l", (0, "#FFF6D8"), (.25, "#FFF6D866"), (1, "#FFF6D800"), rad=(560, 300, 520)),
+            plein("url(#c)") + etoiles(150, 8, 700) + ov(560, 300, 130, 130, "#FFF3CF") + plein("url(#l)") + "".join(ov(x, y, q, q, "#EBDCAE", .6) for x, y, q in ((520, 260, 24), (600, 330, 34), (560, 380, 14)))
+            + rangee(900, "#26327A", .5, 3) + nuage(980, 760, 1.3, .25) + rangee(1010, "#141C4E", 1, 9)
+            + "".join(tr(d, "#fff", 8, .4) for d in ("M860 960 L1010 800", "M960 1010 L1090 870", "M800 860 L920 730"))
+            + pantin(1330, 860, 560, g=dict(angle=-22), d=dict(angle=132), rire=True, tete=-8, jambes=(-4, 14), tour=30, ombre=0, dos=cape,
+                     habits=bo(-120, 440, 240, 22, "#FFC629") + bo(-20, 434, 40, 34, "#FFF", 8) + bo(-11, 441, 22, 20, "#D8323C", 4) + bo(-120, 462, 240, 60, "#D8323C"),
+                     devant=fo("M-78 318 Q0 366 78 318 L72 344 Q0 386 -72 344Z", "#D8323C") + ov(0, 360, 15, 15, "#FFC629")))
+
+
+@scene("Peinture")
+def _():
+    toile = bo(330, 210, 640, 470, "#F7F3EA", 6) + '<g transform="translate(350 230) scale(.3125 .398)"><clipPath id="t"><rect width="1920" height="1080"/></clipPath><g clip-path="url(#t)">' + plein("#8FD3F0") + ov(1420, 260, 130, 130, "#FFE07A") + nuage(500, 260, 1.6) + crete(620, 120, 6, "#FFB08A", rude=.3) + crete(760, 90, 15, "#8E7BE0", rude=.3) + crete(900, 60, 22, "#4FB58B", rude=.3) + '</g></g>'
+    chevalet = tr("M650 130 L650 210 M480 680 L400 1010 M820 680 L900 1010 M650 690 V960", "#A8683A", 24) + bo(300, 680, 700, 30, "#8A5530", 8)
+    pinceau = ici(0, 0, bo(-7, -120, 14, 190, "#C98B55", 7) + bo(-11, -148, 22, 34, "#B8C4CF", 4) + fo("M-13 -146 Q-18 -180 2 -204 Q18 -176 13 -146Z", "#FF6F91"), 1, 38)
+    palette = fo("M-150 -26 C-150 -96 70 -104 78 -20 C82 40 10 26 0 40 C-20 84 -150 60 -150 -26Z", "#D9A066") + ov(-24, 6, 16, 13, "#7C5630") + "".join(ov(x, y, 17, 14, c) for x, y, c in ((-116, -20, "#FF6F91"), (-88, -52, "#FFC629"), (-44, -66, "#4FB58B"), (4, -58, "#4C8BF5"), (42, -30, "#8E7BE0"), (-104, 20, "#fff")))
+    r = random.Random(6)
+    taches = "".join(ov(r.uniform(60, 1860), r.uniform(1010, 1070), q := r.uniform(8, 30), q * .4, r.choice(("#FF6F91", "#FFC629", "#4FB58B", "#4C8BF5", "#8E7BE0")), .85) for _ in range(26))
+    return (degrade("c", (0, "#FFF7EC"), (1, "#F6E3D0")) + degrade("l", (0, "#FFFFFFcc"), (1, "#FFFFFF00"), rad=(1500, 120, 900)),
+            plein("url(#c)") + bo(1130, 70, 640, 430, "#fff", 10) + bo(1150, 90, 600, 390, "#BFE6F7") + nuage(1300, 250, .9) + nuage(1600, 180, .7) + fo("M1150 480 V420 Q1300 350 1450 410 T1750 390 V480Z", "#A6D9A0") + tr("M1450 90 V480", "#fff", 16) + plein("url(#l)")
+            + bo(0, 960, 1920, 120, "#D8B48C") + bo(0, 956, 1920, 10, "#BE966B") + taches + chevalet + toile
+            + pantin(1330, 1040, 680, g=dict(angle=84, objet=ici(0, 0, pinceau)), d=dict(angle=58, objet=ici(66, -6, palette)), tete=-5, chapeau=BERET,
+                     habits=bo(-120, 300, 240, 230, "#FFF") + tr("M-120 336 H120 M-120 372 H120 M-120 408 H120 M-120 444 H120 M-120 480 H120", "#3C56A6", 13)))
+
+
+@scene("Pluie")
+def _():
+    r = random.Random(31)
+    maisons = ""
+    for i, (c, h) in enumerate((("#9A5A4C", 470), ("#B8745A", 540), ("#8C6A62", 450), ("#A8604E", 520), ("#C08A6A", 480), ("#93584C", 550), ("#B07060", 460))):
+        x, y = i * 280 - 20, 900 - h
+        maisons += bo(x, y, 272, h, c) + fo(f"M{x - 8} {y} L{x + 136} {y - 120} L{x + 280} {y}Z", "#4C4658") + "".join(bo(x + a, y + b, 66, 92, "#FFE3A0" if r.random() < .6 else "#6D7F96", 5) + tr(f"M{x + a + 33} {y + b} v92", "#F3EBDD", 5) for a in (44, 162) for b in (50, 190)) + bo(x + 104, y + h - 130, 66, 130, r.choice(("#2F6F73", "#8E3B46", "#3C56A6")), 6)
+    pluie = "".join(tr(f"M{x:.0f} {y:.0f} l-10 {l:.0f}", "#DDF0FF", 3, .55) for x, y, l in ((r.uniform(0, 1940), r.uniform(-20, 1020), r.uniform(22, 46)) for _ in range(210)))
+    flaque = lambda x, y, a: ov(x, y, a, a * .14, "#8FB4CC", .75) + f'<ellipse cx="{x}" cy="{y}" rx="{a * .55}" ry="{a * .07}" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>'
+    parapluie = ici(0, 0, tr("M0 40 V-470", "#5B4636", 12) + tr("M0 40 q0 26 -24 22", "#5B4636", 12) + "".join(fo(f"M{a} -355 Q{(a + b) / 2} -395 {b} -355 Q{b * .62} -520 0 -550 Q{a * .62} -520 {a} -355Z", c) for a, b, c in ((-300, -180, "#FFC629"), (-180, -60, "#FFF4D2"), (-60, 60, "#FFC629"), (60, 180, "#FFF4D2"), (180, 300, "#FFC629"))) + tr("M0 -550 V-574", "#5B4636", 10), 1, -9)
+    cire = bo(-120, 300, 240, 230, "#FFC629") + tr("M0 320 V500", "#D99A0C", 6) + "".join(ov(20, y, 7, 7, "#fff") for y in (450, 480))
+    return (degrade("c", (0, "#5C7288"), (1, "#A9BCCB")) + degrade("s", (0, "#6E7C8C"), (1, "#4C5968")),
+            plein("url(#c)") + nuage(300, 120, 1.9, .5, "#D4DEE8") + nuage(1000, 90, 2.1, .45, "#D4DEE8") + nuage(1700, 130, 1.8, .5, "#D4DEE8") + maisons + plein("#54708a33") + bo(0, 900, 1920, 180, "url(#s)") + bo(0, 896, 1920, 12, "#B9C5D0")
+            + flaque(380, 980, 210) + flaque(900, 1030, 170) + flaque(1330, 1030, 300) + pluie
+            + pantin(1330, 1040, 620, g=dict(main="ouverte", angle=-46), d=dict(angle=104, objet=parapluie), rire=True, tete=3, habits=cire, ombre=.25,
+                     devant=fo("M-80 318 Q0 362 80 318 L88 344 Q0 388 -88 344Z", "#E8AE12"))
+            + "".join(tr(f"M{x} {y} q{a} -34 {a * 1.7} -10", "#E6F5FF", 6, .8) for x, y, a in ((1180, 1036, -22), (1480, 1036, 22), (1160, 1050, -34), (1500, 1050, 34))))
+
+
+@scene("Football")
+def _():
+    r = random.Random(14)
+    public = "".join(ov(x + r.uniform(-6, 6), y + r.uniform(-4, 4), 11, 12, r.choice(("#F2C230", "#D8323C", "#1E1E26", "#F5E9DC", "#5B79C9", "#F2C230", "#D8323C")), .8) for y in range(300, 600, 27) for x in range(0, 1930, 28))
+    projo = lambda x: tr(f"M{x} 300 V120", "#8FA0B5", 12) + bo(x - 80, 50, 160, 80, "#5A6B80", 10) + "".join(ov(x - 54 + i * 36, 72 + j * 36, 12, 12, "#FFFBE0") for i in range(4) for j in range(2)) + ov(x, 90, 190, 150, "#FFFBE0", .16)
+    ballon = ov(0, 0, 58, 58, "#fff") + fo("M0 -24 L23 -7 L14 20 H-14 L-23 -7Z", "#1E2630") + "".join(f'<path d="M0 -58 Q12 -57 22 -53 L13 -43 H-13 L-22 -53 Q-12 -57 0 -58Z" fill="#1E2630" transform="rotate({a})"/>' for a in range(36, 396, 72)) + "".join(f'<path d="M0 -24 V-44" stroke="#1E2630" stroke-width="4" transform="rotate({a})"/>' for a in range(0, 360, 72))
+    but = tr("M170 860 V470 H760 V860", "#fff", 18) + tr(" ".join(f"M{x} 480 V850" for x in range(200, 760, 40)) + " " + " ".join(f"M180 {y} H750" for y in range(510, 860, 40)), "#fff", 3, .55)
+    maillot = bo(-120, 300, 240, 230, "#D8323C") + bo(-120, 462, 240, 60, "#1E1E26") + bo(-120, 300, 240, 34, "#1E1E26") + bo(-120, 334, 240, 12, "#F2C230")
+    return (degrade("c", (0, "#14235C"), (1, "#3E63B8")) + degrade("g", (0, "#3FA85A"), (1, "#2C8246")),
+            plein("url(#c)") + bo(0, 280, 1920, 330, "#2A3558") + public + bo(0, 610, 1920, 70, "#1C2747") + "".join(bo(40 + i * 320, 624, 290, 42, c, 6) for i, c in enumerate(("#F2C230", "#2FD3B8", "#D8323C", "#F5E9DC", "#2FD3B8", "#F2C230"))) + projo(240) + projo(960) + projo(1680)
+            + bo(0, 680, 1920, 400, "url(#g)") + "".join(bo(x, 680, 160, 400, "#fff", 0, .06) for x in range(0, 1920, 320)) + tr("M0 860 H1920", "#fff", 8, .8) + but
+            + "".join(tr(d, "#fff", 8, .55) for d in ("M1010 760 L1130 830", "M990 830 L1110 880", "M1050 700 L1150 780")) + ici(920, 690, ballon, 1.15, 14)
+            + pantin(1400, 1040, 660, g=dict(main="ouverte", angle=-24), d=dict(angle=74), rire=True, tete=-4, jambes=(44, 2), tour=5, habits=maillot))
+
+
+@scene("Ski")
+def _():
+    baton = bo(-7, -40, 14, 250, "#39434F", 7) + ov(0, 176, 26, 9, "#E2574C") + bo(-10, -50, 20, 60, "#E2574C", 8)
+    skis = "".join(ici(x, y, fo("M-176 6 H150 Q186 4 204 -26 L214 -20 Q196 22 152 22 H-176Z", c), 1) for x, y, c in ((40, 632, "#7B5BD6"), (-46, 646, "#9A7BF0")))
+    masque = fo("M-128 66 Q0 26 128 66 L124 116 Q86 138 48 116 Q0 96 -48 116 Q-86 138 -124 116Z", "#FFF") + fo("M-114 74 Q0 38 114 74 L110 108 Q82 122 52 104 Q0 84 -52 104 Q-82 122 -110 108Z", "#FF9F55") + fo("M-90 74 L-60 66 L-82 108 L-104 104Z", "#fff", .5)
+    r = random.Random(3)
+    return (degrade("c", (0, "#3E9BE0"), (.7, "#CDEBFA")) + degrade("n", (0, "#FFFFFF"), (1, "#D3E6F5")),
+            plein("url(#c)") + ov(420, 190, 74, 74, "#FFF6CF") + ov(420, 190, 130, 130, "#FFF6CF", .35) + nuage(900, 210, 1) + nuage(1720, 160, 1.1)
+            + fo("M-20 760 L240 380 L400 560 L640 250 L900 600 L1090 420 L1400 740 L1640 400 L1960 700 V1080 H-20Z", "#8DB7D8") + fo("M640 250 L540 380 L600 420 L650 370 L700 430 L748 396Z M240 380 L170 482 L232 508 L270 466 L330 480Z M1640 400 L1556 502 L1630 540 L1680 488 L1744 498Z M1090 420 L1020 486 L1080 520 L1150 482Z", "#fff")
+            + crete(760, 40, 5, "#E8F3FB", rude=.3) + foret(26, 800, 150, "#2F6B62", 8, (1000, 1720)) + fo("M-20 700 C400 740 900 860 1940 1010 V1100 H-20Z", "url(#n)") + tr("M-20 760 C400 800 800 880 1120 938 M-20 800 C400 836 800 906 1110 960", "#BFD6E8", 7)
+            + "".join(sapin(x, y, h, c) for x, y, h, c in ((160, 960, 330, "#256056"), (380, 1010, 240, "#2F7568"), (1810, 1040, 330, "#256056")))
+            + "".join(ov(1010 - i * 26 + r.uniform(-20, 20), 930 - r.uniform(0, 90), q := r.uniform(8, 26), q, "#fff", .85) for i in range(16))
+            + pantin(1350, 960, 600, g=dict(angle=36, objet=ici(0, 0, baton, 1, 24)), d=dict(angle=36, objet=ici(0, 0, baton, 1, 24)), rire=True, tete=-4, tour=9, ombre=.25, chapeau=TUQUE + ici(0, 0, masque), dos=skis,
+                     habits=bo(-120, 300, 240, 230, "#3C56A6") + bo(-120, 400, 240, 26, "#FFF") + bo(-120, 426, 240, 14, "#FFC629"), devant=echarpe("#E2574C", "#FFF"))
+            + "".join(ov(r.uniform(0, 1920), r.uniform(0, 1080), 4, 4, "#fff", .8) for _ in range(90)))
 
 
 FILTRES = ''.join(f'<filter id="{n}" x="-50%" y="-50%" width="200%" height="200%">{f}</filter>' for n, f in {
