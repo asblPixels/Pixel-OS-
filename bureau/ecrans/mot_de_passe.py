@@ -113,7 +113,7 @@ class Agent:
     def revient(self):
         if self.premier: self.premier = False; return
         try: self.inscrit()
-        except GLib.Error as e: sys.exit(f'polkit ne répond plus : {e.message}')  # l'agent de LXQt prend le relais
+        except GLib.Error as e: print(f'polkit ne répond plus : {e.message}', file=sys.stderr, flush=True); os._exit(1)  # l'agent de LXQt prend le relais
 
     def appel(self, _bus, envoyeur, _chemin, _interface, methode, arguments, reponse):
         # Seul polkit, qui tourne avec les droits du système, peut ouvrir ou fermer cette fenêtre.
