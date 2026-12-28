@@ -5,9 +5,7 @@ name: Clé USB
 on:
   push:
     tags: ['v*', '!v*.*.*.*']  # quatre nombres : petite mise à jour, sans nouvelle clé (mise-a-jour.yml)
-    branches: ['**']
-    paths: ['cle-usb/**', '.github/workflows/iso.yml']  # essai sans publication
-  workflow_dispatch:
+  workflow_dispatch:  # essai sans publication, à la demande : jamais tout seul, les nouveautés passent par les mises à jour
 permissions:
   contents: read
 concurrency: iso-${{ github.ref }}
