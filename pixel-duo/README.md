@@ -2,7 +2,7 @@
 
 Installe Pixel OS à côté de Windows, sans clé USB.
 
-> **Version d'essai 0.1.1.** L'installation a été vérifiée sur un PC virtuel avec un Windows simulé. Le logiciel n'a encore jamais tourné sur un vrai Windows. Commencez par un PC de test, sans données importantes, et sauvegardez toujours vos fichiers.
+> **Version 0.1.1, fonctionnelle.** Elle corrige l'arrêt sur l'écran `grub>` au redémarrage : ne gardez pas la 0.1.0. Sauvegardez toujours vos fichiers avant de commencer, et notez votre clé de récupération BitLocker.
 
 ## Ce qu'il faut
 

@@ -1,30 +1,29 @@
 # Suivi de Pixel OS
 
-État au **27 décembre 2026**, version 0.9.5. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **28 décembre 2026**, version 0.9.6, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
-| Dernière version | **0.9.5**, publiée |
+| Dernière version | **0.9.6**, publiée |
 | Dernière clé prête | 0.9.5, contrôlée |
-| Prochaine étape | Essai sur un vrai PC, avec Windows à garder |
-| Objectif | 1.0, une fois les vrais PC vérifiés |
+| Prochaine étape | Corriger l'interface : ralentissements et clics mal pris en compte |
+| Objectif | 1.0, une fois l'interface corrigée |
 
 ## À faire
 
 1. ⏳ Essayer un vrai lecteur et une vraie carte d'identité : lecture, connexion CSAM, signature sur esign.belgium.be.
-2. ⏳ Essayer sur le PC Windows du président : « Essayer » d'abord, puis « 1 = garder Windows ».
-3. ⏳ Essayer Pixel Duo sur un vrai PC de test : réduction de Windows, redémarrage, installation, retrait de l'installateur.
+2. Interface : trouver la cause des ralentissements et des clics mal pris en compte.
+3. ⏳ Confirmer Pixel Duo 0.1.1 sur un vrai PC : réduction de Windows, redémarrage, installation, retrait de l'installateur.
 4. Corriger ce que ces essais révèlent, puis publier la 1.0.
-5. ⏳ Publier la 0.9.6 : les mises à jour automatiques et le fichier « Mettre-a-jour-Pixel-OS » n'apportent les nouveautés qu'après.
-6. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
+5. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
 
 En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
 ## Essais
 
-✅ fait · ⚠️ partiel · ❌ jamais fait. Tous sur PC virtuels.
+✅ fait · ⚠️ partiel · ❌ jamais fait. Tous sur PC virtuels, sauf mention contraire.
 
 | Essai | Résultat | Version | À refaire si |
 |---|---|---|---|
@@ -55,7 +54,8 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Pixel Duo : contrôles, compilation et ouverture sur un vrai Windows | ✅ Windows Server 2025 : lecture du disque, téléchargement, empreinte, refus faute de place | 0.1.1 | `pixel-duo/` |
 | Pixel Duo : réduction de Windows, copie et menu de démarrage sur un vrai Windows | ❌ pas assez de place sur la machine de GitHub | | |
 | Pixel Duo 0.1.0 sur un PC du président | ❌ `grub>` au redémarrage, reproduit puis corrigé en 0.1.1 | 0.1.0 | à refaire en 0.1.1 |
-| Vrai PC, vrai Windows, BitLocker | ❌ | | |
+| Vrai PC | ✅ « tout fonctionne » selon l'association le 28 décembre 2026, sauf l'interface, parfois lente ; détail par matériel non noté | | |
+| BitLocker | ❌ | | |
 | Windows lancé depuis le menu avec Secure Boot | ❌ | | |
 | Son, veille, batterie, luminosité, webcam, scanner, téléphone | ❌ | | |
 | Pilote NVIDIA officiel, dictée de Plume | ❌ | | |
@@ -74,7 +74,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 
 ## Décisions prises
 
-- L'avertissement de l'accueil dit « phase alpha », plus « en construction ».
+- L'accueil dit « Release Candidate » depuis le 28 décembre 2026. Ses gros plans (`docs/gros-plans/`) sont de simples recadrages des captures de `docs/` : à refaire si elles changent.
 - Debian 13 et LXQt. Plume obligatoire. Pix salue au démarrage.
 - « Installer » reste le premier choix de la clé : un seul Enter suffit.
 - Aucune question à l'installation, sauf si Windows est là ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un Windows.

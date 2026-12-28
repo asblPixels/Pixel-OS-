@@ -34,7 +34,7 @@ Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versi
 - **Moins de mots de passe** : installer un logiciel ou une imprimante, régler l'heure, ouvrir le disque de Windows et mettre à jour se font sans lui.
 - **Un seul clic dans les Réglages.** Le bureau et les fichiers gardent le double-clic.
 - Les favoris belges restent visibles sur toutes les pages, plus seulement sur un nouvel onglet.
-- **Pixel Duo 0.1.1**, en version d'essai : [installer sans clé USB](installation.md#sans-clé-usb-avec-pixel-duo), à côté de Windows. Il marche déjà avec la 0.9.5. La 0.1.0 s'arrêtait sur un écran `grub>` au redémarrage : [que faire](depannage.md#écran-grub-après-pixel-duo).
+- **Pixel Duo 0.1.1** : [installer sans clé USB](installation.md#sans-clé-usb-avec-pixel-duo), à côté de Windows. Il marche déjà avec la 0.9.5. La 0.1.0 s'arrêtait sur un écran `grub>` au redémarrage : [que faire](depannage.md#écran-grub-après-pixel-duo).
 - L'installateur reconnaît un démarrage sans clé. Il n'utilise alors que la place réservée et ne propose jamais d'effacer un disque.
 
 ## Pixel OS 0.9.5
@@ -83,7 +83,9 @@ Première version. Retirée : son Wi-Fi ne fonctionne pas.
 
 ## Problèmes connus
 
-- Pas encore essayé sur de vrais ordinateurs : [ce qu'il reste à vérifier](../README.md#état-du-projet).
+- L'interface ralentit par moments, et certains clics sont mal pris en compte.
+- La carte d'identité reste à essayer avec un vrai lecteur : [l'état du projet](../README.md#état-du-projet).
+- Plume ne se met pas à jour avec le reste du système.
 - La clé installe le pilote NVIDIA libre, pas celui du fabricant.
 
 ---

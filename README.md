@@ -6,7 +6,7 @@
 
 <img src="docs/demarrage.gif" width="600" alt="Écran de démarrage de Pixel OS : le robot Pix lève le bras et salue, avec le texte « Bonjour ! Votre ordinateur démarre »">
 
-Version 0.9, phase alpha · Basé sur Debian 13 « Trixie » · En français · Gratuit, code libre
+Version 0.9, Release Candidate · Basé sur Debian 13 « Trixie » · En français · Gratuit, code libre
 
 **[Télécharger](https://github.com/asblPixels/Pixel-OS-/releases/latest) · [Essayer](docs/essayer.md) · [Installer](docs/installation.md) · [Sans clé USB](#pixel-duo--installer-sans-clé-usb) · [Obtenir de l'aide](#aide-et-contact)**
 
@@ -19,6 +19,7 @@ Version 0.9, phase alpha · Basé sur Debian 13 « Trixie » · En français · 
 - [Qu'est-ce que l'ASBL Pixel's ?](#quest-ce-que-lasbl-pixels-)
 - [Qu'est-ce que Pixel OS ?](#quest-ce-que-pixel-os-)
   - [Fait pour la Belgique](#fait-pour-la-belgique)
+- [Pixel OS de tout près](#pixel-os-de-tout-près)
 - [Suivre le guide](#suivre-le-guide)
 - [Installer en trois étapes](#installer-en-trois-étapes)
 - [Déjà installé ? Mettre à jour](#déjà-installé--mettre-à-jour)
@@ -30,8 +31,8 @@ Version 0.9, phase alpha · Basé sur Debian 13 « Trixie » · En français · 
 
 Bienvenue sur Pixel OS, nous sommes ravis de vous accueillir ! Ce guide vous aide à bien commencer : essayer le système, l'installer, puis vous en servir chaque jour. Vous n'avez besoin d'aucune connaissance en informatique.
 
-> [!WARNING]
-> **Phase alpha : version de test.** Les essais sur de vrais PC, fixes et portables, sont en cours. Des erreurs sont possibles. Sauvegardez vos fichiers avant de l'installer, et ne l'utilisez pas encore sur votre ordinateur principal.
+> [!NOTE]
+> **Release Candidate : la dernière étape avant la version 1.0.** Pixel OS est fonctionnel. Il reste quelques soucis d'interface : des ralentissements et des clics parfois mal pris en compte. Comme avant toute installation, sauvegardez d'abord vos fichiers.
 
 ## Qu'est-ce que l'ASBL Pixel's ?
 
@@ -116,6 +117,43 @@ Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il dem
 
 Pour les documents, nous utilisons **Plume**, le traitement de texte de l'ASBL, et **LibreOffice** pour les tableaux et les présentations. **Brave** sert à aller sur Internet, **Thunderbird** au courrier et **VLC** à la musique et aux vidéos.
 
+## Pixel OS de tout près
+
+De vraies captures d'écran, vues de près. Ce sont les petits détails qui rendent un ordinateur agréable.
+
+<img src="docs/gros-plans/pix.jpg" width="800" alt="Gros plan sur Pix, le robot de Pixel OS, qui salue">
+
+**Voici Pix.** Il vous accueille au démarrage, vous guide pendant l'installation et vous présente le système.
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/gros-plans/windows.jpg" alt="Menu façon Windows, avec Favoris, Fichiers, Internet, Courriel et Plume"><br><b>Vous connaissez déjà</b><br>Le menu est là où vous le cherchez, avec des noms simples.</td><td width="50%" valign="top"><img src="docs/gros-plans/mac.jpg" alt="Coin d'une fenêtre façon Mac, avec trois boutons ronds à gauche"><br><b>Ou plutôt façon Mac ?</b><br>Trois apparences au choix. Le changement est immédiat, sans redémarrer.</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gros-plans/sombre.jpg" alt="Fenêtre Fichiers en thème sombre"><br><b>Doux pour les yeux, le soir</b><br>Un clic sur « Clair ou sombre » et tout le bureau suit.</td><td width="50%" valign="top"><img src="docs/gros-plans/recherche.jpg" alt="Recherche d'applications et grandes icônes"><br><b>Tout se trouve en un instant</b><br>La touche Windows montre toutes les applications, avec une recherche.</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gros-plans/plume.jpg" alt="Ruban de Plume, avec Fichier, Accueil et Coller"><br><b>Vos documents Word s'ouvrent ici</b><br>Plume est déjà installé : pas de compte, et pas besoin d'Internet.</td><td width="50%" valign="top"><img src="docs/gros-plans/dictee.jpg" alt="Bouton Dicter, avec un micro, dans le ruban de Plume"><br><b>Parlez, Plume écrit</b><br>Le bouton « Dicter » est dans le ruban, à portée de main.</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gros-plans/belgique.jpg" alt="Favoris belges dans Brave : Belgium.be, Ma eBox, CSAM, Tax-on-web"><br><b>La Belgique, déjà dans les favoris</b><br>47 sites rangés par thème, pour éviter les faux liens.</td><td width="50%" valign="top"><img src="docs/gros-plans/tableur.jpg" alt="Un petit budget ouvert dans le tableur LibreOffice"><br><b>Le budget du mois, sans abonnement</b><br>Le tableur et les présentations sont compris.</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gros-plans/duo.jpg" alt="Barre de Pixel Duo qui réserve 100 Go à Pixel OS, et bouton Installer"><br><b>Glissez, c'est réglé</b><br>Pixel Duo fait de la place à côté de Windows, sans clé USB.</td><td width="50%" valign="top"><img src="docs/gros-plans/demarrage.jpg" alt="Menu de démarrage avec Pixel OS, Options avancées et Windows"><br><b>Gardez Windows, si vous voulez</b><br>À chaque démarrage, vous choisissez l'un ou l'autre.</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/gros-plans/cle.jpg" alt="Menu de la clé USB : Installer Pixel OS ou Essayer sans installer"><br><b>Essayez avant de vous décider</b><br>Depuis la clé, « Essayer sans installer » ne modifie rien sur votre ordinateur.</td><td width="50%" valign="top"><img src="docs/gros-plans/aide.jpg" alt="Page d'aide avec le téléphone, WhatsApp, l'e-mail et le site de l'ASBL"><br><b>De vraies personnes derrière</b><br>L'ASBL est à Boussu, et ses coordonnées sont dans le système.</td></tr>
+</table>
+
+<details>
+<summary><b>Voir toutes les captures en entier</b></summary>
+
+<table>
+<tr><td width="50%" align="center"><img src="docs/bureau.png" alt="Le bureau"><br>Le bureau</td><td width="50%" align="center"><img src="docs/menu.png" alt="Les applications"><br>Les applications</td></tr>
+<tr><td width="50%" align="center"><img src="docs/windows.png" alt="Façon Windows 10"><br>Façon Windows 10</td><td width="50%" align="center"><img src="docs/mac.png" alt="Façon Mac"><br>Façon Mac</td></tr>
+<tr><td width="50%" align="center"><img src="docs/fichiers.png" alt="Thème clair"><br>Thème clair</td><td width="50%" align="center"><img src="docs/sombre.png" alt="Thème sombre"><br>Thème sombre</td></tr>
+<tr><td width="50%" align="center"><img src="docs/plume.png" alt="Plume"><br>Plume</td><td width="50%" align="center"><img src="docs/tableur.png" alt="Tableur"><br>Tableur</td></tr>
+<tr><td width="50%" align="center"><img src="docs/connexion.png" alt="Connexion"><br>Connexion</td><td width="50%" align="center"><img src="docs/a-propos.png" alt="Aide et contact"><br>Aide et contact</td></tr>
+<tr><td width="50%" align="center"><img src="docs/menu-cle.png" alt="Menu de la clé USB"><br>Menu de la clé USB</td><td width="50%" align="center"><img src="docs/choix.png" alt="Choix au démarrage"><br>Choix au démarrage</td></tr>
+</table>
+
+<img src="docs/installation.png" width="800" alt="Trois temps de l'installation : Enter, la barre de progression, puis « C'est prêt ! »">
+
+<img src="docs/fonds.jpg" width="800" alt="Galerie des vingt et un fonds d'écran">
+
+</details>
+
+La suite dans la [visite en images](docs/decouvrir.md).
+
 ## Suivre le guide
 
 Lisez les chapitres dans l'ordre, ou allez droit à celui qu'il vous faut.
@@ -168,19 +206,21 @@ En quatre étapes : ouvrez le logiciel, choisissez la taille, cliquez sur « Ins
 | Ordinateur | Démarrage UEFI et disque GPT, presque tous depuis 2012. Les plus anciens demandent une clé |
 | Place libre | Environ 47 Go sur `C:` |
 
-> [!WARNING]
-> **Pixel Duo est en version d'essai.** L'installation est vérifiée sur PC virtuel avec un Windows simulé, pas encore sur un vrai PC. Sauvegardez vos fichiers, et commencez par un ordinateur de test.
+> [!IMPORTANT]
+> **Pixel Duo est fonctionnel à partir de la version 0.1.1**, celle du lien ci-dessus. Elle corrige l'arrêt sur l'écran `grub>` au redémarrage. Si vous avez gardé la 0.1.0, téléchargez-le à nouveau. Avant de commencer, sauvegardez vos fichiers et notez votre [clé de récupération BitLocker](docs/installation.md#sans-clé-usb-avec-pixel-duo).
 
 Pixel Duo est une version modifiée de [hop](https://github.com/Arjun-Ingole/hop), d'Arjun Ingole. [Son code](pixel-duo/).
 
 ## État du projet
 
-Pixel OS est en **phase alpha** : il est complet, et il se teste. [Dites-nous ce qui ne va pas](docs/contribuer.md#signaler-un-problème), c'est ainsi qu'il arrivera à la version 1.0.
+Pixel OS est en **Release Candidate** : tout est en place, il reste à polir l'interface avant la version 1.0. [Dites-nous ce qui ne va pas](docs/contribuer.md#signaler-un-problème), c'est ainsi qu'il y arrivera.
 
 | | |
 |---|---|
-| ✅ Vérifié sur PC virtuels | Fabrication de la clé, essai sans installer, installation et premier démarrage (BIOS, UEFI et Secure Boot), installation à côté d'un Windows simulé, avec ou sans clé, bureau, trois apparences, applications d'office |
-| ⏳ Essais en cours sur PC fixes et portables | Pixel Duo, un vrai Windows à côté, BitLocker, Wi-Fi, son, veille, batterie et modes d'énergie, liaison avec un téléphone, luminosité, stabilité de Brave, dictée de Plume, imprimantes et scanners, lecteur de carte d'identité, pilote NVIDIA |
+| ✅ Fonctionnel | Le système : clé USB, essai sans installer, installation, démarrage, bureau, applications et mises à jour |
+| ✅ Fonctionnel | Pixel Duo, à partir de la version 0.1.1 |
+| 🔧 À corriger | L'interface : quelques ralentissements, et des clics parfois mal pris en compte |
+| ⏳ À confirmer | La carte d'identité, avec un vrai lecteur et une vraie carte |
 
 ## Aide et contact
 
