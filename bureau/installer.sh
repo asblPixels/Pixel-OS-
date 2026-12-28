@@ -270,8 +270,6 @@ for n in lxqt-about start-here start-here-lxqt lxqt desktop-environment-lxqt; do
 cp -r "$icones/apps" "$icones/places" "$icones-barre/"
 for n in lxqt-about start-here start-here-lxqt lxqt desktop-environment-lxqt; do ln -sf "$nous/symbole-clair.svg" "$icones-barre/apps/$n.svg"; done
 theme_icones "$icones-barre" "Pixel OS (barre)" Papirus-Dark
-# Nos logiciels, dessinés comme dans nos menus. En cas d'échec, ceux de Papirus restent.
-python3 -I "$nous/ecrans/icones.py" "$icones" "$icones-barre" || echo "Icônes de nos logiciels : celles de Papirus restent." >&2
 # Son, réseau, batterie : LXQt les reteinte s'ils gardent leur classe de couleur, et Papirus les dessine pour une barre sombre
 cd /usr/share/icons/Papirus/22x22/panel
 for f in audio-volume*.svg network*.svg nm-*.svg battery*.svg bluetooth*.svg blueman*.svg \
@@ -281,6 +279,8 @@ for f in audio-volume*.svg network*.svg nm-*.svg battery*.svg bluetooth*.svg blu
   done
 done
 cd "$ici"
+# Nos icônes, dessinés comme dans nos menus. En cas d'échec, ceux de Papirus restent.
+python3 -I "$nous/ecrans/icones.py" "$icones" "$icones-barre" || echo "Nos icônes : celles de Papirus restent." >&2
 
 # Menu : des noms simples, et les outils techniques masqués (toujours lançables).
 # On travaille sur des copies prioritaires, jamais sur les fichiers des paquets.
