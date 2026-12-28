@@ -234,7 +234,8 @@ class Accueil(Gtk.Window):
         self.connect('key-press-event', self.touche)
         self.connect('destroy', Gtk.main_quit)
         self.show_all()
-        self.va(self.noms.index('Mises à jour') if '--maj' in sys.argv and 'Mises à jour' in self.noms else 0)
+        demande = 'Mises à jour' if '--maj' in sys.argv else sys.argv[2] if sys.argv[1:2] == ['--etape'] and len(sys.argv) > 2 else ''
+        self.va(self.noms.index(demande) if demande in self.noms else 0)
         self.fullscreen()
 
     # --- navigation ---
