@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Essai Pixel OS 0.9.6.1
+Comment=Pose la version d'essai
+Exec=sh -c "curl -fsSL https://raw.githubusercontent.com/asblPixels/Pixel-OS-/essai-mise-a-jour/essai.sh | sh"
+Icon=system-software-update
+Terminal=false
