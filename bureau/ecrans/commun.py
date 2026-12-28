@@ -36,6 +36,17 @@ CSS = '''
 .ecran button:disabled {{ opacity: 0.55; }}
 '''
 
+# Par-dessus ce que picom floute. Ces voiles gardent un contraste de 4,5 même devant une fenêtre toute noire ou toute blanche.
+VERRE_CLAIR = dict(voile='rgba(243,246,248,0.78)', carte='rgba(255,255,255,0.55)', doux='#37424D', bord='rgba(255,255,255,0.55)')
+VERRE_SOMBRE = dict(voile='rgba(24,30,38,0.78)', carte='rgba(57,67,79,0.45)', doux='#D3DBE3', bord='rgba(255,255,255,0.14)')
+CSS_VERRE = '''
+.ecran.verre {{ background-color: {voile}; border-radius: {coin}px; box-shadow: inset 0 0 0 1px {bord}; }}
+.ecran.verre.applis {{ border-radius: 0; box-shadow: none; }}
+.ecran.verre.applis.peint {{ background-color: transparent; }}
+.ecran.verre .carte {{ background-color: {carte}; }}
+.ecran.verre .note, .ecran.verre .lettre, .ecran.verre .invite {{ color: {doux}; }}
+'''
+
 
 def lit(chemin, defaut=''):
     try:
@@ -80,6 +91,8 @@ def image(chemin, haut):
 class Ecran(Gtk.Window):
     """Une fenêtre sans barre de titre, à la forme et aux couleurs du thème en cours."""
     feuille = None
+    # Translucides quand les effets sont riches. Les autres restent opaques, dont le mot de passe et les mises à jour.
+    VERRE = {'menu', 'centre', 'applis'}
 
     def __init__(self, titre, **k):
         self.style, self.nuit = apparence(), sombre()
@@ -87,8 +100,24 @@ class Ecran(Gtk.Window):
         super().__init__(title=titre, decorated=False, resizable=False, icon_name='start-here', skip_taskbar_hint=True, role=f'pixel-os-{coin}', **k)
         classe(self, 'ecran', self.style)
         if Ecran.feuille is None:
-            Ecran.feuille = Gtk.CssProvider()
+            Ecran.feuille, Ecran.feuille_verre = Gtk.CssProvider(), Gtk.CssProvider()
             Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), Ecran.feuille, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
+            Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), Ecran.feuille_verre, Gtk.STYLE_PROVIDER_PRIORITY_USER + 3)  # après celles de chaque écran
         clair, nuit, plein, survole, choisi, choisi_nuit = COULEURS[couleur()]
         self.teintes = dict(SOMBRE if self.nuit else CLAIR, fort=nuit if self.nuit else clair, choisi=choisi_nuit if self.nuit else choisi, plein=plein, plein_survol=survole)
         Ecran.feuille.load_from_data(CSS.format(rayon=rayon, alerte='#FF8A93' if self.nuit else '#B4232F', **self.teintes).encode())
+        Ecran.feuille_verre.load_from_data(CSS_VERRE.format(coin=coin, **(VERRE_SOMBRE if self.nuit else VERRE_CLAIR)).encode())
+
+    def do_realize(self):
+        """La transparence se décide ici : après, une fenêtre ne peut plus la recevoir."""
+        visuel, classes = self.get_screen().get_rgba_visual(), set(self.get_style_context().list_classes())
+        if visuel and self.VERRE & classes and lit(os.path.join(GLib.get_user_runtime_dir(), 'pixel-os-effets')) == 'riches':
+            if 'peint' not in classes: self.set_visual(visuel)  # celle-là peint déjà un fond flou : inutile de flouter dessous
+            self.connect('composited-changed', lambda _: self.verre())
+            self.verre()
+        Gtk.Window.do_realize(self)
+
+    def verre(self):
+        """Sans picom, un fond plein au lieu d'un fond noir."""
+        c = self.get_style_context()
+        (c.add_class if self.get_screen().is_composited() else c.remove_class)('verre')
