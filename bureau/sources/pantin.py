@@ -1,6 +1,6 @@
 """Pix articulé : les pièces de son dessin officiel (tête, corps, bras, jambes), découpées aux articulations.
 Il bouge et s'habille, mais ses pièces ne sont jamais redessinées. Repère : x = 0 au milieu du corps, y comme dans la planche."""
-import base64, io
+import base64, colorsys, io
 from functools import lru_cache
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -36,8 +36,24 @@ def uri(i):
     return f'<image x="{-L / 2}" y="0" width="{L}" height="{H}" href="data:image/png;base64,{base64.b64encode(t.getvalue()).decode()}"/>'
 
 
+def rose(i):
+    """Pixelle : les mêmes pièces que Pix, seul leur turquoise devient rose. L'écran, les yeux et les articulations restent."""
+    t, s, v = i.convert("RGB").convert("HSV").split()
+    turquoise = t.point(lambda x: 255 if 112 <= x <= 142 else 0)
+    vif = ImageChops.multiply(turquoise, s.point(lambda x: min(255, max(0, (x - 50) * 4)))).filter(ImageFilter.GaussianBlur(.6))
+    teint = Image.merge("HSV", (t.point(lambda x: (x + 109) % 256), s.point(lambda x: round(x * .62)), v.point(lambda x: min(255, round(x * 1.06))))).convert("RGB")
+    neuf = Image.composite(teint, i.convert("RGB"), vif)
+    neuf.putalpha(i.getchannel("A"))
+    return neuf
+
+
+CILS = "".join(f'<path d="M{c * 101} 172 l{c * 15} -13 M{c * 107} 185 l{c * 18} -8 M{c * 92} 161 l{c * 10} -15" stroke="#FFE3F1" stroke-width="6" stroke-linecap="round"/>' for c in (-1, 1))
+NOEUD = ('<g transform="translate(92 62) rotate(24)"><path d="M0 0 C-22 -44 -78 -46 -72 0 C-78 46 -22 44 0 0Z M0 0 C22 -44 78 -46 72 0 C78 46 22 44 0 0Z" fill="#FF3D8B"/>'
+         '<path d="M-14 -4 L-52 -16 M-14 6 L-50 18 M14 -4 L52 -16 M14 6 L50 18" stroke="#C81E68" stroke-width="5" stroke-linecap="round"/><rect x="-16" y="-18" width="32" height="36" rx="13" fill="#FF7DB2"/></g>')
+
+
 @lru_cache(None)
-def pieces():
+def pieces(qui="pix"):
     moitie = coupe([(1905, 316), (1958, 316), (1990, 316), (1998, 324), (2030, 318), (2060, 340), (2066, 364), (2060, 380), (2050, 397), (2034, 407), (2023, 408),
                     (2024, 440), (2012, 466), (1999, 471), (1950, 501), (1905, 505)])
     corps = Image.alpha_composite(miroir(moitie), moitie)
@@ -60,23 +76,24 @@ def pieces():
     ouverte = coupe([(695, 316), (703, 326), (707, 340), (702, 354), (690, 366), (680, 370), (664, 364), (640, 364), (594, 318), (590, 300), (570, 272), (545, 252), (545, 226), (563, 220), (566, 193),
                      (592, 188), (598, 176), (618, 174), (629, 187), (633, 206), (637, 219), (645, 228), (647, 214), (655, 205), (668, 204), (677, 213), (676, 232),
                      (671, 246), (671, 252), (664, 262), (665, 267), (682, 282), (695, 304)], 688)
-    return {n: uri(i) for n, i in {
+    return {n: uri(i if qui == "pix" else rose(i)) for n, i in {
         "corps": corps, "calme": calme, "rire": rire, "ouverte": miroir(ouverte),
         "poing": coupe([(2051, 369), (2060, 368), (2068, 374), (2130, 420), (2130, 545), (2030, 545), (2030, 466), (2024, 440), (2023, 404), (2025, 396), (2025, 389), (2038, 380)]),
         "jambe_d": coupe(jambe), "jambe_g": coupe([(2 * AXE - x, y) for x, y in jambe])}.items()}
 
 
-def bras(main="poing", angle=0, objet="", dessus=False):
+def bras(main="poing", angle=0, objet="", dessus=False, qui="pix"):
     """Un avant-bras : angle > 0 le lève vers l'extérieur. L'objet est dessiné droit, sa prise en (0, 0), sous les doigts (ou dessus)."""
     x, y = (160, 497) if main == "poing" else (125 + 66, 386 - 92)
     tenu = f'<g transform="translate({x} {y}) rotate({angle})">{objet}</g>'
-    piece = pieces()[main] if main == "poing" else f'<g transform="translate({COUDE[0]} {COUDE[1] - 347})">{pieces()[main]}</g>'
+    piece = pieces(qui)[main] if main == "poing" else f'<g transform="translate({COUDE[0]} {COUDE[1] - 347})">{pieces(qui)[main]}</g>'
     return f'<g transform="rotate({-angle} {COUDE[0]} {COUDE[1]})">{piece + tenu if dessus else tenu + piece}</g>'
 
 
-def pantin(cx, pieds, h=480, g=None, d=None, tete=0, rire=False, jambes=(0, 0), tour=0, habits="", chapeau="", dos="", devant="", ombre=.38, cle="p"):
+def pantin(cx, pieds, h=480, g=None, d=None, tete=0, rire=False, jambes=(0, 0), tour=0, habits="", chapeau="", dos="", devant="", ombre=.38, cle="p", qui="pix", noeud=True):
     """g et d : les réglages de bras(), à gauche et à droite de l'image. habits est limité au torse et laisse voir l'anneau lumineux, chapeau suit la tête."""
-    p, e = pieces(), h / 616
+    p, e = pieces(qui), h / 616
+    if qui != "pix": chapeau = CILS + NOEUD * noeud + chapeau
     s = f'<ellipse cx="{cx}" cy="{pieds - 9}" rx="{h * .29}" ry="{h * .035}" fill="#04101c" opacity="{ombre}" filter="url(#flou8)"/>' if ombre else ""
     hx, hy = HANCHE
     membres = "".join(f'<circle cx="{c * hx}" cy="{hy - 4}" r="21" fill="#10243a"/><g transform="rotate({-c * a} {c * hx} {hy})">{p[n]}</g>' for c, a, n in ((-1, jambes[0], "jambe_g"), (1, jambes[1], "jambe_d")))
@@ -84,4 +101,4 @@ def pantin(cx, pieds, h=480, g=None, d=None, tete=0, rire=False, jambes=(0, 0), 
                 f'<ellipse cx="0" cy="322" rx="45" ry="15" fill="#0b1826"/>{p["corps"]}'
                 f'<clipPath id="{cle}"><path clip-rule="evenodd" d="{TORSE}M-35 393 a35 35 0 1 0 70 0 a35 35 0 1 0 -70 0Z"/></clipPath><g clip-path="url(#{cle})">{habits}</g>'
                 f'<g transform="rotate({tete} 0 318)">{p["rire" if rire else "calme"]}{chapeau}</g>{devant}'
-                f'<g transform="scale(-1 1)">{bras(**(g or {}))}</g>{bras(**(d or {}))}</g>')
+                f'<g transform="scale(-1 1)">{bras(**(g or {}), qui=qui)}</g>{bras(**(d or {}), qui=qui)}</g>')

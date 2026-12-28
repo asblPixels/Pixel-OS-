@@ -6,6 +6,8 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.9](#pixel-os-0969)
+- [Pixel OS 0.9.6.8](#pixel-os-0968)
 - [Pixel OS 0.9.6.7](#pixel-os-0967)
 - [Pixel OS 0.9.6.6](#pixel-os-0966)
 - [Pixel OS 0.9.6.5](#pixel-os-0965)
@@ -23,6 +25,16 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.9
+
+- **Cinquante nouveaux fonds d'écran** : le logo Pixel OS dans tous ses états, une ville cyberpunk, la Belgique avec **Manneken-Pix**, la friterie, la mer du Nord et la mine…
+- **Pixelle arrive** : la complice rose de Pix a ses propres fonds, et d'autres avec lui.
+- **Les fonds sont rangés par famille** dans les Réglages.
+
+## Pixel OS 0.9.6.8
+
+- **Corrigé** : les icônes ne disparaissent plus quand on change la couleur des dossiers.
 
 ## Pixel OS 0.9.6.7
 

@@ -30,7 +30,7 @@ rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directorie
   /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
   /usr/share/plank/themes/Pixel-OS* /opt/brave.com/brave/initial_preferences \
   /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about /usr/local/bin/lxqt-config /usr/share/polkit-1/rules.d/40-pixel-os.rules "$reglages" "$session" "$connexion" \
-  "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
+  "$polices" "$gnome" "$icones" "$icones-barre" "$icones"-dossiers-* "$icones-barre"-dossiers-* /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
   /usr/share/sddm/themes/pixel-os "$kvantum"
 
 # Fichier partagé avec le module plume/ : on n'y touche que nos lignes.
@@ -435,6 +435,6 @@ done
 echo "[$ordre]" > "$nous/dock/ordre"
 
 # Ce qui, en changeant, demande de refaire la barre de chacun à sa prochaine ouverture de session (pixel-os habillage)
-cat "$nous"/apparences/*/panel.conf "$nous"/apparences/*/barre.qss "$nous"/couleurs/*.sed "$themes"/Pixel-OS*/*.qss /usr/share/themes/Pixel-OS*/gtk-3.0/gtk.css "$kvantum"/* | cksum > "$nous/habillage"
+cat "$nous/ecrans/icones.py" "$nous"/apparences/*/panel.conf "$nous"/apparences/*/barre.qss "$nous"/couleurs/*.sed "$themes"/Pixel-OS*/*.qss /usr/share/themes/Pixel-OS*/gtk-3.0/gtk.css "$kvantum"/* | cksum > "$nous/habillage"
 
 echo "Bureau installé. Redémarrez pour le voir."

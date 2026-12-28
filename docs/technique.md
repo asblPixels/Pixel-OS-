@@ -88,7 +88,7 @@ La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà inst
 
 - Internet (Brave), courriel, tableur et présentations (LibreOffice), photos, musique, vidéos, appareil photo, scanner, imprimantes, Bluetooth et captures d'écran.
 - La Logithèque, avec les applications de Debian et de Flathub (Flatpak), mises à jour toutes seules.
-- Trois apparences (Pixel OS, façon Windows 10, façon Mac) en clair ou en sombre, et trente et un fonds d'écran : Réglages, puis « Apparence », « Clair ou sombre » ou « Fonds d'écran ».
+- Trois apparences (Pixel OS, façon Windows 10, façon Mac) en clair ou en sombre, et quatre-vingt-un fonds d'écran : Réglages, puis « Apparence », « Clair ou sombre » ou « Fonds d'écran ».
 - Pas de mot de passe pour les gestes courants : la liste est dans `40-pixel-os.rules`. Elle ne vaut que devant l'écran, pour un compte administrateur. Un programme malveillant déjà lancé dans la session pourrait donc installer un logiciel de Debian ou de Flathub sans le demander.
 - Un menu réduit à l'essentiel. Terminal, dessin, archives, lecteur PDF et réglages techniques reviennent avec Réglages, « Outils avancés ».
 - Les couleurs, les polices et les icônes de Pixel OS, sans modifier les fichiers des paquets Debian.
