@@ -21,6 +21,7 @@ Version 0.9, phase alpha · Basé sur Debian 13 « Trixie » · En français · 
   - [Fait pour la Belgique](#fait-pour-la-belgique)
 - [Suivre le guide](#suivre-le-guide)
 - [Installer en trois étapes](#installer-en-trois-étapes)
+- [Déjà installé ? Mettre à jour](#déjà-installé--mettre-à-jour)
 - [Pixel Duo : installer sans clé USB](#pixel-duo--installer-sans-clé-usb)
 - [État du projet](#état-du-projet)
 - [Aide et contact](#aide-et-contact)
@@ -103,7 +104,7 @@ Impôts, pension, santé, banque : les démarches belges sont prêtes dès le pr
 
 Pixel's ASBL n'est liée ni à ces institutions, ni à ces banques. Un lien ne marche plus ? [Signalez-le](docs/contribuer.md#signaler-un-problème).
 
-Ces outils sont dans la clé depuis la **version 0.9.5**. Sur un Pixel OS plus ancien : [téléchargez la mise à jour](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/Mettre-a-jour-Pixel-OS.desktop), ouvrez-la et cliquez sur « Exécuter ». [Pas à pas](docs/utiliser.md#les-nouvelles-versions-de-pixel-os).
+Ces outils sont dans la clé depuis la **version 0.9.5**. Sur un Pixel OS plus ancien : [téléchargez la mise à jour](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/Mettre-a-jour-Pixel-OS.desktop), ouvrez-la et cliquez sur « Exécuter ». [Pas à pas](docs/utiliser.md#télécharger-la-mise-à-jour).
 
 Le lecteur de cartes n'a pas encore été essayé avec une vraie carte. [Le mode d'emploi complet](docs/utiliser.md#carte-didentité-banque-et-administration).
 
@@ -111,7 +112,7 @@ Le lecteur de cartes n'a pas encore été essayé avec une vraie carte. [Le mode
 
 <img src="docs/bureau.png" width="800" alt="Bureau bleu et sarcelle avec Pix qui salue, une barre fine en haut avec Activités, la date et l'heure, et un dock arrondi en bas">
 
-Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il peut ressembler à GNOME, à Windows 10 ou à un Mac, en clair ou en sombre.
+Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il a sa propre apparence, et peut aussi prendre la disposition de Windows 10, de Windows 11 ou d'un Mac, en clair ou en sombre, avec huit couleurs au choix.
 
 Pour les documents, nous utilisons **Plume**, le traitement de texte de l'ASBL, et **LibreOffice** pour les tableaux et les présentations. **Brave** sert à aller sur Internet, **Thunderbird** au courrier et **VLC** à la musique et aux vidéos.
 
@@ -136,6 +137,12 @@ Pour aller plus loin : [Visite en images](docs/decouvrir.md) · [Guide technique
 3. Démarrez l'ordinateur sur la clé et appuyez sur Enter.
 
 L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier démarrage. Tout est détaillé dans [Installer définitivement](docs/installation.md).
+
+## Déjà installé ? Mettre à jour
+
+Pixel OS se met à jour tout seul. Pour vérifier vous-même : « Réglages », puis « Mises à jour » (à partir de la 0.9.7).
+
+Une version plus ancienne, ou pas d'Internet ? Pas besoin de la clé complète : [téléchargez la mise à jour](docs/utiliser.md#télécharger-la-mise-à-jour), 8 Mo.
 
 ## Pixel Duo : installer sans clé USB
 

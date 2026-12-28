@@ -36,7 +36,7 @@ rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directorie
 # Fichier partagé avec le module plume/ : on n'y touche que nos lignes.
 defauts=/etc/xdg/lxqt-mimeapps.list
 if [ -f "$defauts" ]; then
-  sed -i -E '/=(pcmanfm-qt|firefox-esr|brave-browser|thunderbird|lximage-qt|vlc|qpdfview)\.desktop$/d' "$defauts"
+  sed -i -E '/=(pcmanfm-qt|firefox-esr|brave-browser|thunderbird|lximage-qt|vlc|qpdfview|org\.kde\.discover)\.desktop$/d' "$defauts"
   if ! grep -qvxF '[Default Applications]' "$defauts"; then rm "$defauts"; fi
 fi
 

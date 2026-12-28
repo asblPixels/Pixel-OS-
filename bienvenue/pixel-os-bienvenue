@@ -435,7 +435,7 @@ class Accueil(Gtk.Window):
         return self.page('Vos mises à jour',
                          texte(f'Votre version : Pixel OS {version}.' if version else 'Votre Pixel OS peut recevoir des nouveautés.', 'nom'),
                          texte('Les nouveautés de Pixel OS, Plume, les favoris belges et la carte d’identité arrivent ici. Vos fichiers et vos réglages ne changent pas.', 'texte'),
-                         bouton, attente, etat, texte('Il faut Internet. Pour y revenir : Réglages, puis « Mettre à jour Pixel OS ».', 'note'))
+                         bouton, attente, etat, texte('Il faut Internet. Pour y revenir : Réglages, puis « Mises à jour ».', 'note'))
 
     def apparence(self):
         def teinte(v, nom):
