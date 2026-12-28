@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.10](#pixel-os-09610)
 - [Pixel OS 0.9.6.9](#pixel-os-0969)
 - [Pixel OS 0.9.6.8](#pixel-os-0968)
 - [Pixel OS 0.9.6.7](#pixel-os-0967)
@@ -25,6 +26,11 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.10
+
+- **Boussu en fonds d'écran** : la maison communale, le château et la gare, avec Pix, Pixelle et **Grospix**, l'ancien de la famille.
+- **Deux premiers fonds en 3D** : les pandas roux et le studio de Pix.
 
 ## Pixel OS 0.9.6.9
 
