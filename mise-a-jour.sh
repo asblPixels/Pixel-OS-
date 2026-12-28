@@ -25,7 +25,8 @@ mise_a_jour() {
   systemctl daemon-reload
   systemctl start pixel-os-maj.timer
   sh "$d/source/maj/prepare"
+  touch /var/lib/pixel-os/maj/tout-de-suite  # poser maintenant, sans attendre un redémarrage
   /usr/local/sbin/pixel-os-maj || echo "Plume se mettra à jour plus tard, toute seule."
-  echo "Pixel OS est à jour. Au prochain allumage, vous verrez aussi son nouvel habillage."
+  echo "Pixel OS est à jour, sans redémarrer. Le bureau se rafraîchit dans quelques secondes."
 }
 mise_a_jour

@@ -248,11 +248,9 @@ class Suivi:
         elif code: self.dis('ecoute', 'Ce n’est pas terminé', dit, [('Réessayer', self.installe), ('Fermer', self.ferme_tout)])
         else: self.dis('content', 'C’est fait', dit, [('Fermer', self.ferme_tout)])
 
-    def pret(self, dit=''):
-        self.dis('content', 'Redémarrez quand vous voulez', dit or f'Pixel\u00a0OS\u00a0{prete()} est prêt : il s’installera au prochain allumage. Rien ne presse.', [('Redémarrer', redemarre), ('Plus tard', self.ferme_tout)])
+    def pret(self, _dit=''):
+        self.dis('content', f'Pixel\u00a0OS\u00a0{prete()} est téléchargé', 'Il s’applique en une minute, sans redémarrer ni fermer vos logiciels. Sinon, il se posera au prochain allumage.', [('Appliquer maintenant', self.installe), ('Plus tard', self.ferme_tout)])
 
-
-def redemarre(): subprocess.Popen(['lxqt-leave', '--reboot'], stdin=subprocess.DEVNULL)  # il demande confirmation
 
 
 suivi = Suivi()

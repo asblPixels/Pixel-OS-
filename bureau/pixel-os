@@ -409,6 +409,13 @@ case ${1:-} in
     if [ -e "$config/lxqt/panel.conf" ]; then teint_themes; barre; fi
     mkdir -p "$config/pixel-os"
     cp "$nous/habillage" "$config/pixel-os/habillage" ;;
+  rafraichis)
+    # Une mise à jour vient d'être posée, bureau ouvert : comme à l'ouverture de session, sans toucher aux fenêtres ni au fond.
+    habille
+    coins
+    dock
+    mkdir -p "$config/pixel-os"
+    cp "$nous/habillage" "$config/pixel-os/habillage" ;;
   session)
     noms
     mkdir -p "$config/pixel-os"

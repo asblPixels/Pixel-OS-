@@ -13,6 +13,7 @@ mkdir -p "$attente"
 if [ "${1:-}" = --maintenant ]; then
   # Par le service : fermer la fenêtre de Pix ne coupe pas une installation en route.
   code=0
+  : > "$attente/tout-de-suite"  # la personne attend : poser aussi l'habillage, bureau ouvert
   systemctl start pixel-os-maj.service || code=1
   cat "$attente/message"
   exit $code
@@ -96,6 +97,18 @@ if [ -n "$installee" ] && version=$(derniere Plume) && dpkg --compare-versions "
   elif [ -z "$somme" ]; then tard="${tard}La nouvelle version de Plume arrive bientôt. "
   elif PLUME_VERSION=$version PLUME_SOMME=$somme sh "$opt/plume/installer.sh"; then bilan="${bilan}Plume est à jour. "
   else dis "${bilan}Plume n'a pas pu se mettre à jour. Nouvel essai demain."; exit 1; fi
+fi
+
+# Demandée par la personne : posée maintenant, comme à l'allumage. Son bureau voit la version changer et se rafraîchit (bureau/ecrans/avis.py).
+if [ -e "$attente/tout-de-suite" ]; then
+  mv -f "$attente/tout-de-suite" "$attente/demande"
+  if [ -e "$attente/pret" ]; then
+    voulue=$(lis "$prepare/version")
+    exec 9>&-  # la pose prend le même verrou
+    sh "$0" --demarrage || true
+    if [ "$(lis "$opt/version")" = "$voulue" ]; then bilan="Pixel OS $voulue est installé. Rien à redémarrer. "
+    else bilan="Cette version n'a pas pu s'installer. Votre ordinateur a gardé la précédente. "; fi
+  fi
 fi
 
 [ -n "$bilan$tard" ] || bilan="Pixel OS est à jour. Rien à faire."
