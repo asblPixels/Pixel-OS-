@@ -96,7 +96,7 @@ Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape pa
 
 <img src="docs/installation.png" width="800" alt="Trois temps de l'installation : Enter, la barre de progression, puis « C'est prêt ! »">
 
-<img src="docs/fonds.jpg" width="800" alt="Galerie des vingt et un fonds d'écran">
+<img src="docs/fonds.jpg" width="800" alt="Galerie de trente fonds d'écran">
 
 </details>
 

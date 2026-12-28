@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.7](#pixel-os-0967)
 - [Pixel OS 0.9.6.6](#pixel-os-0966)
 - [Pixel OS 0.9.6.5](#pixel-os-0965)
 - [Pixel OS 0.9.6.4](#pixel-os-0964)
@@ -22,6 +23,11 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.7
+
+- **Dix nouveaux fonds d'écran avec Pix en action** : cuisine, skate, jardin, chantier, lecture, super-héros, peinture, pluie, football et ski.
+- **La couleur des dossiers au choix** : dix couleurs, dans les Réglages, à côté de la couleur du thème.
 
 ## Pixel OS 0.9.6.6
 

@@ -1,5 +1,6 @@
 """Dessine les icônes de nos logiciels, des réglages, des dossiers et de la barre, pour nos deux thèmes d'icônes.
-python3 icones.py THEME_CLAIR THEME_SOMBRE"""
+python3 icones.py THEME_CLAIR THEME_SOMBRE
+python3 icones.py --dossiers COULEUR THEME : les seuls dossiers, dans la couleur choisie par la personne"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import formes
@@ -40,14 +41,28 @@ DOSSIERS = [
     ('photo', 'folder-pictures folder-images'), ('note', 'folder-music'), ('video', 'folder-videos folder-video'), ('fleche', 'folder-download folder-downloads'),
 ]
 
-# Le fond presque noir de Plume, de la calculatrice et du terminal s'éclaircit pour une barre sombre.
-for theme, encre, noir in zip(sys.argv[1:], ('#2A323C', '#E9EDF1'), (ENCRE, '#4A5764')):
-    def pose(chemin, dessin):
-        chemin = f'{theme}/{chemin}.svg'
-        if os.path.islink(chemin): os.unlink(chemin)  # sinon on écrirait dans l'icône de Papirus
-        with open(chemin, 'w', encoding='utf-8') as f: f.write(dessin + '\n')
-    for trait, fond, noms in [(LOGICIELS[i][1], LOGICIELS[i][2], noms) for i, noms in NOMS.items()] + AUTRES:
-        for nom in noms.split(): pose(f'apps/{nom}', formes.icone(trait, noir if fond == ENCRE else fond))
+# Une seule couleur par nom, assez soutenue pour que les signes blancs se lisent.
+TEINTES = {'turquoise': '#14A58E', 'bleu': '#2F7FD6', 'violet': '#8457C6', 'rose': '#D8508F', 'rouge': '#D34A4F', 'orange': '#E07B1F', 'jaune': '#E3A414', 'vert': '#45A049', 'gris': '#6E7F91', 'noir': '#3A4552'}
+
+
+def dossiers(theme, base):
     for signe, noms in DOSSIERS:
-        for nom in noms.split(): pose(f'places/{nom}', formes.dossier(signe))
-    for nom, trait in BARRE.items(): pose(f'apps/pixel-os-{nom}', svg(trait, 24, encre))
+        for nom in noms.split(): pose(f'{theme}/places/{nom}.svg', formes.dossier(signe, base))
+
+
+def pose(chemin, dessin):
+    if os.path.islink(chemin): os.unlink(chemin)  # sinon on écrirait dans l'icône de Papirus
+    with open(chemin, 'w', encoding='utf-8') as f: f.write(dessin + '\n')
+
+
+if __name__ == '__main__' and sys.argv[1] == '--dossiers':
+    os.makedirs(f'{sys.argv[3]}/places', exist_ok=True)
+    dossiers(sys.argv[3], TEINTES[sys.argv[2]])
+    sys.exit()
+
+# Le fond presque noir de Plume, de la calculatrice et du terminal s'éclaircit pour une barre sombre.
+for theme, encre, noir in zip(sys.argv[1:] if __name__ == '__main__' else (), ('#2A323C', '#E9EDF1'), (ENCRE, '#4A5764')):
+    for trait, fond, noms in [(LOGICIELS[i][1], LOGICIELS[i][2], noms) for i, noms in NOMS.items()] + AUTRES:
+        for nom in noms.split(): pose(f'{theme}/apps/{nom}.svg', formes.icone(trait, noir if fond == ENCRE else fond))
+    dossiers(theme, TEINTES['turquoise'])
+    for nom, trait in BARRE.items(): pose(f'{theme}/apps/pixel-os-{nom}.svg', svg(trait, 24, encre))
