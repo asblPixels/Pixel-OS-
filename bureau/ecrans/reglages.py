@@ -593,7 +593,18 @@ class Reglages(Ecran):
                 choix.append((n, f'{dossier}/{n} nuit.jpg' if self.nuit and os.path.exists(f'{dossier}/{n} nuit.jpg') else f'{dossier}/{f}'))
         vues = {c: Gtk.Image(width_request=150, height_request=84) for _, c in choix}
         def change(c): au_calme(lambda: lance('pixel-os', 'fonds', c), lambda _: Reglages.ici is self and self.va(self.page, garde=True))
-        g = self.tuiles([(c, n, vues[c]) for n, c in choix], actuel, change, 5)
+        # Par famille ; ce que la liste ne connaît pas va avec la première.
+        familles, par = [l.split('|') for l in lit(f'{dossier}/familles.txt').split('\n') if '|' in l], dict(choix)
+        rangs = {}
+        for f, n in familles:
+            if n in par: rangs.setdefault(f, []).append(n)
+        connus = {n for l in rangs.values() for n in l}
+        premier = next(iter(rangs), '')
+        rangs[premier] = [n for n in par if n not in connus] + rangs.get(premier, [])
+        g = boite(True, 8)
+        for f, l in rangs.items():
+            if f: g.pack_start(classe(texte(f, 'nom'), 'famille'), False, False, 0)
+            g.pack_start(self.tuiles([(par[n], n, vues[par[n]]) for n in l], actuel, change, 5), False, False, 0)
         def charge():  # hors de l'écran : les images sont grandes
             for c, v in vues.items():
                 try: p = GdkPixbuf.Pixbuf.new_from_file_at_scale(c, 150, 84, False)

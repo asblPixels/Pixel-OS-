@@ -11,7 +11,7 @@
 - [Plume, intégré d'origine](#plume-intégré-dorigine)
 - [Trois apparences](#trois-apparences)
 - [Clair ou sombre](#clair-ou-sombre)
-- [Trente et un fonds d'écran](#trente-et-un-fonds-décran)
+- [Quatre-vingt-un fonds d'écran](#quatre-vingt-un-fonds-décran)
 - [Et le reste](#et-le-reste)
 - [Ce que Pixel OS ajoute à Debian](#ce-que-pixel-os-ajoute-à-debian)
 
@@ -61,11 +61,11 @@ Un clic sur « Clair ou sombre », dans les applications, et tout le bureau chan
 
 Une application déjà ouverte peut demander d'être fermée puis rouverte pour changer tout à fait.
 
-## Trente et un fonds d'écran
+## Quatre-vingt-un fonds d'écran
 
-Vingt-cinq avec Pix : en cuisine, au ski, sous la pluie, dans l'espace, devant un terril du Borinage, à Noël… Et six plus sobres, qui ont chacun leur version de jour et de nuit : Pixels, Collines, Terrils, Vagues, Aurore et Uni.
+Rangés par famille : Pix en action, le logo Pixel OS, le cyberpunk, Pixelle, la Belgique (dont Manneken-Pix), Pix et Pixelle ensemble, et des paysages plus sobres.
 
-<img src="fonds.jpg" width="800" alt="Galerie de trente fonds d'écran">
+<img src="fonds.jpg" width="800" alt="Galerie de cinquante fonds d'écran">
 
 ## Et le reste
 
@@ -86,7 +86,7 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 | Musique et vidéos | Selon le bureau choisi | VLC et les formats courants |
 | Autres applications | Celles de Debian | Celles de Debian et de Flathub (Flatpak) |
 | Pilotes des fabricants | En partie à ajouter soi-même | Ajoutés, selon la carte graphique |
-| Apparence | Selon le bureau choisi | Trois au choix, en clair ou en sombre, et trente et un fonds d'écran |
+| Apparence | Selon le bureau choisi | Trois au choix, en clair ou en sombre, et quatre-vingt-un fonds d'écran |
 | Mises à jour | À régler | Automatiques, sans redémarrage imposé |
 | Mémoire pleine | Le PC peut se figer | Mémoire compressée pour l'éviter |
 | Besoin d'aide | Forums | Les coordonnées de Pixel's dans les applications |

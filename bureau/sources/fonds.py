@@ -5,6 +5,7 @@ import base64, io, math, os, random, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageFilter
+import scenes
 from pantin import pantin
 
 ICI = Path(__file__).parent
@@ -528,16 +529,24 @@ def _():
             + "".join(ov(r.uniform(0, 1920), r.uniform(0, 1080), 4, 4, "#fff", .8) for _ in range(90)))
 
 
-FILTRES = ''.join(f'<filter id="{n}" x="-50%" y="-50%" width="200%" height="200%">{f}</filter>' for n, f in {
-    "flou8": '<feGaussianBlur stdDeviation="8"/>', "flou60": '<feGaussianBlur stdDeviation="60"/>',
-    "lueur": '<feGaussianBlur stdDeviation="9" result="f"/><feMerge><feMergeNode in="f"/><feMergeNode in="f"/><feMergeNode in="SourceGraphic"/></feMerge>'}.items())
+scenes.installe(SCENES, degrade, plein, crete, etoiles, foret, sapin, nuage, tr, fo, bo, ov, ici, echarpe)
+
+
+FILTRES = ''.join(f'<filter id="{n}" {z}>{f}</filter>' for n, z, f in (
+    ("flou8", 'x="-50%" y="-50%" width="200%" height="200%"', '<feGaussianBlur stdDeviation="8"/>'), ("flou60", 'x="-50%" y="-50%" width="200%" height="200%"', '<feGaussianBlur stdDeviation="60"/>'),
+    # en coordonnées fixes : un trait bien droit n'a pas de hauteur, et disparaîtrait
+    ("lueur", 'filterUnits="userSpaceOnUse" x="-600" y="-600" width="3200" height="2400"',
+     '<feGaussianBlur stdDeviation="9" result="f"/><feMerge><feMergeNode in="f"/><feMergeNode in="f"/><feMergeNode in="SourceGraphic"/></feMerge>')))
+
+
+POLICE = f'@font-face{{font-family:"ExoPix";font-weight:500 700;src:url("data:font/ttf;base64,{base64.b64encode((ICI.parent / "partage/fonts/truetype/pixel-os/Exo2-Bold.ttf").read_bytes()).decode()}")}}'
 
 
 def fabrique(nom):
     defs, dessin = SCENES[nom]()
     with tempfile.TemporaryDirectory() as t:
         page, image = Path(t, "p.html"), Path(t, "p.png")
-        page.write_text(f'<style>*{{margin:0}}svg{{display:block}}</style><svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs>{defs}{FILTRES}</defs>{dessin}</svg>', "utf-8")
+        page.write_text(f'<style>{POLICE}*{{margin:0}}svg{{display:block}}</style><svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs>{defs}{FILTRES}</defs>{dessin}</svg>', "utf-8")
         subprocess.run([os.environ.get("CHROMIUM", "chromium"), "--headless", "--no-sandbox", "--hide-scrollbars", "--force-device-scale-factor=1.3333334",
                         "--window-size=1920,1080", f"--user-data-dir={t}/profil", f"--screenshot={image}", page.as_uri()], check=True, capture_output=True, timeout=60)
         i = Image.open(image).convert("RGB")
@@ -549,6 +558,11 @@ if __name__ == "__main__":
     SORTIE.mkdir(exist_ok=True)
     with ThreadPoolExecutor(4) as e:
         list(e.map(fabrique, sys.argv[1:] or SCENES))
+    noms = {f: n for f, n in scenes.FAMILLES.items()}
+    sobres = ["Pixels", "Collines", "Terrils", "Vagues", "Aurore", "Uni"]
+    ranges = {n for l in noms.values() for n in l} | set(sobres)
+    noms = {"Pix en action": [n for n in SCENES if n not in ranges and not n.endswith(" nuit")], **noms, "Paysages et couleurs": sobres}
+    (SORTIE / "familles.txt").write_text("".join(f"{f}|{n}\n" for f, l in noms.items() for n in l), "utf-8")  # lu par les Réglages
     # Versions floutées et assombries, derrière la grille des applications. En 4/3, étirées sur la largeur :
     # elles couvrent ainsi tous les écrans, le flou cache la déformation.
     (SORTIE / "flous").mkdir(exist_ok=True)
