@@ -1,6 +1,6 @@
 
 /* Façon Windows 11 : barre claire, tout au centre, survols arrondis */
-LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.90); }
+LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.96); border-top: 1px solid rgba(42, 50, 60, 0.12); } /* verre 0.72 */
 Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton {
     color: #2A323C; border-radius: 6px; margin: 4px 1px; min-width: 40px; min-height: 40px; padding: 0; qproperty-iconSize: 26px;
 }
