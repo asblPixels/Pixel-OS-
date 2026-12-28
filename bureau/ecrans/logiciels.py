@@ -1,5 +1,7 @@
 """Les logiciels de Pixel OS : nom, couleur, dessin et lanceur. Un seul endroit pour tous les menus."""
 from commun import NOUS, GdkPixbuf, Gio, GLib, Gtk
+import formes
+from formes import BLEU, CIEL, ENCRE, GRIS, ORANGE, ROSE, ROUGE, VERT, VIOLET
 
 TRAITS = {
     'dossier': 'M4 7h6l1.5 2H20v10H4z',
@@ -39,7 +41,6 @@ TRAITS = {
     'curseurs': 'M7.2 4.5h9.6a3 3 0 0 1 0 6H7.2a3 3 0 0 1 0-6M7.2 13.5h9.6a3 3 0 0 1 0 6H7.2a3 3 0 0 1 0-6M7.4 7.5v.1M16.6 16.5v.1',
     'fleche': 'M4 12h14M13 6l6 6-6 6',
 }
-VERT, ENCRE, BLEU, VIOLET, ORANGE, ROUGE, CIEL, GRIS = '#128371', '#2B333D', '#4A57AE', '#7F4C93', '#B4601A', '#B23A4B', '#2F6F9F', '#53616F'
 # identifiant : (nom, dessin, couleur, lanceur posé par bureau/installer.sh, mots qui aident à le trouver)
 LOGICIELS = {
     'internet': ('Internet', 'globe', BLEU, 'menu/internet', 'web site brave google navigateur'),
@@ -54,7 +55,7 @@ LOGICIELS = {
     'presentation': ('Présentations', 'diapo', ORANGE, 'menu/presentation', 'powerpoint diapo'),
     'imprimante': ('Imprimantes', 'impr', GRIS, 'menu/imprimante', 'imprimer papier'),
     'scanner': ('Numériser', 'scan', CIEL, 'menu/scanner', 'scanner copie'),
-    'camera': ('Appareil photo', 'cam', VIOLET, 'menu/camera', 'webcam'),
+    'camera': ('Appareil photo', 'cam', ROSE, 'menu/camera', 'webcam'),
     'calculatrice': ('Calculatrice', 'calc', ENCRE, 'menu/calculatrice', 'compter'),
     'logitheque': ('Logithèque', 'sac', VERT, 'menu/logitheque', 'installer logiciel application store magasin'),
     'aide': ('Aide', 'aide', BLEU, 'menu/aide', 'contact pixel’s secours'),
@@ -85,16 +86,24 @@ def tous():
 
 
 def svg(trait, taille, couleur='#FFFFFF', fond=None, rayon=0.0, epais=1.7):
-    carre, marge = (f'<rect width="24" height="24" rx="{24 * rayon}" fill="{fond}"/>', 4) if fond else ('', 0)
-    e = (24 - 2 * marge) / 24
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{taille}" height="{taille}" viewBox="0 0 24 24">{carre}'
-            f'<g transform="translate({marge} {marge}) scale({e})" fill="none" stroke="{couleur}" stroke-width="{epais}" stroke-linecap="round" stroke-linejoin="round"><path d="{TRAITS[trait]}"/></g></svg>')
+    if fond and trait in formes.FORMES: return formes.icone(trait, fond, taille, rayon, couleur)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{taille}" height="{taille}" viewBox="0 0 24 24">'
+            f'<path d="{TRAITS[trait]}" fill="none" stroke="{couleur}" stroke-width="{epais}" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def vecteur(texte):
+    flux = Gio.MemoryInputStream.new_from_bytes(GLib.Bytes.new(texte.encode()))
+    return Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_stream(flux, None))
 
 
 def dessin(*trait, **forme):
-    """Un de nos dessins, net à toute taille. Avec un fond : une icône, dont le rayon va de 0 (carrée) à 0.5 (ronde)."""
-    flux = Gio.MemoryInputStream.new_from_bytes(GLib.Bytes.new(svg(*trait, **forme).encode()))
-    return Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_stream(flux, None))
+    """Avec un fond : une icône pleine, dont le rayon va de 0 (carrée) à 0.5 (ronde). Sans fond : un signe au trait, pour les boutons."""
+    return vecteur(svg(*trait, **forme))
+
+
+def signe(i, taille, couleur):
+    """La forme d'un logiciel, seule, sur une tuile de cette couleur."""
+    return vecteur(formes.seule(LOGICIELS[i][1], taille, couleur))
 
 
 def icone(i, taille, rayon=0.26):

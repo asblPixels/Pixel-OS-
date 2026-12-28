@@ -13,7 +13,6 @@ couleur=$(cat "$config/pixel-os/couleur" 2>/dev/null || echo turquoise)
 connue() { case $1 in '' | *[!a-z]*) return 1 ;; esac; [ -f "$nous/couleurs/$1.sed" ]; }  # une de nos couleurs, rien d'autre
 connue "$couleur" || couleur=turquoise
 
-icones_meteo=/usr/share/icons/Papirus/48x48/status  # en couleurs ; les petites sont grises
 menu=systeme; [ "$teinte" != sombre ] || menu=systeme-sombre
 rofi_() {
   theme=$1; shift
@@ -358,7 +357,7 @@ case ${1:-} in
       image "Réglages" preferences-system
       image "Mises à jour" system-software-update
       image "Apparence" preferences-desktop-theme
-      image "Passer au thème $(autre)" "$([ "$teinte" = sombre ] && echo "$icones_meteo/weather-clear.svg" || echo "$icones_meteo/weather-clear-night.svg")"
+      image "Passer au thème $(autre)" "$([ "$teinte" = sombre ] && echo weather-clear || echo weather-clear-night)"
       image "Fonds d'écran" preferences-desktop-wallpaper
       image "Verrouiller" system-lock-screen
       image "Mettre en veille" system-suspend

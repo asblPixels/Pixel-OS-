@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.3](#pixel-os-0963)
 - [Pixel OS 0.9.6.2](#pixel-os-0962)
 - [Pixel OS 0.9.6.1](#pixel-os-0961)
 - [Pixel OS 0.9.6](#pixel-os-096)
@@ -18,6 +19,10 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.3
+
+- **Des icônes toutes neuves** : claires, simples et nettes à toute taille, pour les logiciels, les réglages et les dossiers.
 
 ## Pixel OS 0.9.6.2
 

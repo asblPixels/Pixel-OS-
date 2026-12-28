@@ -4,7 +4,7 @@ import gi
 gi.require_version('GdkX11', '3.0')
 from gi.repository import GdkX11
 from commun import FORMES, NOUS, Ecran, Gdk, Gio, GLib, Gtk, apparence, boite, classe, texte
-from logiciels import ENCRE, GRIS, LOGICIELS, dessin, ouvre, ouvre_info, presents, tous
+from logiciels import ENCRE, GRIS, LOGICIELS, dessin, ouvre, ouvre_info, presents, signe, tous
 
 # Les lanceurs du système que nos 17 logiciels et « Mises à jour » remplacent : les montrer aussi ferait des doublons.
 DOUBLES = {f'{i}.desktop' for i in (
@@ -364,7 +364,7 @@ class Menu(Ecran):
         c = self.nos[i]
         pile = Gtk.Overlay()
         pile.add(Gtk.Box(width_request=104, height_request=104))
-        pile.add_overlay(classe(dessin(LOGICIELS[i][1], 38, epais=1.4), 'dessin'))
+        pile.add_overlay(classe(signe(i, 46, self.couleur(LOGICIELS[i][2])), 'dessin'))
         pile.add_overlay(texte(c.nom, halign=Gtk.Align.START, valign=Gtk.Align.END, margin_start=8, margin_bottom=6))
         return self.bouton(pile, lambda: self.ouvre(c), 'tuile', f'tuile-{i}', nom=c.nom)
 
