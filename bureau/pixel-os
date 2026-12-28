@@ -1,6 +1,6 @@
 #!/bin/sh
 # Menus et apparence de Pixel OS.
-# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|mac] | theme [clair|sombre] | outils [oui|non] | vue [aide oui|non] | energie [mode] | session (à l'ouverture)
+# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|windows11|mac] | theme [clair|sombre] | couleur [nom] | outils [oui|non] | vue [aide oui|non] | energie [mode] | habillage (avant l'ouverture, après une mise à jour) | session (à l'ouverture)
 set -eu
 cd  # les programmes lancés d'ici s'ouvrent dans le dossier personnel
 nous=/usr/share/pixel-os
@@ -9,10 +9,16 @@ choix=$config/pixel-os/apparence
 style=$(cat "$choix" 2>/dev/null || echo gnome)
 choix_theme=$config/pixel-os/theme
 teinte=$(cat "$choix_theme" 2>/dev/null || echo clair)
+couleur=$(cat "$config/pixel-os/couleur" 2>/dev/null || echo turquoise)
+connue() { case $1 in '' | *[!a-z]*) return 1 ;; esac; [ -f "$nous/couleurs/$1.sed" ]; }  # une de nos couleurs, rien d'autre
+connue "$couleur" || couleur=turquoise
 
 icones_meteo=/usr/share/icons/Papirus/48x48/status  # en couleurs ; les petites sont grises
 menu=systeme; [ "$teinte" != sombre ] || menu=systeme-sombre
-rofi_() { theme=$1; shift; rofi -theme "$nous/rofi/$theme.rasi" "$@"; }
+rofi_() {
+  theme=$1; shift
+  rofi -theme "$nous/rofi/$theme.rasi" -theme-str "$(echo 'element selected { background-color: #128371; }' | sed -f "$nous/couleurs/$couleur.sed")" "$@"
+}
 # Plein écran sur le fond actuel, flouté d'avance ; un fond personnel laisse la couleur unie.
 fond_actuel() { sed -n 's/^Wallpaper=//p' "$config/pcmanfm-qt/lxqt/settings.conf" 2>/dev/null || true; }
 flou() {
@@ -28,10 +34,13 @@ ferme() { pkill -u "$(id -u)" -x "$1" || return 0; attend parti "$1"; }
 
 dock() {
   ferme plank
-  [ "$style" != windows ] || return 0
+  case $style in windows*) return 0 ;; esac
+  # Le dock façon Mac est venu avec une mise à jour ; un thème choisi par la personne reste.
+  case $(gsettings get net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ theme) in "'Pixel-OS"*) regle_dock theme "$dock" ;; esac
   if [ ! -d "$config/plank/dock1/launchers" ]; then
     mkdir -p "$config/plank/dock1/launchers"
     cp "$nous"/dock/*.dockitem "$config/plank/dock1/launchers/"
+    regle_dock dock-items "$(cat "$nous/dock/ordre")"
   fi
   setsid -f plank >/dev/null 2>&1
 }
@@ -49,6 +58,15 @@ relance() { # l'arrêt précédent peut encore être en cours de traitement : on
   echo "Impossible de relancer $2" >&2
   return 1
 }
+
+# Coins des fenêtres : ceux de l'apparence choisie
+coins() {
+  ferme picom
+  cp "$nous/apparences/$style/picom.conf" "$config/pixel-os/picom.conf"  # picom s'arrête si son fichier disparaît, ce que fait une mise à jour
+  setsid -f picom --config "$config/pixel-os/picom.conf" >/dev/null 2>&1
+}
+# L'accueil de Pixel OS suit l'apparence, le thème, la couleur et le fond.
+actualise() { pixel-os-ecran actualise || true; }
 
 # Copie notre réglage dans ceux de l'utilisateur s'il n'a pas encore le sien.
 a_soi() {
@@ -106,13 +124,13 @@ encre_du_bureau() {
 fond_de() {
   case $1 in
     gnome) echo "$nous/fond.jpg" ;;
-    windows) echo "$nous/fonds/Lumière bleue.jpg" ;;
+    windows | windows11) echo "$nous/fonds/Lumière bleue.jpg" ;;
     mac) echo "$nous/fonds/Collines claires.jpg" ;;
   esac
 }
 
-# Un fichier de Pixel OS, aux couleurs du thème choisi
-colore() { if [ "$teinte" = sombre ]; then sed -f "$nous/sombre.sed" "$1"; else cat "$1"; fi; }
+# Un fichier de Pixel OS, aux couleurs du thème et à celle de la personne
+colore() { if [ "$teinte" = sombre ]; then sed -f "$nous/sombre.sed" "$1"; else cat "$1"; fi | sed -f "$nous/couleurs/$couleur.sed"; }
 
 # regle FICHIER SECTION CLÉ VALEUR. Le bureau crée souvent ces fichiers presque vides : la section peut y manquer.
 regle() {
@@ -144,25 +162,82 @@ icones_libreoffice() {
   fi
 }
 
-# Habille la barre, les menus et les fenêtres selon l'apparence et le thème choisis.
-habille() {
+# Les noms que porte l'habillage choisi. Une autre couleur que le turquoise a ses propres thèmes, chez l'utilisateur.
+noms() {
   case $style in
-    gnome) theme=Pixel-OS boutons='|HMC' titre=center touche='Exec=pixel-os, applis' ;;
-    windows) theme=Pixel-OS-Windows boutons='|HMC' titre=left touche='path=/panel/fancymenu/show_hide' ;;
-    mac) theme=Pixel-OS-Mac boutons='CHM|' titre=center touche='Exec=pixel-os, applis' ;;
+    windows) theme=Pixel-OS-Windows boutons='|HMC' titre=left menu_super=demarrer dock= ;;
+    windows11) theme=Pixel-OS-Windows11 boutons='|HMC' titre=left menu_super=demarrer dock= ;;
+    mac) theme=Pixel-OS-Mac boutons='CHM|' titre=center menu_super=applis dock=Pixel-OS-Mac ;;
+    *) style=gnome theme=Pixel-OS boutons='|HMC' titre=center menu_super=applis dock=Pixel-OS ;;
   esac
+  gtk=Pixel-OS kvantum=Pixel-OS
   if [ "$teinte" = sombre ]; then
-    theme=$theme-Sombre icones=Pixel-OS-barre qt=kvantum-dark kvantum=Pixel-OSDark gtk=Pixel-OS-Sombre prefere=1 dock=Pixel-OS
+    theme=$theme-Sombre gtk=Pixel-OS-Sombre icones=Pixel-OS-barre qt=kvantum-dark prefere=1
   else
-    icones=Pixel-OS qt=kvantum kvantum=Pixel-OS gtk=Pixel-OS prefere=0 dock=Pixel-OS-clair
+    icones=Pixel-OS qt=kvantum prefere=0 dock=$dock-clair
   fi
+  fenetres=$theme
+  if [ "$couleur" != turquoise ]; then theme=$theme-$couleur gtk=$gtk-$couleur kvantum=$kvantum-$couleur; fi
+  [ "$teinte" != sombre ] || kvantum=${kvantum}Dark  # nom attendu par le style « kvantum-dark »
+}
 
-  # La barre et les touches enregistrent leurs réglages en se fermant : on les arrête avant d'écrire.
+chez=${XDG_DATA_HOME:-$HOME/.local/share}
+# Nos thèmes, à la couleur de la personne. Refaits aussi après chaque mise à jour de l'habillage.
+teint_themes() {
+  [ "$couleur" != turquoise ] || return 0
+  mkdir -p "$chez/lxqt/themes" "$chez/themes/$gtk/gtk-3.0" "$config/Kvantum/$kvantum"
+  cp -rT "/usr/share/lxqt/themes/$fenetres" "$chez/lxqt/themes/$theme"
+  sed -i -f "$nous/couleurs/$couleur.sed" "$chez/lxqt/themes/$theme"/*.qss
+  sed -f "$nous/couleurs/$couleur.sed" "/usr/share/themes/${gtk%-*}/gtk-3.0/gtk.css" > "$chez/themes/$gtk/gtk-3.0/gtk.css"
+  for e in svg kvconfig; do
+    sed -f "$nous/couleurs/$couleur.sed" "/usr/share/Kvantum/Pixel-OS/Pixel-OS$([ "$teinte" != sombre ] || echo Dark).$e" > "$config/Kvantum/$kvantum/$kvantum.$e"
+  done
+}
+# Ceux des choix précédents ne servent plus.
+range_themes() {
+  for t in "$chez"/lxqt/themes/Pixel-OS* "$chez"/themes/Pixel-OS* "$config"/Kvantum/Pixel-OS*; do
+    case ${t##*/} in "$theme" | "$gtk" | "$kvantum") ;; *) rm -rf "$t" ;; esac
+  done
+}
+
+# La barre et la touche Windows. À écrire quand elles sont fermées : elles enregistrent leurs réglages en partant.
+barre() {
+  a_soi lxqt/globalkeyshortcuts.conf
+  sed -i -E "s#^(Exec=pixel-os, applis|Exec=pixel-os-ecran, (applis|demarrer)|path=/panel/fancymenu/show_hide)\$#Exec=pixel-os-ecran, $menu_super#" "$config/lxqt/globalkeyshortcuts.conf"
+  # Les applications épinglées dans la barre restent celles de la personne.
+  epingles=$(awk '/^\[/ { garde = $0 == "[quicklaunch]" } garde' "$config/lxqt/panel.conf" 2>/dev/null) || true
+  colore "$nous/apparences/$style/panel.conf" > "$config/lxqt/panel.conf"
+  if [ -n "$epingles" ] && grep -qxF "[quicklaunch]" "$config/lxqt/panel.conf"; then
+    awk '/^\[/ { garde = $0 != "[quicklaunch]" } NR == 1 { garde = 1 } garde' "$config/lxqt/panel.conf" > "$config/lxqt/panel.conf.neuf"
+    printf '\n%s\n' "$epingles" >> "$config/lxqt/panel.conf.neuf"
+    mv "$config/lxqt/panel.conf.neuf" "$config/lxqt/panel.conf"
+  fi
+  centre_barre
+}
+# Façon Windows 11 : les boutons au centre de l'écran, avec la place de trois applications ouvertes.
+# LXQt donne toute la place libre aux applications ouvertes : l'espace à gauche se calcule ici.
+centre_barre() {
+  [ "$style" = windows11 ] || return 0
+  large=$(xdpyinfo 2>/dev/null | sed -n 's/.*dimensions: *\([0-9]*\)x.*/\1/p')
+  ecran=$(xrandr --current 2>/dev/null | sed -n 's/.* connected primary \([0-9]*\)x.*/\1/p')
+  large=${ecran:-${large:-1366}} boutons_larges=240  # Démarrer et la recherche
+  for f in $(sed -n 's/^apps.*desktop=//p' "$config/lxqt/panel.conf"); do
+    if [ -f "$f" ] && command -v "$(sed -n 's/^TryExec=//p' "$f" | grep . || echo true)" >/dev/null; then boutons_larges=$((boutons_larges + 45)); fi
+  done
+  gauche=$(((large - boutons_larges - 135) / 2))
+  reste=$((large - 240 - boutons_larges - 200))  # la zone d'état, et au moins quatre applications ouvertes
+  [ $gauche -le $reste ] || gauche=$reste
+  [ $gauche -ge 1 ] || gauche=1
+  regle lxqt/panel.conf gauche size $gauche
+}
+
+# Habille la barre, les menus et les fenêtres selon l'apparence, le thème et la couleur choisis.
+habille() {
+  noms
+  teint_themes
   arrete lxqt-panel lxqt-panel
   arrete lxqt-globalkeyshortcuts lxqt-globalkeys
-  a_soi lxqt/globalkeyshortcuts.conf
-  sed -i "s#^Exec=pixel-os, applis\$#$touche#;s#^path=/panel/fancymenu/show_hide\$#$touche#" "$config/lxqt/globalkeyshortcuts.conf"
-  colore "$nous/apparences/$style/panel.conf" > "$config/lxqt/panel.conf"
+  barre
 
   # Le style « kvantum », imposé par la session, lit son thème ici. À écrire avant lxqt.conf, qui le fait relire.
   a_soi Kvantum/kvantum.kvconfig
@@ -191,18 +266,22 @@ habille() {
   gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
   gsettings set org.gnome.desktop.interface icon-theme "$icones"
   gsettings set org.gnome.desktop.interface color-scheme "$([ "$teinte" = sombre ] && echo prefer-dark || echo default)"
+  # Les applications GTK 4 récentes ont leurs propres couleurs : la plus proche de la nôtre
+  case $couleur in bleu) accent=blue ;; violet) accent=purple ;; rose) accent=pink ;; rouge) accent=red ;; orange) accent=orange ;; vert) accent=green ;; gris) accent=slate ;; *) accent=teal ;; esac
+  gsettings set org.gnome.desktop.interface accent-color "$accent" 2>/dev/null || true
 
   relance lxqt-panel lxqt-panel
   relance lxqt-globalkeyshortcuts lxqt-globalkeys
 
-  xfconf-query -c xfwm4 -p /general/theme -n -t string -s "$theme"
+  xfconf-query -c xfwm4 -p /general/theme -n -t string -s "$fenetres"
   xfconf-query -c xfwm4 -p /general/button_layout -n -t string -s "$boutons"
   xfconf-query -c xfwm4 -p /general/title_alignment -n -t string -s "$titre"
-  regle_dock theme "$dock"
+  [ -z "${dock%-clair}" ] || regle_dock theme "$dock"
+  range_themes
 }
 
 apparence() {
-  case $1 in gnome | windows | mac) ;; *) echo "Apparence inconnue : $1 (gnome, windows ou mac)" >&2; exit 2 ;; esac
+  case $1 in gnome | windows | windows11 | mac) ;; *) echo "Apparence inconnue : $1 (gnome, windows, windows11 ou mac)" >&2; exit 2 ;; esac
   actuel=$(fond_actuel)
   avant=$(fond_de "$style")
   style=$1
@@ -210,18 +289,12 @@ apparence() {
   echo "$style" > "$choix"
   habille
 
-  # Fenêtres carrées façon Windows 10, arrondies ailleurs
-  ferme picom
-  if [ "$style" = windows ]; then
-    setsid -f picom --config "$nous/apparences/windows/picom.conf" >/dev/null 2>&1
-  else
-    setsid -f picom >/dev/null 2>&1
-  fi
-
+  coins
   regle_dock zoom-enabled "$([ "$style" = mac ] && echo true || echo false)"
   dock
   # Le fond suit l'apparence, sauf si l'utilisateur a choisi le sien.
   if [ -z "$actuel" ] || [ "$actuel" = "$avant" ]; then fond "$(fond_de "$style")"; fi
+  actualise
 }
 
 theme() {
@@ -230,22 +303,45 @@ theme() {
   mkdir -p "${choix_theme%/*}"
   echo "$teinte" > "$choix_theme"
   habille
+  dock  # il ne relit ses icônes qu'en s'ouvrant
   # Le fond passe à sa version de jour ou de nuit, s'il en a une.
   f=$(fond_actuel)
   f=${f% nuit.jpg}
   f=$nous/fonds/$(basename "${f%.jpg}")
   if [ -f "$f nuit.jpg" ] && [ "$(dirname "$(fond_actuel)")" = "$nous/fonds" ]; then if [ "$teinte" = sombre ]; then fond "$f nuit.jpg"; else fond "$f.jpg"; fi; fi
+  actualise
+}
+couleur() {
+  connue "$1" || { echo "Couleur inconnue. Au choix : $(cat "$nous/couleurs/liste")" >&2; exit 2; }
+  couleur=$1
+  mkdir -p "$config/pixel-os"
+  echo "$couleur" > "$config/pixel-os/couleur"
+  habille
+  actualise
 }
 autre() { if [ "$teinte" = sombre ]; then echo clair; else echo sombre; fi; }
 
 case ${1:-} in
-  applis | systeme | fonds | apparence | outils | vue | energie)
+  systeme | fonds | apparence | couleur | outils | vue | energie)
     if [ $# = 1 ] && pkill -u "$(id -u)" -x rofi; then exit 0; fi ;;  # un second appui referme
 esac
 
 case ${1:-} in
+  habillage)
+    # Avant le bureau (/etc/X11/Xsession.d) : après une mise à jour, la barre choisie prend sa nouvelle forme, une seule fois.
+    # Seulement elle, la touche Windows et les thèmes de couleur : le fond, le dock et les autres réglages restent ceux de la personne.
+    noms
+    if [ "$(cat "$nous/habillage")" = "$(cat "$config/pixel-os/habillage" 2>/dev/null)" ]; then
+      [ ! -e "$config/lxqt/panel.conf" ] || centre_barre  # l'écran a pu changer
+      exit 0
+    fi
+    if [ -e "$config/lxqt/panel.conf" ]; then teint_themes; barre; fi
+    mkdir -p "$config/pixel-os"
+    cp "$nous/habillage" "$config/pixel-os/habillage" ;;
   session)
-    if [ "$style" = windows ]; then ferme picom; setsid -f picom --config "$nous/apparences/windows/picom.conf" >/dev/null 2>&1; fi
+    noms
+    mkdir -p "$config/pixel-os"
+    coins
     dock
     for a in "$config"/pixel-os/aides/*; do [ ! -e "$a" ] || allume_aide "${a##*/}"; done
     # Ces deux-là ne tournent que pour ceux qui s'en servent.
@@ -255,14 +351,8 @@ case ${1:-} in
     encre_du_bureau
     # Première ouverture : Pix présente les réglages.
     if [ ! -e "$config/pixel-os/bienvenue" ] && command -v pixel-os-bienvenue >/dev/null; then exec pixel-os-bienvenue; fi ;;
-  applis)
-    # La grille masque les réglages épars ; les programmes lancés gardent, eux, l'environnement normal.
-    donnees=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
-    XDG_DATA_DIRS="$nous/grille:$donnees" rofi -theme "$nous/rofi/grille.rasi" -show drun -theme-str "$(flou)" \
-      -run-command "env XDG_DATA_DIRS=$donnees {cmd}" || true ;;
+  applis) exec pixel-os-ecran applis ;;
   systeme)
-    coin="north east" bas=34  # sous la barre, contre le bord
-    [ "$style" != mac ] || coin="north west" bas=30
     r=$({
       image "À propos de Pixel OS" "$nous/symbole$([ "$teinte" != sombre ] || echo -clair).svg"
       image "Réglages" preferences-system
@@ -275,7 +365,7 @@ case ${1:-} in
       image "Fermer la session" system-log-out
       image "Redémarrer" system-reboot
       image "Éteindre" system-shutdown
-    } | rofi_ "$menu" -dmenu -i -theme-str "window { location: $coin; anchor: $coin; y-offset: ${bas}px; }") || exit 0
+    } | rofi_ "$menu" -dmenu -i -theme-str 'window { location: north west; anchor: north west; y-offset: 30px; }') || exit 0
     case $r in
       À*) exec xdg-open "$nous/a-propos.html" ;;
       Rég*) exec lxqt-config ;;
@@ -291,7 +381,7 @@ case ${1:-} in
     esac ;;
   fonds)
     mkdir -p "$config/pixel-os"
-    if [ $# -gt 1 ]; then fond "$2"; exit; fi
+    if [ $# -gt 1 ]; then fond "$2"; actualise; exit; fi
     r=$({
       image "Pixel OS" "$nous/fond.jpg"
       for f in "$nous"/fonds/*.jpg; do
@@ -302,16 +392,24 @@ case ${1:-} in
       done
     } | rofi_ vignettes -dmenu -i -theme-str "$(flou)" -mesg "Choisissez votre fond d'écran") || exit 0
     [ "$teinte" = clair ] || [ ! -f "$nous/fonds/$r nuit.jpg" ] || r="$r nuit"
-    if [ "$r" = "Pixel OS" ]; then fond "$nous/fond.jpg"; else fond "$nous/fonds/$r.jpg"; fi ;;
+    if [ "$r" = "Pixel OS" ]; then fond "$nous/fond.jpg"; else fond "$nous/fonds/$r.jpg"; fi
+    actualise ;;
   apparence)
     if [ $# -gt 1 ]; then apparence "$2"; exit; fi
     r=$({
-      image "Pixel OS, façon GNOME" "$nous/apparences/gnome/apercu.jpg"
+      image "Pixel OS" "$nous/apparences/gnome/apercu.jpg"
       image "Façon Windows 10" "$nous/apparences/windows/apercu.jpg"
+      image "Façon Windows 11" "$nous/apparences/windows11/apercu.jpg"
       image "Façon Mac" "$nous/apparences/mac/apercu.jpg"
     } | rofi_ vignettes -dmenu -i -theme-str "$(flou)" -mesg "Choisissez votre apparence" \
-      -theme-str 'listview { columns: 3; lines: 1; } element-icon { size: 340px; }') || exit 0
-    case $r in *GNOME) apparence gnome ;; *Windows*) apparence windows ;; *Mac) apparence mac ;; esac ;;
+      -theme-str 'listview { columns: 4; lines: 1; } element-icon { size: 260px; }') || exit 0
+    case $r in *OS) apparence gnome ;; *10) apparence windows ;; *11) apparence windows11 ;; *Mac) apparence mac ;; esac ;;
+  couleur)
+    if [ $# -gt 1 ]; then couleur "$2"; exit; fi
+    r=$(for c in $(cat "$nous/couleurs/liste"); do image "$c" "$nous/couleurs/$c.svg"; done |
+      rofi_ vignettes -dmenu -i -theme-str "$(flou)" -mesg "Choisissez votre couleur" \
+        -theme-str 'listview { columns: 4; lines: 2; } element-icon { size: 96px; }') || exit 0
+    couleur "$r" ;;
   theme) theme "${2:-$(autre)}" ;;
   outils)
     # Les versions visibles, posées chez l'utilisateur, passent devant celles que Pixel OS masque.

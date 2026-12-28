@@ -140,7 +140,7 @@ L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier dé
 
 ## Déjà installé ? Mettre à jour
 
-Pixel OS se met à jour tout seul. Pour vérifier vous-même : « Réglages », puis « Mises à jour » (à partir de la 0.9.7).
+Pixel OS se met à jour tout seul. Pour vérifier vous-même : « Réglages », puis « Mises à jour » (à partir de la 0.9.6.1).
 
 Une version plus ancienne, ou pas d'Internet ? Pas besoin de la clé complète : [téléchargez la mise à jour](docs/utiliser.md#télécharger-la-mise-à-jour), 8 Mo.
 

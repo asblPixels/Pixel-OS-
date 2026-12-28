@@ -4,23 +4,13 @@ import gi
 gi.require_version('Gtk', '3.0')
 gi.require_version('Gdk', '3.0')
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk
+from couleurs import COULEURS
 
 NOUS = '/usr/share/pixel-os'
 CONFIG = os.path.join(GLib.get_user_config_dir(), 'pixel-os')
 
 CLAIR = dict(fond='#FFFFFF', creux='#F1F4F6', trait='#D5DCE2', encre='#1F2730', doux='#55606B', survol='rgba(31,39,48,0.09)', bouton='#E3E8EC')
 SOMBRE = dict(fond='#1B2129', creux='#252D37', trait='#39434F', encre='#EEF2F5', doux='#AAB5C0', survol='rgba(255,255,255,0.11)', bouton='#39434F')
-# Couleur au choix de la personne : (texte et traits en clair, en sombre, fond plein sous du texte blanc, son survol, choix en clair, en sombre)
-COULEURS = {
-    'turquoise': ('#0E7665', '#2FD3B8', '#0D6B5C', '#128371', '#CFEDE6', '#17493F'),
-    'bleu': ('#1F5FA8', '#7DB5F5', '#1C5596', '#2468B5', '#D3E4F7', '#1D3F63'),
-    'violet': ('#6B3FA0', '#C3A1F0', '#613891', '#7647AE', '#E6DAF5', '#432C62'),
-    'rose': ('#A82C68', '#F59AC2', '#98275E', '#B5336F', '#F8DAE7', '#5E2341'),
-    'rouge': ('#A8303A', '#FF9AA2', '#982B34', '#B53842', '#F8DADD', '#5E262C'),
-    'orange': ('#94500F', '#F5B26B', '#864809', '#A05612', '#F8E3CC', '#55350F'),
-    'vert': ('#2F7031', '#8FD492', '#2A652C', '#357C37', '#D8EDD9', '#234A25'),
-    'gris': ('#4A5868', '#B9C6D3', '#435060', '#526173', '#DFE4EA', '#3A4552'),
-}
 # Rayon des fenêtres et des boutons. Le premier est posé par picom (voir corner-radius-rules).
 FORMES = {'gnome': (24, 14), 'windows': (0, 0), 'windows11': (10, 6), 'mac': (26, 12)}
 

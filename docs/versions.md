@@ -6,7 +6,7 @@
 
 **Contenu**
 
-- [Pixel OS 0.9.7](#pixel-os-097)
+- [Pixel OS 0.9.6.1](#pixel-os-0961)
 - [Pixel OS 0.9.6](#pixel-os-096)
 - [Pixel OS 0.9.5](#pixel-os-095)
 - [Pixel OS 0.9.4](#pixel-os-094)
@@ -18,7 +18,7 @@
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
 
-## Pixel OS 0.9.7
+## Pixel OS 0.9.6.1
 
 **Le bureau est renouvelé, et les mises à jour ont leur fenêtre.** Déjà installé en 0.9.6 ? Elle arrive toute seule. Sinon, ou sans Internet : [la mise à jour à télécharger](utiliser.md#télécharger-la-mise-à-jour).
 

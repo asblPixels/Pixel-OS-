@@ -7,13 +7,15 @@ gi.require_version('Gdk', '3.0')
 from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
 
 NOUS = '/usr/share/pixel-os'
+sys.path.insert(0, f'{NOUS}/ecrans')
+from couleurs import COULEURS
 IMAGES = os.environ.get('PIXEL_OS_BIENVENUE', f'{NOUS}/bienvenue')
 CONFIG = os.path.join(GLib.get_user_config_dir(), 'pixel-os')
 FAIT = os.path.join(CONFIG, 'bienvenue')
 MAJ = '/usr/local/sbin/pixel-os-maj'
 
-CLAIR = dict(surface='#FAFBFC', creux='#EDF1F5', trait='#D3DAE1', encre='#2A323C', doux='#55616E', fort='#0A7C6A', choisi='#DDF3EE', uni='#C9D6E2')
-SOMBRE = dict(surface='#212A35', creux='#2B3643', trait='#425060', encre='#E9EDF1', doux='#B4BFCA', fort='#2FD3B8', choisi='#1F4746', uni='#141B23')
+CLAIR = dict(surface='#FAFBFC', creux='#EDF1F5', trait='#D3DAE1', encre='#2A323C', doux='#55616E', uni='#C9D6E2')
+SOMBRE = dict(surface='#212A35', creux='#2B3643', trait='#425060', encre='#E9EDF1', doux='#B4BFCA', uni='#141B23')
 CSS = '''
 #accueil {{ background-color: {uni}; {fond} background-size: cover; background-position: center; }}
 #accueil * {{ font-family: "Exo 2"; color: {encre}; text-shadow: none; -gtk-icon-shadow: none; }}
@@ -32,8 +34,8 @@ CSS = '''
 #accueil button:hover {{ border-color: {trait}; }}
 #accueil button:focus {{ outline: 2px solid {fort}; outline-offset: 2px; -gtk-outline-radius: 16px; }}
 #accueil button:disabled, #accueil button:disabled label {{ color: {doux}; }}
-#accueil button.principal, #accueil button.principal label {{ background-color: #0D6B5C; color: #FFFFFF; }}
-#accueil button.principal:hover {{ background-color: #128371; }}
+#accueil button.principal, #accueil button.principal label {{ background-color: {plein}; color: #FFFFFF; }}
+#accueil button.principal:hover {{ background-color: {plein_survol}; }}
 #accueil button.carte {{ padding: 10px; border-color: {trait}; }}
 #accueil button.carte:checked {{ background-color: {choisi}; border-color: {fort}; }}
 #accueil button.reseau {{ padding: 8px 16px; }}
@@ -41,7 +43,7 @@ CSS = '''
 #accueil entry {{ background-image: none; background-color: {surface}; border: 2px solid {trait}; border-radius: 12px; padding: 8px 14px; min-height: 28px; font-size: {t}px; box-shadow: none; caret-color: {encre}; }}
 #accueil entry:focus {{ border-color: {fort}; }}
 #accueil switch {{ background-image: none; background-color: {trait}; border: none; border-radius: 16px; min-height: 28px; min-width: 54px; }}
-#accueil switch:checked {{ background-color: #128371; }}
+#accueil switch:checked {{ background-color: {plein_survol}; }}
 #accueil switch:focus {{ outline: 2px solid {fort}; outline-offset: 3px; }}
 #accueil switch slider {{ background-image: none; background-color: #FFFFFF; border: none; border-radius: 10px; min-width: 24px; min-height: 24px; margin: 2px; box-shadow: none; }}
 #accueil scrollbar, #accueil scrollbar trough {{ background: none; border: none; }}
@@ -52,8 +54,10 @@ CSS = '''
 #accueil .rail button label {{ font-size: {t_note}px; color: {doux}; }}
 #accueil .rail button.ici label {{ color: {encre}; font-weight: 700; }}
 .pas {{ background-color: {trait}; border-radius: 5px; min-width: 16px; min-height: 16px; margin: 4px 0; }}
-.vu .pas {{ background-color: #128371; }}
-.ici .pas {{ background-color: #2FD3B8; border-radius: 7px; min-width: 24px; min-height: 24px; margin: 0; }}
+.vu .pas {{ background-color: {plein_survol}; }}
+.ici .pas {{ background-color: {vif}; border-radius: 7px; min-width: 24px; min-height: 24px; margin: 0; }}
+#accueil button.pastille {{ padding: 5px; border-radius: 40px; border-width: 3px; background-color: transparent; min-width: 0; min-height: 0; }}
+#accueil button.pastille:checked {{ border-color: {fort}; }}
 '''
 
 
@@ -155,6 +159,8 @@ class Accueil(Gtk.Window):
         self.css = Gtk.CssProvider()
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), self.css, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
         self.teinte = lit(f'{CONFIG}/theme', 'clair')
+        self.couleur = lit(f'{CONFIG}/couleur', 'turquoise')
+        if self.couleur not in COULEURS: self.couleur = 'turquoise'
         self.a_faire, self.logiciels, self.regles, self.occupe = {}, set(), {}, False
 
         _, self.modes = sortie('powerprofilesctl', 'list')
@@ -169,7 +175,7 @@ class Accueil(Gtk.Window):
                   ('Mot de passe', 'ecoute', 'Au départ, le mot de passe de tous les Pixel OS est « pixel ». Tout le monde le connaît !\n\nChoisissez le vôtre : il protège votre ordinateur et votre écran verrouillé.', self.passe),
                   ('Internet', 'montre', 'Avec Internet, l’ordinateur se met à jour tout seul, chaque jour, sans vous déranger.\n\nVoyons si vous êtes connecté.', self.internet),
                   *([('Mises à jour', 'content', 'Je reçois les nouveautés tout seul, chaque jour. Vous n’avez rien à faire.\n\nVous êtes pressé ? Un clic, et je m’en occupe tout de suite.', self.mises_a_jour)] if os.path.exists(MAJ) else []),
-                  ('Apparence', 'content', 'Clair ou sombre ? Et la barre, plutôt en haut, façon Windows ou façon Mac ?\n\nCliquez : vous verrez le résultat en fermant cet accueil.', self.apparence),
+                  ('Apparence', 'content', 'Clair ou sombre ? Et quelle couleur ? La barre, plutôt façon Windows, façon Mac ou à notre façon ?\n\nCliquez : vous verrez le résultat en fermant cet accueil.', self.apparence),
                   ('Confort', 'ecoute', 'Vos yeux se fatiguent ? Le clavier vous gêne ?\n\nActivez une aide, elle démarre tout de suite. Vous pouvez l’arrêter ici même.', self.confort)]
         if len(self.modes) > 1:
             etapes.append(('Énergie', 'montre', 'Je peux économiser le courant ou donner toute la puissance.\n\nDans le doute, gardez « Normal ».', self.energie))
@@ -260,7 +266,9 @@ class Accueil(Gtk.Window):
         fond = f'{NOUS}/fonds/flous/{os.path.basename(fond or "fond.jpg")}'
         fond = f'background-image: url("{GLib.filename_to_uri(fond)}");' if os.path.exists(fond) else ''
         t = {n: round(v * self.e) for n, v in dict(t=17, t_note=15, t_bulle=20, t_titre=34).items()}
-        self.css.load_from_data(CSS.format(fond=fond, **t, **(SOMBRE if self.teinte == 'sombre' else CLAIR)).encode())
+        nuit = self.teinte == 'sombre'
+        clair, vif, plein, survole, choisi, choisi_nuit = COULEURS[self.couleur]
+        self.css.load_from_data(CSS.format(fond=fond, fort=vif if nuit else clair, vif=vif, choisi=choisi_nuit if nuit else choisi, plein=plein, plein_survol=survole, **t, **(SOMBRE if nuit else CLAIR)).encode())
 
     # --- morceaux communs ---
     def page(self, titre, *enfants):
@@ -279,14 +287,15 @@ class Accueil(Gtk.Window):
 
     def cartes(self, choix, actuel, action):
         """Des images dont une seule est choisie : (valeur, nom, widget)."""
-        rang, groupe = Gtk.Box(spacing=14, homogeneous=True), None
-        for valeur, nom, dessin in choix:
+        rang, groupe = Gtk.Grid(row_spacing=10, column_spacing=14, column_homogeneous=True), None
+        for n, (valeur, nom, dessin) in enumerate(choix):
             b = classe(Gtk.RadioButton(group=groupe, draw_indicator=False, child=boite(True, 8, dessin, Gtk.Label(label=nom))), 'carte')
             b.get_accessible().set_name(nom)
             groupe = groupe or b
             b.set_active(valeur == actuel)
             b.connect('toggled', lambda b, v, n: b.get_active() and action(v, n), valeur, nom)
-            rang.add(b)
+            b.set_hexpand(True)
+            rang.attach(b, n % 2, n // 2, 1, 1)
         return rang
 
     def lance(self, *cmd, regle=None, dit=None, suite=None):
@@ -444,13 +453,26 @@ class Accueil(Gtk.Window):
             self.lance('pixel-os', 'theme', v, regle='theme', dit=f'Thème {nom.lower()}', suite=lambda _: self.habille())
         def barre(v, nom):
             self.lance('pixel-os', 'apparence', v, regle='barre', dit=f'Apparence : {nom}', suite=lambda _: self.habille())
-        t = int(44 * self.e)
+        def nuance(b, v):
+            if not b.get_active(): return
+            self.couleur = v
+            self.habille()
+            self.lance('pixel-os', 'couleur', v, regle='couleur', dit=f'Couleur : {v}')
+        t, haut = int(36 * self.e), min(self.h * 0.085, self.l * 0.062)
+        apercus = [(v, n, image(f'{NOUS}/apparences/{v}/apercu.jpg', haut)) for v, n in
+                   (('gnome', 'Pixel OS'), ('windows', 'Façon Windows 10'), ('windows11', 'Façon Windows 11'), ('mac', 'Façon Mac'))]
+        pastilles, groupe = boite(False, 6, texte('Couleur', 'nom', margin_end=8)), None
+        for v in COULEURS:
+            b = classe(Gtk.RadioButton(group=groupe, draw_indicator=False, child=image(f'{NOUS}/couleurs/{v}.svg', 30 * self.e), tooltip_text=v.capitalize(), valign=Gtk.Align.CENTER), 'pastille')
+            b.get_accessible().set_name(f'Couleur {v}')
+            groupe = groupe or b
+            b.set_active(v == self.couleur)
+            b.connect('toggled', nuance, v)
+            pastilles.add(b)
         return self.page('Votre apparence',
                          self.cartes([('clair', 'Clair', Gtk.Image(icon_name='weather-clear', pixel_size=t)),
                                       ('sombre', 'Sombre', Gtk.Image(icon_name='weather-clear-night', pixel_size=t))], self.teinte, teinte),
-                         texte('Le sombre fatigue moins les yeux le soir. Le clair se lit mieux en plein jour.', 'note'),
-                         self.cartes([(v, n, image(f'{NOUS}/apparences/{v}/apercu.jpg', min(self.h * 0.125, self.l * 0.062))) for v, n in
-                                      (('gnome', 'Pixel OS'), ('windows', 'Façon Windows 10'), ('mac', 'Façon Mac'))], lit(f'{CONFIG}/apparence', 'gnome'), barre),
+                         pastilles, self.cartes(apercus, lit(f'{CONFIG}/apparence', 'gnome'), barre),
                          texte('Vos applications sont les mêmes partout : seule la barre change de place et de forme.', 'note'))
 
     def confort(self):

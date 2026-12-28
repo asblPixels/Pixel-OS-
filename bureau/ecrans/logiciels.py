@@ -35,6 +35,8 @@ TRAITS = {
     'son': 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.5 4.5 0 0 1 0 6',
     'batterie': 'M3 8h16v8H3zM21 11v2M6 11v2M9 11v2',
     'cases': 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z',
+    'bulle': 'M4.5 5h15v11.5h-6L10 20v-3.5H4.5z',
+    'curseurs': 'M7.2 4.5h9.6a3 3 0 0 1 0 6H7.2a3 3 0 0 1 0-6M7.2 13.5h9.6a3 3 0 0 1 0 6H7.2a3 3 0 0 1 0-6M7.4 7.5v.1M16.6 16.5v.1',
     'fleche': 'M4 12h14M13 6l6 6-6 6',
 }
 VERT, ENCRE, BLEU, VIOLET, ORANGE, ROUGE, CIEL, GRIS = '#128371', '#2B333D', '#4A57AE', '#7F4C93', '#B4601A', '#B23A4B', '#2F6F9F', '#53616F'
@@ -82,13 +84,16 @@ def tous():
     return sorted(((a.get_display_name(), a) for a in Gio.AppInfo.get_all() if a.should_show()), key=lambda x: GLib.utf8_collate_key(x[0].casefold(), -1))
 
 
-def dessin(trait, taille, couleur='#FFFFFF', fond=None, rayon=0.0, epais=1.7):
-    """Un de nos dessins, net à toute taille. Avec un fond : une icône, dont le rayon va de 0 (carrée) à 0.5 (ronde)."""
+def svg(trait, taille, couleur='#FFFFFF', fond=None, rayon=0.0, epais=1.7):
     carre, marge = (f'<rect width="24" height="24" rx="{24 * rayon}" fill="{fond}"/>', 4) if fond else ('', 0)
     e = (24 - 2 * marge) / 24
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{taille}" height="{taille}" viewBox="0 0 24 24">{carre}'
-           f'<g transform="translate({marge} {marge}) scale({e})" fill="none" stroke="{couleur}" stroke-width="{epais}" stroke-linecap="round" stroke-linejoin="round"><path d="{TRAITS[trait]}"/></g></svg>')
-    flux = Gio.MemoryInputStream.new_from_bytes(GLib.Bytes.new(svg.encode()))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{taille}" height="{taille}" viewBox="0 0 24 24">{carre}'
+            f'<g transform="translate({marge} {marge}) scale({e})" fill="none" stroke="{couleur}" stroke-width="{epais}" stroke-linecap="round" stroke-linejoin="round"><path d="{TRAITS[trait]}"/></g></svg>')
+
+
+def dessin(*trait, **forme):
+    """Un de nos dessins, net à toute taille. Avec un fond : une icône, dont le rayon va de 0 (carrée) à 0.5 (ronde)."""
+    flux = Gio.MemoryInputStream.new_from_bytes(GLib.Bytes.new(svg(*trait, **forme).encode()))
     return Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_stream(flux, None))
 
 
