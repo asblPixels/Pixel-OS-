@@ -74,7 +74,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 
 ## Décisions prises
 
-- L'accueil dit « Release Candidate » depuis le 28 décembre 2026. Ses gros plans (`docs/gros-plans/`) sont de simples recadrages des captures de `docs/` : à refaire si elles changent.
+- L'accueil dit « Release Candidate » depuis le 28 décembre 2026. Il s'ouvre sur huit visuels, composés avec les vraies captures de `docs/` : quand elles changent, relancer `docs/gros-plans/faire.py`.
 - Debian 13 et LXQt. Plume obligatoire. Pix salue au démarrage.
 - « Installer » reste le premier choix de la clé : un seul Enter suffit.
 - Aucune question à l'installation, sauf si Windows est là ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un Windows.

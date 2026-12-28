@@ -16,10 +16,10 @@ Version 0.9, Release Candidate · Basé sur Debian 13 « Trixie » · En frança
 
 **Contenu**
 
+- [Découvrir Pixel OS en 30 secondes](#découvrir-pixel-os-en-30-secondes)
 - [Qu'est-ce que l'ASBL Pixel's ?](#quest-ce-que-lasbl-pixels-)
 - [Qu'est-ce que Pixel OS ?](#quest-ce-que-pixel-os-)
   - [Fait pour la Belgique](#fait-pour-la-belgique)
-- [Pixel OS de tout près](#pixel-os-de-tout-près)
 - [Suivre le guide](#suivre-le-guide)
 - [Installer en trois étapes](#installer-en-trois-étapes)
 - [Pixel Duo : installer sans clé USB](#pixel-duo--installer-sans-clé-usb)
@@ -32,6 +32,46 @@ Bienvenue sur Pixel OS, nous sommes ravis de vous accueillir ! Ce guide vous aid
 
 > [!NOTE]
 > **Release Candidate : la dernière étape avant la version 1.0.** Pixel OS est fonctionnel. Il reste quelques soucis d'interface : des ralentissements et des clics parfois mal pris en compte. Comme avant toute installation, sauvegardez d'abord vos fichiers.
+
+## Découvrir Pixel OS en 30 secondes
+
+<img src="docs/gros-plans/1-pixel-os.jpg" width="100%" alt="Votre PC mérite une seconde vie. Pixel OS est un système complet, comme Windows. Gratuit, en français, et fait pour les PC que Windows 11 refuse.">
+
+<img src="docs/gros-plans/2-reperes.jpg" width="100%" alt="Vous avez déjà vos repères. Menu, barre, icônes : tout est à sa place. Façon Windows ou façon Mac, vous choisissez.">
+
+<img src="docs/gros-plans/3-documents.jpg" width="100%" alt="Vos documents Word s’ouvrent ici. Plume est déjà installé. Sans abonnement, sans compte, et même sans Internet.">
+
+<img src="docs/gros-plans/4-belgique.jpg" width="100%" alt="La Belgique à portée de clic. Impôts, pension, santé, banque : 47 sites utiles déjà rangés dans vos favoris.">
+
+<img src="docs/gros-plans/5-clair-sombre.jpg" width="100%" alt="Clair le jour. Sombre le soir. Un seul clic, et tout le bureau change pour reposer vos yeux.">
+
+<img src="docs/gros-plans/6-pixel-duo.jpg" width="100%" alt="Gardez Windows à côté. Pixel Duo installe Pixel OS sans clé USB. Vous choisissez la place, puis le système à chaque démarrage.">
+
+<img src="docs/gros-plans/7-essayer.jpg" width="100%" alt="Essayez avant d’installer. Démarrez depuis une clé USB et découvrez Pixel OS. Votre ordinateur n’est pas modifié.">
+
+<img src="docs/gros-plans/8-aide.jpg" width="100%" alt="Une équipe belge pour vous aider. L’ASBL Pixel’s est à Boussu. Ses coordonnées sont dans votre ordinateur, à un clic.">
+
+**Convaincu ?** [Essayez-le sans rien installer](docs/essayer.md), ou [installez-le en trois étapes](#installer-en-trois-étapes).
+
+<details>
+<summary><b>Voir toutes les captures en entier</b></summary>
+
+<table>
+<tr><td width="50%" align="center"><img src="docs/bureau.png" alt="Le bureau"><br>Le bureau</td><td width="50%" align="center"><img src="docs/menu.png" alt="Les applications"><br>Les applications</td></tr>
+<tr><td width="50%" align="center"><img src="docs/windows.png" alt="Façon Windows 10"><br>Façon Windows 10</td><td width="50%" align="center"><img src="docs/mac.png" alt="Façon Mac"><br>Façon Mac</td></tr>
+<tr><td width="50%" align="center"><img src="docs/fichiers.png" alt="Thème clair"><br>Thème clair</td><td width="50%" align="center"><img src="docs/sombre.png" alt="Thème sombre"><br>Thème sombre</td></tr>
+<tr><td width="50%" align="center"><img src="docs/plume.png" alt="Plume"><br>Plume</td><td width="50%" align="center"><img src="docs/tableur.png" alt="Tableur"><br>Tableur</td></tr>
+<tr><td width="50%" align="center"><img src="docs/connexion.png" alt="Connexion"><br>Connexion</td><td width="50%" align="center"><img src="docs/a-propos.png" alt="Aide et contact"><br>Aide et contact</td></tr>
+<tr><td width="50%" align="center"><img src="docs/menu-cle.png" alt="Menu de la clé USB"><br>Menu de la clé USB</td><td width="50%" align="center"><img src="docs/choix.png" alt="Choix au démarrage"><br>Choix au démarrage</td></tr>
+</table>
+
+<img src="docs/installation.png" width="800" alt="Trois temps de l'installation : Enter, la barre de progression, puis « C'est prêt ! »">
+
+<img src="docs/fonds.jpg" width="800" alt="Galerie des vingt et un fonds d'écran">
+
+</details>
+
+La suite dans la [visite en images](docs/decouvrir.md).
 
 ## Qu'est-ce que l'ASBL Pixel's ?
 
@@ -115,43 +155,6 @@ Le lecteur de cartes n'a pas encore été essayé avec une vraie carte. [Le mode
 Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il peut ressembler à GNOME, à Windows 10 ou à un Mac, en clair ou en sombre.
 
 Pour les documents, nous utilisons **Plume**, le traitement de texte de l'ASBL, et **LibreOffice** pour les tableaux et les présentations. **Brave** sert à aller sur Internet, **Thunderbird** au courrier et **VLC** à la musique et aux vidéos.
-
-## Pixel OS de tout près
-
-De vraies captures d'écran, vues de près. Ce sont les petits détails qui rendent un ordinateur agréable.
-
-<img src="docs/gros-plans/pix.jpg" width="800" alt="Gros plan sur Pix, le robot de Pixel OS, qui salue">
-
-**Voici Pix.** Il vous accueille au démarrage, vous guide pendant l'installation et vous présente le système.
-
-<table>
-<tr><td width="50%" valign="top"><img src="docs/gros-plans/windows.jpg" alt="Menu façon Windows, avec Favoris, Fichiers, Internet, Courriel et Plume"><br><b>Vous connaissez déjà</b><br>Le menu est là où vous le cherchez, avec des noms simples.</td><td width="50%" valign="top"><img src="docs/gros-plans/mac.jpg" alt="Coin d'une fenêtre façon Mac, avec trois boutons ronds à gauche"><br><b>Ou plutôt façon Mac ?</b><br>Trois apparences au choix. Le changement est immédiat, sans redémarrer.</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gros-plans/sombre.jpg" alt="Fenêtre Fichiers en thème sombre"><br><b>Doux pour les yeux, le soir</b><br>Un clic sur « Clair ou sombre » et tout le bureau suit.</td><td width="50%" valign="top"><img src="docs/gros-plans/recherche.jpg" alt="Recherche d'applications et grandes icônes"><br><b>Tout se trouve en un instant</b><br>La touche Windows montre toutes les applications, avec une recherche.</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gros-plans/plume.jpg" alt="Ruban de Plume, avec Fichier, Accueil et Coller"><br><b>Vos documents Word s'ouvrent ici</b><br>Plume est déjà installé : pas de compte, et pas besoin d'Internet.</td><td width="50%" valign="top"><img src="docs/gros-plans/dictee.jpg" alt="Bouton Dicter, avec un micro, dans le ruban de Plume"><br><b>Parlez, Plume écrit</b><br>Le bouton « Dicter » est dans le ruban, à portée de main.</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gros-plans/belgique.jpg" alt="Favoris belges dans Brave : Belgium.be, Ma eBox, CSAM, Tax-on-web"><br><b>La Belgique, déjà dans les favoris</b><br>47 sites rangés par thème, pour éviter les faux liens.</td><td width="50%" valign="top"><img src="docs/gros-plans/tableur.jpg" alt="Un petit budget ouvert dans le tableur LibreOffice"><br><b>Le budget du mois, sans abonnement</b><br>Le tableur et les présentations sont compris.</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gros-plans/duo.jpg" alt="Barre de Pixel Duo qui réserve 100 Go à Pixel OS, et bouton Installer"><br><b>Glissez, c'est réglé</b><br>Pixel Duo fait de la place à côté de Windows, sans clé USB.</td><td width="50%" valign="top"><img src="docs/gros-plans/demarrage.jpg" alt="Menu de démarrage avec Pixel OS, Options avancées et Windows"><br><b>Gardez Windows, si vous voulez</b><br>À chaque démarrage, vous choisissez l'un ou l'autre.</td></tr>
-<tr><td width="50%" valign="top"><img src="docs/gros-plans/cle.jpg" alt="Menu de la clé USB : Installer Pixel OS ou Essayer sans installer"><br><b>Essayez avant de vous décider</b><br>Depuis la clé, « Essayer sans installer » ne modifie rien sur votre ordinateur.</td><td width="50%" valign="top"><img src="docs/gros-plans/aide.jpg" alt="Page d'aide avec le téléphone, WhatsApp, l'e-mail et le site de l'ASBL"><br><b>De vraies personnes derrière</b><br>L'ASBL est à Boussu, et ses coordonnées sont dans le système.</td></tr>
-</table>
-
-<details>
-<summary><b>Voir toutes les captures en entier</b></summary>
-
-<table>
-<tr><td width="50%" align="center"><img src="docs/bureau.png" alt="Le bureau"><br>Le bureau</td><td width="50%" align="center"><img src="docs/menu.png" alt="Les applications"><br>Les applications</td></tr>
-<tr><td width="50%" align="center"><img src="docs/windows.png" alt="Façon Windows 10"><br>Façon Windows 10</td><td width="50%" align="center"><img src="docs/mac.png" alt="Façon Mac"><br>Façon Mac</td></tr>
-<tr><td width="50%" align="center"><img src="docs/fichiers.png" alt="Thème clair"><br>Thème clair</td><td width="50%" align="center"><img src="docs/sombre.png" alt="Thème sombre"><br>Thème sombre</td></tr>
-<tr><td width="50%" align="center"><img src="docs/plume.png" alt="Plume"><br>Plume</td><td width="50%" align="center"><img src="docs/tableur.png" alt="Tableur"><br>Tableur</td></tr>
-<tr><td width="50%" align="center"><img src="docs/connexion.png" alt="Connexion"><br>Connexion</td><td width="50%" align="center"><img src="docs/a-propos.png" alt="Aide et contact"><br>Aide et contact</td></tr>
-<tr><td width="50%" align="center"><img src="docs/menu-cle.png" alt="Menu de la clé USB"><br>Menu de la clé USB</td><td width="50%" align="center"><img src="docs/choix.png" alt="Choix au démarrage"><br>Choix au démarrage</td></tr>
-</table>
-
-<img src="docs/installation.png" width="800" alt="Trois temps de l'installation : Enter, la barre de progression, puis « C'est prêt ! »">
-
-<img src="docs/fonds.jpg" width="800" alt="Galerie des vingt et un fonds d'écran">
-
-</details>
-
-La suite dans la [visite en images](docs/decouvrir.md).
 
 ## Suivre le guide
 
