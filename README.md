@@ -1,65 +1,93 @@
 <div align="center">
 
-# Introduction à Pixel OS
+# Pixel OS
 
-**Le système d'exploitation de l'[ASBL Pixel's](https://www.asblpixels.be). La simplicité pour tous, sans rien sacrifier.**
+<img src="docs/images/accueil-cafe.jpg" width="100%" alt="Un ordinateur portable et une tasse de café fumante. Faites-vous un café. On s’occupe du reste. Installé, réglé avec vous et à jour en moins de 10 minutes.">
 
-<img src="docs/demarrage.gif" width="600" alt="Écran de démarrage de Pixel OS : le robot Pix lève le bras et salue, avec le texte « Bonjour ! Votre ordinateur démarre »">
+### Votre PC, prêt en moins de 10 minutes.
 
-Version 0.9, Release Candidate · Basé sur Debian 13 « Trixie » · En français · Gratuit, code libre
-
-**[Télécharger](https://github.com/asblPixels/Pixel-OS-/releases/latest) · [Essayer](docs/essayer.md) · [Installer](docs/installation.md) · [Sans clé USB](#pixel-duo--installer-sans-clé-usb) · [Obtenir de l'aide](#aide-et-contact)**
+**[Je l'essaie](docs/essayer.md)** &nbsp;·&nbsp; **[Je l'installe](#on-commence-)** &nbsp;·&nbsp; **[On me l'installe](#aide-et-contact)**
 
 </div>
 
-<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+<br>
 
-**Contenu**
+## Le temps d'un café
 
-- [Découvrir Pixel OS en 30 secondes](#découvrir-pixel-os-en-30-secondes)
-- [Qu'est-ce que l'ASBL Pixel's ?](#quest-ce-que-lasbl-pixels-)
-- [Qu'est-ce que Pixel OS ?](#quest-ce-que-pixel-os-)
-  - [Fait pour la Belgique](#fait-pour-la-belgique)
-- [Suivre le guide](#suivre-le-guide)
-- [Installer en trois étapes](#installer-en-trois-étapes)
-- [Déjà installé ? Mettre à jour](#déjà-installé--mettre-à-jour)
-- [Pixel Duo : installer sans clé USB](#pixel-duo--installer-sans-clé-usb)
-- [État du projet](#état-du-projet)
-- [Aide et contact](#aide-et-contact)
-- [Crédits et remerciements](#crédits-et-remerciements)
-- [Licence](#licence)
+<img src="docs/images/trois-etapes.jpg" width="100%" alt="Trois étapes. Un : trois minutes, on installe Pixel OS. Deux : trois minutes, Pix règle tout avec vous. Trois : c’est à jour, vous n’avez plus rien à faire.">
 
-Bienvenue sur Pixel OS, nous sommes ravis de vous accueillir ! Ce guide vous aide à bien commencer : essayer le système, l'installer, puis vous en servir chaque jour. Vous n'avez besoin d'aucune connaissance en informatique.
+Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape par étape. Les mises à jour suivent. **Votre café est encore chaud, et votre PC est prêt.**
+
+<sub>Durée indicative : elle dépend de l'ordinateur et de la connexion.</sub>
+
+<br>
+
+## Pix ne vous laisse jamais seul
+
+<img src="docs/images/pix.jpg" width="100%" alt="L’écran de Pix, vu de biais : il propose de choisir clair ou sombre, une couleur et un style.">
+
+**Il explique, vous décidez.** Mot de passe, Internet, couleurs, confort des yeux : une question à la fois, avec des mots simples. Vous passez une étape ? Aucun souci, tout se change plus tard.
+
+<br>
+
+## Vous êtes déjà chez vous
+
+<img src="docs/images/quatre-styles.jpg" width="100%" alt="Quatre écrans en cascade : façon Pixel OS, façon Mac, façon Windows 11 et façon Windows 10.">
+
+**Quatre styles, un clic pour changer.** Gardez vos habitudes, ou prenez les nôtres.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/facon-windows.jpg" width="100%" alt="Gros plan de biais sur le menu façon Windows 10, ses tuiles en relief."><br><b>Façon Windows 10 ou 11</b><br>Le menu, la barre, la recherche : tout est là où votre main va déjà.</td>
+<td width="50%" valign="top"><img src="docs/images/facon-mac.jpg" width="100%" alt="Gros plan de biais sur l’écran façon Mac, avec la recherche au centre et le dock."><br><b>Façon Mac</b><br>Un dock, une recherche au centre, et rien qui dépasse.</td>
+</tr>
+</table>
+
+<br>
+
+## Que voulez-vous faire ?
+
+<img src="docs/images/accueil.jpg" width="100%" alt="L’accueil de Pixel OS vu de biais : de grandes tuiles en relief, Aller sur Internet, Écrire, Mes démarches, et Pix qui salue.">
+
+**L'accueil vous pose la question, et vous cliquez sur la réponse.** Écrire une lettre, retrouver une photo, faire une démarche : les logiciels sont déjà installés.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/applications.jpg" width="100%" alt="Très gros plan sur les icônes des applications : Plume, Tableur, Photos, Musique, Vidéos."><br><b>Tout est compris</b><br>Documents, courriel, photos, musique, films. Sans abonnement.</td>
+<td width="50%" valign="top"><img src="docs/images/reglages.jpg" width="100%" alt="La fenêtre des Réglages flotte devant le bureau, vue de biais."><br><b>À votre façon</b><br>Des réglages en images, avec des noms que l'on comprend.</td>
+</tr>
+</table>
+
+<br>
+
+## Doux le jour, doux le soir
+
+<img src="docs/images/nuit.jpg" width="100%" alt="Pixel OS en thème sombre, sur un coucher de soleil derrière un terril.">
+
+**Un clic, et tout l'écran s'adoucit.** Même le terril a son coucher de soleil.
+
+<br>
+
+## On commence ?
+
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><h3>Essayer</h3>Pixel OS démarre depuis une clé USB. Rien ne change sur votre ordinateur.<br><br><b><a href="docs/essayer.md">J'essaie d'abord</a></b></td>
+<td width="33%" align="center" valign="top"><h3>Installer</h3>Seul sur l'ordinateur, ou à côté de Windows. Pix vous accompagne.<br><br><b><a href="#installer-en-trois-étapes">J'installe</a></b></td>
+<td width="33%" align="center" valign="top"><h3>Se faire aider</h3>L'ASBL Pixel's est à Boussu. On s'en occupe avec vous.<br><br><b><a href="tel:+32456960328">+32 456 96 03 28</a></b></td>
+</tr>
+</table>
 
 > [!NOTE]
 > **Release Candidate : la dernière étape avant la version 1.0.** Pixel OS est fonctionnel. Il reste quelques soucis d'interface : des ralentissements et des clics parfois mal pris en compte. Comme avant toute installation, sauvegardez d'abord vos fichiers.
-
-## Découvrir Pixel OS en 30 secondes
-
-<img src="docs/gros-plans/1-pixel-os.jpg" width="100%" alt="Votre PC mérite une seconde vie. Pixel OS est un système complet, comme Windows. Gratuit, en français, et fait pour les PC que Windows 11 refuse.">
-
-<img src="docs/gros-plans/2-reperes.jpg" width="100%" alt="Vous avez déjà vos repères. Menu, barre, icônes : tout est à sa place. Façon Windows ou façon Mac, vous choisissez.">
-
-<img src="docs/gros-plans/3-documents.jpg" width="100%" alt="Vos documents Word s’ouvrent ici. Plume est déjà installé. Sans abonnement, sans compte, et même sans Internet.">
-
-<img src="docs/gros-plans/4-belgique.jpg" width="100%" alt="La Belgique à portée de clic. Impôts, pension, santé, banque : 47 sites utiles déjà rangés dans vos favoris.">
-
-<img src="docs/gros-plans/5-clair-sombre.jpg" width="100%" alt="Clair le jour. Sombre le soir. Un seul clic, et tout le bureau change pour reposer vos yeux.">
-
-<img src="docs/gros-plans/6-pixel-duo.jpg" width="100%" alt="Gardez Windows à côté. Pixel Duo installe Pixel OS sans clé USB. Vous choisissez la place, puis le système à chaque démarrage.">
-
-<img src="docs/gros-plans/7-essayer.jpg" width="100%" alt="Essayez avant d’installer. Démarrez depuis une clé USB et découvrez Pixel OS. Votre ordinateur n’est pas modifié.">
-
-<img src="docs/gros-plans/8-aide.jpg" width="100%" alt="Une équipe belge pour vous aider. L’ASBL Pixel’s est à Boussu. Ses coordonnées sont dans votre ordinateur, à un clic.">
-
-**Convaincu ?** [Essayez-le sans rien installer](docs/essayer.md), ou [installez-le en trois étapes](#installer-en-trois-étapes).
 
 <details>
 <summary><b>Voir toutes les captures en entier</b></summary>
 
 <table>
 <tr><td width="50%" align="center"><img src="docs/bureau.png" alt="Le bureau"><br>Le bureau</td><td width="50%" align="center"><img src="docs/menu.png" alt="Les applications"><br>Les applications</td></tr>
-<tr><td width="50%" align="center"><img src="docs/windows.png" alt="Façon Windows 10"><br>Façon Windows 10</td><td width="50%" align="center"><img src="docs/mac.png" alt="Façon Mac"><br>Façon Mac</td></tr>
+<tr><td width="50%" align="center"><img src="docs/windows.png" alt="Façon Windows 10"><br>Façon Windows 10</td><td width="50%" align="center"><img src="docs/windows11.png" alt="Façon Windows 11"><br>Façon Windows 11</td></tr>
+<tr><td width="50%" align="center"><img src="docs/mac.png" alt="Façon Mac"><br>Façon Mac</td><td width="50%" align="center"><img src="docs/reglages.png" alt="Réglages"><br>Réglages</td></tr>
 <tr><td width="50%" align="center"><img src="docs/fichiers.png" alt="Thème clair"><br>Thème clair</td><td width="50%" align="center"><img src="docs/sombre.png" alt="Thème sombre"><br>Thème sombre</td></tr>
 <tr><td width="50%" align="center"><img src="docs/plume.png" alt="Plume"><br>Plume</td><td width="50%" align="center"><img src="docs/tableur.png" alt="Tableur"><br>Tableur</td></tr>
 <tr><td width="50%" align="center"><img src="docs/connexion.png" alt="Connexion"><br>Connexion</td><td width="50%" align="center"><img src="docs/a-propos.png" alt="Aide et contact"><br>Aide et contact</td></tr>
@@ -73,6 +101,26 @@ Bienvenue sur Pixel OS, nous sommes ravis de vous accueillir ! Ce guide vous aid
 </details>
 
 La suite dans la [visite en images](docs/decouvrir.md).
+
+---
+
+# Le guide
+
+<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+
+**Contenu**
+
+- [Qu'est-ce que l'ASBL Pixel's ?](#quest-ce-que-lasbl-pixels-)
+- [Qu'est-ce que Pixel OS ?](#quest-ce-que-pixel-os-)
+  - [Fait pour la Belgique](#fait-pour-la-belgique)
+- [Suivre le guide](#suivre-le-guide)
+- [Installer en trois étapes](#installer-en-trois-étapes)
+- [Déjà installé ? Mettre à jour](#déjà-installé--mettre-à-jour)
+- [Pixel Duo : installer sans clé USB](#pixel-duo--installer-sans-clé-usb)
+- [État du projet](#état-du-projet)
+- [Aide et contact](#aide-et-contact)
+- [Crédits et remerciements](#crédits-et-remerciements)
+- [Licence](#licence)
 
 ## Qu'est-ce que l'ASBL Pixel's ?
 
@@ -98,11 +146,9 @@ Pixel OS et sa documentation sont écrits en français, avec un clavier belge. D
 
 Pixel OS est un **système d'exploitation** : le logiciel qui fait marcher l'ordinateur et permet d'ouvrir tous les autres, comme Windows ou macOS. Il est complet. Le démarrage, le bureau, les pilotes, les applications, les mises à jour et l'aide sont compris.
 
-### Une base solide : Debian et Linux
+### Une base solide
 
-Pixel OS appartient à la famille **Linux**. Son code est ouvert : chacun peut le télécharger, l'utiliser, l'étudier et l'améliorer. Des bénévoles et des entreprises du monde entier y travaillent.
-
-Il est basé sur **Debian 13 « Trixie »**, un système réputé pour sa stabilité et développé depuis 1993. Les logiciels et les corrections de sécurité viennent de Debian. Pixel's choisit, règle, habille et rassemble le tout.
+Pixel OS repose sur **Debian**, de la famille Linux : un système réputé pour sa stabilité, amélioré sans relâche depuis 1993. Les corrections de sécurité arrivent de là, chaque jour. Pixel's choisit, règle, habille et rassemble le tout.
 
 ### Pour qui ?
 
@@ -151,7 +197,7 @@ Le lecteur de cartes n'a pas encore été essayé avec une vraie carte. [Le mode
 
 ### Un bureau léger et familier
 
-<img src="docs/bureau.png" width="800" alt="Bureau bleu et sarcelle avec Pix qui salue, une barre fine en haut avec Activités, la date et l'heure, et un dock arrondi en bas">
+<img src="docs/bureau.png" width="800" alt="Le bureau de Pixel OS : l'accueil en tuiles, Pix qui salue, une barre fine en haut et un dock arrondi en bas">
 
 Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il a sa propre apparence, et peut aussi prendre la disposition de Windows 10, de Windows 11 ou d'un Mac, en clair ou en sombre, avec huit couleurs au choix.
 

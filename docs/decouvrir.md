@@ -21,7 +21,7 @@ Voici à quoi ressemble Pixel OS et ce qu'il contient. Tout ce que vous voyez ic
 
 Une barre fine en haut, vos applications en bas, et rien d'autre.
 
-<img src="bureau.png" width="800" alt="Bureau bleu et sarcelle avec Pix qui salue, une barre fine en haut avec Activités, la date et l'heure, et un dock arrondi en bas">
+<img src="bureau.png" width="800" alt="Le bureau de Pixel OS : l'accueil en tuiles, Pix qui salue, une barre fine en haut avec Applications et l'heure, et un dock arrondi en bas">
 
 ## Les applications
 
@@ -46,7 +46,7 @@ LibreOffice complète Plume pour les tableaux et les présentations. Au premier 
 Pixel OS (façon GNOME), façon Windows 10 ou façon Mac. Le changement est immédiat, sans redémarrer.
 
 <table>
-<tr><td><img src="bureau.png" alt="Façon GNOME : barre sombre en haut et dock en bas"></td><td><img src="windows.png" alt="Façon Windows 10 : barre des tâches en bas, menu ouvert à gauche"></td><td><img src="mac.png" alt="Façon Mac : barre claire en haut, dock clair et boutons ronds à gauche de la fenêtre"></td></tr>
+<tr><td><img src="bureau.png" alt="Façon Pixel OS : accueil en tuiles, barre en haut et dock en bas"></td><td><img src="windows.png" alt="Façon Windows 10 : barre des tâches en bas, menu ouvert à gauche"></td><td><img src="mac.png" alt="Façon Mac : barre claire en haut, dock clair et boutons ronds à gauche de la fenêtre"></td></tr>
 <tr><td align="center"><b>Pixel OS</b></td><td align="center"><b>Façon Windows 10</b></td><td align="center"><b>Façon Mac</b></td></tr>
 </table>
 
@@ -55,7 +55,7 @@ Pixel OS (façon GNOME), façon Windows 10 ou façon Mac. Le changement est imm�
 Un clic sur « Clair ou sombre », dans les applications, et tout le bureau change : barre, menus, fenêtres, LibreOffice, Brave et courriel. Le choix est gardé d'une fois à l'autre.
 
 <table>
-<tr><td width="50%"><img src="fichiers.png" alt="Fenêtre Fichiers en thème clair, avec les dossiers Documents, Images, Musique, Téléchargements et Vidéos"></td><td width="50%"><img src="sombre.png" alt="La même fenêtre en thème sombre, sur un fond d'écran de nuit"></td></tr>
+<tr><td width="50%"><img src="fichiers.png" alt="Fenêtre Fichiers en thème clair, avec les dossiers Documents, Images, Musique, Téléchargements et Vidéos"></td><td width="50%"><img src="sombre.png" alt="L'accueil en thème sombre, sur un coucher de soleil derrière un terril"></td></tr>
 <tr><td align="center"><b>Clair</b></td><td align="center"><b>Sombre</b></td></tr>
 </table>
 
