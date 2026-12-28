@@ -48,6 +48,7 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Pose de la 0.9.6.1 sur le système de la clé 0.9.6 (`maj/prepare`, `--demarrage`) | ✅ sur le vrai système Debian, sans démarrage réel | 0.9.6.1 | `maj/`, `*/installer.sh` |
 | Quatre apparences, tuiles, panneau rapide, couleurs, fenêtre « Mises à jour » | ⚠️ sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son, luminosité et veille simulés | 0.9.6.1 | `bureau/` |
 | Double-clic sur `Pixel-OS-mise-a-jour.deb` | ❌ rien ne s'ouvre sur une 0.9.6 : le fichier `.desktop` d'abord | 0.9.6 | `bureau/associations.txt` |
+| Notification de mise à jour : apparition, bouton « Voir », panneau rapide | ⚠️ sur LXQt 2.1 d'Ubuntu, avec une fausse nouvelle version | 0.9.6.2 | `bureau/ecrans/avis.py`, `bureau/ecrans/maj.py` |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |

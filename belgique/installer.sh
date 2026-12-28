@@ -33,7 +33,13 @@ favoris() { # les futurs comptes, puis ceux qui existent
   chmod -R go+rX "$modele"
   comptes | while read -r nom maison; do runuser -u "$nom" -- python3 - "$ici/favoris.txt" "$maison" < "$ici/favoris.py"; done
 }
+raccourci() { # l'habillage efface ce dossier à chaque mise à jour : à refaire après lui
+  [ -f /usr/share/applications/eid-viewer.desktop ] || return 0
+  mkdir -p "${lanceur%/*}"
+  sed -E -e '/^(Generic)?Name(\[|=)/d' -e "s/^\[Desktop Entry\]\$/&\nName=Carte d'identité (eID)/" /usr/share/applications/eid-viewer.desktop > "$lanceur"
+}
 if [ "${1:-}" = --fichiers ]; then
+  [ -e "$sans" ] || raccourci
   # Un Brave ouvert réécrirait ses favoris par-dessus.
   if [ -e "$sans" ] || pgrep -x brave >/dev/null; then exit 0; fi
   favoris
@@ -55,9 +61,9 @@ apt update
 apt install -y --no-install-recommends eid-mw eid-viewer libccid libacsccid1 pinentry-qt "$ici/beidconnect.deb"
 echo 'Unattended-Upgrade::Origins-Pattern:: "origin=BOSA";' > "$maj"
 
-mkdir -p "${extension%/*}" "${lanceur%/*}"
+mkdir -p "${extension%/*}"
 echo '{ "external_update_url": "https://clients2.google.com/service/update2/crx" }' > "$extension"
-sed -E -e '/^(Generic)?Name(\[|=)/d' -e "s/^\[Desktop Entry\]\$/&\nName=Carte d'identité (eID)/" /usr/share/applications/eid-viewer.desktop > "$lanceur"
+raccourci
 
 favoris
 comptes | while read -r nom maison; do

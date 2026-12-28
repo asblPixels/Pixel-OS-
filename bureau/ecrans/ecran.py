@@ -50,6 +50,8 @@ if quoi == 'service':
         secours = subprocess.Popen(['lxqt-policykit-agent'])
         atexit.register(secours.terminate)
     GLib.idle_add(bascule, 'actualise')
+    import avis
+    avis.commence()
 else:  # sans service : cet écran seul, jusqu'à ce qu'on le ferme
     bascule(quoi)
     GLib.timeout_add(500, lambda: any(f.get_visible() for f in Gtk.Window.list_toplevels()) or Gtk.main_quit())

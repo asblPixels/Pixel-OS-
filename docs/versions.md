@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.2](#pixel-os-0962)
 - [Pixel OS 0.9.6.1](#pixel-os-0961)
 - [Pixel OS 0.9.6](#pixel-os-096)
 - [Pixel OS 0.9.5](#pixel-os-095)
@@ -17,6 +18,13 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.2
+
+- **Un message vous prévient** quand une mise à jour est prête. Un clic l'ouvre. Le panneau rapide le montre aussi.
+- **La carte d'identité** reste dans les menus et sur l'accueil après une mise à jour.
+
+Cette version contient aussi tout ce qui suit.
 
 ## Pixel OS 0.9.6.1
 
