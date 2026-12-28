@@ -1,4 +1,4 @@
-/* Menus et bulles, communs aux trois apparences. La barre de chacune : barre.qss dans bureau/apparences, ajoutée à la suite. */
+/* Menus et bulles, communs à toutes les apparences. La barre de chacune : barre.qss dans bureau/apparences, ajoutée à la suite. */
 Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton { background: transparent; border: none; }
 
 QToolTip { background: #2A323C; color: #FAFBFC; border: none; padding: 8px 12px; }
@@ -8,26 +8,6 @@ QMenu::item { color: #2A323C; padding: 10px 24px 10px 12px; border-radius: 9px; 
 QMenu::item:selected { background: #128371; color: #FFFFFF; }
 QMenu::item:disabled { color: #5F6B78; }
 QMenu::separator { height: 1px; background: #DCE2E8; margin: 6px 0; }
-
-/* Menu principal */
-LXQtFancyMenuWindow { background: #FAFBFC; border: none; }
-LXQtFancyMenuWindow QLineEdit {
-    background: #FAFBFC; color: #2A323C; border: 1px solid #B9C3CD; border-radius: 12px; padding: 10px 14px;
-    selection-background-color: #128371; selection-color: #FFFFFF;
-}
-LXQtFancyMenuWindow QListView { background: #FAFBFC; border: none; outline: none; qproperty-iconSize: 28px; }
-LXQtFancyMenuWindow #CategoryView { background: #EDF0F3; border-radius: 9px; }
-LXQtFancyMenuWindow QListView::item { color: #2A323C; padding: 6px 8px; border-radius: 9px; }
-LXQtFancyMenuWindow #AppView::item { padding: 4px 8px; }
-LXQtFancyMenuWindow QListView::item:hover { background: #DCE2E8; }
-LXQtFancyMenuWindow QListView::item:selected { background: #4A5868; color: #FFFFFF; }
-LXQtFancyMenuWindow #AppView::item:selected { background: #128371; color: #FFFFFF; }
-LXQtFancyMenuWindow QLabel { color: #5F6B78; }
-LXQtFancyMenuWindow QToolButton {
-    background: transparent; border: none; border-radius: 9px; margin: 0;
-    min-width: 48px; min-height: 48px; qproperty-iconSize: 28px;
-}
-LXQtFancyMenuWindow QToolButton:hover { background: #DCE2E8; }
 
 QScrollBar:vertical { background: transparent; width: 12px; }
 QScrollBar::handle:vertical { background: #C3CCD5; border-radius: 4px; min-height: 40px; margin: 2px; }

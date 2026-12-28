@@ -1,7 +1,8 @@
 """Les écrans de Pixel OS, à la forme du thème en cours.
 pixel-os-ecran service (à l'ouverture de session) | sudo (la question de sudo) | NOM (ouvre un écran, le referme s'il est ouvert)
-Noms : demarrer, recherche, centre, accueil, applis, maj"""
-import atexit, importlib, os, signal, subprocess, sys
+Noms : demarrer, recherche, centre, accueil, applis, maj
+actualise : l'apparence, le thème, la couleur ou le fond a changé"""
+import atexit, importlib.util, os, signal, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import Gio, GLib, Gtk
 
@@ -12,7 +13,9 @@ INTERFACE = f'<node><interface name="{NOM}"><method name="Bascule"><arg type="s"
 
 
 def bascule(quoi):
-    if quoi in ECRANS: importlib.import_module(ECRANS[quoi]).bascule(quoi)
+    if quoi == 'actualise':
+        if importlib.util.find_spec('accueil'): importlib.import_module('accueil').actualise()
+    elif quoi in ECRANS: importlib.import_module(ECRANS[quoi]).bascule(quoi)
 
 
 def appel(_bus, _qui, _chemin, _interface, _methode, arguments, reponse):
@@ -22,13 +25,14 @@ def appel(_bus, _qui, _chemin, _interface, _methode, arguments, reponse):
 
 GLib.set_prgname('pixel-os-ecran')
 quoi = sys.argv[1] if len(sys.argv) > 1 else ''
-if quoi not in ('service', 'sudo', *ECRANS): sys.exit(__doc__)
-if quoi in ECRANS:  # le service, déjà prêt, répond plus vite
+if quoi not in ('service', 'sudo', 'actualise', *ECRANS): sys.exit(__doc__)
+if quoi == 'actualise' or quoi in ECRANS:  # le service, déjà prêt, répond plus vite
     try:
         bus = Gio.bus_get_sync(Gio.BusType.SESSION)
         bus.call_sync(NOM, CHEMIN, NOM, 'Bascule', GLib.Variant('(s)', (quoi,)), None, Gio.DBusCallFlags.NO_AUTO_START, 3000, None)
         sys.exit()
     except GLib.Error: pass
+if quoi == 'actualise': sys.exit()  # sans service, rien n'est affiché
 if not Gtk.init_check(sys.argv)[0]: sys.exit('Pas d’écran.')
 if quoi == 'sudo':
     import mot_de_passe
@@ -45,6 +49,7 @@ if quoi == 'service':
         print(f'Demande de mot de passe : {e}', file=sys.stderr, flush=True)
         secours = subprocess.Popen(['lxqt-policykit-agent'])
         atexit.register(secours.terminate)
+    GLib.idle_add(bascule, 'actualise')
 else:  # sans service : cet écran seul, jusqu'à ce qu'on le ferme
     bascule(quoi)
     GLib.timeout_add(500, lambda: any(f.get_visible() for f in Gtk.Window.list_toplevels()) or Gtk.main_quit())

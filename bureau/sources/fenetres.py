@@ -64,21 +64,23 @@ for suffixe, (FOND, ENCRE, PALE, ROND, SURVOL, APPUI, ETEINT) in TEINTES.items()
     for nom in NOMS:
         bouton(s, nom, "active", 36, 42, ENCRE, 4.6, ROND)
         bouton(s, nom, "inactive", 36, 42, PALE, 4.6)
-        survol, appui, trait = ("#EF6F6C", "#D9534F", "#FFFFFF") if nom == "close" else ("#8CE5D5", "#5CCDB9", "#2A323C")
+        survol, appui, trait = ("#EF6F6C", "#D9534F", "#FFFFFF") if nom == "close" else (SURVOL, APPUI, ENCRE)
         bouton(s, nom, "prelight", 36, 42, trait, 4.6, survol)
         bouton(s, nom, "pressed", 36, 42, trait, 4.6, appui)
 
-    s = theme("Pixel-OS-Windows" + suffixe, 32, 10, button_offset=0, maximized_offset=0, title_horizontal_offset=4)
-    for nom in NOMS:
-        bouton(s, nom, "active", 46, 32, ENCRE, 4.6)
-        bouton(s, nom, "inactive", 46, 32, PALE, 4.6)
-        survol, appui, trait = ("#E0434B", "#EF6F6C", "#FFFFFF") if nom == "close" else (SURVOL, APPUI, ENCRE)
-        bouton(s, nom, "prelight", 46, 32, trait, 4.6, carre=survol)
-        bouton(s, nom, "pressed", 46, 32, trait, 4.6, carre=appui)
+    # Windows 10 et 11 : les mêmes boutons pleins ; en 11, picom arrondit la fenêtre et la barre de titre est plus haute
+    for nom_theme, h, trait_b in (("Pixel-OS-Windows", 32, 4.6), ("Pixel-OS-Windows11", 36, 4.8)):
+        s = theme(nom_theme + suffixe, h, 10, button_offset=0, maximized_offset=0, title_horizontal_offset=4)
+        for nom in NOMS:
+            bouton(s, nom, "active", 46, h, ENCRE, trait_b)
+            bouton(s, nom, "inactive", 46, h, PALE, trait_b)
+            survol, appui, trait = ("#E0434B", "#EF6F6C", "#FFFFFF") if nom == "close" else (SURVOL, APPUI, ENCRE)
+            bouton(s, nom, "prelight", 46, h, trait, trait_b, carre=survol)
+            bouton(s, nom, "pressed", 46, h, trait, trait_b, carre=appui)
 
-    s = theme("Pixel-OS-Mac" + suffixe, 34, 8, button_offset=8, maximized_offset=8)
+    s = theme("Pixel-OS-Mac" + suffixe, 38, 10, button_offset=12, maximized_offset=12)
     for nom, couleur in zip(NOMS, ("#EF6F6C", "#F5BF4F", "#2FC4AC", "#2FC4AC")):
-        bouton(s, nom, "active", 22, 34, None, 3, couleur, 6.5)
-        bouton(s, nom, "inactive", 22, 34, None, 3, ETEINT, 6.5)
-        bouton(s, nom, "prelight", 22, 34, "#3B2A2A", 2.6, couleur, 6.5)
-        bouton(s, nom, "pressed", 22, 34, "#3B2A2A", 2.6, "#B2BCC6", 6.5)
+        bouton(s, nom, "active", 24, 38, None, 3, couleur, 7.5)
+        bouton(s, nom, "inactive", 24, 38, None, 3, ETEINT, 7.5)
+        bouton(s, nom, "prelight", 24, 38, "#3B2A2A", 3, couleur, 7.5)
+        bouton(s, nom, "pressed", 24, 38, "#3B2A2A", 3, "#B2BCC6", 7.5)
