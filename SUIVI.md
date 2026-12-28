@@ -14,10 +14,11 @@
 ## À faire
 
 1. ⏳ Essayer un vrai lecteur et une vraie carte d'identité : lecture, connexion CSAM, signature sur esign.belgium.be.
-2. Interface : trouver la cause des ralentissements et des clics mal pris en compte.
-3. ⏳ Confirmer Pixel Duo 0.1.1 sur un vrai PC : réduction de Windows, redémarrage, installation, retrait de l'installateur.
-4. Corriger ce que ces essais révèlent, puis publier la 1.0.
-5. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
+2. ⏳ Chronométrer sur trois vrais PC l'installation (3 min annoncées), les réglages (3 min) et le total avec mises à jour (moins de 10 min) : la page d'accueil l'affiche.
+3. Interface : trouver la cause des ralentissements et des clics mal pris en compte.
+4. ⏳ Confirmer Pixel Duo 0.1.1 sur un vrai PC : réduction de Windows, redémarrage, installation, retrait de l'installateur.
+5. Corriger ce que ces essais révèlent, puis publier la 1.0.
+6. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
 
 
 En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
@@ -84,7 +85,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 
 ## Décisions prises
 
-- L'accueil dit « Release Candidate » depuis le 28 décembre 2026. Il s'ouvre sur huit visuels, composés avec les vraies captures de `docs/` : quand elles changent, relancer `docs/gros-plans/faire.py`.
+- L'accueil dit « Release Candidate » depuis le 28 décembre 2026. Il vend d'abord : « prêt en moins de 10 minutes », sans jargon ni « code ouvert » ; le guide et les licences viennent après. Ses images (`docs/images/`) sont de vraies captures de la 0.9.6.4, mises en scène en 3D : à refaire si le bureau change.
 - Debian 13 et LXQt. Plume obligatoire. Pix salue au démarrage.
 - « Installer » reste le premier choix de la clé : un seul Enter suffit.
 - Aucune question à l'installation, sauf si Windows est là ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un Windows.

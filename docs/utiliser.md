@@ -44,7 +44,7 @@ Pixel OS est installé. Ce chapitre vous accompagne ensuite : trouver ses repèr
 
 ## S'y retrouver sur le bureau
 
-<img src="bureau.png" width="800" alt="Bureau de Pixel OS : une barre fine en haut avec Activités, l'heure et les icônes, et un dock arrondi en bas">
+<img src="bureau.png" width="800" alt="Bureau de Pixel OS : l'accueil en tuiles, une barre fine en haut avec Applications et l'heure, et un dock arrondi en bas">
 
 | Où | Quoi |
 |---|---|
