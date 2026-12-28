@@ -1,0 +1,57 @@
+"""Prévient quand une mise à jour est prête, sans rien installer et sans insister : une fois par ouverture de session et par nouveauté."""
+from commun import Gio, GLib, lit
+from maj import ATTENTE, au_calme, derniere, plume_ici, plus_recent, prete, voir
+
+NOTES = ('org.freedesktop.Notifications', '/org/freedesktop/Notifications', 'org.freedesktop.Notifications')
+DEBUT, ENCORE, SANS_INTERNET = 45, 2 * 3600, 600  # secondes
+dits, numeros = set(), set()
+attend = ''  # ce que le panneau rapide affiche ; vide : rien de neuf
+
+
+def cherche():
+    """(Internet répond ?, titre, phrase). Hors de l'écran : il attend le réseau."""
+    v = derniere('Pixel-OS-')
+    pose = prete()
+    if pose: return True, f'Pixel OS {pose} est prêt', 'Redémarrez quand vous voulez : il s’installera à l’allumage.'
+    if not v: return False, '', ''
+    if plus_recent(v, lit('/opt/pixel-os/version')) and v != lit(f'{ATTENTE}/refusee'):
+        return True, f'Pixel OS {v} est disponible', 'Vos fichiers ne changent pas.'
+    ici, neuf = plume_ici(), derniere('Plume')
+    if ici and neuf and plus_recent(neuf, ici): return True, f'Plume {neuf} est disponible', 'Vos documents ne changent pas.'
+    return True, '', ''
+
+
+def trouve(r):
+    global attend
+    joint, titre, phrase = r
+    if joint: attend = titre
+    if titre and titre not in dits: montre(titre, phrase)
+    GLib.timeout_add_seconds(ENCORE if joint else SANS_INTERNET, lance)
+
+
+def montre(titre, phrase):
+    try:
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+        n = bus.call_sync(*NOTES, 'Notify', GLib.Variant('(susssasa{sv}i)', ('Pixel OS', 0, 'system-software-update', titre, phrase, ['voir', 'Voir'], {}, 0)),
+                          None, Gio.DBusCallFlags.NONE, 5000, None).unpack()[0]
+    except GLib.Error as e: return print(f'Avis de mise à jour : {e.message}', flush=True)  # réessayé au prochain passage
+    dits.add(titre)
+    numeros.add(n)
+
+
+def clic(bus, _qui, _chemin, _interface, _signal, arguments):
+    n = arguments.unpack()[0]
+    if n not in numeros: return
+    numeros.discard(n)
+    bus.call(*NOTES, 'CloseNotification', GLib.Variant('(u)', (n,)), None, Gio.DBusCallFlags.NONE, -1, None, None)
+    voir()
+
+
+def lance():
+    au_calme(cherche, trouve)
+    return False
+
+
+def commence():
+    Gio.bus_get_sync(Gio.BusType.SESSION).signal_subscribe(NOTES[0], NOTES[2], 'ActionInvoked', NOTES[1], None, Gio.DBusSignalFlags.NONE, clic)
+    GLib.timeout_add_seconds(DEBUT, lance)

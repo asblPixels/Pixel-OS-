@@ -1,5 +1,6 @@
 """Le panneau rapide : réseau, lumière, son, couleurs et arrêt. Il ne montre que ce que l'ordinateur possède."""
 import concurrent.futures, glob, importlib, os, re, shutil, struct, subprocess, threading
+import avis
 from commun import COULEURS, NOUS, Ecran, Gdk, Gio, GLib, Gtk, boite, classe, couleur, image, lit, sombre, texte
 from logiciels import dessin, ouvre
 
@@ -335,7 +336,7 @@ class Centre(Ecran):
     def majs(self):
         signe = image(f'{NOUS}/bienvenue/salut.png', 52) if self.style == 'gnome' else dessin('boucle', 26, self.teintes['encre'])
         b = classe(Gtk.Button(), 'ligne')
-        rang = boite(False, 12, signe, boite(True, 0, texte('Mises à jour', 'nom'), texte('Voir si une nouveauté vous attend', 'note'), valign=Gtk.Align.CENTER), margin=8, margin_start=12)
+        rang = boite(False, 12, signe, boite(True, 0, texte('Mises à jour', 'nom'), texte(avis.attend or 'Voir si une nouveauté vous attend', *(() if avis.attend else ('note',))), valign=Gtk.Align.CENTER), margin=8, margin_start=12)
         rang.pack_end(dessin('fleche', 20, self.teintes['doux']), False, False, 6)
         b.add(rang)
         b.get_accessible().set_name('Mises à jour')

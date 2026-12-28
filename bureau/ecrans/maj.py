@@ -258,6 +258,12 @@ def redemarre(): subprocess.Popen(['lxqt-leave', '--reboot'], stdin=subprocess.D
 suivi = Suivi()
 
 
+def voir():
+    """Depuis l'avis : la fenêtre montre tout de suite la nouveauté."""
+    if suivi.fenetre is None: suivi.ouvre()
+    if not suivi.occupe and not prete(): suivi.verifier()
+
+
 def bascule(_nom):
     if suivi.fenetre is None: suivi.ouvre()
     elif suivi.fenetre.is_active(): suivi.ferme_tout()
