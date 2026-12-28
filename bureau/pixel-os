@@ -247,8 +247,8 @@ noms() {
   else
     icones=Pixel-OS qt=kvantum prefere=0 dock=$dock-clair
   fi
-  icones_base=$icones
-  [ "$dossiers" = turquoise ] || icones=$icones-$dossiers
+  # Installés avec le système : un logiciel ouvert ne verrait pas un thème d'icônes créé après lui, et perdrait toutes ses icônes.
+  if [ -d "/usr/share/icons/$icones-dossiers-$dossiers" ]; then icones=$icones-dossiers-$dossiers; fi
   fenetres=$theme
   if riches; then verre=-Verre; else verre=; fi
   theme=$theme$verre
@@ -269,20 +269,11 @@ teint_themes() {
     sed -f "$nous/couleurs/$couleur.sed" "/usr/share/Kvantum/Pixel-OS/Pixel-OS$([ "$teinte" != sombre ] || echo Dark).$e" > "$config/Kvantum/$kvantum/$kvantum.$e"
   done
 }
-# Un thème d'icônes chez la personne : nos dossiers dans sa couleur, tout le reste vient du nôtre.
-teint_dossiers() {
-  [ "$icones" != "$icones_base" ] || return 0
-  if python3 -I "$nous/ecrans/icones.py" --dossiers "$dossiers" "$chez/icons/$icones"; then
-    printf '[Icon Theme]\nName=%s\nInherits=%s,hicolor\nDirectories=places\n\n[places]\nSize=64\nMinSize=16\nMaxSize=512\nType=Scalable\nContext=Places\n' \
-      "Pixel OS ($dossiers)" "$icones_base" > "$chez/icons/$icones/index.theme"
-  else icones=$icones_base; fi
-}
 # Ceux des choix précédents ne servent plus.
 range_themes() {
   for t in "$chez"/lxqt/themes/Pixel-OS* "$chez"/themes/Pixel-OS* "$config"/Kvantum/Pixel-OS*; do
     case ${t##*/} in "$theme" | "$gtk" | "$kvantum") ;; *) rm -rf "$t" ;; esac
   done
-  for t in "$chez"/icons/Pixel-OS*; do [ "${t##*/}" = "$icones" ] || rm -rf "$t"; done
 }
 
 # La barre et la touche Windows. À écrire quand elles sont fermées : elles enregistrent leurs réglages en partant.
@@ -320,7 +311,6 @@ centre_barre() {
 habille() {
   noms
   teint_themes
-  teint_dossiers
   arrete lxqt-panel lxqt-panel
   arrete lxqt-globalkeyshortcuts lxqt-globalkeys
   barre
@@ -411,7 +401,6 @@ dossiers() { # les fenêtres ouvertes suivent, rien ne se relance
   mkdir -p "$config/pixel-os"
   echo "$dossiers" > "$config/pixel-os/dossiers"
   noms
-  teint_dossiers
   a_soi lxqt/lxqt.conf
   regle lxqt/lxqt.conf General icon_theme "$icones"
   for v in 3 4; do
@@ -419,7 +408,6 @@ dossiers() { # les fenêtres ouvertes suivent, rien ne se relance
     regle gtk-$v.0/settings.ini Settings gtk-icon-theme-name "$icones"
   done
   gsettings set org.gnome.desktop.interface icon-theme "$icones"
-  range_themes
 }
 autre() { if [ "$teinte" = sombre ]; then echo clair; else echo sombre; fi; }
 
@@ -451,6 +439,7 @@ case ${1:-} in
     cp "$nous/habillage" "$config/pixel-os/habillage" ;;
   session)
     noms
+    for t in "$chez"/icons/Pixel-OS*; do [ ! -d "$t" ] || rm -rf "$t"; done  # ceux de la 0.9.6.7, remplacés par ceux du système
     mkdir -p "$config/pixel-os"
     coins
     dock

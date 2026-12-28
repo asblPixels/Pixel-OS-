@@ -1,6 +1,6 @@
 """Dessine les icônes de nos logiciels, des réglages, des dossiers et de la barre, pour nos deux thèmes d'icônes.
 python3 icones.py THEME_CLAIR THEME_SOMBRE
-python3 icones.py --dossiers COULEUR THEME : les seuls dossiers, dans la couleur choisie par la personne"""
+À côté de chacun, THEME-dossiers-COULEUR n'a que les dossiers d'une autre couleur, et hérite du reste."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import formes
@@ -55,14 +55,14 @@ def pose(chemin, dessin):
     with open(chemin, 'w', encoding='utf-8') as f: f.write(dessin + '\n')
 
 
-if __name__ == '__main__' and sys.argv[1] == '--dossiers':
-    os.makedirs(f'{sys.argv[3]}/places', exist_ok=True)
-    dossiers(sys.argv[3], TEINTES[sys.argv[2]])
-    sys.exit()
-
 # Le fond presque noir de Plume, de la calculatrice et du terminal s'éclaircit pour une barre sombre.
 for theme, encre, noir in zip(sys.argv[1:] if __name__ == '__main__' else (), ('#2A323C', '#E9EDF1'), (ENCRE, '#4A5764')):
     for trait, fond, noms in [(LOGICIELS[i][1], LOGICIELS[i][2], noms) for i, noms in NOMS.items()] + AUTRES:
         for nom in noms.split(): pose(f'{theme}/apps/{nom}.svg', formes.icone(trait, noir if fond == ENCRE else fond))
-    dossiers(theme, TEINTES['turquoise'])
+    for couleur, base in TEINTES.items():
+        autre = theme if couleur == 'turquoise' else f'{theme}-dossiers-{couleur}'
+        os.makedirs(f'{autre}/places', exist_ok=True)
+        dossiers(autre, base)
+        if autre != theme: pose(f'{autre}/index.theme', f'[Icon Theme]\nName=Pixel OS (dossiers : {couleur})\nHidden=true\nInherits={os.path.basename(theme)},hicolor\nDirectories=places\n\n'
+                                '[places]\nSize=64\nMinSize=16\nMaxSize=512\nType=Scalable\nContext=Places')
     for nom, trait in BARRE.items(): pose(f'{theme}/apps/pixel-os-{nom}.svg', svg(trait, 24, encre))

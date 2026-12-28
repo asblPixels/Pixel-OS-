@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.8](#pixel-os-0968)
 - [Pixel OS 0.9.6.7](#pixel-os-0967)
 - [Pixel OS 0.9.6.6](#pixel-os-0966)
 - [Pixel OS 0.9.6.5](#pixel-os-0965)
@@ -23,6 +24,10 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.8
+
+- **Corrigé** : les icônes ne disparaissent plus quand on change la couleur des dossiers.
 
 ## Pixel OS 0.9.6.7
 
