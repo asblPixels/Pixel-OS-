@@ -1,6 +1,6 @@
 
 /* Façon Windows 10 : barre pleine, carrée */
-LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.95); }
+LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.96); border-top: 1px solid rgba(42, 50, 60, 0.12); } /* verre 0.74 */
 Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton {
     color: #2A323C; border-radius: 0px; margin: 0px 1px; min-width: 46px; min-height: 48px; padding: 0; qproperty-iconSize: 26px;
 }

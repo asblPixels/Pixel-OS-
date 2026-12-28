@@ -146,18 +146,35 @@ chmod 755 /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/
 install -D -m 644 "$ici/40-pixel-os.rules" /usr/share/polkit-1/rules.d/40-pixel-os.rules
 cp -r "$ici/apparences" "$nous/apparences"
 cp "$reglages/lxqt/panel.conf" "$nous/apparences/gnome/panel.conf"
-# Coins des fenêtres, puis barre et menus de chaque apparence
+# Effets des fenêtres (apparence, thème, coins, rayon et force de l'ombre, flou), puis barre et menus de chaque apparence
 themes=/usr/share/lxqt/themes
-for a in gnome::14 windows:-Windows:0 windows11:-Windows11:10 mac:-Mac:18; do
-  coin=${a##*:} a=${a%:*} t=$themes/Pixel-OS${a#*:}
-  sed "s/^corner-radius = .*/corner-radius = $coin;/" "$reglages/picom.conf" > "$nous/apparences/${a%:*}/picom.conf"
+while read -r a t coin ombre force flou; do
+  for e in riches legers; do
+    # Sans carte graphique, une ombre deux fois plus étroite : elle se recalcule à chaque changement de taille.
+    [ $e = riches ] || ombre=$((ombre / 2))
+    sed -e "s/^$e: //;/^\(riches\|legers\): /d" -e "s/@OMBRE@/$ombre/;s/@HAUT@/$((ombre * 2 / 3))/;s/@FORCE@/$force/;s/@COIN@/$coin/;s/@FLOU@/$flou/" \
+      "$reglages/picom.conf" > "$nous/apparences/$a/picom-$e.conf"
+  done
+  t=$themes/$t
   [ "$t" = "$themes/Pixel-OS" ] || cp -rT "$ici/partage/lxqt/themes/Pixel-OS" "$t"
-  cat "$ici/apparences/${a%:*}/barre.qss" >> "$t/lxqt-panel.qss"
-done
-# Le dock façon Mac : plus rond et plus transparent
+  cat "$ici/apparences/$a/barre.qss" >> "$t/lxqt-panel.qss"
+done <<FIN
+gnome Pixel-OS 14 30 0.45 6
+windows Pixel-OS-Windows 0 16 0.40 7
+windows11 Pixel-OS-Windows11 10 26 0.40 8
+mac Pixel-OS-Mac 18 40 0.50 7
+FIN
+rm "$reglages/picom.conf"  # le modèle ne sert qu'ici
+# Le dock façon Mac est plus rond. « Verre » : plus transparent, pour les effets riches.
 for t in "" -clair; do
-  mkdir -p "/usr/share/plank/themes/Pixel-OS-Mac$t"
-  sed 's/Roundness=.*/Roundness=26/;s/;;205$/;;165/;s/;;225$/;;185/' "$ici/partage/plank/themes/Pixel-OS$t/dock.theme" > "/usr/share/plank/themes/Pixel-OS-Mac$t/dock.theme"
+  for m in "" -Mac; do
+    coin=18 verre=165
+    [ -z "$m" ] || coin=26 verre=135
+    d=/usr/share/plank/themes/Pixel-OS$m$t
+    mkdir -p "$d" "$d-Verre"
+    sed "s/Roundness=.*/Roundness=$coin/" "$ici/partage/plank/themes/Pixel-OS$t/dock.theme" > "$d/dock.theme"
+    sed "s/^\(Fill.*;;\)[0-9]*\$/\1$verre/" "$d/dock.theme" > "$d-Verre/dock.theme"
+  done
 done
 
 # Leur version sombre : les mêmes fichiers, aux couleurs de sombre.sed
@@ -166,6 +183,11 @@ sombre() { sed -f "$nous/sombre.sed" "$1" > "$2"; }
 for t in Pixel-OS Pixel-OS-Windows Pixel-OS-Windows11 Pixel-OS-Mac; do
   cp -rT "$themes/$t" "$themes/$t-Sombre"
   for f in lxqt-panel.qss lxqt-notificationd.qss; do sombre "$themes/$t/$f" "$themes/$t-Sombre/$f"; done
+  # Avec les effets riches, la barre prend la transparence écrite à côté de sa couleur (barre.qss).
+  for v in "$t" "$t-Sombre"; do
+    cp -rT "$themes/$v" "$themes/$v-Verre"
+    sed -i 's|0\.[0-9]*\(); .*/\* verre \)\(0\.[0-9]*\)|\2\1\2|' "$themes/$v-Verre/lxqt-panel.qss"
+  done
 done
 mkdir -p /usr/share/themes/Pixel-OS-Sombre/gtk-3.0
 sombre /usr/share/themes/Pixel-OS/gtk-3.0/gtk.css /usr/share/themes/Pixel-OS-Sombre/gtk-3.0/gtk.css

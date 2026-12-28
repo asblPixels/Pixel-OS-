@@ -1,6 +1,6 @@
 
-/* Façon Mac : barre fine, très claire et transparente, lisible sur tous nos fonds */
-LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.72); }
+/* Façon Mac : barre fine, claire, lisible sur tous nos fonds */
+LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.96); border-bottom: 1px solid rgba(42, 50, 60, 0.12); } /* verre 0.64 */
 Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton {
     color: #2A323C; border-radius: 9px; margin: 2px 1px; min-width: 26px; min-height: 26px; padding: 0 3px; qproperty-iconSize: 18px;
 }

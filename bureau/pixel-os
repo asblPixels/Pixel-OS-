@@ -1,6 +1,6 @@
 #!/bin/sh
 # Menus et apparence de Pixel OS.
-# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|windows11|mac] | theme [clair|sombre] | couleur [nom] | outils [oui|non] | vue [aide oui|non] | energie [mode] | habillage (avant l'ouverture, après une mise à jour) | session (à l'ouverture)
+# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|windows11|mac] | theme [clair|sombre] | couleur [nom] | outils [oui|non] | vue [aide oui|non] | energie [mode] | effets [auto|riches|legers] | habillage (avant l'ouverture, après une mise à jour) | session (à l'ouverture)
 set -eu
 cd  # les programmes lancés d'ici s'ouvrent dans le dossier personnel
 nous=/usr/share/pixel-os
@@ -34,14 +34,19 @@ ferme() { pkill -u "$(id -u)" -x "$1" || return 0; attend parti "$1"; }
 dock() {
   ferme plank
   case $style in windows*) return 0 ;; esac
-  # Le dock façon Mac est venu avec une mise à jour ; un thème choisi par la personne reste.
-  case $(gsettings get net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ theme) in "'Pixel-OS"*) regle_dock theme "$dock" ;; esac
+  theme_dock
   if [ ! -d "$config/plank/dock1/launchers" ]; then
     mkdir -p "$config/plank/dock1/launchers"
     cp "$nous"/dock/*.dockitem "$config/plank/dock1/launchers/"
     regle_dock dock-items "$(cat "$nous/dock/ordre")"
   fi
   setsid -f plank >/dev/null 2>&1
+}
+
+# Le dock prend la forme de l'apparence et la transparence des effets ; un thème choisi par la personne reste.
+theme_dock() {
+  [ -n "${dock%-clair}" ] || return 0
+  case $(gsettings get net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ theme) in "'$dock'") ;; "'Pixel-OS"*) regle_dock theme "$dock" ;; esac
 }
 
 regle_dock() { gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ "$1" "$2"; }
@@ -58,11 +63,50 @@ relance() { # l'arrêt précédent peut encore être en cours de traitement : on
   return 1
 }
 
-# Coins des fenêtres : ceux de l'apparence choisie
+# Effets : flou, transparence et animations avec une vraie carte graphique, sinon des ombres simples. La personne peut trancher.
+# Le fichier dit à nos écrans ce qui tourne : riches, legers, ou repli (les riches n'ont pas tenu dans cette session).
+effets=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/pixel-os-effets
+carte_graphique() { # celle d'un PC virtuel n'en est pas une : le processeur ferait tout le travail
+  for c in /dev/dri/renderD*; do
+    [ -r "$c" ] && [ -w "$c" ] || continue
+    case $(basename "$(readlink -f "/sys/class/drm/${c##*/}/device/driver")") in virtio* | vmwgfx | vboxvideo | qxl | vgem | vkms) ;; *) return 0 ;; esac
+  done
+  return 1
+}
+riches() {
+  [ "$(cat "$effets" 2>/dev/null)" != repli ] || return 1
+  case $(cat "$config/pixel-os/effets" 2>/dev/null) in riches) ;; legers) return 1 ;; *) carte_graphique ;; esac
+}
+# Le seul endroit qui lance picom : avec « -b », il ne rend la main qu'une fois prêt, ou en échec.
+picom_() {
+  cp "$nous/apparences/$style/picom-$1.conf" "$config/pixel-os/picom.conf"  # picom s'arrête si son fichier disparaît, ce que fait une mise à jour
+  picom -b --config "$config/pixel-os/picom.conf" >/dev/null 2>&1 </dev/null
+}
 coins() {
   ferme picom
-  cp "$nous/apparences/$style/picom.conf" "$config/pixel-os/picom.conf"  # picom s'arrête si son fichier disparaît, ce que fait une mise à jour
-  setsid -f picom --config "$config/pixel-os/picom.conf" >/dev/null 2>&1
+  if ! riches; then
+    [ "$(cat "$effets" 2>/dev/null)" = repli ] || echo legers > "$effets"
+    picom_ legers || true
+  elif picom_ riches; then
+    echo riches > "$effets"
+    # Un pilote fragile lâche dès les premières images : on regarde encore après deux secondes, sans faire attendre.
+    (sleep 2; if [ "$(cat "$effets" 2>/dev/null)" = riches ] && ! vivant picom; then repli; fi) >/dev/null 2>&1 </dev/null &
+  else repli; fi
+}
+repli() {
+  echo repli > "$effets"
+  picom_ legers || true
+  noms
+  transparence
+  theme_dock
+}
+# La barre, translucide ou non. Un thème choisi par la personne reste.
+transparence() {
+  t=$(sed -n 's/^theme=//p' "$config/lxqt/lxqt.conf" 2>/dev/null) || true
+  case ${t:-Pixel-OS} in "$theme") return 0 ;; Pixel-OS*) ;; *) return 0 ;; esac
+  teint_themes
+  a_soi lxqt/lxqt.conf
+  regle lxqt/lxqt.conf General theme "$theme"
 }
 # L'accueil de Pixel OS suit l'apparence, le thème, la couleur et le fond.
 # Le bureau de LXQt se bloque parfois au démarrage, sans rien afficher : on le relance, trois fois au plus.
@@ -192,6 +236,9 @@ noms() {
     icones=Pixel-OS qt=kvantum prefere=0 dock=$dock-clair
   fi
   fenetres=$theme
+  if riches; then verre=-Verre; else verre=; fi
+  theme=$theme$verre
+  [ -z "${dock%-clair}" ] || dock=$dock$verre
   if [ "$couleur" != turquoise ]; then theme=$theme-$couleur gtk=$gtk-$couleur kvantum=$kvantum-$couleur; fi
   [ "$teinte" != sombre ] || kvantum=${kvantum}Dark  # nom attendu par le style « kvantum-dark »
 }
@@ -201,7 +248,7 @@ chez=${XDG_DATA_HOME:-$HOME/.local/share}
 teint_themes() {
   [ "$couleur" != turquoise ] || return 0
   mkdir -p "$chez/lxqt/themes" "$chez/themes/$gtk/gtk-3.0" "$config/Kvantum/$kvantum"
-  cp -rT "/usr/share/lxqt/themes/$fenetres" "$chez/lxqt/themes/$theme"
+  cp -rT "/usr/share/lxqt/themes/$fenetres$verre" "$chez/lxqt/themes/$theme"
   sed -i -f "$nous/couleurs/$couleur.sed" "$chez/lxqt/themes/$theme"/*.qss
   sed -f "$nous/couleurs/$couleur.sed" "/usr/share/themes/${gtk%-*}/gtk-3.0/gtk.css" > "$chez/themes/$gtk/gtk-3.0/gtk.css"
   for e in svg kvconfig; do
@@ -345,7 +392,9 @@ case ${1:-} in
   habillage)
     # Avant le bureau (/etc/X11/Xsession.d) : après une mise à jour, la barre choisie prend sa nouvelle forme, une seule fois.
     # Seulement elle, la touche Windows et les thèmes de couleur : le fond, le dock et les autres réglages restent ceux de la personne.
+    rm -f "$effets"  # celui d'une session précédente
     noms
+    transparence
     if [ "$(cat "$nous/habillage")" = "$(cat "$config/pixel-os/habillage" 2>/dev/null)" ]; then
       [ ! -e "$config/lxqt/panel.conf" ] || centre_barre  # l'écran a pu changer
       exit 0
@@ -467,5 +516,18 @@ case ${1:-} in
       done | rofi_ "$menu" -dmenu -i -no-show-icons -mesg "Économie fait durer la batterie, Rapide donne toute la puissance." \
         -theme-str 'window { width: 420px; } mainbox { children: [ message, listview ]; spacing: 8px; } message { padding: 10px 12px; } listview { lines: 3; }') || exit 0
     case $r in Éco*) powerprofilesctl set power-saver ;; Nor*) powerprofilesctl set balanced ;; Rap*) powerprofilesctl set performance ;; esac ;;
+  effets)
+    # Sans rien de plus : le choix de la personne, puis ce qui tourne.
+    mkdir -p "$config/pixel-os"
+    case ${2:-} in
+      '') cat "$config/pixel-os/effets" 2>/dev/null || echo auto; cat "$effets" 2>/dev/null || true; exit 0 ;;
+      auto | riches | legers) echo "$2" > "$config/pixel-os/effets" ;;
+      *) echo "Effets inconnus : $2 (auto, riches ou legers)" >&2; exit 2 ;;
+    esac
+    rm -f "$effets"  # un nouvel essai, même après un repli
+    noms
+    transparence
+    theme_dock
+    coins ;;
   *) sed -n '3s/^# //p' "$0" >&2; exit 2 ;;
 esac
