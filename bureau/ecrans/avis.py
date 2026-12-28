@@ -1,10 +1,13 @@
 """Prévient quand une mise à jour est prête, sans rien installer et sans insister : une fois par ouverture de session et par nouveauté."""
-from commun import Gio, GLib, lit
-from maj import ATTENTE, au_calme, derniere, plume_ici, plus_recent, prete, voir
+import os, sys
+from commun import Gio, GLib, Gtk, lit
+from maj import ATTENTE, au_calme, derniere, plume_ici, plus_recent, prete, suivi, voir
 
 NOTES = ('org.freedesktop.Notifications', '/org/freedesktop/Notifications', 'org.freedesktop.Notifications')
 DEBUT, ENCORE, SANS_INTERNET = 45, 2 * 3600, 600  # secondes
 dits, numeros = set(), set()
+VERSION = '/opt/pixel-os/version'
+version = lit(VERSION)
 attend = ''  # ce que le panneau rapide affiche ; vide : rien de neuf
 
 
@@ -12,7 +15,7 @@ def cherche():
     """(Internet répond ?, titre, phrase). Hors de l'écran : il attend le réseau."""
     v = derniere('Pixel-OS-')
     pose = prete()
-    if pose: return True, f'Pixel OS {pose} est prêt', 'Redémarrez quand vous voulez : il s’installera à l’allumage.'
+    if pose: return True, f'Pixel OS {pose} est prêt', 'Il s’applique en une minute, sans redémarrer.'
     if not v: return False, '', ''
     if plus_recent(v, lit('/opt/pixel-os/version')) and v != lit(f'{ATTENTE}/refusee'):
         return True, f'Pixel OS {v} est disponible', 'Vos fichiers ne changent pas.'
@@ -52,6 +55,27 @@ def lance():
     return False
 
 
+def rafraichit():
+    """Une nouvelle version vient d'être posée : la barre, le dock et les effets se relancent, puis ce service, dès que ses fenêtres sont fermées."""
+    Gio.Subprocess.new(['pixel-os', 'rafraichis'], Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE).wait_async(None, lambda *_: GLib.timeout_add_seconds(2, renait))
+    return False
+
+
+def renait():
+    if suivi.occupe or any(f.get_visible() and 'accueil' not in f.get_style_context().list_classes() for f in Gtk.Window.list_toplevels()): return True
+    os.execv(sys.executable, [sys.executable, '-I', *sys.argv])
+
+
+def pose_vue(*_):
+    global version
+    v = lit(VERSION)
+    if v and v != version:
+        version = v
+        GLib.timeout_add_seconds(1, rafraichit)
+    return True
+
+
 def commence():
+    GLib.timeout_add_seconds(5, pose_vue)  # le dossier entier est remplacé : le surveiller par son nom est plus sûr qu'un moniteur
     Gio.bus_get_sync(Gio.BusType.SESSION).signal_subscribe(NOTES[0], NOTES[2], 'ActionInvoked', NOTES[1], None, Gio.DBusSignalFlags.NONE, clic)
     GLib.timeout_add_seconds(DEBUT, lance)

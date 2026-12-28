@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.6](#pixel-os-0966)
 - [Pixel OS 0.9.6.5](#pixel-os-0965)
 - [Pixel OS 0.9.6.4](#pixel-os-0964)
 - [Pixel OS 0.9.6.3](#pixel-os-0963)
@@ -21,6 +22,10 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.6
+
+- **Plus besoin de redémarrer pour une mise à jour de Pixel OS** : le bureau se rafraîchit en quelques secondes, vos logiciels restent ouverts.
 
 ## Pixel OS 0.9.6.5
 

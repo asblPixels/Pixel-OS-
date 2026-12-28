@@ -25,7 +25,7 @@ Vos fichiers ne changent pas. Fermez Internet (Brave), puis cliquez sur « Mettr
   case $(cat "$d/code") in
     0) zenity --info --title="$titre" --width=460 --text="C'est fait ! Rouvrez Internet : les favoris sont sous la barre d'adresse.
 
-Redémarrez quand vous voulez pour voir les autres nouveautés. Les prochaines arriveront toutes seules." 2>/dev/null ;;
+Le bureau se rafraîchit tout seul. Les prochaines nouveautés arriveront toutes seules." 2>/dev/null ;;
     126) ;; # mot de passe annulé
     *) zenity --error --title="$titre" --width=460 --text="La mise à jour n'a pas abouti. Vérifiez qu'Internet fonctionne et que Brave est fermé, puis recommencez.
 
