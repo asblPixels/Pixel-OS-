@@ -36,6 +36,7 @@
 - [Entretenir Pixel OS](#entretenir-pixel-os)
   - [Les mises à jour](#les-mises-à-jour)
   - [Les nouvelles versions de Pixel OS](#les-nouvelles-versions-de-pixel-os)
+  - [Télécharger la mise à jour](#télécharger-la-mise-à-jour)
   - [Vie privée](#vie-privée)
 - [Obtenir de l'aide](#obtenir-de-laide)
 
@@ -53,7 +54,7 @@ Pixel OS est installé. Ce chapitre vous accompagne ensuite : trouver ses repèr
 | En bas, le dock | Vos applications préférées, et celles qui sont ouvertes |
 | Sur le bureau | La corbeille et votre dossier personnel |
 
-Avec l'apparence Windows 10, le menu est en bas à gauche. Avec l'apparence Mac, il est en haut à gauche. [Voyez les trois](decouvrir.md#trois-apparences).
+Façon Windows 10, le menu est en bas à gauche. Façon Windows 11, il est en bas au milieu. Façon Mac, il est en haut à gauche. [Voyez les apparences](decouvrir.md#trois-apparences).
 
 ### Le bureau LXQt
 
@@ -85,6 +86,7 @@ Pixel OS utilise la version de Debian, la 2.1. Des versions plus récentes exist
 | Lire ou modifier un PDF | Double-clic sur le fichier, puis « Modifier le PDF » |
 | Voir toutes les applications | Touche Windows, ou « Activités » en haut à gauche |
 | Revoir les explications de Pix | « Premiers réglages », dans les applications |
+| Voir s'il y a une mise à jour | Réglages, puis « Mises à jour » |
 | Changer l'apparence ou le fond d'écran | « Apparence » ou « Fonds d'écran », dans les applications |
 | Passer du thème clair au thème sombre | « Clair ou sombre », dans les applications |
 | Se connecter au Wi-Fi | Icône réseau, près de l'heure |
@@ -273,16 +275,35 @@ Elles se font seules, chaque jour, pendant que vous travaillez. Pixel OS n'impos
 
 ### Les nouvelles versions de Pixel OS
 
-À partir de la version 0.9.6, **elles arrivent toutes seules** : Pixel OS les prépare pendant la journée et les installe au prochain allumage. Pressé ? Dans « Réglages », ouvrez « Mettre à jour Pixel OS » et cliquez sur « Mettre à jour maintenant ».
+À partir de la version 0.9.6, **elles arrivent toutes seules** : Pixel OS les prépare pendant la journée et les installe au prochain allumage.
 
-**Vous avez la 0.9.5 ou une version plus ancienne ?** Une seule fois, sans perdre vos fichiers :
+**Envie de vérifier vous-même ?** À partir de la 0.9.6.1, ouvrez « Réglages », puis « Mises à jour » :
 
-1. [Téléchargez la mise à jour](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/Mettre-a-jour-Pixel-OS.desktop).
+1. Cliquez sur « Vérifier maintenant ». Pix répond que l'ordinateur est à jour, ou montre les nouveautés. Vérifier ne change rien.
+2. S'il y a du nouveau, cliquez sur « Mettre à jour maintenant ». Vous pouvez fermer la fenêtre pendant ce temps.
+3. Redémarrez quand vous voulez.
+
+### Télécharger la mise à jour
+
+Pour une version plus ancienne, ou pour un ordinateur sans Internet. Vos fichiers ne changent pas, et la clé USB complète n'est pas nécessaire.
+
+**Le plus simple, avec Internet.** Ce petit fichier s'occupe de tout, outils belges compris :
+
+1. [Téléchargez-le](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/Mettre-a-jour-Pixel-OS.desktop).
 2. Fermez Brave. Dans « Fichiers », ouvrez « Téléchargements », puis double-cliquez sur « Mettre-a-jour-Pixel-OS ».
 3. Cliquez sur « Exécuter », puis sur « Mettre à jour ».
 4. Tapez votre mot de passe. Au départ, c'est `pixel`.
 
 Attendez « C'est fait ! ». Les suivantes viendront sans vous.
+
+**Sans Internet.** À partir de la 0.9.4, avec un fichier de 8 Mo que vous pouvez apporter sur une clé USB :
+
+1. Depuis n'importe quel ordinateur, [téléchargez Pixel-OS-mise-a-jour.deb](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/Pixel-OS-mise-a-jour.deb).
+2. Sur Pixel OS, clic droit sur le fichier, « Ouvrir avec », puis « Logithèque ».
+3. Cliquez sur « Installer » et tapez votre mot de passe.
+4. Redémarrez : la nouvelle version se pose à l'allumage.
+
+Plume et les outils belges ne sont pas dans ce fichier : ils se mettent à jour dès qu'Internet revient. Une version plus récente n'est jamais remplacée par une plus ancienne.
 
 Debian 13 est suivie par le projet Debian jusqu'en août 2028, puis par son équipe de support prolongé jusqu'en juin 2030.
 

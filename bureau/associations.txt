@@ -34,3 +34,4 @@ video/x-flv=vlc.desktop
 video/ogg=vlc.desktop
 video/3gpp=vlc.desktop
 video/mp2t=vlc.desktop
+application/vnd.debian.binary-package=org.kde.discover.desktop

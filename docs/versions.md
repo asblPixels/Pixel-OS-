@@ -6,7 +6,8 @@
 
 **Contenu**
 
-- [Prochaine version](#prochaine-version)
+- [Pixel OS 0.9.6.1](#pixel-os-0961)
+- [Pixel OS 0.9.6](#pixel-os-096)
 - [Pixel OS 0.9.5](#pixel-os-095)
 - [Pixel OS 0.9.4](#pixel-os-094)
 - [Pixel OS 0.9.3](#pixel-os-093)
@@ -17,7 +18,17 @@
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
 
-## Prochaine version
+## Pixel OS 0.9.6.1
+
+**Le bureau est renouvelé, et les mises à jour ont leur fenêtre.** Déjà installé en 0.9.6 ? Elle arrive toute seule. Sinon, ou sans Internet : [la mise à jour à télécharger](utiliser.md#télécharger-la-mise-à-jour).
+
+- **Une fenêtre « Mises à jour »** : elle dit si l'ordinateur est à jour, montre les nouveautés et installe d'un clic.
+- **Une mise à jour en un seul fichier**, `Pixel-OS-mise-a-jour.deb`, de 8 Mo. Plus besoin de la clé complète.
+- **Des apparences renouvelées** : Pixel OS, façon Windows 10, façon Windows 11 et façon Mac, avec leurs menus et leur panneau rapide.
+- **Huit couleurs au choix**, en clair ou en sombre.
+- **La demande de mot de passe** prend la forme et les couleurs du thème, et nomme le programme qui la fait.
+
+## Pixel OS 0.9.6
 
 - **Les mises à jour de Pixel OS arrivent toutes seules**, favoris belges compris. Pix a aussi un bouton « Mettre à jour maintenant ». Plus aucune commande à taper.
 - **Moins de mots de passe** : installer un logiciel ou une imprimante, régler l'heure, ouvrir le disque de Windows et mettre à jour se font sans lui.

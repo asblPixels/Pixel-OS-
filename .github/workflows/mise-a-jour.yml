@@ -1,0 +1,75 @@
+# Fabrique la petite mise à jour, Pixel-OS-mise-a-jour.deb, et la joint à la version publiée, en quelques minutes.
+# Le numéro décide du reste :
+#   v0.9.8    (trois nombres) : version complète ; iso.yml refait aussi pixel-os.iso, en moins d'une heure.
+#   v0.9.8.1  (quatre nombres) : petite mise à jour ; la clé USB de la version d'avant est recopiée ici, pour que
+#             le lien « latest/download/pixel-os.iso » marche toujours. Installée, elle se met à jour toute seule.
+name: Mise à jour
+on:
+  push:
+    tags: ['v*']
+    branches: ['**']
+    paths: ['maj/**', 'version', '.github/workflows/mise-a-jour.yml']  # essai sans publication
+permissions:
+  contents: read
+concurrency: mise-a-jour-${{ github.ref }}
+jobs:
+  fabrique:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Numéro de version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          # Les ordinateurs installés comparent ces deux numéros pour se mettre à jour.
+          [ "v$(cat version)" = "$GITHUB_REF_NAME" ] || { echo "::error::Le fichier version dit $(cat version), l'étiquette $GITHUB_REF_NAME"; exit 1; }
+      - name: Fabrication
+        run: |
+          mkdir paquet
+          sh maj/fabriquer.sh paquet
+          cp maj/Mettre-a-jour-Pixel-OS.desktop paquet/
+          # Les nouveautés que montre la fenêtre « Mises à jour » : celles de docs/versions.md
+          awk -v t="## Pixel OS $(cat version)" '/^## / { ici = $0 == t; next } ici' docs/versions.md |
+            sed 's#](\([a-z]*\.md\)#](https://github.com/asblPixels/Pixel-OS-/blob/main/docs/\1#g' > paquet/nouveautes.md
+          cd paquet
+          sha256sum Pixel-OS-mise-a-jour.deb | tee Pixel-OS-mise-a-jour.deb.sha256
+          dpkg-deb --info Pixel-OS-mise-a-jour.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mise-a-jour
+          path: paquet/
+          if-no-files-found: error
+  publie:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: fabrique
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mise-a-jour
+      - name: Petite mise à jour
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Pixel OS ${GITHUB_REF_NAME#v}" --notes-file nouveautes.md
+          # Un texte écrit à la main sur GitHub est gardé.
+          [ -n "$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)" ] || gh release edit "$GITHUB_REF_NAME" --notes-file nouveautes.md
+          gh release upload "$GITHUB_REF_NAME" Pixel-OS-mise-a-jour.deb Pixel-OS-mise-a-jour.deb.sha256 Mettre-a-jour-Pixel-OS.desktop --clobber
+      - name: Clé USB de la version d'avant
+        run: |
+          case $GITHUB_REF_NAME in v*.*.*.*) ;; *) echo "Version complète : iso.yml refait la clé."; exit 0 ;; esac
+          avant=$(gh api --paginate "repos/$GH_REPO/releases" \
+            --jq '.[] | select((.draft or .prerelease) | not) | select(any(.assets[]; .name == "pixel-os.iso")) | .tag_name' |
+            { cat; echo "$GITHUB_REF_NAME"; } | sort -Vu | grep -xF -B1 "$GITHUB_REF_NAME" | head -n 1)
+          [ "$avant" != "$GITHUB_REF_NAME" ] || { echo "::error::Aucune version d'avant ne contient pixel-os.iso"; exit 1; }
+          echo "Clé recopiée de $avant"
+          gh release download "$avant" --pattern pixel-os.iso --pattern pixel-os.iso.sha256
+          sha256sum -c pixel-os.iso.sha256
+          gh release upload "$GITHUB_REF_NAME" pixel-os.iso pixel-os.iso.sha256 --clobber

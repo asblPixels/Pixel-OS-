@@ -1,9 +1,9 @@
 
 /* Pixel OS : barre fine en haut */
-LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.88); }
+LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.80); }
 Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton {
-    color: #2A323C; border-radius: 14px; margin: 3px 1px; min-width: 28px; min-height: 28px; padding: 0 3px; qproperty-iconSize: 18px;
+    color: #2A323C; border-radius: 12px; margin: 4px 1px; min-width: 30px; min-height: 30px; padding: 0 3px; qproperty-iconSize: 20px;
 }
 Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover, Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(42, 50, 60, 0.13); }
-Plugin CustomButton, CustomButton { font: 600 11pt "Exo 2"; padding: 0 12px; }
+Plugin CustomButton, CustomButton { font: 600 11pt "Exo 2"; padding: 0 10px; }
 #WorldClockContent { color: #2A323C; font: 600 11pt "Exo 2"; padding: 0 14px; }

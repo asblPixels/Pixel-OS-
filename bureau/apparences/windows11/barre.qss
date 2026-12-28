@@ -1,0 +1,17 @@
+
+/* Façon Windows 11 : barre claire, tout au centre, survols arrondis */
+LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.90); }
+Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton {
+    color: #2A323C; border-radius: 6px; margin: 4px 1px; min-width: 40px; min-height: 40px; padding: 0; qproperty-iconSize: 26px;
+}
+Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover, Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(42, 50, 60, 0.12); }
+Plugin CustomButton, CustomButton { qproperty-iconSize: 22px; padding: 0 10px 0 14px; min-width: 22px; }
+CustomButton[text^="Rech"] { background: #F3F5F8; color: #5F6B78; font: 11pt "Exo 2"; min-width: 150px; min-height: 32px; margin: 7px 5px; padding: 0 12px; border: 1px solid #B9C3CD; border-radius: 17px; qproperty-iconSize: 18px; }
+CustomButton[text^="Rech"]:hover { border-color: #0A7C6A; }
+#TaskBar QToolButton { color: #2A323C; padding: 0; min-width: 46px; max-width: 46px; min-height: 37px; max-height: 37px; margin: 4px 1px; border-bottom: 3px solid #7B8895; qproperty-iconSize: 26px; }
+#TaskBar QToolButton:on { background: rgba(42, 50, 60, 0.14); border-bottom: 3px solid #0A7C6A; }
+#TaskBar QToolButton[urgent="true"] { border-bottom: 3px solid #E08A1E; }
+#TaskBar LXQtGroupPopup { background: #FAFBFC; border: 1px solid #DCE2E8; }
+#TaskBar LXQtGroupPopup QToolButton { max-width: 320px; padding: 0 12px; text-align: left; }
+#StatusNotifier QToolButton, #Tray QToolButton, #VolumePlugin QToolButton, #LXQtMountPlugin QToolButton { min-width: 32px; max-width: 32px; padding: 0; qproperty-iconSize: 20px; }
+#WorldClockContent { color: #2A323C; font: 10pt "Exo 2"; padding: 0 8px; }

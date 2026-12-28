@@ -25,10 +25,10 @@ systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc
 pkill -x plank || true
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
   "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
-  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" /usr/local/bin/pixel-os \
+  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" "$nous/couleurs" "$nous/habillage" /usr/local/bin/pixel-os \
   /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/bin/lxqt-sudo \
   /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
-  /usr/share/plank/themes/Pixel-OS /usr/share/plank/themes/Pixel-OS-clair /opt/brave.com/brave/initial_preferences \
+  /usr/share/plank/themes/Pixel-OS* /opt/brave.com/brave/initial_preferences \
   /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about /usr/local/bin/lxqt-config /usr/share/polkit-1/rules.d/40-pixel-os.rules "$reglages" "$session" "$connexion" \
   "$polices" "$gnome" "$icones" "$icones-barre" /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
   /usr/share/sddm/themes/pixel-os "$kvantum"
@@ -36,7 +36,7 @@ rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directorie
 # Fichier partagé avec le module plume/ : on n'y touche que nos lignes.
 defauts=/etc/xdg/lxqt-mimeapps.list
 if [ -f "$defauts" ]; then
-  sed -i -E '/=(pcmanfm-qt|firefox-esr|brave-browser|thunderbird|lximage-qt|vlc|qpdfview)\.desktop$/d' "$defauts"
+  sed -i -E '/=(pcmanfm-qt|firefox-esr|brave-browser|thunderbird|lximage-qt|vlc|qpdfview|org\.kde\.discover)\.desktop$/d' "$defauts"
   if ! grep -qvxF '[Default Applications]' "$defauts"; then rm "$defauts"; fi
 fi
 
@@ -121,13 +121,24 @@ mkdir -p "$reglages" "$nous/applications" "$nous/barre" "$nous/menu" "${connexio
 cp -r "$ici"/xdg/. "$reglages"/
 cp -r "$ici"/partage/. /usr/share/
 
-# Trois apparences : façon GNOME (par défaut), Windows 10 et Mac. Mêmes menus, seule la barre change.
+# Quatre apparences : Pixel OS (par défaut), façon Windows 10, façon Windows 11 et façon Mac
 cp "$ici/pixel-os" /usr/local/bin/pixel-os
 chmod 755 /usr/local/bin/pixel-os
 install -m 755 "$ici/pixel-os-terminal" /usr/local/bin/pixel-os-terminal
 # Les écrans de Pixel OS, à la forme du thème en cours : la demande de mot de passe, pour polkit et pour sudo
 cp -r "$ici/ecrans" "$nous/ecrans"
-printf '#!/bin/sh\nexec /usr/bin/python3 -I %s/ecrans/ecran.py "$@"\n' "$nous" > /usr/local/bin/pixel-os-ecran
+# Le service déjà prêt répond sans attendre le démarrage de Python, sensible sur un vieux PC.
+cat > /usr/local/bin/pixel-os-ecran <<FIN
+#!/bin/sh
+case "\${1:-}" in demarrer | recherche | centre | accueil | applis | maj | actualise)
+  e=be.asblpixels.PixelOS.Ecran
+  ! dbus-send --session --print-reply --dest=\$e /be/asblpixels/PixelOS/Ecran \$e.Bascule "string:\$1" >/dev/null 2>&1 || exit 0 ;;
+esac
+exec /usr/bin/python3 -I $nous/ecrans/ecran.py "\$@"
+FIN
+# Une couleur au choix : les règles qui passent de notre turquoise à chacune, et leurs pastilles
+mkdir -p "$nous/couleurs"
+python3 -I "$nous/ecrans/couleurs.py" "$nous/couleurs"
 printf '#!/bin/sh\nexec /usr/local/bin/pixel-os-ecran sudo\n' > /usr/local/bin/pixel-os-sudo
 cp "$ici/lxqt-sudo" /usr/local/bin/lxqt-sudo
 chmod 755 /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/bin/lxqt-sudo
@@ -135,20 +146,26 @@ chmod 755 /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/
 install -D -m 644 "$ici/40-pixel-os.rules" /usr/share/polkit-1/rules.d/40-pixel-os.rules
 cp -r "$ici/apparences" "$nous/apparences"
 cp "$reglages/lxqt/panel.conf" "$nous/apparences/gnome/panel.conf"
-sed 's/^corner-radius = .*/corner-radius = 0;/' "$reglages/picom.conf" > "$nous/apparences/windows/picom.conf"
+# Coins des fenêtres, puis barre et menus de chaque apparence
 themes=/usr/share/lxqt/themes
-cp -rT "$themes/Pixel-OS" "$themes/Pixel-OS-Windows"
-cp -rT "$themes/Pixel-OS" "$themes/Pixel-OS-Mac"
-cat "$ici/apparences/gnome/barre.qss" >> "$themes/Pixel-OS/lxqt-panel.qss"
-cat "$ici/apparences/windows/barre.qss" >> "$themes/Pixel-OS-Windows/lxqt-panel.qss"
-cat "$ici/apparences/mac/barre.qss" >> "$themes/Pixel-OS-Mac/lxqt-panel.qss"
+for a in gnome::14 windows:-Windows:0 windows11:-Windows11:10 mac:-Mac:18; do
+  coin=${a##*:} a=${a%:*} t=$themes/Pixel-OS${a#*:}
+  sed "s/^corner-radius = .*/corner-radius = $coin;/" "$reglages/picom.conf" > "$nous/apparences/${a%:*}/picom.conf"
+  [ "$t" = "$themes/Pixel-OS" ] || cp -rT "$ici/partage/lxqt/themes/Pixel-OS" "$t"
+  cat "$ici/apparences/${a%:*}/barre.qss" >> "$t/lxqt-panel.qss"
+done
+# Le dock façon Mac : plus rond et plus transparent
+for t in "" -clair; do
+  mkdir -p "/usr/share/plank/themes/Pixel-OS-Mac$t"
+  sed 's/Roundness=.*/Roundness=26/;s/;;205$/;;165/;s/;;225$/;;185/' "$ici/partage/plank/themes/Pixel-OS$t/dock.theme" > "/usr/share/plank/themes/Pixel-OS-Mac$t/dock.theme"
+done
 
 # Leur version sombre : les mêmes fichiers, aux couleurs de sombre.sed
 cp "$ici/sombre.sed" "$nous/sombre.sed"
 sombre() { sed -f "$nous/sombre.sed" "$1" > "$2"; }
-for t in Pixel-OS Pixel-OS-Windows Pixel-OS-Mac; do
+for t in Pixel-OS Pixel-OS-Windows Pixel-OS-Windows11 Pixel-OS-Mac; do
   cp -rT "$themes/$t" "$themes/$t-Sombre"
-  for f in lxqt-panel.qss lxqt-notificationd.qss mainmenu.svg; do sombre "$themes/$t/$f" "$themes/$t-Sombre/$f"; done
+  for f in lxqt-panel.qss lxqt-notificationd.qss; do sombre "$themes/$t/$f" "$themes/$t-Sombre/$f"; done
 done
 mkdir -p /usr/share/themes/Pixel-OS-Sombre/gtk-3.0
 sombre /usr/share/themes/Pixel-OS/gtk-3.0/gtk.css /usr/share/themes/Pixel-OS-Sombre/gtk-3.0/gtk.css
@@ -191,6 +208,8 @@ export SUDO_ASKPASS=/usr/local/bin/pixel-os-sudo
 export SAL_USE_VCLPLUGIN=qt6
 # Documents, Images, Musique… créés avant le bureau, avec leur nom français
 xdg-user-dirs-update || true
+# Après une mise à jour : la barre choisie prend sa nouvelle forme, avant que le bureau ne la lise
+/usr/local/bin/pixel-os habillage || true
 # À la première connexion : ces dossiers dans le volet de Fichiers et des fenêtres « Ouvrir »
 if [ ! -e "$HOME/.config/gtk-3.0/bookmarks" ]; then
   mkdir -p "$HOME/.config/gtk-3.0"
@@ -238,7 +257,6 @@ for paire in inode-directory: user-home:-home folder-home:-home user-desktop:-de
   if [ -e "$papirus/folder-teal${paire#*:}.svg" ]; then ln -sf "$papirus/folder-teal${paire#*:}.svg" "$icones/places/${paire%%:*}.svg"; fi
 done
 [ -e "$icones/places/user-home.svg" ] || ln -s "$papirus/folder-teal.svg" "$icones/places/user-home.svg"
-ln -s /usr/share/icons/Papirus/64x64/devices/scanner.svg "$icones/apps/simple-scan.svg"
 theme_icones() { # dossier, nom, hérite de
   printf '[Icon Theme]\nName=%s\nInherits=%s,hicolor\nDirectories=apps,places\n\n' "$2" "$3" > "$1/index.theme"
   for d in apps:Applications places:Places; do
@@ -248,12 +266,12 @@ theme_icones() { # dossier, nom, hérite de
 theme_icones "$icones" "Pixel OS" Papirus
 # Notre logo partout où LXQt montrerait le sien
 for n in lxqt-about start-here start-here-lxqt lxqt desktop-environment-lxqt; do ln -s "$nous/symbole.svg" "$icones/apps/$n.svg"; done
-for n in system-file-manager pcmanfm-qt; do ln -s "$icones/places/inode-directory.svg" "$icones/apps/$n.svg"; done
-for n in lxqt-config preferences-desktop; do ln -s /usr/share/icons/Papirus/64x64/apps/preferences-system.svg "$icones/apps/$n.svg"; done
 # Thème sombre : mêmes applications, symboles clairs
 cp -r "$icones/apps" "$icones/places" "$icones-barre/"
 for n in lxqt-about start-here start-here-lxqt lxqt desktop-environment-lxqt; do ln -sf "$nous/symbole-clair.svg" "$icones-barre/apps/$n.svg"; done
 theme_icones "$icones-barre" "Pixel OS (barre)" Papirus-Dark
+# Nos logiciels, dessinés comme dans nos menus. En cas d'échec, ceux de Papirus restent.
+python3 -I "$nous/ecrans/icones.py" "$icones" "$icones-barre" || echo "Icônes de nos logiciels : celles de Papirus restent." >&2
 # Son, réseau, batterie : LXQt les reteinte s'ils gardent leur classe de couleur, et Papirus les dessine pour une barre sombre
 cd /usr/share/icons/Papirus/22x22/panel
 for f in audio-volume*.svg network*.svg nm-*.svg battery*.svg bluetooth*.svg blueman*.svg \
@@ -331,12 +349,6 @@ do
   mv "$nous/applications/$f.desktop" "$nous/avances/"
   copie "$f" "NoDisplay=true"
 done
-# Dans la grille des applications, ces réglages-là n'encombrent pas : ils sont dans « Réglages ».
-mkdir -p "$nous/grille/applications"
-for f in blueman-manager pavucontrol-qt pcmanfm-qt-desktop-pref lxqt-admin-time lxqt-config-brightness lxqt-config-input \
-  lxqt-config-monitor lxqt-config-notificationd lxqt-config-powermanagement pixel-os-outils
-do printf '[Desktop Entry]\nType=Application\nName=%s\nNoDisplay=true\n' "$f" > "$nous/grille/applications/$f.desktop"; done
-
 # Le logo en bas du menu ouvre notre page « À propos », pas celle de LXQt.
 printf '#!/bin/sh\nexec xdg-open %s/a-propos.html\n' "$nous" > /usr/local/bin/lxqt-about
 chmod +x /usr/local/bin/lxqt-about
@@ -361,12 +373,12 @@ lanceur courriel "Courriel" thunderbird thunderbird thunderbird "barre menu"
 lanceur plume "Plume, documents" plume plume plume "barre menu"
 lanceur tableur "Tableur" "libreoffice --calc" libreoffice libreoffice-calc menu
 lanceur presentation "Présentations" "libreoffice --impress" libreoffice libreoffice-impress menu
-lanceur photos "Photos" "sh $nous/ouvre-dossier PICTURES lximage-qt" lximage-qt shotwell "barre menu"
+lanceur photos "Photos" "sh $nous/ouvre-dossier PICTURES lximage-qt" lximage-qt lximage-qt "barre menu"
 lanceur musique "Musique" "sh $nous/ouvre-dossier MUSIC $vlc" vlc elisa "barre menu"
 lanceur videos "Vidéos" "sh $nous/ouvre-dossier VIDEOS $vlc" vlc vlc "barre menu"
 lanceur camera "Appareil photo" cheese cheese cheese menu
-lanceur scanner "Numériser" simple-scan simple-scan scanner menu
-lanceur imprimante "Imprimantes" system-config-printer system-config-printer printer menu
+lanceur scanner "Numériser" simple-scan simple-scan simple-scan menu
+lanceur imprimante "Imprimantes" system-config-printer system-config-printer system-config-printer menu
 lanceur calculatrice "Calculatrice" kcalc kcalc accessories-calculator menu
 lanceur logitheque "Logithèque" plasma-discover plasma-discover plasmadiscover "barre menu"
 lanceur reglages "Réglages" lxqt-config lxqt-config preferences-system barre
@@ -379,19 +391,26 @@ reglage() { # fichier, nom, commande, icône
 }
 reglage pixel-os-apparence "Apparence" "pixel-os apparence" preferences-desktop-theme
 reglage pixel-os-theme "Clair ou sombre" "pixel-os theme" weather-clear-night
+reglage pixel-os-couleur "Couleur" "pixel-os couleur" applications-graphics
 reglage pixel-os-outils "Outils avancés" "pixel-os outils" applications-utilities
 reglage pixel-os-vue "Aide à la vue" "pixel-os vue" preferences-desktop-accessibility
 reglage pixel-os-energie "Énergie" "pixel-os energie" preferences-system-power
 reglage pixel-os-fonds "Fonds d'écran" "pixel-os fonds" preferences-desktop-wallpaper
-printf '[Desktop Entry]\nType=Application\nName=Applications\nExec=pixel-os applis\nIcon=%s/applis.svg\nNoDisplay=true\n' "$nous" > "$nous/applications/pixel-os-applis.desktop"
+printf '[Desktop Entry]\nType=Application\nName=Applications\nExec=pixel-os-ecran applis\nIcon=%s/applis.svg\nNoDisplay=true\n' "$nous" > "$nous/applications/pixel-os-applis.desktop"
 
 # Dock : les applications ouvertes s'y ajoutent toutes seules.
 mkdir -p "$nous/dock"
 for paire in applis:pixel-os-applis fichiers:pcmanfm-qt internet:brave-browser courriel:thunderbird plume:plume \
-  tableur:libreoffice-calc vlc:vlc logitheque:org.kde.discover reglages:lxqt-config; do
+  photos:lximage-qt eid:eid-viewer logitheque:org.kde.discover aide:aide reglages:lxqt-config; do
   f=$nous/applications/${paire#*:}.desktop
   [ -f "$f" ] || f=/usr/share/applications/${paire#*:}.desktop
+  [ "${paire%%:*}" != aide ] || f=$nous/menu/aide.desktop
   printf '[PlankDockItemPreferences]\nLauncher=file://%s\n' "$f" > "$nous/dock/${paire%%:*}.dockitem"
+  ordre="${ordre:+$ordre, }'${paire%%:*}.dockitem'"
 done
+echo "[$ordre]" > "$nous/dock/ordre"
+
+# Ce qui, en changeant, demande de refaire la barre de chacun à sa prochaine ouverture de session (pixel-os habillage)
+cat "$nous"/apparences/*/panel.conf "$nous"/apparences/*/barre.qss "$nous"/couleurs/*.sed "$themes"/Pixel-OS*/*.qss /usr/share/themes/Pixel-OS*/gtk-3.0/gtk.css "$kvantum"/* | cksum > "$nous/habillage"
 
 echo "Bureau installé. Redémarrez pour le voir."
