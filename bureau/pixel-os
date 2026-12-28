@@ -161,13 +161,20 @@ fichiers_ouverts() { # une fenêtre de Fichiers à l'écran, en plus du bureau l
 }
 
 fond() {
-  pcmanfm-qt --set-wallpaper="$1" --wallpaper-mode=zoom
+  # Un bureau bloqué ne répond jamais : on le relance, puis on redemande.
+  timeout 8 pcmanfm-qt --set-wallpaper="$1" --wallpaper-mode=zoom || {
+    pkill -KILL -u "$(id -u)" -x pcmanfm-qt || true
+    sleep 1
+    vivant pcmanfm-qt || relance lxqt-desktop pcmanfm-qt || true
+    timeout 8 pcmanfm-qt --set-wallpaper="$1" --wallpaper-mode=zoom || true
+  }
   # Noms des icônes du bureau : foncés sur un fond de jour, clairs ailleurs. Le bureau ne relit cette couleur
   # qu'en redémarrant ; si des fenêtres de Fichiers sont ouvertes, elles fermeraient avec lui : on attend l'ouverture de session.
   encre=#E9EDF1 ombre=#2A323C
   case $1 in "$nous"/fonds/*) if [ -f "${1%.jpg} nuit.jpg" ] || [ "${1##*/}" = "Collines claires.jpg" ]; then encre=#1B2733 ombre=#FFFFFF; fi ;; esac
   printf '%s %s\n' "$encre" "$ombre" > "$config/pixel-os/bureau"
   if ! fichiers_ouverts; then encre_du_bureau; fi
+  veille_bureau >/dev/null 2>&1 </dev/null &
 }
 
 encre_du_bureau() {
@@ -413,7 +420,7 @@ case ${1:-} in
     sauvegardes=/usr/libexec/deja-dup/deja-dup-monitor
     if [ -x "$sauvegardes" ] && [ "$(gsettings get org.gnome.DejaDup periodic)" = true ]; then setsid -f "$sauvegardes" >/dev/null 2>&1; fi
     encre_du_bureau
-    veille_bureau &
+    veille_bureau >/dev/null 2>&1 </dev/null &
     # Première ouverture : Pix présente les réglages.
     if [ ! -e "$config/pixel-os/bienvenue" ] && command -v pixel-os-bienvenue >/dev/null; then exec pixel-os-bienvenue; fi ;;
   applis) exec pixel-os-ecran applis ;;

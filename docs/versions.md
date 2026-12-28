@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.5](#pixel-os-0965)
 - [Pixel OS 0.9.6.4](#pixel-os-0964)
 - [Pixel OS 0.9.6.3](#pixel-os-0963)
 - [Pixel OS 0.9.6.2](#pixel-os-0962)
@@ -20,6 +21,11 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.5
+
+- **Transparence, flou et animations** quand le PC a une vraie carte graphique. Les plus anciens gardent des effets légers. Au choix dans les Réglages.
+- **Un bureau bloqué** se relance aussi quand on change d'habillage.
 
 ## Pixel OS 0.9.6.4
 
