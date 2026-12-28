@@ -50,7 +50,7 @@ CSS = '''
 def lit(chemin, defaut=''):
     try:
         with open(chemin, encoding='utf-8') as f: return f.read().strip()
-    except OSError: return defaut
+    except (OSError, ValueError): return defaut  # absent ou abîmé
 
 
 def apparence():

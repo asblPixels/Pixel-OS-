@@ -45,6 +45,7 @@ if quoi == 'service':
         print(f'Demande de mot de passe : {e}', file=sys.stderr, flush=True)
         secours = subprocess.Popen(['lxqt-policykit-agent'])
         atexit.register(secours.terminate)
+    GLib.idle_add(lambda: importlib.import_module('accueil').actualise())  # les tuiles du bureau, si l'apparence en a
 else:  # sans service : cet écran seul, jusqu'à ce qu'on le ferme
     bascule(quoi)
     GLib.timeout_add(500, lambda: any(f.get_visible() for f in Gtk.Window.list_toplevels()) or Gtk.main_quit())
