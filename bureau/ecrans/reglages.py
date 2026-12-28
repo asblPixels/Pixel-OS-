@@ -191,7 +191,7 @@ def pages(noms):
         'reseau': ('globe', BLEU, ['wifi', 'wifi_choix', 'avion']),
         'avion': ('fleche', ORANGE, ['avion']),
         'fonds': ('photo', CIEL, ['fonds']),
-        'couleurs': ('gouttes', ROSE, ['teinte', 'couleurs', 'effets']),
+        'couleurs': ('gouttes', ROSE, ['teinte', 'couleurs']),
         'themes': ('fenetres', BLEU, ['apparences']),
         'verrou': ('cadenas', GRIS, ['verrouiller', 'motdepasse', 'veille']),
         'applis': ('fenetres', BLEU, ['retirer', 'ajouter', 'outils']),
@@ -257,14 +257,14 @@ def plan_mac():
                    comptes='Utilisateurs et groupes', clavier='Clavier', souris='Souris', imprimantes='Imprimantes et scanners', telephone='Téléphone', defaut='Ouvrir avec'))
     general = P('general', 'Général', 'Les réglages principaux de cet ordinateur : mises à jour, langue, stockage.', 'roue', GRIS, [p[x] for x in ('infos', 'maj', 'stockage')],
                 [p[x] for x in ('heure', 'langue', 'demarrage', 'applis', 'defaut')], [p[x] for x in ('sauvegarde', 'retour')])
-    apparence = P('couleurs', 'Apparence', '', 'demi', ENCRE, ['teinte', 'couleurs', 'effets'])
+    apparence = P('couleurs', 'Apparence', '', 'demi', ENCRE, ['teinte', 'couleurs'])
     dock = P('themes', 'Bureau et Dock', '', 'fenetres', ENCRE, ['apparences'])
     return [[p['wifi'], p['bluetooth'], p['reseau'], p['energie']], [general, p['vue'], apparence, dock, p['ecran'], p['fonds']], [p['notifs'], p['son']],
             [p['verrou'], p['prive'], p['comptes']], [p['clavier'], p['souris'], p['imprimantes'], p['telephone']]]
 
 
 def plan_pixel():
-    return [[P('perso', 'À ma façon', '', 'gouttes', ROSE, ['apparences'], ['teinte', 'couleurs', 'effets'], ['fonds']),
+    return [[P('perso', 'À ma façon', '', 'gouttes', ROSE, ['apparences'], ['teinte', 'couleurs'], ['fonds']),
              P('reseau', 'Internet', '', 'globe', BLEU, ['wifi', 'wifi_choix', 'avion']),
              P('ecran', 'Son et écran', '', 'son', ORANGE, ['volume', 'son_plus'], ['lumiere', 'douce', 'moniteurs'], ['notifs']),
              P('vue', 'Mieux voir, mieux entendre', '', 'oeil', VIOLET, ['loupe', 'voix', 'clavier_ecran', 'douce']),
