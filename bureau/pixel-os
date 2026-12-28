@@ -65,6 +65,22 @@ coins() {
   setsid -f picom --config "$config/pixel-os/picom.conf" >/dev/null 2>&1
 }
 # L'accueil de Pixel OS suit l'apparence, le thème, la couleur et le fond.
+# Le bureau de LXQt se bloque parfois au démarrage, sans rien afficher : on le relance, trois fois au plus.
+bureau_visible() {
+  for f in $(xprop -root _NET_CLIENT_LIST 2>/dev/null | sed 's/.*#//;s/,/ /g'); do
+    case $(xprop -id "$f" WM_CLASS _NET_WM_WINDOW_TYPE 2>/dev/null) in *TYPE_DESKTOP*pcmanfm* | *pcmanfm*TYPE_DESKTOP*) return 0 ;; esac
+  done
+  return 1
+}
+veille_bureau() {
+  for _ in 1 2 3; do
+    n=0; while [ $n -lt 12 ]; do sleep 1; ! bureau_visible || return 0; n=$((n + 1)); done
+    pkill -KILL -u "$(id -u)" -x pcmanfm-qt || true  # la session LXQt relance ses modules tombés
+    sleep 1
+    vivant pcmanfm-qt || relance lxqt-desktop pcmanfm-qt || true
+  done
+}
+
 actualise() { pixel-os-ecran actualise || true; }
 
 # Copie notre réglage dans ceux de l'utilisateur s'il n'a pas encore le sien.
@@ -348,6 +364,7 @@ case ${1:-} in
     sauvegardes=/usr/libexec/deja-dup/deja-dup-monitor
     if [ -x "$sauvegardes" ] && [ "$(gsettings get org.gnome.DejaDup periodic)" = true ]; then setsid -f "$sauvegardes" >/dev/null 2>&1; fi
     encre_du_bureau
+    veille_bureau &
     # Première ouverture : Pix présente les réglages.
     if [ ! -e "$config/pixel-os/bienvenue" ] && command -v pixel-os-bienvenue >/dev/null; then exec pixel-os-bienvenue; fi ;;
   applis) exec pixel-os-ecran applis ;;
@@ -367,7 +384,7 @@ case ${1:-} in
     } | rofi_ "$menu" -dmenu -i -theme-str 'window { location: north west; anchor: north west; y-offset: 30px; }') || exit 0
     case $r in
       À*) exec xdg-open "$nous/a-propos.html" ;;
-      Rég*) exec lxqt-config ;;
+      Rég*) exec pixel-os-ecran reglages ;;
       Mis*) exec pixel-os-ecran maj ;;
       App*) exec "$0" apparence ;;
       Pas*) exec "$0" theme ;;

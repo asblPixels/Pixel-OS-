@@ -1,13 +1,13 @@
 """Les écrans de Pixel OS, à la forme du thème en cours.
 pixel-os-ecran service (à l'ouverture de session) | sudo (la question de sudo) | NOM (ouvre un écran, le referme s'il est ouvert)
-Noms : demarrer, recherche, centre, accueil, applis, maj
+Noms : demarrer, recherche, centre, accueil, applis, maj, reglages
 actualise : l'apparence, le thème, la couleur ou le fond a changé"""
 import atexit, importlib.util, os, signal, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import Gio, GLib, Gtk
 
 # Chaque module donne une fonction bascule(nom) : ouvre l'écran, ou le referme.
-ECRANS = {'demarrer': 'menus', 'recherche': 'menus', 'centre': 'centre', 'accueil': 'accueil', 'applis': 'accueil', 'maj': 'maj'}
+ECRANS = {'demarrer': 'menus', 'recherche': 'menus', 'centre': 'centre', 'accueil': 'accueil', 'applis': 'accueil', 'maj': 'maj', 'reglages': 'reglages'}
 NOM, CHEMIN = 'be.asblpixels.PixelOS.Ecran', '/be/asblpixels/PixelOS/Ecran'
 INTERFACE = f'<node><interface name="{NOM}"><method name="Bascule"><arg type="s" direction="in"/></method></interface></node>'
 

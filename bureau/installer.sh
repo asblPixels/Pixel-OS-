@@ -130,7 +130,7 @@ cp -r "$ici/ecrans" "$nous/ecrans"
 # Le service déjà prêt répond sans attendre le démarrage de Python, sensible sur un vieux PC.
 cat > /usr/local/bin/pixel-os-ecran <<FIN
 #!/bin/sh
-case "\${1:-}" in demarrer | recherche | centre | accueil | applis | maj | actualise)
+case "\${1:-}" in demarrer | recherche | centre | accueil | applis | maj | reglages | actualise)
   e=be.asblpixels.PixelOS.Ecran
   ! dbus-send --session --print-reply --dest=\$e /be/asblpixels/PixelOS/Ecran \$e.Bascule "string:\$1" >/dev/null 2>&1 || exit 0 ;;
 esac
@@ -316,6 +316,8 @@ renomme org.kde.kcalc "Calculatrice"
 renomme system-config-printer "Imprimantes"
 renomme pavucontrol-qt "Son"
 renomme lxqt-config "Réglages"
+# Nos Réglages à la place de ceux de LXQt, qui restent joignables depuis « Cet ordinateur »
+[ ! -f "$nous/applications/lxqt-config.desktop" ] || sed -i -e 's/^Exec=.*/Exec=pixel-os-ecran reglages/' -e 's/^TryExec=.*/TryExec=pixel-os-ecran/' "$nous/applications/lxqt-config.desktop"
 renomme lxqt-archiver "Archives (zip)"
 renomme libreoffice-draw "Dessin (Draw)"
 renomme libreoffice-math "Formules (Math)"
@@ -381,7 +383,7 @@ lanceur scanner "Numériser" simple-scan simple-scan simple-scan menu
 lanceur imprimante "Imprimantes" system-config-printer system-config-printer system-config-printer menu
 lanceur calculatrice "Calculatrice" kcalc kcalc accessories-calculator menu
 lanceur logitheque "Logithèque" plasma-discover plasma-discover plasmadiscover "barre menu"
-lanceur reglages "Réglages" lxqt-config lxqt-config preferences-system barre
+lanceur reglages "Réglages" "pixel-os-ecran reglages" pixel-os-ecran preferences-system barre
 lanceur aide "Aide et contact" "xdg-open $nous/a-propos.html" xdg-open help-browser menu
 
 # Apparence et fonds d'écran : dans le menu et dans les Réglages
