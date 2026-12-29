@@ -75,8 +75,6 @@ Pix et Pixelle|Anniversaire
 Pix et Pixelle|Nouvel An
 Pix et Pixelle|Saint-Valentin
 Pix et Pixelle|Dans l'espace
-Studio 3D|Pandas roux
-Studio 3D|Studio Pix
 Paysages et couleurs|Pixels
 Paysages et couleurs|Collines
 Paysages et couleurs|Terrils

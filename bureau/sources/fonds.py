@@ -553,7 +553,6 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(4) as e:
         list(e.map(fabrique, sys.argv[1:] or SCENES))
     noms = {f: n for f, n in scenes.FAMILLES.items()}
-    noms["Studio 3D"] = [n for n in ("Pandas roux", "Studio Pix", "Studio Pixelle", "Deux univers", "Couloir cyber", "Mille cubes", "Lettres ballons", "Verre et lumière", "Or et marbre", "Néon sur béton") if (SORTIE / f"{n}.jpg").exists()]  # rendus par studio.py
     sobres = ["Pixels", "Collines", "Terrils", "Vagues", "Aurore", "Uni"]
     ranges = {n for l in noms.values() for n in l} | set(sobres)
     noms = {"Boussu": noms.pop("Boussu"), "Pix en action": [n for n in SCENES if n not in ranges and not n.endswith(" nuit")], **noms, "Paysages et couleurs": sobres}
