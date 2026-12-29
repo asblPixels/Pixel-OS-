@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.11](#pixel-os-09611)
 - [Pixel OS 0.9.6.10](#pixel-os-09610)
 - [Pixel OS 0.9.6.9](#pixel-os-0969)
 - [Pixel OS 0.9.6.8](#pixel-os-0968)
@@ -26,6 +27,10 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.11
+
+- **Les deux fonds en 3D sont retirés.** Si vous en aviez choisi un, celui de votre habillage revient.
 
 ## Pixel OS 0.9.6.10
 

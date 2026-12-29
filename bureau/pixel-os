@@ -200,6 +200,9 @@ fond_de() {
   esac
 }
 
+# Le fond choisi n'existe plus chez nous : celui de l'apparence revient, plutôt qu'un bureau vide.
+fond_garde() { f=$(fond_actuel); case $f in "$nous"/*) [ -e "$f" ] || fond "$(fond_de "$style")" ;; esac; }
+
 # Un fichier de Pixel OS, aux couleurs du thème et à celle de la personne
 colore() { if [ "$teinte" = sombre ]; then sed -f "$nous/sombre.sed" "$1"; else cat "$1"; fi | sed -f "$nous/couleurs/$couleur.sed"; }
 
@@ -428,6 +431,7 @@ case ${1:-} in
       exit 0
     fi
     if [ -e "$config/lxqt/panel.conf" ]; then teint_themes; barre; fi
+    fond_garde  # une mise à jour retire parfois un fond
     mkdir -p "$config/pixel-os"
     cp "$nous/habillage" "$config/pixel-os/habillage" ;;
   rafraichis)
@@ -435,6 +439,7 @@ case ${1:-} in
     habille
     coins
     dock
+    fond_garde  # une mise à jour retire parfois un fond
     mkdir -p "$config/pixel-os"
     cp "$nous/habillage" "$config/pixel-os/habillage" ;;
   session)
@@ -448,8 +453,8 @@ case ${1:-} in
     if [ -s "$config/kdeconnect/trusted_devices" ] && command -v kdeconnectd >/dev/null; then setsid -f kdeconnectd >/dev/null 2>&1; fi
     sauvegardes=/usr/libexec/deja-dup/deja-dup-monitor
     if [ -x "$sauvegardes" ] && [ "$(gsettings get org.gnome.DejaDup periodic)" = true ]; then setsid -f "$sauvegardes" >/dev/null 2>&1; fi
+    { veille_bureau; fond_garde; } >/dev/null 2>&1 </dev/null &
     encre_du_bureau
-    veille_bureau >/dev/null 2>&1 </dev/null &
     # Première ouverture : Pix présente les réglages.
     if [ ! -e "$config/pixel-os/bienvenue" ] && command -v pixel-os-bienvenue >/dev/null; then exec pixel-os-bienvenue; fi ;;
   applis) exec pixel-os-ecran applis ;;
