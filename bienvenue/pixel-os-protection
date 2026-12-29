@@ -1,0 +1,43 @@
+#!/bin/sh
+# Protège l'ordinateur, à la demande de la personne : c'est Pix qui lance ceci, en administrateur.
+#   pixel-os-protection pare-feu   bloque ce qui veut entrer, laisse sortir ; le téléphone reste relié à la maison
+#   pixel-os-protection vpn        ajoute Proton VPN depuis son dépôt officiel (gratuit et sans limite de données, avec un compte)
+# La dernière ligne affichée est lue par Pix : elle s'écrit pour tout le monde.
+set -eu
+[ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+apt_() { apt-get -o DPkg::Lock::Timeout=600 "$@" >&2; }
+rate() { echo "$1"; exit 1; }
+la() { [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null)" = installed ]; }
+installe() { la "$1" || { apt_ update && apt_ install -y --no-install-recommends "$1"; }; }
+
+case ${1:-} in
+  pare-feu)
+    installe ufw || rate "Internet ne répond pas. Vérifiez la connexion, puis recommencez."
+    # Un pare-feu déjà réglé par la personne reste comme elle l'a voulu.
+    if ! grep -qx 'ENABLED=yes' /etc/ufw/ufw.conf; then
+      { ufw default deny incoming && ufw default allow outgoing; } >&2 || rate "Le pare-feu n'a pas pu se régler."
+      # KDE Connect, depuis la maison seulement. Les imprimantes se trouvent par mDNS, qu'ufw laisse passer.
+      # Une règle refusée (PC sans IPv6) n'empêche pas d'allumer le pare-feu.
+      for reseau in 192.168.0.0/16 10.0.0.0/8 172.16.0.0/12 fe80::/10; do
+        for p in tcp udp; do ufw allow from "$reseau" to any port 1714:1764 proto $p comment 'Mon telephone' >&2 || true; done
+      done
+      ufw --force enable >&2 || rate "Le pare-feu n'a pas pu s'allumer."
+    fi
+    echo "Le pare-feu est allumé." ;;
+  vpn)
+    version=1.0.10 somme=c8a9fffb4ebdd63db08ce7f11c9b0ac394064ae6a210feb9ab63a0f7d8d060a7
+    if ! la protonvpn-stable-release; then
+      paquet=/run/pixel-os-protonvpn.deb  # en mémoire, réservé à l'administrateur : disparaît à l'arrêt
+      curl -fsSL --retry 3 -o "$paquet" "https://repo.protonvpn.com/debian/dists/stable/main/binary-all/protonvpn-stable-release_${version}_all.deb" ||
+        rate "Proton VPN ne répond pas. Réessayez plus tard."
+      echo "$somme  $paquet" | sha256sum -c --quiet - >&2 || rate "Le fichier de Proton VPN n'est pas celui attendu. Rien n'a été installé."
+      dpkg -i "$paquet" >&2 || rate "Proton VPN n'a pas pu s'installer."
+    fi
+    installe proton-vpn-gnome-desktop || rate "Proton VPN n'a pas pu s'installer. Réessayez plus tard."
+    # Il se met à jour tout seul, comme le reste.
+    echo 'Unattended-Upgrade::Origins-Pattern:: "site=repo.protonvpn.com";' > /etc/apt/apt.conf.d/53pixel-os-vpn
+    echo "Proton VPN est ajouté : il est dans le menu." ;;
+  *) sed -n '2,5s/^# //p' "$0" >&2; exit 2 ;;
+esac

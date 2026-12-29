@@ -15,6 +15,8 @@ fi
 
 [ "${1:-}" = --fichiers ] || DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-gi gir1.2-gtk-3.0
 install -m 755 "$ici/pixel-os-bienvenue" /usr/local/bin/pixel-os-bienvenue
+install -D -m 755 "$ici/pixel-os-protection" /usr/local/sbin/pixel-os-protection
+install -D -m 644 "$ici/be.asblpixels.pixel-os.protection.policy" /usr/share/polkit-1/actions/be.asblpixels.pixel-os.protection.policy
 mkdir -p "$nous"
 cp -r "$ici/images" "$nous/bienvenue"
 printf '[Desktop Entry]\nType=Application\nName=Premiers réglages\nComment=Pix vous explique les réglages\nExec=pixel-os-bienvenue\nIcon=start-here\nCategories=Settings;DesktopSettings;Qt;LXQt;\n' \

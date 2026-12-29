@@ -13,6 +13,7 @@ IMAGES = os.environ.get('PIXEL_OS_BIENVENUE', f'{NOUS}/bienvenue')
 CONFIG = os.path.join(GLib.get_user_config_dir(), 'pixel-os')
 FAIT = os.path.join(CONFIG, 'bienvenue')
 MAJ = '/usr/local/sbin/pixel-os-maj'
+PROTECTION = '/usr/local/sbin/pixel-os-protection'
 
 CLAIR = dict(surface='#FAFBFC', creux='#EDF1F5', trait='#D3DAE1', encre='#2A323C', doux='#55616E', uni='#C9D6E2')
 SOMBRE = dict(surface='#212A35', creux='#2B3643', trait='#425060', encre='#E9EDF1', doux='#B4BFCA', uni='#141B23')
@@ -179,6 +180,7 @@ class Accueil(Gtk.Window):
                   ('Confort', 'ecoute', 'Vos yeux se fatiguent ? Le clavier vous gêne ?\n\nActivez une aide, elle démarre tout de suite. Vous pouvez l’arrêter ici même.', self.confort)]
         if len(self.modes) > 1:
             etapes.append(('Énergie', 'montre', 'Je peux économiser le courant ou donner toute la puissance.\n\nDans le doute, gardez « Normal ».', self.energie))
+        etapes.append(('Protection', 'ecoute', 'Voici ce qui protège votre ordinateur.\n\nUn clic, et j’allume le pare-feu.', self.protection))
         etapes.append(('Outils', 'montre', 'Voici de quoi protéger vos documents et relier votre téléphone.\n\nActivez ce qui vous intéresse : je l’ouvrirai à la fin, pour le régler avec vous.', self.outils))
         if self.a_ajouter:
             etapes.append(('Logiciels', 'ecoute', 'Il vous manque quelque chose ? Activez, et je l’installe à la fin.\n\nVous en trouverez beaucoup d’autres dans la Logithèque.', self.ajouts))
@@ -446,6 +448,40 @@ class Accueil(Gtk.Window):
                          texte(f'Votre version : Pixel OS {version}.' if version else 'Votre Pixel OS peut recevoir des nouveautés.', 'nom'),
                          texte('Les nouveautés de Pixel OS, Plume, les favoris belges et la carte d’identité arrivent ici. Vos fichiers et vos réglages ne changent pas.', 'texte'),
                          bouton, attente, etat, texte('Il faut Internet. Pour y revenir : Réglages, puis « Mises à jour ».', 'note'))
+
+    def protection(self):
+        etat = texte('', 'etat')
+        def ligne(la, nom, mots):
+            signe = texte('✓' if la else '', 'etat')
+            return signe, classe(boite(False, 16, signe, boite(True, 2, texte(nom, 'nom'), texte(mots, 'texte'))), 'option')
+        def agit(quoi, bouton, signe, regle):
+            attente = Gtk.Spinner(valign=Gtk.Align.CENTER)
+            def fini(r):
+                attente.stop()
+                dit = r[1].split('\n')[-1] if r[1] else ''
+                etat.set_text(dit if r[0] or dit.endswith('.') else 'Rien n’a changé : le mot de passe n’a pas été donné, ou l’installation n’a pas abouti.')
+                if r[0]: signe.set_text('✓'); bouton.hide(); self.regles[quoi] = regle
+                else: bouton.set_sensitive(True)
+            def lance(_):
+                bouton.set_sensitive(False)
+                attente.start()
+                etat.set_text('Je m’en occupe. Cela peut prendre une minute ou deux.')
+                au_calme(lambda: sortie('pkexec', PROTECTION, quoi, delai=1800), fini)
+            bouton.connect('clicked', lance)
+            return attente
+        seuls = 'Unattended-Upgrade "1"' in lit('/etc/apt/apt.conf.d/52pixel-os') and self.est_la('unattended-upgrades')
+        rangs = [ligne(seuls, 'Correctifs de sécurité', 'Installés chaque jour, sans redémarrage forcé.' if seuls else 'Ils ne sont pas automatiques sur cet ordinateur.')[1]]
+        for quoi, la, nom, mots, dit, principal, regle in (
+                ('pare-feu', 'ENABLED=yes' in lit('/etc/ufw/ufw.conf'), 'Pare-feu', 'Personne n’entre dans votre ordinateur sans y être invité.', 'Allumer', True, 'Pare-feu allumé'),
+                ('vpn', self.est_la('proton-vpn-gnome-desktop'), 'VPN gratuit : Proton VPN', 'Utile sur un Wi-Fi public. Sans limite de données, avec un compte gratuit.', 'Ajouter', False, 'Proton VPN ajouté')):
+            signe, r = ligne(la, nom, mots)
+            if not la:
+                bouton = classe(Gtk.Button(label=dit, valign=Gtk.Align.CENTER), *(('principal',) if principal else ()))
+                bouton.get_accessible().set_name(f'{dit} : {nom}')
+                r.pack_end(bouton, False, False, 0)
+                r.pack_end(agit(quoi, bouton, signe, regle), False, False, 0)
+            rangs.append(r)
+        return self.page('Votre protection', *rangs, etat, texte('Il faut Internet et votre mot de passe. Pour y revenir : Réglages, puis « Protection ».', 'note'))
 
     def apparence(self):
         def teinte(v, nom):
