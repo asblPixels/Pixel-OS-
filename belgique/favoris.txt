@@ -1,48 +1,68 @@
 # Favoris de Brave : dossier|nom|adresse. Uniquement des sites officiels, adresse exacte, sans raccourci.
-Administration|Belgium.be, le portail de l'État|https://www.belgium.be/fr
-Administration|Ma eBox, courrier officiel|https://myebox.be/fr
-Administration|CSAM, gérer mes accès|https://www.csam.be/fr/index.html
-Administration|Mon dossier, registre national|https://mondossier.rrn.fgov.be
-Administration|Tax-on-web, déclaration d'impôts|https://finances.belgium.be/fr/E-services/tax-on-web
-Administration|MyMinfin, mes impôts|https://eservices.minfin.fgov.be/myminfin-web/
-Administration|Wallonie.be|https://www.wallonie.be/fr
-Administration|Mon Espace, démarches wallonnes|https://monespace.wallonie.be
-Administration|Fédération Wallonie-Bruxelles|https://www.federation-wallonie-bruxelles.be
-Administration|Just-on-web, justice|https://justonweb.be/fr
-Administration|Banque-Carrefour des Entreprises|https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?lang=fr
-Administration|Mobilité, permis et véhicules|https://mobilit.belgium.be/fr
-Administration|Signer un document avec l'eID|https://esign.belgium.be
-Administration|Logiciel eID, aide|https://eid.belgium.be/fr
-Santé et famille|MaSanté|https://www.masante.belgique.be
-Santé et famille|INAMI|https://www.inami.fgov.be/fr
-Santé et famille|Handicap, SPF Sécurité sociale|https://handicap.belgium.be/fr
-Santé et famille|FAMIWAL, allocations familiales|https://www.famiwal.be
-Santé et famille|Mutualité chrétienne|https://www.mc.be/fr
-Santé et famille|Solidaris Wallonie|https://www.solidaris-wallonie.be
-Travail, école et pension|Mypension|https://www.mypension.be/fr
-Travail, école et pension|Sécurité sociale|https://www.socialsecurity.be
-Travail, école et pension|Le Forem|https://www.leforem.be
-Travail, école et pension|ONEM|https://www.onem.be
-Travail, école et pension|Student at Work, jobs étudiants|https://www.studentatwork.be/fr/index.html
-Travail, école et pension|Enseignement.be|https://www.enseignement.be
-Travail, école et pension|Allocations d'études|https://allocations-etudes.cfwb.be
-Banques|Argenta|https://www.argenta.be/fr.html
-Banques|Belfius|https://www.belfius.be/retail/fr/index.aspx
-Banques|Beobank|https://www.beobank.be/fr/particulier
-Banques|BNP Paribas Fortis|https://www.bnpparibasfortis.be/fr/public/particuliers
-Banques|CBC|https://www.cbc.be/particuliers/fr.html
-Banques|Crelan|https://www.crelan.be/fr/particuliers
-Banques|ING|https://www.ing.be/fr/particuliers
-Banques|KBC|https://www.kbc.be/particuliers/fr.html
-Banques|itsme|https://www.itsme-id.com/fr-BE
-Urgences et sécurité|Card Stop, bloquer ma carte (078 170 170)|https://cardstop.be/fr/home.html
-Urgences et sécurité|Safeonweb, reconnaître une arnaque|https://safeonweb.be/fr
-Urgences et sécurité|ConsumerConnect, signaler une arnaque|https://consumerconnect.be
-Urgences et sécurité|Police|https://www.police.be/fr
-Urgences et sécurité|112, urgences|https://112.be/fr
-Vie pratique|Commune de Boussu|https://www.boussu.be
-Vie pratique|SNCB, trains|https://www.belgiantrain.be/fr
-Vie pratique|TEC, bus|https://www.letec.be
-Vie pratique|bpost|https://www.bpost.be/fr
-Vie pratique|IRM, météo|https://www.meteo.be/fr/belgique
-Vie pratique|RTBF, actualité|https://www.rtbf.be
+# Règle d'affichage : [Domaine ou réflexe] — action concrète, pour éviter le phishing.
+
+01 - Identité et démarches|Belgium.be (portail officiel)|https://www.belgium.be/fr
+01 - Identité et démarches|Ma eBox (courrier officiel)|https://myebox.be/fr
+01 - Identité et démarches|CSAM (gérer mes accès)|https://www.csam.be/fr/index.html
+01 - Identité et démarches|Mon dossier (registre national)|https://mondossier.rrn.fgov.be
+01 - Identité et démarches|eID (logiciel et aide carte d'identité)|https://eid.belgium.be/fr
+01 - Identité et démarches|esign.belgium.be (signer un PDF avec eID)|https://esign.belgium.be
+01 - Identité et démarches|itsme (connexion mobile)|https://www.itsme-id.com/fr-BE
+01 - Identité et démarches|Just-on-web (justice)|https://justonweb.be/fr
+01 - Identité et démarches|Mobilité (permis, immatriculation)|https://mobilit.belgium.be/fr
+
+02 - Impôts et finances publiques|MyMinfin (dossier fiscal)|https://eservices.minfin.fgov.be/myminfin-web/
+02 - Impôts et finances publiques|Tax-on-web (déclaration)|https://finances.belgium.be/fr/E-services/tax-on-web
+02 - Impôts et finances publiques|SPF Finances (accueil)|https://finances.belgium.be/fr
+02 - Impôts et finances publiques|Banque-Carrefour des Entreprises (BCE)|https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?lang=fr
+
+03 - Santé, mutuelles et famille|MaSanté (dossier santé)|https://www.masante.belgique.be
+03 - Santé, mutuelles et famille|INAMI (remboursements, soins)|https://www.inami.fgov.be/fr
+03 - Santé, mutuelles et famille|Sécurité sociale (portail)|https://www.socialsecurity.be
+03 - Santé, mutuelles et famille|Handicap (SPF Sécurité sociale)|https://handicap.belgium.be/fr
+03 - Santé, mutuelles et famille|AVIQ (autonomie et santé, Wallonie)|https://www.aviq.be
+03 - Santé, mutuelles et famille|FAMIWAL (allocations familiales)|https://www.famiwal.be
+03 - Santé, mutuelles et famille|ONE (enfance)|https://www.one.be
+03 - Santé, mutuelles et famille|Mutualité chrétienne (MC)|https://www.mc.be/fr
+03 - Santé, mutuelles et famille|Solidaris Wallonie|https://www.solidaris-wallonie.be
+03 - Santé, mutuelles et famille|Partenamut|https://www.partenamut.be
+03 - Santé, mutuelles et famille|Helan|https://www.helan.be/fr
+
+04 - Travail, pension et études|Mypension (pension et carrière)|https://www.mypension.be/fr
+04 - Travail, pension et études|Le Forem (emploi, Wallonie)|https://www.leforem.be
+04 - Travail, pension et études|ONEM (chômage, interruptions)|https://www.onem.be
+04 - Travail, pension et études|SPF Emploi (droit du travail)|https://emploi.belgique.be/fr
+04 - Travail, pension et études|Student at Work (contingent étudiant)|https://www.studentatwork.be/fr/index.html
+04 - Travail, pension et études|Enseignement.be (Fédération WB)|https://www.enseignement.be
+04 - Travail, pension et études|Allocations d'études (bourses)|https://allocations-etudes.cfwb.be
+
+05 - Régions et ASBL|Wallonie.be|https://www.wallonie.be/fr
+05 - Régions et ASBL|Mon Espace (démarches Wallonie)|https://monespace.wallonie.be
+05 - Régions et ASBL|Fédération Wallonie-Bruxelles|https://www.federation-wallonie-bruxelles.be
+05 - Régions et ASBL|1819 (info entreprises et ASBL, Wallonie)|https://www.1819.be
+
+06 - Banques|itsme (authentification)|https://www.itsme-id.com/fr-BE
+06 - Banques|Argenta|https://www.argenta.be/fr.html
+06 - Banques|Belfius|https://www.belfius.be/retail/fr/index.aspx
+06 - Banques|Beobank|https://www.beobank.be/fr/particulier
+06 - Banques|BNP Paribas Fortis|https://www.bnpparibasfortis.be/fr/public/particuliers
+06 - Banques|CBC|https://www.cbc.be/particuliers/fr.html
+06 - Banques|Crelan|https://www.crelan.be/fr/particuliers
+06 - Banques|ING|https://www.ing.be/fr/particuliers
+06 - Banques|KBC|https://www.kbc.be/particuliers/fr.html
+06 - Banques|Hello bank!|https://www.hellobank.be/fr/particuliers
+06 - Banques|Keytrade Bank|https://www.keytradebank.be/fr/
+
+07 - Urgences et anti-arnaques|Card Stop (bloquer carte — 078 170 170)|https://cardstop.be/fr/home.html
+07 - Urgences et anti-arnaques|112 (urgences européennes)|https://112.be/fr
+07 - Urgences et anti-arnaques|Police (services et aide)|https://www.police.be/fr
+07 - Urgences et anti-arnaques|Safeonweb (reconnaître une arnaque)|https://safeonweb.be/fr
+07 - Urgences et anti-arnaques|ConsumerConnect (signaler une fraude)|https://consumerconnect.be
+07 - Urgences et anti-arnaques|Centre Antipoisons (070 245 245)|https://www.centreantipoisons.be
+
+08 - Vie pratique et local|Commune de Boussu|https://www.boussu.be
+08 - Vie pratique et local|SNCB (trains)|https://www.belgiantrain.be/fr
+08 - Vie pratique et local|TEC (bus)|https://www.letec.be
+08 - Vie pratique et local|bpost (courrier et colis)|https://www.bpost.be/fr
+08 - Vie pratique et local|IRM (météo)|https://www.meteo.be/fr/belgique
+08 - Vie pratique et local|RTBF (actualités)|https://www.rtbf.be
