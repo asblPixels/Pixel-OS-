@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.12](#pixel-os-09612)
 - [Pixel OS 0.9.6.11](#pixel-os-09611)
 - [Pixel OS 0.9.6.10](#pixel-os-09610)
 - [Pixel OS 0.9.6.9](#pixel-os-0969)
@@ -27,6 +28,10 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.12
+
+- **Pix protège votre ordinateur** : une nouvelle étape « Protection » montre les correctifs de sécurité automatiques, allume le pare-feu d'un clic et propose un VPN gratuit, Proton VPN. On y revient par les Réglages.
 
 ## Pixel OS 0.9.6.11
 

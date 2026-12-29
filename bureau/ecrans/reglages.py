@@ -147,6 +147,7 @@ RANGS = {
     'clavier_ecran': ('Clavier à l’écran', 'Écrire avec la souris ou le doigt', 'clavier', GRIS, 'bascule', ('clavier_ecran', vue('onboard'))),
     'voix': ('Lecture à voix haute', 'Une voix lit ce qui est à l’écran', 'bulle', VIOLET, 'bascule', ('voix', vue('orca'))),
     'recents': ('Documents récents', 'Effacer la liste montrée dans les menus', 'lecteur', CIEL, 'geste', ('Effacer', lambda: Gtk.RecentManager.get_default().purge_items())),
+    'protection': ('Protection', 'Correctifs, pare-feu et VPN gratuit', 'bouclier', VERT, 'vers', pix('Protection')),
     'prive': ('Rien n’est envoyé à l’ASBL Pixel’s', 'Vos réglages et vos fichiers restent sur cet ordinateur', 'bouclier', VERT, 'info', lambda: ''),
     'maj': ('Mises à jour', 'Voir s’il y a du nouveau', 'boucle', VERT, 'geste', ('Vérifier', lambda: maj.voir())),
     'sauvegarde': ('Sauvegarder mes documents', 'Une copie régulière sur un disque externe', 'bouclier', VERT, 'vers', ('deja-dup',)),
@@ -204,7 +205,7 @@ def pages(noms):
         'heure': ('horloge', ORANGE, ['heure_auto', 'heure']),
         'langue': ('drapeau', ROUGE, ['langue', 'clavier']),
         'vue': ('oeil', BLEU, ('Vision', ['loupe', 'douce', 'voix']), ('Clavier', ['clavier_ecran'])),
-        'prive': ('bouclier', VERT, ['prive', 'recents', 'verrouiller']),
+        'prive': ('bouclier', VERT, ['protection', 'prive', 'recents', 'verrouiller']),
         'maj': ('boucle', VERT, ['maj']),
         'sauvegarde': ('bouclier', VERT, ['sauvegarde']),
         'retour': ('retour', ORANGE, ['retour']),
@@ -249,7 +250,7 @@ def plan_11():
              P('compte', 'Comptes', '', 'user', VERT, g('connexion', 'comptes', 'sauvegarde')),
              P('temps', 'Heure et langue', '', 'horloge', CIEL, g('heure', 'langue', 'clavier')),
              P('vue', 'Accessibilité', '', 'oeil', BLEU, ('Vision', ['loupe', 'voix', 'douce']), ('Interaction', ['clavier_ecran'])),
-             P('prive', 'Confidentialité et sécurité', '', 'bouclier', GRIS, ['prive', 'recents', 'verrouiller']),
+             P('prive', 'Confidentialité et sécurité', '', 'bouclier', GRIS, ['protection', 'prive', 'recents', 'verrouiller']),
              P('maj', 'Mises à jour', '', 'boucle', VERT, ['maj'])]]
 
 
@@ -275,7 +276,7 @@ def plan_pixel():
              P('comptes', 'Moi et ma famille', '', 'user', CIEL, ['motdepasse', 'comptes'], ['heure_auto', 'heure', 'langue']),
              P('energie', 'Énergie', '', 'eclair', VERT, ['mode', 'veille']),
              P('maj', 'Mises à jour et sauvegarde', '', 'boucle', VERT, ['maj', 'sauvegarde', 'retour']),
-             P('prive', 'Vie privée', '', 'bouclier', GRIS, ['prive', 'recents', 'verrouiller']),
+             P('prive', 'Protection et vie privée', '', 'bouclier', GRIS, ['protection', 'prive', 'recents', 'verrouiller']),
              P('infos', 'Cet ordinateur', '', 'ecran', BLEU, ['nom', 'processeur', 'memoire', 'disque', 'version'], ['avance'])]]
 
 

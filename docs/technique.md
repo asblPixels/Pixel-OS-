@@ -98,6 +98,8 @@ La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà inst
 - À la première ouverture, Pix explique les réglages et laisse choisir : mot de passe, Internet, apparence, aides à la vue, énergie, outils et logiciels.
 - Il n'envoie rien. Les choix restent dans le dossier personnel.
 
+L'étape « Protection » lance `pixel-os-protection`, avec le mot de passe. `pare-feu` allume `ufw` : rien n'entre, tout sort, sauf KDE Connect depuis le réseau de la maison. `vpn` ajoute le dépôt officiel de Proton VPN, après contrôle de son empreinte. Un pare-feu déjà allumé n'est pas modifié.
+
 ### Traitement de texte (`plume/`)
 
 - Plume, vérifié avant d'être installé. S'il est abîmé, l'installation s'arrête.

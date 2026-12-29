@@ -58,6 +58,8 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Mise à jour posée bureau ouvert, sans redémarrer | ❌ jamais essayée | 0.9.6.6 | `maj/pixel-os-maj`, `bureau/ecrans/avis.py`, `pixel-os rafraichis` |
 | Couleur des dossiers (`pixel-os dossiers`) | ✅ bureau et Fichiers ouverts, clair et sombre, sur LXQt 2.1 d'Ubuntu | 0.9.6.8 | `bureau/ecrans/icones.py`, `bureau/pixel-os` |
 | Fonds avec Pix et Pixelle, page des Réglages par famille | ✅ toutes les images vues | 0.9.6.11 | `bureau/sources/pantin.py`, `fonds.py`, `scenes.py`, `famille.py`, `bureau/ecrans/reglages.py` |
+| Étape « Protection » de Pix : pare-feu | ⚠️ allumé d'un clic, relancé, PC sans IPv6, sur Ubuntu ; fenêtre de mot de passe simulée ; téléphone et imprimante pas essayés | 0.9.6.12 | `bienvenue/pixel-os-protection`, `bienvenue/pixel-os-bienvenue` |
+| Étape « Protection » de Pix : Proton VPN | ❌ jamais installé : son serveur est refusé d'ici. Seule la panne d'Internet est essayée. Proton ne le garantit que sur GNOME, pas sur LXQt | 0.9.6.12 | idem |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
 | Liens de la documentation | ✅ `essais/liens.py` | 0.9.4 | toute page `.md` |
@@ -95,6 +97,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).
 - Belgique : logiciels officiels de l'État seulement, favoris aux adresses exactes, contrôlées une par une.  La liste de l'accueil doit suivre `belgique/favoris.txt` : `essais/liens.py` le vérifie.
 - Mises à jour automatiques, jamais de redémarrage imposé.
+- **Protection gratuite et sans limite, proposée par Pix** : pare-feu `ufw` d'un clic, Proton VPN en option. Le mot de passe reste demandé.
 - **Une mise à jour ne demande pas de redémarrage** : demandée par la personne, elle se pose bureau ouvert ; faite toute seule, elle attend un clic ou le prochain allumage.
 - **Ajouts et corrections passent par de petites mises à jour**, jamais par une réinstallation : version à quatre nombres (0.9.6.1). La clé ne se refait que pour une version à trois nombres, ou à la demande.
 - **Jamais de ligne de commande pour les utilisateurs** : une fenêtre, un bouton ou un fichier à ouvrir.
