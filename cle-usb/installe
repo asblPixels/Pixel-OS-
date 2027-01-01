@@ -92,18 +92,37 @@ fi
 mode=${retenu% *}
 disque=/dev/${retenu#* }
 
+# « Installer et chiffrer » au menu de la clé. Le mot de passe se choisit avant de toucher au disque.
+chiffre=$(grep -ow pixel-os.chiffre /proc/cmdline || true)
+if [ -n "$chiffre" ]; then
+  etape="mot de passe du disque"
+  aide="Choisissez-le : 8 signes au moins. Notez-le : sans lui, vos documents sont perdus."
+  while :; do
+    dis "$aide"
+    passe=$(plymouth ask-for-password)
+    [ ${#passe} -ge 8 ] || { aide="Trop court. Il faut 8 signes au moins."; continue; }
+    dis "Encore une fois, pour vérifier"
+    [ "$(plymouth ask-for-password)" != "$passe" ] || break
+    aide="Les deux ne sont pas pareils. Recommencez."
+  done
+fi
+
 etape="préparation du disque"
 barre 3
 dis "Préparation du disque"
 id_esp=$(cat /proc/sys/kernel/random/uuid)
 id_racine=$(cat /proc/sys/kernel/random/uuid)
+id_noyau=$(cat /proc/sys/kernel/random/uuid) # chiffré : le noyau reste lisible, à part, pour pouvoir demander le mot de passe
 if [ "$mode" = garde ]; then
   # Uniquement dans la place vide : aucune partition existante n'est déplacée, réduite ni réutilisée.
   libre=$(place_libre "${disque#/dev/}")
   debut=${libre% *}
   esp=$((512 * 1048576 / $(blockdev --getss "$disque")))
-  printf 'start=%d, size=%d, type=uefi, uuid=%s\nstart=%d, size=%d, type=linux, uuid=%s\n' \
-    "$debut" $esp "$id_esp" $((debut + esp)) $((${libre#* } - esp)) "$id_racine" |
+  {
+    printf 'start=%d, size=%d, type=uefi, uuid=%s\n' "$debut" $esp "$id_esp"
+    [ -z "$chiffre" ] || { printf 'start=%d, size=%d, type=linux, uuid=%s\n' $((debut + esp)) $((esp * 2)) "$id_noyau"; esp=$((esp * 3)); }
+    printf 'start=%d, size=%d, type=linux, uuid=%s\n' $((debut + esp)) $((${libre#* } - esp)) "$id_racine"
+  } |
     sfdisk -q --append --wipe never --wipe-partitions always ${duo:+--no-reread} "$disque"
   # Le disque sert déjà à l'installation : le système ne relit pas toute sa table, il faut lui montrer les nouvelles.
   [ -z "$duo" ] || partx -u "$disque" || true
@@ -112,7 +131,8 @@ else
   sfdisk -q --wipe always --wipe-partitions always "$disque" <<FIN
 label: gpt
 size=1MiB, type=21686148-6449-6E6F-744E-656564454649
-size=512MiB, type=uefi, uuid=$id_esp
+size=512MiB, type=uefi, uuid=$id_esp${chiffre:+
+size=1GiB, type=linux, uuid=$id_noyau}
 type=linux, uuid=$id_racine
 FIN
 fi
@@ -120,9 +140,23 @@ udevadm settle
 esp=$(readlink -e "/dev/disk/by-partuuid/$id_esp")
 racine=$(readlink -e "/dev/disk/by-partuuid/$id_racine")
 mkfs.vfat -F 32 "$esp"
+if [ -n "$chiffre" ]; then
+  coffre=$racine
+  # 256 Mo pour vérifier le mot de passe : il doit s'ouvrir aussi sur un PC de 2 Go.
+  printf %s "$passe" | cryptsetup luksFormat -q --type luks2 --pbkdf-memory 262144 --key-file - "$coffre"
+  printf %s "$passe" | cryptsetup open --allow-discards --key-file - "$coffre" pixel-os
+  unset passe
+  racine=/dev/mapper/pixel-os
+fi
 mkfs.ext4 -qF -L pixel-os "$racine"
 cible=/mnt
 mount "$racine" $cible
+if [ -n "$chiffre" ]; then
+  noyaux=$(readlink -e "/dev/disk/by-partuuid/$id_noyau")
+  mkfs.ext4 -qF -L pixel-os "$noyaux"
+  mkdir $cible/boot
+  mount "$noyaux" $cible/boot
+fi
 
 etape="copie du système"
 dis "Copie du système"
@@ -145,6 +179,10 @@ mkdir -p $cible/boot/efi
 mount "$esp" $cible/boot/efi
 printf 'UUID=%s / ext4 errors=remount-ro 0 1\nUUID=%s /boot/efi vfat umask=0077 0 1\n' \
   "$(blkid -s UUID -o value "$racine")" "$(blkid -s UUID -o value "$esp")" > $cible/etc/fstab
+if [ -n "$chiffre" ]; then
+  printf 'UUID=%s /boot ext4 defaults 0 2\n' "$(blkid -s UUID -o value "$noyaux")" >> $cible/etc/fstab
+  printf 'pixel-os UUID=%s none luks,discard,initramfs\n' "$(blkid -s UUID -o value "$coffre")" > $cible/etc/crypttab
+fi
 # L'image est fabriquée sur un autre PC : la batterie se vérifie ici.
 energie=$cible/etc/xdg/pixel-os/lxqt/lxqt-powermanagement.conf
 sed -i '/^enableBatteryWatcher=/d' "$energie"
@@ -191,8 +229,8 @@ FIN
   umount /run/autre
 done
 barre 97
-# Le démarrage de ce PC, sans les pilotes graphiques des autres. En cas d'échec, celui de la clé reste.
-chroot $cible env PIXEL_OS_PC=1 update-initramfs -u || cp /run/live/medium/live/initrd "$cible/boot/initrd.img-$noyau"
+# Le démarrage de ce PC, sans les pilotes graphiques des autres. En cas d'échec, celui de la clé reste ; il ne saurait pas ouvrir un disque chiffré.
+chroot $cible env PIXEL_OS_PC=1 update-initramfs -u || { [ -z "$chiffre" ] && cp /run/live/medium/live/initrd "$cible/boot/initrd.img-$noyau"; }
 chroot $cible update-grub
 # Tous les autres systèmes (Ubuntu, Fedora, un second Windows…) au menu. Les images d'avant la 0.9.7 n'ont pas ce programme.
 [ ! -x $cible/usr/local/sbin/pixel-os-demarrage ] || chroot $cible /usr/local/sbin/pixel-os-demarrage || true

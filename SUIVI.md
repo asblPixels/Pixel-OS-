@@ -76,6 +76,7 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Mémoire pleine : avis, puis fermeture du plus lourd | ⚠️ décision de l'avis vérifiée avec de fausses mesures ; blocage en cours d'essai sur un PC virtuel de 2 Go | 0.9.8 | `bureau/ecrans/sante.py`, `bienvenue/installer.sh` |
 | Envoyer à un appareil proche (LocalSend) | ❌ jamais installé : Flathub est refusé d'ici. Réglages et question vus en session | 0.9.8 | `logiciels/pixel-os-logiciels`, `logiciels/liste.txt` |
 | Mise à jour du BIOS | ⚠️ avec un faux `fwupdmgr` : trouvé, rien à faire, sans Internet, pose ; la liste Secure Boot est écartée. Jamais sur un vrai BIOS | 0.9.8 | `bienvenue/pixel-os-bios` |
+| « Installer et chiffrer » | en cours d'essai sur PC virtuel (`essais/pc.sh chiffre`) | 0.9.8 | `cle-usb/installe`, `cle-usb/fabriquer.sh` |
 | « Réparer » | ⚠️ outil essayé sur le même PC virtuel : imprimante en pause, service arrêté, installation coupée, place, réseau relancé. Page vue en session. Pas essayé : clic « Réparer » jusqu'au bout, son, Wi-Fi | 0.9.7.1 | `bienvenue/pixel-os-repare`, `bienvenue/pixel-os-bienvenue` |
 | Étape « Protection » de Pix : Proton VPN | ❌ jamais installé : son serveur est refusé d'ici. Seule la panne d'Internet est essayée. Proton ne le garantit que sur GNOME, pas sur LXQt | 0.9.6.12 | idem |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
@@ -110,6 +111,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - L'accueil dit « Release Candidate » depuis le 28 décembre 2026. Il vend d'abord : « prêt en moins de 10 minutes », sans jargon ni « code ouvert » ; le guide et les licences viennent après. Ses images (`docs/images/`) sont de vraies captures de la 0.9.6.4, mises en scène en 3D : à refaire si le bureau change.
 - Debian 13 et LXQt. Plume obligatoire. Pix salue au démarrage.
 - « Installer » reste le premier choix de la clé : un seul Enter suffit.
+- **Chiffrement au choix**, dans le menu de la clé : `/boot` reste lisible, le reste est en LUKS2. Aucun double de la clé : un mot de passe perdu ne se récupère pas.
 - Aucune question à l'installation, sauf si le disque contient déjà quelque chose ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un disque occupé. Une partition au contenu inconnu compte comme occupée.
 - Français, clavier belge, compte `pixel`, session ouverte d'office.
 - Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).

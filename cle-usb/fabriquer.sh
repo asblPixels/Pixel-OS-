@@ -50,7 +50,7 @@ echo pixel-os > $r/etc/hostname
 printf '127.0.0.1 localhost\n127.0.1.1 pixel-os\n' > $r/etc/hosts
 dans apt-get update
 dans apt-get install -y --no-install-recommends linux-image-amd64 initramfs-tools live-boot sudo \
-  squashfs-tools fdisk dosfstools e2fsprogs efibootmgr
+  squashfs-tools fdisk dosfstools e2fsprogs efibootmgr cryptsetup-initramfs
 
 echo "== Pixel OS =="
 mkdir -p $r/opt/pixel-os
@@ -112,12 +112,16 @@ menuentry 'Essayer sans installer' {
   linux /live/vmlinuz $essai
   initrd /live/initrd
 }
+menuentry 'Installer et chiffrer' {
+  linux /live/vmlinuz $options pixel-os.chiffre
+  initrd /live/initrd
+}
 FIN
 cat > travail/pixel-os.txt <<'FIN'
 title-text: ""
 desktop-image: "/isolinux/menu.png"
 desktop-color: "black"
-+ boot_menu { left = 35% width = 40% top = 73% height = 12% item_height = 24 item_spacing = 2 item_color = "#9aa5b1" selected_item_color = "#00e0bb" }
++ boot_menu { left = 35% width = 40% top = 73% height = 16% item_height = 24 item_spacing = 2 item_color = "#9aa5b1" selected_item_color = "#00e0bb" }
 FIN
 cat > travail/isolinux.cfg <<FIN
 path
@@ -130,7 +134,7 @@ menu background menu.png
 menu tabmsg
 menu width 30
 menu margin 0
-menu rows 2
+menu rows 3
 menu hshift 38
 menu vshift 26
 menu color screen 37;40 #00000000 #00000000 none
@@ -147,6 +151,10 @@ label essai
   menu label Essayer sans installer
   kernel /live/vmlinuz
   append initrd=/live/initrd $essai
+label chiffre
+  menu label Installer et chiffrer
+  kernel /live/vmlinuz
+  append initrd=/live/initrd $options pixel-os.chiffre
 FIN
 [ ! -e pixel-os.iso ] || mv pixel-os.iso travail/ancienne.iso
 # Joliet : sans lui, Windows voit _DISK au lieu de .disk, et une copie faite sous Windows ne démarre pas.
