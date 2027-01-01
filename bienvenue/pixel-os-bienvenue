@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """Premiers réglages de Pixel OS, présentés par Pix. Tout reste modifiable ensuite dans Réglages."""
-import glob, os, pty, re, select, subprocess, sys, threading, time, uuid
+import glob, os, pty, re, select, shutil, subprocess, sys, threading, time, uuid
 import gi
 gi.require_version('Gtk', '3.0')
 gi.require_version('Gdk', '3.0')
@@ -15,6 +15,7 @@ FAIT = os.path.join(CONFIG, 'bienvenue')
 MAJ = '/usr/local/sbin/pixel-os-maj'
 PROTECTION = '/usr/local/sbin/pixel-os-protection'
 PILOTES = '/usr/local/sbin/pixel-os-pilotes'
+REPARE = '/usr/local/sbin/pixel-os-repare'
 
 CLAIR = dict(surface='#FAFBFC', creux='#EDF1F5', trait='#D3DAE1', encre='#2A323C', doux='#55616E', uni='#C9D6E2')
 SOMBRE = dict(surface='#212A35', creux='#2B3643', trait='#425060', encre='#E9EDF1', doux='#B4BFCA', uni='#141B23')
@@ -130,6 +131,42 @@ def joint_wifi(nom, protection, cle):
     return r
 
 
+def volume():
+    """(volume, muet ?) de la sortie de son ; None s'il n'y en a aucune."""
+    v = re.match(r'Volume: ([\d.]+)(.*)', sortie('wpctl', 'get-volume', '@DEFAULT_AUDIO_SINK@', delai=10)[1])
+    faux = 'auto_null' in sortie('wpctl', 'inspect', '@DEFAULT_AUDIO_SINK@', delai=10)[1]  # la sortie de secours, sans haut-parleur
+    return (float(v[1]), 'MUTED' in v[2]) if v and not faux else None
+
+
+def diagnostic():
+    """[(clé, nom, va bien ?, phrase)], sans rien changer."""
+    r = []
+    joint = any(sortie('curl', '-fsS', '-m', '8', '-o', '/dev/null', u, delai=12)[0] for u in ('https://deb.debian.org/', 'https://github.com/'))
+    r.append(('internet', 'Internet', joint, 'La connexion marche.' if joint else 'Aucun site ne répond. Je relancerai la connexion.'))
+    son = volume()
+    r.append(('son', 'Son', bool(son) and not son[1] and son[0] >= .05, 'Le son est prêt.' if son and not son[1] and son[0] >= .05 else
+              'Le son est coupé ou trop bas. Je le remettrai.' if son else 'Je n’entends aucun haut-parleur. Je relancerai le son.'))
+    marche = sortie('lpstat', '-r', delai=10)[1]
+    liste = [i for i in sortie('lpstat', '-e', delai=10)[1].split('\n') if i] if 'is running' in marche else []
+    pause = [l.split()[1] for l in sortie('lpstat', '-p', delai=10)[1].split('\n') if l.startswith('printer ') and ' disabled ' in l]
+    r.append(('imprimantes', 'Imprimantes', 'is running' in marche and not pause, 'Le service d’impression est arrêté. Je le relancerai.' if 'is running' not in marche else
+              'Une imprimante est en pause. Je la réveillerai.' if pause else 'Prêtes.' if liste else 'Aucune n’est ajoutée, et rien n’est en panne.'))
+    coupe = bool(sortie('dpkg', '--audit')[1]) or any(sortie('systemctl', 'is-failed', s)[0] for s in ('apt-daily-upgrade.service', 'pixel-os-maj.service'))
+    r.append(('maj', 'Mises à jour', not coupe, 'Une installation s’est arrêtée en route. Je la terminerai.' if coupe else 'Elles se font normalement.'))
+    d = shutil.disk_usage('/')
+    libre = d.free / 1e9
+    r.append(('place', 'Place libre', libre >= 5, f'{libre:.0f} Go libres.' if libre >= 5 else f'Il reste {libre:.1f} Go. Je viderai ce qui ne sert plus, jamais vos documents ni la corbeille.'))
+    return r
+
+
+def remet_le_son():
+    sortie('systemctl', '--user', 'restart', 'pipewire', 'pipewire-pulse', 'wireplumber')
+    time.sleep(3)
+    son = volume()
+    if son and son[1]: sortie('wpctl', 'set-mute', '@DEFAULT_AUDIO_SINK@', '0')
+    if son and son[0] < .05: sortie('wpctl', 'set-volume', '@DEFAULT_AUDIO_SINK@', '40%')
+
+
 def materiel():
     """[(rôle, nom, pilote)] des cartes de ce PC, d'après lspci."""
     roles = {'03': 'Carte graphique', '0280': 'Wi-Fi', '02': 'Réseau par câble', '0403': 'Son', '04': 'Son et vidéo', '0d': 'Sans fil'}
@@ -200,6 +237,8 @@ class Accueil(Gtk.Window):
         etapes.append(('Outils', 'montre', 'Voici de quoi protéger vos documents et relier votre téléphone.\n\nActivez ce qui vous intéresse : je l’ouvrirai à la fin, pour le régler avec vous.', self.outils))
         if self.a_ajouter:
             etapes.append(('Logiciels', 'ecoute', 'Il vous manque quelque chose ? Activez, et je l’installe à la fin.\n\nVous en trouverez beaucoup d’autres dans la Logithèque.', self.ajouts))
+        if sys.argv[1:3] == ['--etape', 'Réparer']:
+            etapes.append(('Réparer', 'ecoute', 'Quelque chose ne va pas ? Je regarde tout de suite.\n\nJe vous dis ce que je trouve, et je ne répare que si vous cliquez.', self.reparer))
         etapes.append(('C’est prêt', 'content', 'Bravo, votre ordinateur vous ressemble !\n\nEt si vous changez d’avis, rappelez-moi : Réglages, puis « Premiers réglages ».', self.fin))
         self.noms = [e[0] for e in etapes]
         self.ici, self.vues = 0, set()
@@ -495,6 +534,42 @@ class Accueil(Gtk.Window):
         au_calme(materiel, montre)
         return self.page('Vos pilotes', bouton, attente, etat, liste,
                          texte('Il faut Internet. Tout vient de Debian, pilotes libres et pilotes des fabricants. Pour y revenir : Réglages, puis « Pilotes ».', 'note'))
+
+    def reparer(self):
+        etat, attente, liste = texte('Je vérifie…', 'etat'), Gtk.Spinner(halign=Gtk.Align.START), boite(True, 8)
+        bouton = classe(Gtk.Button(label='Réparer', halign=Gtk.Align.START), 'principal')
+        encore = Gtk.Button(label='Vérifier à nouveau', halign=Gtk.Align.START)
+        panne = []
+        def montre(r, apres=False):
+            attente.stop()
+            panne[:] = [cle for cle, _, bon, _ in r if not bon]
+            for c in liste.get_children(): c.destroy()
+            for _, nom, bon, mots in r:
+                liste.add(classe(boite(False, 16, texte('✓' if bon else '!', 'etat'), boite(True, 2, texte(nom, 'nom'), texte(mots, 'texte'))), 'option'))
+            liste.show_all()
+            etat.set_text('Tout va bien. Je n’ai rien à réparer.' if not panne and not apres else 'C’est réparé. Tout va bien maintenant.' if not panne else
+                          'Il reste un souci. Appelez-nous, on regarde avec vous : +32 456 96 03 28.' if apres else
+                          'J’ai trouvé un souci. Je le répare ?' if len(panne) == 1 else f'J’ai trouvé {len(panne)} soucis. Je les répare ?')
+            bouton.set_sensitive(bool(panne)); encore.set_sensitive(True)
+        def verifie(*_):
+            bouton.set_sensitive(False); encore.set_sensitive(False)
+            attente.start()
+            etat.set_text('Je vérifie…')
+            au_calme(diagnostic, montre)
+        def repare(_):
+            bouton.set_sensitive(False); encore.set_sensitive(False)
+            attente.start()
+            etat.set_text('Je répare. Cela peut prendre quelques minutes : n’éteignez pas l’ordinateur.')
+            def travail():
+                if 'son' in panne: remet_le_son()
+                reste = [c for c in panne if c != 'son']
+                if reste: sortie('pkexec', REPARE, *reste, delai=3600)
+                return diagnostic()
+            au_calme(travail, lambda r: montre(r, True))
+        bouton.connect('clicked', repare)
+        encore.connect('clicked', verifie)
+        verifie()
+        return self.page('Réparer', etat, attente, boite(False, 10, bouton, encore), liste)
 
     def protection(self):
         etat = texte('', 'etat')

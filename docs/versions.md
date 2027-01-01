@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.7.1](#pixel-os-0971)
 - [Pixel OS 0.9.7](#pixel-os-097)
 - [Pixel OS 0.9.6.13](#pixel-os-09613)
 - [Pixel OS 0.9.6.12](#pixel-os-09612)
@@ -30,6 +31,13 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.7.1
+
+Type : nouveautés
+
+- **Pix répare votre ordinateur** : « Réparer mon ordinateur » vérifie Internet, le son, les imprimantes, les mises à jour et la place libre, montre ce qui ne va pas, et répare si vous cliquez.
+- **Retour en arrière automatique** : si vous l'activez dans « Protection », un point de retour est créé avant les correctifs. Les trois derniers sont gardés, sans vos documents.
 
 ## Pixel OS 0.9.7
 

@@ -65,6 +65,8 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Dix fonds « Sobre et pro » | ✅ toutes les images vues ; trois essayés dans une session en 1440 × 900 | 0.9.6.13 | `bureau/sources/sobres.py`, `fonds.py`, `bureau/pixel-os` (couleur des noms d'icônes) |
 | Fonds avec Pix et Pixelle, page des Réglages par famille | ✅ toutes les images vues | 0.9.6.11 | `bureau/sources/pantin.py`, `fonds.py`, `scenes.py`, `famille.py`, `bureau/ecrans/reglages.py` |
 | Étape « Protection » de Pix : pare-feu | ⚠️ allumé d'un clic, relancé, PC sans IPv6, sur Ubuntu ; fenêtre de mot de passe simulée ; téléphone et imprimante pas essayés | 0.9.6.12 | `bienvenue/pixel-os-protection`, `bienvenue/pixel-os-bienvenue` |
+| Points de retour (`pixel-os-protection retour` et `avant`) | ✅ vrai Pixel OS 0.9.6 en PC virtuel : premier point, point du lendemain, vraie restauration, document gardé ; ménage vérifié avec un faux Timeshift. Pas essayé : manque de place, vraie série de correctifs | 0.9.7.1 | `bienvenue/pixel-os-protection`, `bienvenue/installer.sh` |
+| « Réparer » | ⚠️ outil essayé sur le même PC virtuel : imprimante en pause, service arrêté, installation coupée, place, réseau relancé. Page vue en session. Pas essayé : clic « Réparer » jusqu'au bout, son, Wi-Fi | 0.9.7.1 | `bienvenue/pixel-os-repare`, `bienvenue/pixel-os-bienvenue` |
 | Étape « Protection » de Pix : Proton VPN | ❌ jamais installé : son serveur est refusé d'ici. Seule la panne d'Internet est essayée. Proton ne le garantit que sur GNOME, pas sur LXQt | 0.9.6.12 | idem |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
@@ -106,6 +108,8 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Chaque version est proposée par un message clair**, correction ou ajout. Dans `docs/versions.md`, elle a donc une ligne « Type : … » et des points qui commencent en gras.
 - **Menu de démarrage** : tout système trouvé sur un disque interne y figure, lancé par son propre programme de démarrage, pour que ses mises à jour ne cassent rien. Rien trouvé : le menu ne change pas.
 - **Pilotes d'un clic, sans mot de passe** : seulement des paquets de Debian. Jamais un pilote que Secure Boot bloquerait.
+- **Pix agit seul, mais prévient d'abord** : il cherche et montre ce qu'il a trouvé ; la personne décide.
+- **Plus petit PC visé** : Core i3 et 2 Go de mémoire. Chaque ajout doit y rester léger.
 - **Protection gratuite et sans limite, proposée par Pix** : pare-feu `ufw` d'un clic, Proton VPN en option. Le mot de passe reste demandé.
 - **Une mise à jour ne demande pas de redémarrage** : demandée par la personne, elle se pose bureau ouvert ; faite toute seule, elle attend un clic ou le prochain allumage.
 - **Ajouts et corrections passent par de petites mises à jour**, jamais par une réinstallation : version à quatre nombres (0.9.6.1). La clé ne se refait que pour une version à trois nombres, ou à la demande.

@@ -55,6 +55,8 @@ L'écran noir affiche `grub>` au lieu du menu de Pix ? C'était un défaut de Pi
 
 ## Au quotidien
 
+**Commencez par « Réparer mon ordinateur »**, dans les applications. Pix vérifie Internet, le son, les imprimantes, les mises à jour et la place libre, montre ce qu'il trouve, et répare si vous cliquez. Il ne touche ni à vos documents, ni à vos logiciels.
+
 | Problème | Solution |
 |---|---|
 | L'écran reste noir avec la souris, juste après le démarrage | Attendez un peu : le bureau se charge. C'est plus long la première fois |

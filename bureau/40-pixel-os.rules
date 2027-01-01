@@ -4,6 +4,7 @@ polkit.addRule(function(action, subject) {
     var gestes = [
         "be.asblpixels.pixel-os.logiciels", // n'installe que les noms de liste.txt
         "be.asblpixels.pixel-os.pilotes", // sans paramètre : seulement les pilotes de Debian pour ce PC
+        "be.asblpixels.pixel-os.repare", // quatre noms fixes ; ne retire ni document, ni logiciel
         "org.freedesktop.packagekit.package-install", // Logithèque : seulement les dépôts signés
         "org.freedesktop.packagekit.system-update",
         "org.freedesktop.packagekit.system-sources-refresh",

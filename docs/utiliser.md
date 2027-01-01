@@ -86,6 +86,7 @@ Pixel OS utilise la version de Debian, la 2.1. Des versions plus récentes exist
 | Lire ou modifier un PDF | Double-clic sur le fichier, puis « Modifier le PDF » |
 | Voir toutes les applications | Touche Windows, ou « Activités » en haut à gauche |
 | Revoir les explications de Pix | « Premiers réglages », dans les applications |
+| Réparer Internet, le son, l'imprimante ou une mise à jour coupée | « Réparer mon ordinateur », dans les applications, ou Réglages, puis « Réparer » |
 | Voir s'il y a une mise à jour | Réglages, puis « Mises à jour » |
 | Changer l'apparence ou le fond d'écran | « Apparence » ou « Fonds d'écran », dans les applications |
 | Passer du thème clair au thème sombre | « Clair ou sombre », dans les applications |
