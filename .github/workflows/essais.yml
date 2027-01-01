@@ -1,0 +1,64 @@
+# Fabrique la clé et l'installe sur plusieurs faux PC. Jamais tout seul : pousser une branche « essai-… » ou le lancer à la main.
+# Les photos et le bilan de chaque PC se téléchargent au bas de la page de l'essai.
+name: Essais sur PC virtuels
+on:
+  push:
+    branches: ['essai-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: essais-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  cle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fabrication
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          sudo apt-get update
+          sudo apt-get install -y debootstrap debian-archive-keyring squashfs-tools xorriso curl
+          sudo ./cle-usb/fabriquer.sh
+          ls -l pixel-os.iso
+          [ "$(stat -c %s pixel-os.iso)" -lt 2147483648 ] || { echo "::error::pixel-os.iso dépasse 2 Gio"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cle
+          path: pixel-os.iso
+          retention-days: 1
+          compression-level: 0
+  pc:
+    needs: cle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        cas: [vide-bios, vide-secure, deux-go, windows, ubuntu, ubuntu-plein]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cle
+      - name: ${{ matrix.cas }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf imagemagick ntfs-3g dosfstools fdisk grub-common grub-efi-amd64-bin
+          sudo essais/pc.sh ${{ matrix.cas }} pixel-os.iso photos
+      - if: always()
+        run: |
+          sudo chown -R "$USER" photos
+          cat photos/bilan.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.cas }}
+          path: photos/
+          retention-days: 7
