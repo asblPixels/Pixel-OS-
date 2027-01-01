@@ -39,7 +39,8 @@ def regarde():
     for nom, fatigue in disques():
         if fatigue: r.append((f'disque {nom}', 3, 'Votre disque fatigue', f'« {nom} » annonce une panne. Copiez vos documents sur un disque externe dès aujourd’hui.', 'Sauvegarder', SAUVER))
     d = shutil.disk_usage('/')
-    if d.free < 5e9: r.append(('place', 3, 'Votre disque est presque plein', f'Il reste {max(0, d.free / 1e9):.1f} Go. Je peux faire de la place, sans toucher à vos documents.'.replace('.', ',', 1), 'Faire de la place', REPARER))
+    # « Essayer sans installer » : la place vient de la mémoire, pas d'un disque.
+    if d.free < 5e9 and not os.path.exists('/run/live/medium'): r.append(('place', 3, 'Votre disque est presque plein', f'Il reste {max(0, d.free / 1e9):.1f} Go. Je peux faire de la place, sans toucher à vos documents.'.replace('.', ',', 1), 'Faire de la place', REPARER))
     b = batterie()
     if b is not None and b < 50: r.append(('batterie', 90, 'Votre batterie est usée', f'Elle ne garde plus que {b} % de sa charge d’origine. L’ordinateur reste sûr ; une batterie neuve lui rendrait son autonomie.', '', None))
     return r
