@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """Premiers réglages de Pixel OS, présentés par Pix. Tout reste modifiable ensuite dans Réglages."""
-import glob, os, pty, re, select, shutil, subprocess, sys, threading, time, uuid
+import glob, json, os, pty, re, select, shutil, subprocess, sys, threading, time, uuid
 import gi
 gi.require_version('Gtk', '3.0')
 gi.require_version('Gdk', '3.0')
@@ -17,6 +17,7 @@ PROTECTION = '/usr/local/sbin/pixel-os-protection'
 PILOTES = '/usr/local/sbin/pixel-os-pilotes'
 BIOS = '/usr/local/sbin/pixel-os-bios'
 REPARE = '/usr/local/sbin/pixel-os-repare'
+WINDOWS = '/usr/local/bin/pixel-os-windows'
 
 CLAIR = dict(surface='#FAFBFC', creux='#EDF1F5', trait='#D3DAE1', encre='#2A323C', doux='#55616E', uni='#C9D6E2')
 SOMBRE = dict(surface='#212A35', creux='#2B3643', trait='#425060', encre='#E9EDF1', doux='#B4BFCA', uni='#141B23')
@@ -39,6 +40,7 @@ CSS = '''
 #accueil button:focus {{ outline: 2px solid {fort}; outline-offset: 2px; -gtk-outline-radius: 16px; }}
 #accueil button:disabled, #accueil button:disabled label {{ color: {doux}; }}
 #accueil button.principal, #accueil button.principal label {{ background-color: {plein}; color: #FFFFFF; }}
+#accueil button.principal:disabled, #accueil button.principal:disabled label {{ background-color: {creux}; color: {doux}; }}
 #accueil button.principal:hover {{ background-color: {plein_survol}; }}
 #accueil button.carte {{ padding: 10px; border-color: {trait}; }}
 #accueil button.carte:checked {{ background-color: {choisi}; border-color: {fort}; }}
@@ -52,6 +54,8 @@ CSS = '''
 #accueil switch slider {{ background-image: none; background-color: #FFFFFF; border: none; border-radius: 10px; min-width: 24px; min-height: 24px; margin: 2px; box-shadow: none; }}
 #accueil scrollbar, #accueil scrollbar trough {{ background: none; border: none; }}
 #accueil scrollbar slider {{ background-color: {trait}; border: none; border-radius: 6px; min-width: 8px; min-height: 40px; }}
+#accueil progressbar trough {{ background-image: none; background-color: {trait}; border: none; border-radius: 6px; min-height: 12px; }}
+#accueil progressbar progress {{ background-image: none; background-color: {plein_survol}; border: none; border-radius: 6px; min-height: 12px; }}
 #accueil switch image {{ color: transparent; }}
 .rail {{ background-color: {surface}; border-radius: 22px; padding: 8px 12px; }}
 #accueil .rail button {{ background-color: transparent; padding: 6px 10px; border-radius: 12px; font-weight: 500; }}
@@ -168,6 +172,13 @@ def remet_le_son():
     if son and son[0] < .05: sortie('wpctl', 'set-volume', '@DEFAULT_AUDIO_SINK@', '40%')
 
 
+def taille(o):
+    return f'{o / 1e9:.1f} Go'.replace('.', ',') if o >= 1e9 else f'{max(1, round(o / 1e6))} Mo' if o else '0 Mo'
+
+
+def combien(n, un, plusieurs): return f'{n} {un if n < 2 else plusieurs}'
+
+
 def materiel():
     """[(rôle, nom, pilote)] des cartes de ce PC, d'après lspci."""
     roles = {'03': 'Carte graphique', '0280': 'Wi-Fi', '02': 'Réseau par câble', '0403': 'Son', '04': 'Son et vidéo', '0d': 'Sans fil'}
@@ -240,6 +251,8 @@ class Accueil(Gtk.Window):
             etapes.append(('Logiciels', 'ecoute', 'Il vous manque quelque chose ? Activez, et je l’installe à la fin.\n\nVous en trouverez beaucoup d’autres dans la Logithèque.', self.ajouts))
         if sys.argv[1:3] == ['--etape', 'Réparer']:
             etapes.append(('Réparer', 'ecoute', 'Quelque chose ne va pas ? Je regarde tout de suite.\n\nJe vous dis ce que je trouve, et je ne répare que si vous cliquez.', self.reparer))
+        if sys.argv[1:3] == ['--etape', 'Windows']:
+            etapes.append(('Windows', 'montre', 'Vos documents sont restés dans Windows ? Je vais les chercher.\n\nJe ne change rien sur son disque, et c’est vous qui choisissez.', self.windows))
         etapes.append(('C’est prêt', 'content', 'Bravo, votre ordinateur vous ressemble !\n\nEt si vous changez d’avis, rappelez-moi : Réglages, puis « Premiers réglages ».', self.fin))
         self.noms = [e[0] for e in etapes]
         self.ici, self.vues = 0, set()
@@ -593,6 +606,112 @@ class Accueil(Gtk.Window):
         encore.connect('clicked', verifie)
         verifie()
         return self.page('Réparer', etat, attente, boite(False, 10, bouton, encore), liste)
+
+    def windows(self):
+        etat, attente, liste = texte('', 'etat'), Gtk.Spinner(halign=Gtk.Align.START), boite(True, 8)
+        barre = Gtk.ProgressBar(no_show_all=True)
+        barre.get_accessible().set_name('Avancement de la copie')
+        bouton = classe(Gtk.Button(label='Récupérer', halign=Gtk.Align.START), 'principal')
+        encore = Gtk.Button(label='Chercher à nouveau', halign=Gtk.Align.START)
+        arret = Gtk.Button(label='Arrêter', halign=Gtk.Align.START)
+        cases, v = {}, dict(libre=0, outil=None, pret=False, fini='')
+        def travaille(oui, mots):
+            (attente.start if oui else attente.stop)()
+            for w in (encore, liste): w.set_sensitive(not oui)
+            arret.set_sensitive(oui)
+            etat.set_text(mots)
+            choisit()
+        def choisit(*_):
+            pris = [c for c in cases if c.get_active()]
+            octets = sum(cases[c][2] for c in pris)
+            bouton.set_sensitive(bool(pris) and v['pret'] and not arret.get_sensitive())
+            if v['pret'] and not arret.get_sensitive(): etat.set_text(v['fini'] or ('Cochez ce que vous voulez récupérer.' if not pris else f'Choisi : {taille(octets)}. Place libre ici : {taille(v["libre"])}.'))
+        def coche(*_): v['fini'] = ''; choisit()
+        def montre(c):
+            grille = Gtk.Grid(row_spacing=4, column_spacing=24, column_homogeneous=True)
+            choix = [(f'{d["nom"]} ({taille(d["octets"])})', 'dossiers', [c['numero'], cle], d['octets']) for cle, d in c['dossiers'].items() if d['fichiers'] or d['rates']]
+            if c['favoris']: choix.append((f'Favoris ({c["favoris"]}), pour Brave', 'favoris', c['numero'], 0))
+            for n, (nom, sorte, quoi, octets) in enumerate(choix):
+                case = Gtk.CheckButton(label=nom)
+                case.get_accessible().set_name(f'{nom}, de {c["nom"]}')
+                cases[case] = sorte, quoi, octets
+                case.connect('toggled', coche)
+                grille.attach(case, n % 2, n // 2, 1, 1)
+            nuage = sum(d['enligne'] for d in c['dossiers'].values())
+            liste.add(classe(boite(True, 8, texte(c['nom'], 'nom'), grille,
+                                   *([texte(combien(nuage, 'fichier est', 'fichiers sont') + ' seulement sur Internet : à télécharger depuis le site de OneDrive.', 'note')] if nuage else []),
+                                   *([texte('Une partie de ses dossiers est rangée ailleurs : je ne peux pas l’ouvrir.', 'note')] if c['ailleurs'] else [])), 'option'))
+            liste.show_all()
+        def pret(m):
+            v.update(libre=m['libre'], pret=bool(m['comptes']))
+            if m['chiffres']:
+                liste.add(classe(boite(True, 2, texte('Un disque est verrouillé par BitLocker', 'nom'), texte('Je ne peux pas le lire. Démarrez Windows, cherchez « Chiffrement » dans ses Paramètres, désactivez-le et attendez la fin. Éteignez, puis revenez ici.', 'texte')), 'option'))
+            if m['refuses']:
+                liste.add(classe(boite(True, 2, texte('Un disque Windows ne s’ouvre pas', 'nom'), texte('Démarrez Windows, puis éteignez-le en gardant la touche Maj enfoncée. Revenez ensuite ici.', 'texte')), 'option'))
+            liste.show_all()
+            if m['comptes'] == 1:
+                for c in cases: c.set_active(True)
+            travaille(False, '' if m['comptes'] else 'Je ne peux pas encore lire Windows.' if m['chiffres'] or m['refuses'] else
+                      'Je n’ai pas trouvé Windows. S’il est sur un autre disque, branchez-le, puis cherchez à nouveau.')
+        def bilan(m):
+            dits = ['C’est fait : ' + combien(m['copies'], 'fichier copié', 'fichiers copiés') + (' et ' + combien(m['favoris'], 'favori ajouté', 'favoris ajoutés') + ' à Brave.' if m['favoris'] else '.')]
+            if m['deja']: dits.append(combien(m['deja'], 'était', 'étaient') + ' déjà là.')
+            if m['renommes']: dits.append(combien(m['renommes'], 'nom était déjà pris : cherchez', 'noms étaient déjà pris : cherchez') + ' « (Windows) ».')
+            if m['enligne']: dits.append(combien(m['enligne'], 'est resté', 'sont restés') + ' dans OneDrive, sur Internet.')
+            if m['rates']: dits.append(combien(m['rates'], 'n’a pas pu être copié', 'n’ont pas pu être copiés') + ' : gardez le disque de Windows.')
+            if m['favoris_rates']: dits.append('Les favoris n’ont pas pu être ajoutés.')
+            v['fini'] = ' '.join(dits)
+            self.regles['windows'] = 'Windows : ' + combien(m['copies'] + m['deja'], 'fichier récupéré', 'fichiers récupérés')
+            if self.ici == len(self.noms) - 1: self.resume()
+        def recu(outil, m):
+            if outil is not v['outil']: return
+            quoi = m['quoi'] if m else 'parti'
+            if quoi == 'compte': montre(m)
+            elif quoi == 'pret': pret(m)
+            elif quoi == 'avance':
+                barre.show()
+                barre.set_fraction(min(1, m['octets'] / max(1, m['total'])))
+                etat.set_text(f'Je copie : {taille(m["octets"])} sur {taille(m["total"])}. Gardez cette fenêtre ouverte.')
+            elif quoi in ('bilan', 'impossible', 'brave'):
+                barre.hide()
+                if quoi == 'bilan': bilan(m)
+                else: v['fini'] = m.get('message') or 'Brave est ouvert. Fermez-le, puis cliquez à nouveau sur « Récupérer ».'
+                travaille(False, '')
+            elif quoi == 'parti':
+                v['pret'] = False
+                barre.hide()
+                travaille(False, 'C’est arrêté. Ce qui est déjà copié reste là. Pour continuer, cherchez à nouveau.')
+        def ecoute(outil):
+            for l in outil.stdout: GLib.idle_add(lambda m: recu(outil, m) and False, json.loads(l))
+            outil.wait()
+            GLib.idle_add(lambda: recu(outil, None) and False)
+        def cesse(*_):
+            if v['outil'] and v['outil'].poll() is None: v['outil'].terminate()
+        def depart(_):
+            v['outil'] = subprocess.Popen([WINDOWS], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+            threading.Thread(target=ecoute, args=(v['outil'],), daemon=True).start()
+        def cherche(*_):
+            cesse()
+            for c in liste.get_children(): c.destroy()
+            cases.clear()
+            v.update(pret=False, fini='')
+            travaille(True, 'Je cherche Windows et je mesure vos dossiers. Sur un grand disque, cela prend quelques minutes.')
+            au_calme(lambda: v['outil'] and v['outil'].wait(), depart)  # le précédent referme d'abord ses disques
+        def recupere(_):
+            pris = [cases[c] for c in cases if c.get_active()]
+            v['fini'] = ''
+            travaille(True, 'Je vérifie la place libre…')
+            try:
+                v['outil'].stdin.write(json.dumps({s: [q for t, q, _ in pris if t == s] for s in ('dossiers', 'favoris')}) + '\n')
+                v['outil'].stdin.flush()
+            except OSError: pass  # il s'est arrêté : « parti » le dira
+        bouton.connect('clicked', recupere)
+        arret.connect('clicked', cesse)
+        encore.connect('clicked', cherche)
+        self.connect('destroy', cesse)
+        cherche()
+        return self.page('Récupérer depuis Windows', etat, attente, barre, boite(False, 10, bouton, arret, encore), liste,
+                         texte('Rien n’est écrasé ici : un nom déjà pris est complété par « (Windows) ». Vous pouvez arrêter et reprendre. Je ne touche pas aux mots de passe : notez-les avant d’effacer Windows.', 'note'))
 
     def protection(self):
         etat = texte('', 'etat')

@@ -1,0 +1,259 @@
+#!/usr/bin/python3
+"""Récupère les fichiers et les favoris d'un disque Windows, sans jamais écrire dessus. C'est l'étape « Windows » de Pix.
+Sans fenêtre ni droits : il cherche, écrit ce qu'il trouve (une ligne JSON à la fois), puis attend un choix sur son entrée :
+  {"dossiers": [["0", "documents"], …], "favoris": ["0", …]}    les numéros sont ceux des comptes trouvés
+Entrée fermée ou SIGTERM : il s'arrête et referme les disques qu'il a ouverts."""
+import errno, filecmp, json, os, re, shutil, signal, sqlite3, stat, subprocess, sys, tempfile, time
+
+sys.dont_write_bytecode = True
+sys.path[:0] = ['/usr/share/pixel-os/bienvenue', os.path.join(os.path.dirname(os.path.realpath(__file__)), '../belgique')]
+import favoris as brave
+
+MAISON = os.path.expanduser('~')
+# clé : (nom affiché, nom pour xdg-user-dir, noms possibles sur le disque ; OneDrive utilise ceux de la langue de Windows)
+DOSSIERS = {'bureau': ('Bureau', 'DESKTOP', 'desktop', 'bureau', 'bureaublad'), 'documents': ('Documents', 'DOCUMENTS', 'documents', 'documenten'),
+            'images': ('Images', 'PICTURES', 'pictures', 'images', 'afbeeldingen'), 'musique': ('Musique', 'MUSIC', 'music', 'musique', 'muziek'),
+            'videos': ('Vidéos', 'VIDEOS', 'videos', 'vidéos', "video's"), 'telechargements': ('Téléchargements', 'DOWNLOAD', 'downloads', 'téléchargements')}
+NAVIGATEURS = {'Chrome': 'Google/Chrome', 'Edge': 'Microsoft/Edge', 'Brave': 'BraveSoftware/Brave-Browser'}
+PARTIEL = '.pixel-os-recuperation'  # la copie en cours ; elle ne prend son vrai nom qu'entière
+RESERVE = 2e9  # un disque plein à ras bord bloque l'ordinateur
+
+
+class Impossible(Exception): pass
+
+
+def dis(quoi, **k): print(json.dumps({'quoi': quoi, **k}), flush=True)
+
+
+def commande(*cmd):
+    r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors='replace', env={**os.environ, 'LC_ALL': 'C.UTF-8'})
+    return r.stdout if r.returncode == 0 else ''
+
+
+# --- Les disques
+def partitions(e):
+    yield e
+    for x in e.get('children', ()): yield from partitions(x)
+
+
+def ouvre(disque, ouverts):
+    """Là où le disque est ouvert, sinon ''. Déjà ouvert par la personne : on s'en sert tel quel, on ne fait que lire."""
+    deja = next((m for m in disque.get('mountpoints') or () if m), '')
+    if deja: return deja
+    # Un arrêt demandé pendant l'ouverture attend : sinon le disque resterait ouvert sans que personne le sache.
+    signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM})
+    try:
+        for pilote in (['-t', 'ntfs3'], []):  # celui du noyau d'abord : il sait entrer dans les dossiers OneDrive
+            m = re.search(r' at (/.+)', commande('udisksctl', 'mount', '--no-user-interaction', '-b', disque['path'], *pilote, '-o', 'ro'))
+            if m:
+                ouverts.append(disque['path'])
+                return m[1] if os.path.isdir(m[1]) else m[1].removesuffix('.')
+    finally: signal.pthread_sigmask(signal.SIG_UNBLOCK, {signal.SIGTERM})
+    return ''
+
+
+def ferme(disque): commande('udisksctl', 'unmount', '--no-user-interaction', '-b', disque)
+
+
+# --- Les comptes
+def sous(dossier, garde):
+    """Les vrais sous-dossiers, jamais un lien ni une jonction."""
+    try:
+        with os.scandir(dossier) as d: return sorted(e.path for e in d if e.is_dir(follow_symlinks=False) and garde(e.name.lower()))
+    except OSError: return []
+
+
+def en_ligne(chemin, s):
+    """Un fichier OneDrive resté sur Internet : il a une taille, mais aucune place sur le disque, et se lit comme une suite de zéros."""
+    if s.st_blocks or not s.st_size: return False
+    with open(chemin, 'rb') as f: return not f.read(65536).strip(b'\0')
+
+
+def fichiers(racine):
+    """(état, dossier relatif, nom, chemin, stat) de chaque fichier. état : '', 'enligne' ou 'rates'."""
+    a_voir = ['']
+    while a_voir:
+        rel = a_voir.pop()
+        try:
+            with os.scandir(os.path.join(racine, rel)) as d: liste = list(d)
+        except OSError: yield 'rates', rel, '', '', None; continue
+        for e in liste:
+            # Réglages d'affichage et raccourcis de Windows : ils ne servent à rien ici.
+            if e.name.lower() in ('desktop.ini', 'thumbs.db') or e.name.lower().endswith('.lnk'): continue
+            try:
+                s = e.stat(follow_symlinks=False)
+                if stat.S_ISDIR(s.st_mode): a_voir.append(os.path.join(rel, e.name))
+                elif stat.S_ISREG(s.st_mode): yield 'enligne' if en_ligne(e.path, s) else '', rel, e.name, e.path, s
+                # ntfs-3g montre ainsi ce qu'il ne sait pas lire ; les autres liens mènent ailleurs et sont laissés.
+                elif e.is_symlink() and os.readlink(e.path).startswith('unsupported reparse'): yield 'enligne', rel, e.name, e.path, s
+            except OSError: yield 'rates', rel, e.name, e.path, None
+
+
+def compte(numero, dossier):
+    """Ce que contient un compte de Windows ; None s'il est vide, comme « Default »."""
+    nuages = sous(dossier, lambda n: n.startswith('onedrive'))
+    c = {'numero': numero, 'nom': os.path.basename(dossier).encode(errors='replace').decode(), 'chemin': dossier, 'dossiers': {}}
+    for cle, (nom, _, *noms) in DOSSIERS.items():
+        sources = [s for base in [dossier, *nuages] for s in sous(base, noms.__contains__)]
+        d = {'nom': nom, 'sources': sources, 'octets': 0, 'fichiers': 0, 'enligne': 0, 'rates': 0}
+        for source in sources:
+            for etat, *_, s in fichiers(source):
+                d[etat or 'fichiers'] += 1
+                if not etat: d['octets'] += s.st_size
+        if d['fichiers'] or d['enligne'] or d['rates']: c['dossiers'][cle] = d
+    connus = {n for _, _, *noms in DOSSIERS.values() for n in noms}
+    c['ailleurs'] = any(e.is_symlink() and (e.name.lower() in connus or e.name.lower().startswith('onedrive')) for e in os.scandir(dossier))
+    c['arbre'] = favoris_de(dossier)
+    c['favoris'] = sum(combien(a) for _, a in c['arbre'])
+    return c if c['dossiers'] or c['favoris'] or c['ailleurs'] else None
+
+
+# --- Les favoris
+def combien(arbre): return sum(1 if isinstance(q, str) else combien(q) for _, q in arbre)
+def site(url): return url.startswith(('http://', 'https://'))
+
+
+def de_chromium(fichier):
+    def lis(e): return [(x.get('name') or x.get('url', ''), x['url'] if 'url' in x else lis(x)) for x in e.get('children', ()) if 'children' in x or site(x.get('url', ''))]
+    with open(fichier, encoding='utf-8') as f: racines = json.load(f)['roots']
+    return [x for r in ('bookmark_bar', 'other', 'synced') for x in lis(racines.get(r, {}))]
+
+
+def de_firefox(fichier):
+    with tempfile.TemporaryDirectory() as d:  # sur une copie, avec ce que Firefox n'avait pas encore rangé
+        for bout in ('', '-wal'):
+            if os.path.exists(fichier + bout): shutil.copyfile(fichier + bout, f'{d}/places.sqlite{bout}')
+        base = sqlite3.connect(f'{d}/places.sqlite')
+        try: lignes = base.execute('SELECT b.id, b.parent, b.type, b.title, p.url, b.guid FROM moz_bookmarks b LEFT JOIN moz_places p ON p.id = b.fk ORDER BY b.parent, b.position').fetchall()
+        finally: base.close()
+    enfants = {}
+    for l in lignes: enfants.setdefault(l[1], []).append(l)
+    def lis(n): return [(titre or url, url if genre == 1 else lis(i)) for i, _, genre, titre, url, _ in enfants.get(n, ()) if genre == 2 or genre == 1 and site(url or '')]
+    numeros = {l[5]: l[0] for l in lignes}
+    return [x for g in ('toolbar_____', 'menu________', 'unfiled_____', 'mobile______') if g in numeros for x in lis(numeros[g])]
+
+
+def favoris_de(dossier):
+    """[(navigateur, arbre)]. Un fichier abîmé ou absent ne compte pas."""
+    trouves = {}
+    def ajoute(nom, lecture, fichier):
+        try: trouves.setdefault(nom, []).extend(lecture(fichier))
+        except (OSError, ValueError, LookupError, TypeError, AttributeError, RecursionError, sqlite3.Error): pass
+    for nom, ou in NAVIGATEURS.items():
+        for profil in sous(f'{dossier}/AppData/Local/{ou}/User Data', lambda n: True): ajoute(nom, de_chromium, f'{profil}/Bookmarks')
+    for profil in sous(f'{dossier}/AppData/Roaming/Mozilla/Firefox/Profiles', lambda n: True): ajoute('Firefox', de_firefox, f'{profil}/places.sqlite')
+    return [(n, a) for n, a in trouves.items() if combien(a)]
+
+
+def brave_ouvert(): return bool(commande('pgrep', '-u', str(os.getuid()), '-x', 'brave'))
+
+
+def range_favoris(choisis):
+    b = brave.Brave(MAISON)
+    n = b.fusionne(b.barre, [('Favoris de Windows', [(f'{nav} ({c["nom"]})', arbre) for c in choisis for nav, arbre in c['arbre']])], b.adresses())
+    if n: b.ecrit()
+    return n
+
+
+# --- La copie
+def arrivee(cle):
+    nom, xdg = DOSSIERS[cle][:2]
+    d = commande('xdg-user-dir', xdg).strip()
+    return d if d and os.path.normpath(d) != os.path.normpath(MAISON) else os.path.join(MAISON, nom)
+
+
+def place(source, s, dossier, nom):
+    """Le nom à donner dans ce dossier, sans rien écraser ; None si le même fichier y est déjà."""
+    base, ext = os.path.splitext(nom)
+    for n in range(1, 1000):
+        la = os.path.join(dossier, nom if n == 1 else f'{base} (Windows){ext}' if n == 2 else f'{base} (Windows {n - 1}){ext}')
+        if not os.path.lexists(la): return la
+        if os.path.isfile(la) and (t := os.stat(la)).st_size == s.st_size and (t.st_mtime_ns == s.st_mtime_ns or filecmp.cmp(source, la, shallow=False)): return None
+    raise OSError(errno.EEXIST, 'trop de fichiers du même nom')
+
+
+def copie(source, s, dossier, nom, avance):
+    os.makedirs(dossier, exist_ok=True)
+    partiel = os.path.join(dossier, PARTIEL)
+    try:
+        with open(source, 'rb') as f, open(partiel, 'wb') as g:
+            while bloc := f.read(1 << 20):
+                g.write(bloc)
+                avance(len(bloc))
+        if os.path.getsize(partiel) != s.st_size: raise OSError(errno.EIO, 'lu en partie')
+        os.utime(partiel, ns=(s.st_atime_ns, s.st_mtime_ns))
+        os.link(partiel, os.path.join(dossier, nom))  # refuse d'écraser, même un fichier arrivé entre-temps
+    finally:
+        if os.path.lexists(partiel): os.unlink(partiel)
+
+
+def recupere(comptes, choix):
+    dossiers = [(s, arrivee(cle)) for n, cle in choix.get('dossiers', ()) for s in comptes[n]['dossiers'][cle]['sources']]
+    bilan = dict(copies=0, deja=0, renommes=0, enligne=0, rates=0, octets=0, favoris=0, favoris_rates=False)
+    def a_copier():
+        for source, vers in dossiers:
+            for etat, rel, nom, chemin, s in fichiers(source):
+                la = None
+                if not etat:
+                    try: la = place(chemin, s, os.path.join(vers, rel), nom)
+                    except OSError: etat = 'rates'
+                yield etat or ('' if la else 'deja'), chemin, s, la, nom
+    dis('mesure')
+    total = sum(s.st_size for etat, _, s, *_ in a_copier() if not etat)
+    libre = shutil.disk_usage(MAISON).free
+    if total + RESERVE > libre: raise Impossible(f'Il manque {(total + RESERVE - libre) / 1e9:.1f} Go sur cet ordinateur. Je n’ai rien copié : décochez un dossier, ou libérez de la place.'.replace('.', ',', 1))
+    if choix.get('favoris'):
+        try: bilan['favoris'] = range_favoris([comptes[n] for n in choix['favoris']])
+        except (OSError, ValueError, LookupError, TypeError, AttributeError): bilan['favoris_rates'] = True
+    dernier = 0
+    def avance(n):
+        nonlocal dernier
+        bilan['octets'] += n
+        if time.monotonic() - dernier > .3: dernier = time.monotonic(); dis('avance', octets=bilan['octets'], total=total)
+    for etat, chemin, s, la, nom in a_copier():
+        if not etat:
+            avant = bilan['octets']
+            try:
+                copie(chemin, s, *os.path.split(la), avance)
+                bilan['renommes'] += os.path.basename(la) != nom
+            except OSError as e:
+                if e.errno in (errno.ENOSPC, errno.EDQUOT, errno.EROFS): raise Impossible('Il n’y a plus de place sur cet ordinateur. Ce qui est déjà copié reste là.')
+                etat, bilan['octets'] = 'rates', avant
+        bilan[etat or 'copies'] += 1
+    os.sync()  # vraiment sur le disque avant de dire « c'est fait » : la personne va peut-être effacer Windows
+    dis('bilan', **bilan)
+
+
+def principal(ouverts):
+    comptes, chiffres, refuses = {}, 0, 0
+    try: disques = json.loads(commande('lsblk', '-J', '-o', 'PATH,FSTYPE,MOUNTPOINTS'))['blockdevices']
+    except (ValueError, LookupError): disques = []
+    for d in (p for e in disques for p in partitions(e)):
+        chiffres += d['fstype'] == 'BitLocker'
+        if d['fstype'] not in ('ntfs', 'ntfs3'): continue
+        la = ouvre(d, ouverts)
+        refuses += not la
+        trouves = [x for u in sous(la, 'users'.__eq__) for x in sous(u, lambda n: True)] if la else []
+        if not trouves and d['path'] in ouverts: ferme(d['path']); ouverts.remove(d['path'])
+        for x in trouves:
+            c = compte(str(len(comptes)), x)
+            if not c: continue
+            comptes[c['numero']] = c
+            dis('compte', **{k: v for k, v in c.items() if k not in ('chemin', 'arbre')})
+    dis('pret', comptes=len(comptes), chiffres=chiffres, refuses=refuses, libre=max(0, shutil.disk_usage(MAISON).free - RESERVE))
+    for ligne in sys.stdin:
+        choix = json.loads(ligne)
+        if choix.get('favoris') and brave_ouvert(): dis('brave'); continue
+        try: recupere(comptes, choix)
+        except Impossible as e: dis('impossible', message=str(e))
+
+
+if __name__ == '__main__':
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    os.nice(10)  # l'ordinateur reste utilisable pendant la copie
+    ouverts = []
+    try: principal(ouverts)
+    except BrokenPipeError: os.dup2(os.open(os.devnull, os.O_WRONLY), 1)  # la fenêtre est fermée
+    finally:
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        for d in ouverts: ferme(d)
