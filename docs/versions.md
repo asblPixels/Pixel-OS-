@@ -7,6 +7,7 @@
 **Contenu**
 
 - [Pixel OS 0.9.8](#pixel-os-098)
+- [Pixel OS 0.9.7.2](#pixel-os-0972)
 - [Pixel OS 0.9.7.1](#pixel-os-0971)
 - [Pixel OS 0.9.7](#pixel-os-097)
 - [Pixel OS 0.9.6.13](#pixel-os-09613)
@@ -41,6 +42,12 @@ Type : nouveautés et corrections
 - **Pix prévient avant la panne** : disque qui fatigue, disque presque plein ou batterie usée, un message clair propose quoi faire. Rien ne part de votre ordinateur.
 - **Son, écran et messages dans nos Réglages** : où sort le son, quel micro, la résolution, le second écran, la place et la durée des messages se choisissent sans ouvrir un autre programme. Un écran mal réglé revient tout seul après 15 secondes.
 - **Un petit PC ne se fige plus quand la mémoire est pleine** : Pix prévient à temps pour enregistrer. Ensuite, le programme le plus lourd se ferme, au lieu de tout bloquer.
+
+## Pixel OS 0.9.7.2
+
+Type : correction
+
+- **Les Réglages s'ouvrent à nouveau avec l'apparence Windows 10** : depuis la 0.9.7.1, rien ne se passait. Les autres apparences n'étaient pas touchées.
 
 ## Pixel OS 0.9.7.1
 
