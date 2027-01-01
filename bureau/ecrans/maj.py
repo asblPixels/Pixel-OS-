@@ -49,11 +49,24 @@ def derniere(depot):
 def plus_recent(a, b): return sortie('dpkg', '--compare-versions', a, 'gt', b or '0')[0] == 0
 
 
-def nouveautes(version):
-    """Ce que dit la page de la version, en texte simple et borné. '' si elle ne répond pas."""
+def page(version):
+    """La page de la version, telle qu'elle est écrite. '' si elle ne répond pas."""
     try: t = json.loads(sortie('curl', '-fsSL', '--max-time', '10', '--max-filesize', '300000', NOTES + version, delai=15)[1])['body'] or ''
     except (ValueError, KeyError, TypeError): return ''
-    t = re.sub(r'<[^>]*>|\*\*|`|\r', '', str(t)[:20000])
+    return re.sub(r'<[^>]*>|\r', '', str(t)[:20000])
+
+
+def essentiel(version):
+    """(genre, [titres]) pour l'avis : la ligne « Type : … » et les débuts en gras de docs/versions.md."""
+    t = page(version)
+    genre = re.search(r'^Type : (correction|nouveautés et corrections|nouveautés)$', t, re.M)
+    titres = [re.sub(r'[\s.:]+$', '', x)[:70] for x in re.findall(r'^[-*] +\*\*([^*\n]+)\*\*', t, re.M)]
+    return genre[1] if genre else '', titres
+
+
+def nouveautes(version):
+    """Ce que dit la page de la version, en texte simple et borné."""
+    t = re.sub(r'\*\*|`', '', page(version))
     t = re.sub(r'!?\[([^\]]*)\]\([^)]*\)', r'\1', t)
     t = re.sub(r'^#+ *', '', t, flags=re.M)
     t = re.sub(r'^[-*] +', '• ', t, flags=re.M)
@@ -260,6 +273,12 @@ def voir():
     """Depuis l'avis : la fenêtre montre tout de suite la nouveauté."""
     if suivi.fenetre is None: suivi.ouvre()
     if not suivi.occupe and not prete(): suivi.verifier()
+
+
+def pose():
+    """Depuis l'avis : installe tout de suite, et la fenêtre montre où l'on en est."""
+    if suivi.fenetre is None: suivi.ouvre()
+    if not suivi.occupe: suivi.installe()
 
 
 def bascule(_nom):

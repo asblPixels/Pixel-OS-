@@ -33,6 +33,9 @@ jobs:
           # Les nouveautés que montre la fenêtre « Mises à jour » : celles de docs/versions.md
           awk -v t="## Pixel OS $(cat version)" '/^## / { ici = $0 == t; next } ici' docs/versions.md |
             sed 's#](\([a-z]*\.md\)#](https://github.com/asblPixels/Pixel-OS-/blob/main/docs/\1#g' > paquet/nouveautes.md
+          # Le message reçu par les ordinateurs en dépend (bureau/ecrans/avis.py).
+          grep -qxE 'Type : (correction|nouveautés|nouveautés et corrections)' paquet/nouveautes.md && grep -qE '^- \*\*[^*]+\*\*' paquet/nouveautes.md ||
+            { echo "::error::docs/versions.md : sous « ## Pixel OS $(cat version) », il faut une ligne « Type : correction », « Type : nouveautés » ou « Type : nouveautés et corrections », puis des points qui commencent en gras"; exit 1; }
           cd paquet
           sha256sum Pixel-OS-mise-a-jour.deb | tee Pixel-OS-mise-a-jour.deb.sha256
           dpkg-deb --info Pixel-OS-mise-a-jour.deb
