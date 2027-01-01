@@ -1,12 +1,12 @@
 # Suivi de Pixel OS
 
-État au **1er janvier 2027**, version 0.9.7, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **1er janvier 2027**, version 0.9.7.1, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
-| Dernière version | **0.9.7**, publiée le 1er janvier 2027 |
+| Dernière version | **0.9.7.1**, publiée le 1er janvier 2027 |
 | Dernière clé prête | 0.9.7, contrôlée |
 | Prochaine étape | Corriger l'interface : ralentissements et clics mal pris en compte |
 | Objectif | 1.0, une fois l'interface corrigée |
@@ -21,7 +21,7 @@
 6. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
 
 7. ⏳ Confirmer le menu de démarrage de la 0.9.7 sur le PC où il manquait : noter le PC et les systèmes vus au menu.
-8. ⏳ À la prochaine version, vérifier le nouveau message de mise à jour sur un vrai PC : la 0.9.7 est encore annoncée par l'ancien.
+8. ⏳ Vérifier le nouveau message de mise à jour sur un vrai PC : un PC en 0.9.7 doit le montrer pour la 0.9.7.1.
 
 En attente de sa décision : activer les mises à jour signées ([trois gestes](docs/technique.md#mises-à-jour-signées)) ; garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
