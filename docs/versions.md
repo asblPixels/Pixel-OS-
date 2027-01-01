@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.7.2](#pixel-os-0972)
 - [Pixel OS 0.9.7.1](#pixel-os-0971)
 - [Pixel OS 0.9.7](#pixel-os-097)
 - [Pixel OS 0.9.6.13](#pixel-os-09613)
@@ -31,6 +32,12 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.7.2
+
+Type : correction
+
+- **Les Réglages s'ouvrent à nouveau avec l'apparence Windows 10** : depuis la 0.9.7.1, rien ne se passait. Les autres apparences n'étaient pas touchées.
 
 ## Pixel OS 0.9.7.1
 

@@ -231,7 +231,7 @@ def plan_10():
              c('temps', 'Heure et langue', 'Date, région, clavier', 'horloge', ORANGE, 'heure', 'langue'),
              c('ergonomie', 'Options d’ergonomie', 'Loupe, narrateur, clavier à l’écran', 'oeil', BLEU, 'vue'),
              c('vieprivee', 'Confidentialité', 'Documents récents, verrouillage', 'cadenas', GRIS, 'prive'),
-             c('securite', 'Mise à jour et sécurité', 'Mises à jour, sauvegarde, récupération', 'boucle', VERT, 'maj', 'reparer', 'sauvegarde', 'retour')]]
+             c('securite', 'Mise à jour et sécurité', 'Mises à jour, sauvegarde, récupération', 'boucle', VERT, 'maj', 'sauvegarde', 'retour')]]
 
 
 def plan_11():

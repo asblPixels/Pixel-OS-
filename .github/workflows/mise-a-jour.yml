@@ -27,6 +27,7 @@ jobs:
           [ "v$(cat version)" = "$GITHUB_REF_NAME" ] || { echo "::error::Le fichier version dit $(cat version), l'étiquette $GITHUB_REF_NAME"; exit 1; }
       - name: Fabrication
         run: |
+          python3 essais/reglages.py
           mkdir paquet
           sh maj/fabriquer.sh paquet
           cp maj/Mettre-a-jour-Pixel-OS.desktop paquet/
