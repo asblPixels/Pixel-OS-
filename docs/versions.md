@@ -33,6 +33,9 @@ Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versi
 
 ## Pixel OS 0.9.7
 
+Type : nouveautés et corrections
+
+- **Une proposition claire à chaque mise à jour** : un message dit s'il s'agit d'une correction ou de nouveautés, ce qui change, et propose « Mettre à jour » ou « Plus tard ». Il revient une fois par jour tant que la mise à jour attend.
 - **Tous vos systèmes au démarrage** : Windows, Ubuntu, Fedora et les autres sont cherchés sur les disques internes et ajoutés au menu. Avant, seul Windows l'était, et pas toujours : le PC démarrait alors directement sur Pixel OS. Un Pixel OS déjà installé se corrige avec cette mise à jour, et le menu suit ensuite chaque jour.
 - **Pix cherche vos pilotes** : une nouvelle étape « Pilotes » montre ceux de votre ordinateur et installe d'un clic ceux qui manquent, pilotes des fabricants compris (NVIDIA, Wi-Fi Broadcom). On y revient par les Réglages.
 

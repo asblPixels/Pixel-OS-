@@ -55,7 +55,7 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Pose de la 0.9.6.1 sur le système de la clé 0.9.6 (`maj/prepare`, `--demarrage`) | ✅ sur le vrai système Debian, sans démarrage réel | 0.9.6.1 | `maj/`, `*/installer.sh` |
 | Quatre apparences, tuiles, panneau rapide, couleurs, fenêtre « Mises à jour » | ⚠️ sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son, luminosité et veille simulés | 0.9.6.1 | `bureau/` |
 | Double-clic sur `Pixel-OS-mise-a-jour.deb` | ❌ rien ne s'ouvre sur une 0.9.6 : le fichier `.desktop` d'abord | 0.9.6 | `bureau/associations.txt` |
-| Notification de mise à jour : apparition, bouton « Voir », panneau rapide | ⚠️ sur LXQt 2.1 d'Ubuntu, avec une fausse nouvelle version | 0.9.6.2 | `bureau/ecrans/avis.py`, `bureau/ecrans/maj.py` |
+| Message de mise à jour : genre, contenu, trois boutons, rappel, fermeture | ⚠️ vrai `lxqt-notificationd` d'Ubuntu, fausse version, installation simulée | 0.9.7 | `bureau/ecrans/avis.py`, `bureau/ecrans/maj.py` |
 | Icônes : menus, dock, barre, tuiles, dossiers, clair et sombre | ✅ sur LXQt 2.1 d'Ubuntu | 0.9.6.3 | `bureau/ecrans/formes.py`, `bureau/ecrans/icones.py` |
 | Réglages des quatre habillages | ⚠️ pages vues sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son et luminosité pas essayés là | 0.9.6.4 | `bureau/ecrans/reglages.py` |
 | Veille du bureau (`veille_bureau`) | ✅ sur un vrai blocage de `pcmanfm-qt` | 0.9.6.4 | `bureau/pixel-os` |
@@ -103,6 +103,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).
 - Belgique : logiciels officiels de l'État seulement, favoris aux adresses exactes, contrôlées une par une.  La liste de l'accueil doit suivre `belgique/favoris.txt` : `essais/liens.py` le vérifie.
 - Mises à jour automatiques, jamais de redémarrage imposé.
+- **Chaque version est proposée par un message clair**, correction ou ajout. Dans `docs/versions.md`, elle a donc une ligne « Type : … » et des points qui commencent en gras.
 - **Menu de démarrage** : tout système trouvé sur un disque interne y figure, lancé par son propre programme de démarrage, pour que ses mises à jour ne cassent rien. Rien trouvé : le menu ne change pas.
 - **Pilotes d'un clic, sans mot de passe** : seulement des paquets de Debian. Jamais un pilote que Secure Boot bloquerait.
 - **Protection gratuite et sans limite, proposée par Pix** : pare-feu `ufw` d'un clic, Proton VPN en option. Le mot de passe reste demandé.

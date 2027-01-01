@@ -81,6 +81,7 @@ La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà inst
 - `beidconnect.deb` est le module de signature de l'État. Il n'existe pas encore en paquet Debian officiel : nous le compilons depuis [son code](https://github.com/Fedict/fts-beidconnect), sans le modifier. `belgique/beidconnect.sh` permet de le refaire. L'extension vient du Chrome Web Store.
 - `favoris.txt` contient les favoris. Ils sont ajoutés une seule fois, sans toucher à ceux qui existent.
 - La fenêtre « Mises à jour » est `bureau/ecrans/maj.py`. Elle cherche sans rien changer, et installe par le même service.
+- Le message qui propose chaque version est `bureau/ecrans/avis.py`. Il cherche 45 secondes après l'ouverture de session, puis toutes les deux heures. Il lit la page de la version, remplie depuis `docs/versions.md` : la ligne « Type : correction », « Type : nouveautés » ou « Type : nouveautés et corrections », puis les débuts en gras. L'action « Mise à jour » refuse une version sans eux.
 - `Pixel-OS-mise-a-jour.deb`, joint à chaque version et fabriqué par `maj/fabriquer.sh`, contient l'habillage seul, sans Internet, à partir de la 0.9.4.
 - `maj/Mettre-a-jour-Pixel-OS.desktop`, joint à chaque version, met à jour un Pixel OS d'avant la 0.9.6. Il lance `maj/lanceur.sh`, puis `mise-a-jour.sh`.
 

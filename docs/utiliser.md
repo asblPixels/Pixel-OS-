@@ -282,6 +282,12 @@ Elles se font seules, chaque jour, pendant que vous travaillez. Pixel OS n'impos
 
 À partir de la version 0.9.6, **elles arrivent toutes seules** : Pixel OS les prépare pendant la journée et les installe au prochain allumage.
 
+**Un message vous la propose avant**, à partir de la 0.9.7. Il dit si c'est une correction ou des nouveautés, et ce qui change :
+
+- **Mettre à jour** : elle s'installe tout de suite, sans redémarrer.
+- **Détails** : tout ce qui change, avant de décider.
+- **Plus tard** : le message revient le lendemain ou à la prochaine ouverture de session. Sans réponse, elle se pose au prochain allumage.
+
 **Envie de vérifier vous-même ?** À partir de la 0.9.6.1, ouvrez « Réglages », puis « Mises à jour » :
 
 1. Cliquez sur « Vérifier maintenant ». Pix répond que l'ordinateur est à jour, ou montre les nouveautés. Vérifier ne change rien.
