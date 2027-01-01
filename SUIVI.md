@@ -127,6 +127,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Mises à jour signées** : tout est prêt, rien ne change tant que `maj/cle-publique.pem` n'existe pas. Seul le président crée la clé (`maj/creer-cle.sh`), sur son ordinateur.
 - **Une mise à jour ne demande pas de redémarrage** : demandée par la personne, elle se pose bureau ouvert ; faite toute seule, elle attend un clic ou le prochain allumage.
 - **Ajouts et corrections passent par de petites mises à jour**, jamais par une réinstallation : version à quatre nombres (0.9.6.1). La clé ne se refait que pour une version à trois nombres, ou à la demande.
+- **Pas de nouvelle clé USB avant la 1.0**, décidé le 1er janvier 2027 : celle de la 0.9.8 est la dernière. D'ici là, uniquement des versions à quatre nombres (0.9.8.1, 0.9.8.2…) : trois nombres, comme 0.9.9, referaient la clé. Un défaut de l'installateur ne se corrige donc pas par une mise à jour : le signaler au président, qui décide.
 - **Jamais de ligne de commande pour les utilisateurs** : une fenêtre, un bouton ou un fichier à ouvrir.
 - **Un clic dans les Réglages et les menus, double-clic sur le bureau et dans les fichiers**, pour ne pas changer les habitudes.
 - Pas de mot de passe pour les gestes courants. Il reste pour supprimer un logiciel, un paquet venu d'ailleurs, les sauvegardes et le Terminal.
