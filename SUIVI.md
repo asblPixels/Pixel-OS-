@@ -57,6 +57,7 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Effets riches et légers (`pixel-os effets`) | ⚠️ rendu logiciel seulement, jamais sur une vraie carte graphique | 0.9.6.5 | `bureau/xdg/picom.conf`, `bureau/pixel-os` |
 | Mise à jour posée bureau ouvert, sans redémarrer | ❌ jamais essayée | 0.9.6.6 | `maj/pixel-os-maj`, `bureau/ecrans/avis.py`, `pixel-os rafraichis` |
 | Couleur des dossiers (`pixel-os dossiers`) | ✅ bureau et Fichiers ouverts, clair et sombre, sur LXQt 2.1 d'Ubuntu | 0.9.6.8 | `bureau/ecrans/icones.py`, `bureau/pixel-os` |
+| Dix fonds « Sobre et pro » | ✅ toutes les images vues ; trois essayés dans une session en 1440 × 900 | 0.9.6.13 | `bureau/sources/sobres.py`, `fonds.py`, `bureau/pixel-os` (couleur des noms d'icônes) |
 | Fonds avec Pix et Pixelle, page des Réglages par famille | ✅ toutes les images vues | 0.9.6.11 | `bureau/sources/pantin.py`, `fonds.py`, `scenes.py`, `famille.py`, `bureau/ecrans/reglages.py` |
 | Étape « Protection » de Pix : pare-feu | ⚠️ allumé d'un clic, relancé, PC sans IPv6, sur Ubuntu ; fenêtre de mot de passe simulée ; téléphone et imprimante pas essayés | 0.9.6.12 | `bienvenue/pixel-os-protection`, `bienvenue/pixel-os-bienvenue` |
 | Étape « Protection » de Pix : Proton VPN | ❌ jamais installé : son serveur est refusé d'ici. Seule la panne d'Internet est essayée. Proton ne le garantit que sur GNOME, pas sur LXQt | 0.9.6.12 | idem |

@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.6.13](#pixel-os-09613)
 - [Pixel OS 0.9.6.12](#pixel-os-09612)
 - [Pixel OS 0.9.6.11](#pixel-os-09611)
 - [Pixel OS 0.9.6.10](#pixel-os-09610)
@@ -28,6 +29,11 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.6.13
+
+- **Dix fonds d'écran sobres** pour le travail, avec le nom Pixel OS fondu dans le décor : Horizon, Graphite, Porcelaine, Faisceau, Ondes, Trame, Lignes, Verre dépoli, Aube et Façade. Ils sont dans les Réglages, famille « Sobre et pro ».
+- **Favoris belges revus**, rangés en huit dossiers. Un PC qui a déjà reçu les anciens les garde.
 
 ## Pixel OS 0.9.6.12
 
