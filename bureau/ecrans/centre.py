@@ -260,11 +260,11 @@ class Centre(Ecran):
         b.connect('clicked', lambda _: self.habille(lambda: va(not oui)) if cle == 'sombre' else self.agit(lambda: va(not oui)))
         return b
 
-    def vers_reglages(self, dedans):
+    def vers(self, i, nom, dedans):
         b = classe(Gtk.Button(), 'bascule')
         b.add(dedans)
-        b.get_accessible().set_name('Réglages')
-        b.connect('clicked', lambda _: self.destroy() or ouvre('reglages'))
+        b.get_accessible().set_name(nom)
+        b.connect('clicked', lambda _: self.destroy() or ouvre(i))
         return b
 
     def trait(self, cle): return '#FFFFFF' if self.e.get(cle) else self.teintes['encre']
@@ -272,7 +272,7 @@ class Centre(Ecran):
     def bascules(self):
         colonnes = 4 if self.style == 'windows' else 3
         g = Gtk.Grid(column_homogeneous=True, column_spacing=10 if colonnes == 3 else 4, row_spacing=10 if colonnes == 3 else 4)
-        choix = [*self.liste(), ('reglages', 'Réglages', 'roue', None)]
+        choix = [*self.liste(), ('capture', 'Capturer', 'capture', None), ('reglages', 'Réglages', 'roue', None)]
         reste = -len(choix) % colonnes
         for n, (cle, nom, trait, va) in enumerate(choix):
             signe = dessin(trait, 26, self.trait(cle), epais=1.8)
@@ -280,7 +280,7 @@ class Centre(Ecran):
             dedans = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin=9)
             dedans.pack_start(signe, False, False, 0)
             dedans.pack_end(texte(nom, max_width_chars=8, width_chars=1, lines=2), False, False, 0)
-            b = self.bouton(cle, nom, va, dedans, 'bascule') if va else self.vers_reglages(dedans)
+            b = self.bouton(cle, nom, va, dedans, 'bascule') if va else self.vers(cle, nom, dedans)
             b.set_size_request(-1, 84 if self.zone.height >= 700 else 68)
             g.attach(b, n % colonnes, n // colonnes, 1 + (reste if n == len(choix) - 1 else 0), 1)  # la dernière finit la rangée
         return g
@@ -303,6 +303,10 @@ class Centre(Ecran):
                 colonnes = 2 if a_radio else 4
                 autres.attach(b, n % colonnes, n // colonnes, 1, 1)
                 n += 1
+        b = self.vers('capture', 'Capturer l’écran', boite(True, 4, dessin('capture', 22, self.teintes['encre']), texte('Capturer', centre=True, max_width_chars=8, width_chars=1), valign=Gtk.Align.CENTER, margin=2))
+        b.set_size_request(-1, 66)
+        colonnes = 2 if a_radio else 4
+        autres.attach(b, n % colonnes, n // colonnes, colonnes - n % colonnes, 1)  # elle finit la rangée
         if not a_radio: return autres
         rang = Gtk.Box(spacing=10, homogeneous=True)
         rang.pack_start(radio, True, True, 0); rang.pack_start(autres, True, True, 0)

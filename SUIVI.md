@@ -1,13 +1,13 @@
 # Suivi de Pixel OS
 
-État au **1er janvier 2027**, version 0.9.8 en préparation, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **1er janvier 2027**, version 0.9.8.1 en préparation, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
-| Dernière version | **0.9.7.1**, publiée le 1er janvier 2027 |
-| Dernière clé prête | 0.9.7, contrôlée ; la 0.9.8 la refera, avec un nouvel `installe` |
+| Dernière version | **0.9.8**, publiée le 1er janvier 2027 |
+| Dernière clé prête | 0.9.8, essayée sur huit PC virtuels (`essais/pc.sh`) ; la dernière avant la 1.0 |
 | Prochaine étape | Corriger l'interface : ralentissements et clics mal pris en compte |
 | Objectif | 1.0, une fois l'interface corrigée |
 
@@ -73,6 +73,7 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Points de retour (`pixel-os-protection retour` et `avant`) | ✅ vrai Pixel OS 0.9.6 en PC virtuel : premier point, point du lendemain, vraie restauration, document gardé ; ménage vérifié avec un faux Timeshift. Pas essayé : manque de place, vraie série de correctifs | 0.9.7.1 | `bienvenue/pixel-os-protection`, `bienvenue/installer.sh` |
 | Alertes : disque fatigué, disque plein, batterie usée | ⚠️ trois messages vus en session avec de fausses mesures, bouton essayé, pas de répétition ; « disque plein » se tait en mode « Essayer sans installer », vérifié avec de fausses mesures ; jamais sur un vrai disque en fin de vie | 0.9.8 | `bureau/ecrans/sante.py` |
 | Réglages : sortie du son, micro, résolution, second écran, messages | ⚠️ page vue et commandes vérifiées avec un faux son et deux faux écrans, retour après 15 s ; jamais sur deux vrais écrans | 0.9.8 | `bureau/ecrans/appareils.py`, `bureau/ecrans/reglages.py`, `bureau/pixel-os` |
+| « Capturer l'écran » : écran, zone, film, texte | ⚠️ vus en session sur LXQt 2.1 d'Ubuntu, en 1366 × 768 : Impr. écran et Maj+Win+S, copie, enregistrement, film H.264 relu par FFmpeg, même après un arrêt brutal, texte français accentué, clic droit dans Fichiers, ajout de Tesseract d'un clic. Micro simulé. Pas essayé : vrai micro, VLC et téléphone, deux écrans, effets riches, paquets de Debian (tailles relevées sur les mêmes versions d'Ubuntu) | 0.9.8 | `bureau/ecrans/capture.py`, `bureau/ecrans/ecran.py`, `bureau/xdg/lxqt/globalkeyshortcuts.conf`, `logiciels/liste.txt` |
 | Mises à jour signées (`recoit` dans `maj/pixel-os-maj`) | ⚠️ avec une clé d'essai : bonne signature acceptée ; fichier changé, autre clé et vieille version renommée refusés ; pas encore publiée : réessaie plus tard. Signature par GitHub jamais lancée | 0.9.8 | `maj/pixel-os-maj`, `.github/workflows/mise-a-jour.yml` |
 | Mémoire pleine : avis, puis fermeture du plus lourd | ⚠️ décision de l'avis vérifiée avec de fausses mesures ; blocage en cours d'essai sur un PC virtuel de 2 Go | 0.9.8 | `bureau/ecrans/sante.py`, `bienvenue/installer.sh` |
 | Envoyer à un appareil proche (LocalSend) | ❌ jamais installé : Flathub est refusé d'ici. Réglages et question vus en session | 0.9.8 | `logiciels/pixel-os-logiciels`, `logiciels/liste.txt` |
@@ -136,6 +137,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - Pas de mot de passe pour les gestes courants. Il reste pour supprimer un logiciel, un paquet venu d'ailleurs, les sauvegardes et le Terminal.
 - **La demande de mot de passe est la nôtre** (`bureau/ecrans/`) : elle suit le thème en cours et nomme toujours le programme. Si elle ne démarre pas, celle de LXQt prend sa place.
 - **Nos icônes sont dessinées par le code** (`bureau/ecrans/formes.py`), en SVG : formes pleines, deux tons de blanc, coins doux. Une nouvelle icône s'ajoute là, pas en image.
+- **Captures sans rien envoyer** : le texte d'une image est lu sur l'ordinateur, par Tesseract (30 Mo installés, d'office sur les prochaines clés). Le film utilise GStreamer et x264, déjà présents.
 - Documentation sur le modèle du guide Fedora, avec nos propres phrases. Crédits et licences sur l'accueil.
 
 ## Pièges connus
@@ -148,6 +150,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **`sfdisk -F` ignore l'option `-o`** : la place libre se calcule avec le début et la fin.
 - **Pose d'une mise à jour au démarrage** : ne pas serrer sa limite de temps. À 60 s, un PC lent se retrouvait avec un bureau nu.
 - **`pkexec` ne connaît pas `/usr/local`** : y écrire les chemins en entier.
+- **Fenêtre noire sans carte graphique** : avec picom 12.5 en effets légers, la fenêtre active devient parfois noire quand la souris passe sur le dock. Vu sur le banc d'Ubuntu ; absent avec `use-damage` coupé. À vérifier sur un vrai PC.
 - **L'image doit rester sous 2 Gio**, limite de GitHub.
 - **Les versions se publient à la main** : les sessions Claude ne peuvent ni créer de version, ni changer la description ou les mots-clés du dépôt. Préparer un lien prérempli `releases/new?tag=…`.
 - **Pendant environ 20 minutes après une publication**, le lien de téléchargement ne marche pas : GitHub fabrique la clé.

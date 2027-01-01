@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.8.1](#pixel-os-0981)
 - [Pixel OS 0.9.8](#pixel-os-098)
 - [Pixel OS 0.9.7.2](#pixel-os-0972)
 - [Pixel OS 0.9.7.1](#pixel-os-0971)
@@ -34,6 +35,13 @@
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
 
+## Pixel OS 0.9.8.1
+
+Type : nouveautés
+
+- **Récupérer depuis Windows** : Pix trouve le disque de Windows, interne ou USB, et copie les dossiers que vous cochez, ainsi que les favoris, ajoutés à Brave. Il n'écrit rien sur ce disque et n'écrase rien chez vous. Les mots de passe ne sont pas copiés, et un disque BitLocker doit d'abord être déverrouillé dans Windows.
+- **Capturer l'écran, le filmer, en copier le texte** : la touche Impr. écran, ou Maj + Windows + S, ouvre notre nouvelle fenêtre. Le texte se lit aussi sur une photo, par un clic droit dans « Fichiers ». Tout se fait sur votre ordinateur. Sur un PC déjà installé, la lecture du texte s'ajoute d'un clic, environ 12 Mo à télécharger.
+
 ## Pixel OS 0.9.8
 
 Type : nouveautés et corrections
@@ -45,13 +53,6 @@ Type : nouveautés et corrections
 - **Envoyer un fichier à un appareil proche** : avec LocalSend, sans câble ni compte, vers un iPhone, un téléphone Android, Windows ou un Mac. Un clic dans les Réglages l'ajoute. Les fichiers restent chez vous, sur votre Wi-Fi.
 - **Le BIOS se met à jour depuis Pix** : dans « Pilotes », il cherche auprès du fabricant et propose ce qu'il trouve. Rien ne se pose sans votre accord et votre mot de passe. Beaucoup d'ordinateurs anciens n'ont rien de proposé.
 - **Chiffrer le disque à l'installation** : le menu de la clé a un troisième choix. Un mot de passe est alors demandé à chaque allumage, et un ordinateur volé ne livre pas ses fichiers. Perdu, ce mot de passe ne se récupère pas.
-- **Récupérer depuis Windows** : Pix trouve le disque de Windows, interne ou USB, et copie les dossiers que vous cochez, ainsi que les favoris, ajoutés à Brave. Il n'écrit rien sur ce disque et n'écrase rien chez vous. Les mots de passe ne sont pas copiés, et un disque BitLocker doit d'abord être déverrouillé dans Windows.
-
-## Pixel OS 0.9.7.2
-
-Type : correction
-
-- **Les Réglages s'ouvrent à nouveau avec l'apparence Windows 10** : depuis la 0.9.7.1, rien ne se passait. Les autres apparences n'étaient pas touchées.
 
 ## Pixel OS 0.9.7.2
 
