@@ -173,7 +173,7 @@ Impôts, pension, santé, banque : les démarches belges sont prêtes dès le pr
 
 <img src="docs/favoris.png" width="700" alt="Brave avec ses dossiers de favoris belges ; le dossier Administration est ouvert et montre Belgium.be, Ma eBox, CSAM, Tax-on-web et d'autres sites">
 
-**47 sites belges sont déjà dans les favoris**, rangés en six dossiers. Passer par eux évite les faux sites reçus par courriel ou SMS. Vous pouvez les modifier ou les supprimer.
+**58 sites belges sont déjà dans les favoris**, rangés en huit dossiers. Passer par eux évite les faux sites reçus par courriel ou SMS. Vous pouvez les modifier ou les supprimer.
 
 <details>
 <summary><b>Voir tous les favoris</b></summary>
