@@ -183,7 +183,7 @@ Pour proposer un logiciel de plus, ajoutez une ligne à [`logiciels/liste.txt`](
 
 1. Elle démarre Pixel OS depuis la clé et affiche Pix. « Essayer sans installer » s'arrête là : le bureau tourne en mémoire, et les étapes suivantes n'ont pas lieu.
 2. Elle cherche les disques internes. Les disques USB ne sont jamais proposés.
-3. **Sans Windows et avec un seul disque**, elle l'efface et crée les partitions de démarrage et du système.
+3. **Avec un seul disque, vide**, elle l'efface et crée les partitions de démarrage et du système.
 4. **Avec Windows**, elle demande quoi faire. S'il est gardé, elle crée ses partitions dans la place vide, dont une partition de démarrage à elle, puis ajoute Windows et les autres systèmes à son menu. `maj/pixel-os-demarrage` les cherche : `--liste` montre ce qu'il trouve. En UEFI, chaque système est lancé par son propre programme de démarrage ; sur un ancien PC, par `os-prober`.
 5. Elle copie le système, installe le démarrage, puis éteint l'ordinateur.
 
@@ -202,6 +202,18 @@ GitHub fabrique `pixel-os.iso` à chaque version complète ([`iso.yml`](../.gith
 sudo apt install debootstrap debian-archive-keyring squashfs-tools xorriso curl
 sudo ./cle-usb/fabriquer.sh
 ```
+
+## Mises à jour signées
+
+Les mises à jour viennent de GitHub, par une connexion chiffrée. Une signature ajoute une seconde serrure : même avec l'accès au dépôt, personne ne peut envoyer une mise à jour sans la clé de l'ASBL. Elle s'active quand la clé existe :
+
+1. Sur un ordinateur de l'ASBL, `sh maj/creer-cle.sh` crée la clé secrète, hors du dépôt, et `maj/cle-publique.pem`.
+2. Le contenu de la clé secrète va dans le secret GitHub `SIGNATURE_MAJ`, et sur deux clés USB rangées à deux endroits.
+3. `maj/cle-publique.pem` entre dans le dépôt. Dès la version suivante, `mise-a-jour.yml` signe, et les ordinateurs qui ont reçu cette clé refusent tout le reste.
+
+La clé secrète ne se met jamais dans le dépôt, un message ou une conversation. Perdue, les ordinateurs n'acceptent plus de mise à jour automatique : il faut ouvrir `Pixel-OS-mise-a-jour.deb` sur chacun.
+
+Limite : GitHub signe lui-même, avec le secret. Un pirate qui peut modifier les actions du dépôt pourrait donc s'en servir. La double authentification du compte GitHub reste la première protection.
 
 ## Installer sur une Debian 13 déjà installée
 

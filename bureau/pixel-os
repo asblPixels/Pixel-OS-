@@ -446,6 +446,8 @@ case ${1:-} in
     noms
     for t in "$chez"/icons/Pixel-OS*; do [ ! -d "$t" ] || rm -rf "$t"; done  # ceux de la 0.9.6.7, remplacés par ceux du système
     mkdir -p "$config/pixel-os"
+    # L'écran choisi dans les Réglages. Un écran débranché depuis : xrandr refuse, et l'image de départ reste.
+    if [ -s "$config/pixel-os/ecran" ]; then tr -cd 'A-Za-z0-9 _.+-' < "$config/pixel-os/ecran" | timeout 10 xargs -r xrandr >/dev/null 2>&1 || true; fi
     coins
     dock
     for a in "$config"/pixel-os/aides/*; do [ ! -e "$a" ] || allume_aide "${a##*/}"; done

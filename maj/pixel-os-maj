@@ -61,6 +61,23 @@ derniere() { # dépôt : numéro de la dernière version publiée
 }
 lis() { cat "$1" 2>/dev/null || echo 0; }
 dis() { echo "$1"; echo "$1" > "$attente/message"; } # lu par Pix, donc écrit pour tout le monde
+# Ce que la version installée connaît de la signature de l'ASBL. Sans ce fichier, GitHub fait seul foi, par HTTPS.
+cle=$opt/maj/cle-publique.pem
+recoit() { # version : pose ses sources dans $attente/recu. 75 : pas encore là ; 1 : refusée
+  rm -rf "$attente/recu" "$attente/recu.tar.gz" "$attente/recu.sig"
+  mkdir "$attente/recu"
+  if [ -f "$cle" ]; then
+    de=https://github.com/asblPixels/Pixel-OS-/releases/download/v$1
+    { curl -fsSL --retry 3 -o "$attente/recu.tar.gz" "$de/pixel-os-sources.tar.gz" && curl -fsSL --retry 3 -o "$attente/recu.sig" "$de/pixel-os-sources.tar.gz.sig"; } || return 75
+    openssl pkeyutl -verify -rawin -pubin -inkey "$cle" -in "$attente/recu.tar.gz" -sigfile "$attente/recu.sig" >/dev/null 2>&1 || return 1
+  else
+    curl -fsSL --retry 3 -o "$attente/recu.tar.gz" "https://codeload.github.com/asblPixels/Pixel-OS-/tar.gz/refs/tags/v$1" || return 75
+  fi
+  tar -xzf "$attente/recu.tar.gz" -C "$attente/recu" --strip-components=1 || return 1
+  rm -f "$attente/recu.tar.gz" "$attente/recu.sig"
+  # Une ancienne version, bien signée mais présentée sous un nouveau numéro, n'est pas une mise à jour.
+  [ "$(lis "$attente/recu/version")" = "$1" ] || return 1
+}
 bilan='' tard=''
 dis "La mise à jour n'a pas abouti. Elle recommencera toute seule."
 
@@ -69,11 +86,14 @@ version=$(derniere Pixel-OS-) || { dis "Internet ne répond pas. Vérifiez la co
 connue=$(lis "$opt/version")
 [ ! -e "$attente/pret" ] || connue=$(lis "$prepare/version")
 if dpkg --compare-versions "$version" gt "$connue" && [ "$version" != "$(lis "$attente/refusee")" ]; then
-  rm -rf "$attente/pret" "$prepare" "$attente/recu"
-  mkdir "$attente/recu"
-  curl -fsSL --retry 3 -o "$attente/recu.tar.gz" "https://codeload.github.com/asblPixels/Pixel-OS-/tar.gz/refs/tags/v$version" || exit 75
-  tar -xzf "$attente/recu.tar.gz" -C "$attente/recu" --strip-components=1
-  rm "$attente/recu.tar.gz"
+  code=0
+  recoit "$version" || code=$?
+  case $code in
+    0) rm -rf "$attente/pret" "$prepare" ;;
+    75) dis "La nouvelle version de Pixel OS arrive bientôt. La mise à jour recommencera toute seule."; exit 75 ;;
+    *) rm -rf "$attente/recu" "$attente/recu.tar.gz" "$attente/recu.sig"
+      dis "Cette mise à jour ne vient pas de l'ASBL Pixel's, ou elle est abîmée. Je ne l'ai pas installée."; exit 1 ;;
+  esac
   # Les versions 0.9.5 et précédentes ne savent pas se poser ainsi.
   if [ -f "$attente/recu/maj/prepare" ]; then sh "$attente/recu/maj/prepare"; else rm -rf "$attente/recu"; fi
 fi

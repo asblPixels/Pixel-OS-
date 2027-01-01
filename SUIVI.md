@@ -22,7 +22,7 @@
 
 7. Publier la 0.9.7 (trois nombres : la clé se refait), puis confirmer le menu de démarrage sur le PC où il manquait.
 
-En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
+En attente de sa décision : activer les mises à jour signées ([trois gestes](docs/technique.md#mises-à-jour-signées)) ; garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
 ## Essais
 
@@ -66,6 +66,9 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Fonds avec Pix et Pixelle, page des Réglages par famille | ✅ toutes les images vues | 0.9.6.11 | `bureau/sources/pantin.py`, `fonds.py`, `scenes.py`, `famille.py`, `bureau/ecrans/reglages.py` |
 | Étape « Protection » de Pix : pare-feu | ⚠️ allumé d'un clic, relancé, PC sans IPv6, sur Ubuntu ; fenêtre de mot de passe simulée ; téléphone et imprimante pas essayés | 0.9.6.12 | `bienvenue/pixel-os-protection`, `bienvenue/pixel-os-bienvenue` |
 | Points de retour (`pixel-os-protection retour` et `avant`) | ✅ vrai Pixel OS 0.9.6 en PC virtuel : premier point, point du lendemain, vraie restauration, document gardé ; ménage vérifié avec un faux Timeshift. Pas essayé : manque de place, vraie série de correctifs | 0.9.7.1 | `bienvenue/pixel-os-protection`, `bienvenue/installer.sh` |
+| Alertes : disque fatigué, disque plein, batterie usée | ⚠️ trois messages vus en session avec de fausses mesures, bouton essayé, pas de répétition ; jamais sur un vrai disque en fin de vie | 0.9.8 | `bureau/ecrans/sante.py` |
+| Réglages : sortie du son, micro, résolution, second écran, messages | ⚠️ page vue et commandes vérifiées avec un faux son et deux faux écrans, retour après 15 s ; jamais sur deux vrais écrans | 0.9.8 | `bureau/ecrans/appareils.py`, `bureau/ecrans/reglages.py`, `bureau/pixel-os` |
+| Mises à jour signées (`recoit` dans `maj/pixel-os-maj`) | ⚠️ avec une clé d'essai : bonne signature acceptée ; fichier changé, autre clé et vieille version renommée refusés ; pas encore publiée : réessaie plus tard. Signature par GitHub jamais lancée | 0.9.8 | `maj/pixel-os-maj`, `.github/workflows/mise-a-jour.yml` |
 | « Réparer » | ⚠️ outil essayé sur le même PC virtuel : imprimante en pause, service arrêté, installation coupée, place, réseau relancé. Page vue en session. Pas essayé : clic « Réparer » jusqu'au bout, son, Wi-Fi | 0.9.7.1 | `bienvenue/pixel-os-repare`, `bienvenue/pixel-os-bienvenue` |
 | Étape « Protection » de Pix : Proton VPN | ❌ jamais installé : son serveur est refusé d'ici. Seule la panne d'Internet est essayée. Proton ne le garantit que sur GNOME, pas sur LXQt | 0.9.6.12 | idem |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
@@ -100,7 +103,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - L'accueil dit « Release Candidate » depuis le 28 décembre 2026. Il vend d'abord : « prêt en moins de 10 minutes », sans jargon ni « code ouvert » ; le guide et les licences viennent après. Ses images (`docs/images/`) sont de vraies captures de la 0.9.6.4, mises en scène en 3D : à refaire si le bureau change.
 - Debian 13 et LXQt. Plume obligatoire. Pix salue au démarrage.
 - « Installer » reste le premier choix de la clé : un seul Enter suffit.
-- Aucune question à l'installation, sauf si Windows est là ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un Windows.
+- Aucune question à l'installation, sauf si le disque contient déjà quelque chose ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un disque occupé. Une partition au contenu inconnu compte comme occupée.
 - Français, clavier belge, compte `pixel`, session ouverte d'office.
 - Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).
 - Belgique : logiciels officiels de l'État seulement, favoris aux adresses exactes, contrôlées une par une.  La liste de l'accueil doit suivre `belgique/favoris.txt` : `essais/liens.py` le vérifie.
@@ -111,6 +114,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Pix agit seul, mais prévient d'abord** : il cherche et montre ce qu'il a trouvé ; la personne décide.
 - **Plus petit PC visé** : Core i3 et 2 Go de mémoire. Chaque ajout doit y rester léger.
 - **Protection gratuite et sans limite, proposée par Pix** : pare-feu `ufw` d'un clic, Proton VPN en option. Le mot de passe reste demandé.
+- **Mises à jour signées** : tout est prêt, rien ne change tant que `maj/cle-publique.pem` n'existe pas. Seul le président crée la clé (`maj/creer-cle.sh`), sur son ordinateur.
 - **Une mise à jour ne demande pas de redémarrage** : demandée par la personne, elle se pose bureau ouvert ; faite toute seule, elle attend un clic ou le prochain allumage.
 - **Ajouts et corrections passent par de petites mises à jour**, jamais par une réinstallation : version à quatre nombres (0.9.6.1). La clé ne se refait que pour une version à trois nombres, ou à la demande.
 - **Jamais de ligne de commande pour les utilisateurs** : une fenêtre, un bouton ou un fichier à ouvrir.
