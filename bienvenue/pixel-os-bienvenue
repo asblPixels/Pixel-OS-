@@ -15,6 +15,7 @@ FAIT = os.path.join(CONFIG, 'bienvenue')
 MAJ = '/usr/local/sbin/pixel-os-maj'
 PROTECTION = '/usr/local/sbin/pixel-os-protection'
 PILOTES = '/usr/local/sbin/pixel-os-pilotes'
+BIOS = '/usr/local/sbin/pixel-os-bios'
 REPARE = '/usr/local/sbin/pixel-os-repare'
 
 CLAIR = dict(surface='#FAFBFC', creux='#EDF1F5', trait='#D3DAE1', encre='#2A323C', doux='#55616E', uni='#C9D6E2')
@@ -532,8 +533,30 @@ class Accueil(Gtk.Window):
             au_calme(lambda: sortie('pkexec', PILOTES, delai=7200), fini)
         bouton.connect('clicked', lance)
         au_calme(materiel, montre)
-        return self.page('Vos pilotes', bouton, attente, etat, liste,
+        return self.page('Vos pilotes', bouton, attente, etat, liste, self.bios(),
                          texte('Il faut Internet. Tout vient de Debian, pilotes libres et pilotes des fabricants. Pour y revenir : Réglages, puis « Pilotes ».', 'note'))
+
+    def bios(self):
+        mots, attente = texte('Le programme qui allume l’ordinateur. Le mettre à jour corrige des défauts, mais ce n’est pas obligatoire.', 'texte'), Gtk.Spinner()
+        bouton = Gtk.Button(label='Chercher', valign=Gtk.Align.CENTER)
+        suite = ['cherche', False]  # le prochain geste, en administrateur ou non
+        def fini(r):
+            attente.stop()
+            dit = r[1].split('\n')[-1] if r[1] else ''
+            signe, reste = re.match(r'(?:\[([^]]+)\] )?(.*)', dit).groups()
+            mots.set_text(reste if r[0] or reste.endswith('.') else 'La recherche n’a pas abouti. Rien n’a changé.')
+            suite[:] = {'outil': ['cherche', True], 'à poser': ['pose', True]}.get(signe, ['cherche', suite[1] and not r[0]])
+            bouton.set_label({'outil': 'Ajouter', 'à poser': 'Mettre à jour'}.get(signe, 'Chercher'))
+            bouton.set_sensitive(signe != 'redémarrer')
+        def lance(_):
+            geste, admin = suite
+            bouton.set_sensitive(False); attente.start()
+            mots.set_text('Je prépare la mise à jour. N’éteignez pas l’ordinateur.' if geste == 'pose' else 'Je cherche auprès du fabricant…')
+            au_calme(lambda: sortie(*(['pkexec'] if admin else []), BIOS, geste, delai=3600), fini)
+        bouton.connect('clicked', lance)
+        bloc = boite(True, 2, texte('BIOS', 'nom'), mots)
+        bloc.set_hexpand(True)
+        return classe(boite(False, 16, bloc, attente, bouton), 'option')
 
     def reparer(self):
         etat, attente, liste = texte('Je vérifie…', 'etat'), Gtk.Spinner(halign=Gtk.Align.START), boite(True, 8)

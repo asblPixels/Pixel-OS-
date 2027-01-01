@@ -7,9 +7,9 @@ ici=$(cd "$(dirname "$0")" && pwd)
 nous=/usr/share/pixel-os
 
 rm -rf /usr/local/bin/pixel-os-bienvenue "$nous/bienvenue" /usr/share/applications/pixel-os-bienvenue.desktop \
-  /usr/local/sbin/pixel-os-pilotes /usr/local/sbin/pixel-os-repare /usr/share/applications/pixel-os-repare.desktop \
+  /usr/local/sbin/pixel-os-pilotes /usr/local/sbin/pixel-os-bios /usr/local/sbin/pixel-os-repare /usr/share/applications/pixel-os-repare.desktop \
   /etc/systemd/system/apt-daily-upgrade.service.d/pixel-os.conf /etc/tmpfiles.d/pixel-os-memoire.conf \
-  /usr/share/polkit-1/actions/be.asblpixels.pixel-os.pilotes.policy /usr/share/polkit-1/actions/be.asblpixels.pixel-os.repare.policy
+  /usr/share/polkit-1/actions/be.asblpixels.pixel-os.pilotes.policy /usr/share/polkit-1/actions/be.asblpixels.pixel-os.bios.policy /usr/share/polkit-1/actions/be.asblpixels.pixel-os.repare.policy
 if [ "${1:-}" = --retirer ]; then
   rmdir --ignore-fail-on-non-empty "$nous" 2>/dev/null || true
   echo "Accueil retiré."
@@ -20,6 +20,7 @@ fi
 install -m 755 "$ici/pixel-os-bienvenue" /usr/local/bin/pixel-os-bienvenue
 install -D -m 755 "$ici/pixel-os-protection" /usr/local/sbin/pixel-os-protection
 install -D -m 755 "$ici/pixel-os-pilotes" /usr/local/sbin/pixel-os-pilotes
+install -D -m 755 "$ici/pixel-os-bios" /usr/local/sbin/pixel-os-bios
 install -D -m 755 "$ici/pixel-os-repare" /usr/local/sbin/pixel-os-repare
 # Un point de retour avant les correctifs de Debian, si la personne l'a demandé à Pix. Un échec ne les retarde pas.
 mkdir -p /etc/systemd/system/apt-daily-upgrade.service.d
