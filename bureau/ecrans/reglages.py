@@ -3,7 +3,7 @@
 Les réglages sont les mêmes partout (RANGS) ; seuls le plan (PLANS), les mots (MOTS) et la forme changent.
 Un réglage que ce PC n'a pas, ou dont le programme manque, ne s'affiche pas."""
 import os, shutil, socket, threading
-import centre, formes, maj
+import appareils, centre, formes, maj
 from centre import Regle, commande, lance
 from commun import CONFIG, COULEURS, FORMES, NOUS, Ecran, Gdk, GdkPixbuf, Gio, GLib, Gtk, apparence, boite, classe, couleur, image, lit, sombre, texte
 from formes import BLEU, CIEL, ENCRE, GRIS, ORANGE, ROSE, ROUGE, VERT, VIOLET
@@ -86,6 +86,7 @@ def etat():
     e['outils'] = os.path.lexists(f'{GLib.get_user_data_dir()}/applications/qterminal.desktop')
     e['modes'] = [m for m in ('power-saver', 'balanced', 'performance') if f'{m}:' in (commande('powerprofilesctl', 'list') or '')]
     e['mode'] = (commande('powerprofilesctl', 'get') or '').strip()
+    e['sorties'], e['micros'], e['ecrans'] = appareils.sons('Sinks'), appareils.sons('Sources'), appareils.ecrans()
     return e
 
 
@@ -103,10 +104,13 @@ def memoire(): return f'{round(int(lit("/proc/meminfo").split()[1]) / 1048576 + 
 RANGS = {
     'lumiere': ('Luminosité', '', 'soleil', ORANGE, 'curseur', ('lumiere', eclaire, 5)),
     'douce': ('Lumière douce', 'Des couleurs plus chaudes le soir', 'lune', VIOLET, 'bascule', ('douce', vue('redshift'))),
-    'moniteurs': ('Résolution et plusieurs écrans', 'Taille de l’image, second écran', 'ecran', CIEL, 'vers', ('lxqt-config-monitor',)),
+    'resolution': ('Résolution', 'Plus elle est petite, plus tout paraît grand', 'ecran', CIEL, 'special', 'resolution'),
+    'second': ('Second écran', 'Une télévision ou un projecteur, par exemple', 'ecran', CIEL, 'special', 'second'),
     'volume': ('Volume', '', 'son', ROSE, 'curseur', ('son', sonne, 0)),
-    'son_plus': ('Haut-parleurs et micro', 'Choisir où sort le son', 'son', ROSE, 'vers', ('pavucontrol-qt',)),
-    'notifs': ('Notifications', 'Leur place et leur durée', 'cloche', ROUGE, 'vers', ('lxqt-config-notificationd',)),
+    'sortie': ('Où sort le son', 'Haut-parleurs, casque ou télévision', 'son', ROSE, 'special', 'sortie'),
+    'micro': ('Micro', 'Celui des appels et des vidéos', 'son', VIOLET, 'special', 'micro'),
+    'avis_place': ('Place des messages', 'Le coin de l’écran où ils apparaissent', 'cloche', ROUGE, 'special', 'avis_place'),
+    'avis_duree': ('Durée des messages', 'Ceux qui demandent une réponse restent jusqu’au clic', 'horloge', ROUGE, 'special', 'avis_duree'),
     'mode': ('Mode d’alimentation', 'Économie fait durer la batterie, Rapide donne toute la puissance', 'eclair', VERT, 'special', 'modes'),
     'veille': ('Écran et mise en veille', 'Quand éteindre l’écran ou endormir le PC', 'lune', VIOLET, 'vers', ('lxqt-config-powermanagement',)),
     'disque': ('Disque local', '', 'archive', GRIS, 'special', 'disque'),
@@ -162,7 +166,7 @@ MOTS = {
     'windows': {'douce': 'Éclairage nocturne', 'voix': 'Narrateur', 'couleurs': 'Choisir votre couleur d’accentuation', 'teinte': 'Choisir votre couleur', 'retirer': 'Applications et fonctionnalités'},
     'windows11': {'douce': 'Éclairage nocturne', 'voix': 'Narrateur', 'teinte': 'Choisir votre mode', 'disque': 'Stockage local'},
     'mac': {'teinte': 'Apparence', 'couleurs': 'Couleur d’accentuation', 'voix': 'Lecture vocale', 'loupe': 'Zoom', 'douce': 'Couleurs chaudes le soir', 'disque': 'Disque interne', 'version': 'Système', 'memoire': 'Mémoire', 'nom': 'Nom',
-            'demarrage': 'Ouvrir avec la session', 'sauvegarde': 'Sauvegarde automatique', 'moniteurs': 'Disposition des moniteurs'},
+            'demarrage': 'Ouvrir avec la session', 'sauvegarde': 'Sauvegarde automatique', 'second': 'Disposition des moniteurs'},
     'gnome': {'couleurs': 'Ma couleur', 'dossiers': 'Mes dossiers', 'teinte': 'Clair ou sombre', 'apparences': 'Je me sens chez moi avec', 'fonds': 'Mon fond d’écran', 'effets': 'Beaux effets'},
 }
 
@@ -180,9 +184,9 @@ class P:
 def pages(noms):
     """Les pages de détail, communes ; noms : leur titre dans ce plan."""
     d = {
-        'ecran': ('ecran', CIEL, ('Luminosité et couleur', ['lumiere', 'douce']), ('Affichages', ['moniteurs'])),
-        'son': ('son', ROSE, ('Sortie', ['volume', 'son_plus'])),
-        'notifs': ('cloche', ROUGE, ['notifs']),
+        'ecran': ('ecran', CIEL, ('Luminosité et couleur', ['lumiere', 'douce']), ('Affichages', ['resolution', 'second'])),
+        'son': ('son', ROSE, ('Sortie', ['volume', 'sortie']), ('Entrée', ['micro'])),
+        'notifs': ('cloche', ROUGE, ['avis_place', 'avis_duree']),
         'energie': ('eclair', VERT, ['mode', 'veille']),
         'stockage': ('archive', GRIS, ['disque', 'retirer']),
         'infos': ('ecran', BLEU, ('Cet ordinateur', ['nom', 'processeur', 'memoire', 'disque']), ('Système', ['version', 'maj', 'pilotes', 'reparer'])),
@@ -271,7 +275,7 @@ def plan_mac():
 def plan_pixel():
     return [[P('perso', 'À ma façon', '', 'gouttes', ROSE, ['apparences'], ['teinte', 'couleurs', 'dossiers', 'effets'], ['fonds']),
              P('reseau', 'Internet', '', 'globe', BLEU, ['wifi', 'wifi_choix', 'avion']),
-             P('ecran', 'Son et écran', '', 'son', ORANGE, ['volume', 'son_plus'], ['lumiere', 'douce', 'moniteurs'], ['notifs']),
+             P('ecran', 'Son et écran', '', 'son', ORANGE, ['volume', 'sortie', 'micro'], ['lumiere', 'douce', 'resolution', 'second'], ['avis_place', 'avis_duree']),
              P('vue', 'Mieux voir, mieux entendre', '', 'oeil', VIOLET, ['loupe', 'voix', 'clavier_ecran', 'douce']),
              P('imprimantes', 'Mes appareils', '', 'impr', CIEL, ['imprimantes', 'scanner'], ['bluetooth', 'bluetooth_plus', 'telephone'], ['souris', 'clavier']),
              P('applis', 'Mes logiciels', '', 'sac', VERT, ['ajouter', 'retirer', 'ouvrir_avec', 'outils']),
@@ -580,6 +584,46 @@ class Reglages(Ecran):
         if len(self.e.get('modes') or ()) < 2: return None
         def change(v): self.e['mode'] = v; au_calme(lambda: lance('pixel-os', 'energie', v))
         return classe(self.ligne(nom, dit, forme, teinte, self.choix([(m, noms[m]) for m in self.e['modes']], self.e['mode'], change, nom)), 'rang')
+
+    def piece_son(self, cle, nom, dit, forme, teinte):
+        vus = self.e.get(cle)
+        if not vus: return None
+        c = self.choix([(n, m) for n, m, _ in vus], next((n for n, _, ici in vus if ici), None), lambda n: au_calme(lambda: appareils.choisit_son(n), lambda _: self.relit()), nom)
+        for r in c.get_cells(): r.set_properties(ellipsize=3, width_chars=26, max_width_chars=26)  # certains noms sont très longs
+        return classe(self.ligne(nom, dit, forme, teinte, c), 'rang')
+
+    def piece_sortie(self, *a): return self.piece_son('sorties', *a)
+    def piece_micro(self, *a): return self.piece_son('micros', *a)
+
+    def change_ecran(self, neuf):
+        """Essaie, puis demande : sans réponse, l'écran revient comme avant."""
+        avant = appareils.maintenant(self.e['ecrans'])
+        au_calme(lambda: appareils.applique(neuf), lambda bon: appareils.Garder(neuf, avant, self.relit) if bon else (appareils.applique(avant), self.relit()))
+
+    def piece_resolution(self, nom, dit, forme, teinte):
+        allumes = [e for e in self.e.get('ecrans') or () if e['mode']]
+        if len(allumes) != 1 or len(allumes[0]['modes']) < 2: return None  # à deux écrans, chacun garde sa meilleure image
+        e = allumes[0]
+        modes = [(m, m.replace('x', ' × ') + (' (conseillé)' if m == e['ideal'] else '')) for m in e['modes'] if int(m.split('x')[1]) >= 720 or m == e['mode']]
+        c = self.choix(modes, e['mode'], lambda m: self.change_ecran(['--output', e['nom'], '--mode', m, '--primary']), nom)
+        return classe(self.ligne(nom, dit, forme, teinte, c), 'rang')
+
+    def piece_second(self, nom, dit, forme, teinte):
+        e = self.e.get('ecrans') or ()
+        if len(e) < 2: return None
+        if len(e) > 2: return bouton(self.ligne(nom, dit, forme, teinte, texte('›', 'titre')), lambda: self.lance(('lxqt-config-monitor',)), 'rang', nom=nom)
+        options = [('cote', 'À côté : le bureau s’agrandit'), *([('copie', 'La même image')] if appareils.ordre(e, 'copie') else []), ('un', 'Seulement ' + appareils.appelle(e[0])), ('deux', 'Seulement ' + appareils.appelle(e[1]))]
+        return classe(self.ligne(nom, dit, forme, teinte, self.choix(options, appareils.disposition(e), lambda v: self.change_ecran(appareils.ordre(e, v)), nom)), 'rang')
+
+    def piece_avis_place(self, nom, dit, forme, teinte):
+        places = [('top-right', 'En haut à droite'), ('top-center', 'En haut au milieu'), ('top-left', 'En haut à gauche'), ('bottom-right', 'En bas à droite'), ('bottom-center', 'En bas au milieu'), ('bottom-left', 'En bas à gauche')]
+        return classe(self.ligne(nom, dit, forme, teinte, self.choix(places, appareils.avis('placement', 'bottom-right').strip('"'), lambda v: appareils.regle_avis('placement', v), nom)), 'rang')
+
+    def piece_avis_duree(self, nom, dit, forme, teinte):
+        durees = [('5', '5 secondes'), ('10', '10 secondes'), ('20', '20 secondes'), ('60', '1 minute')]
+        ici = appareils.avis('server_decides', '10')
+        if ici not in dict(durees): durees.insert(0, (ici, f'{ici} secondes'))
+        return classe(self.ligne(nom, dit, forme, teinte, self.choix(durees, ici, lambda v: appareils.regle_avis('server_decides', v), nom)), 'rang')
 
     def piece_disque(self, nom, dit, forme, teinte):
         part, dit = disque()
