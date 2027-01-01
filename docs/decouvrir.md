@@ -65,7 +65,7 @@ Une application déjà ouverte peut demander d'être fermée puis rouverte pour 
 
 Rangés par famille : les sobres pour le travail, Boussu, Pix en action, le logo Pixel OS, le cyberpunk, Pixelle, la Belgique (dont Manneken-Pix), Pix et Pixelle ensemble, et des paysages plus sobres.
 
-<img src="fonds.jpg" width="800" alt="Galerie de cinquante fonds d'écran">
+<img src="fonds.jpg" width="800" alt="Les 94 fonds d'écran, rangés en neuf familles">
 
 ## Et le reste
 

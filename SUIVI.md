@@ -104,7 +104,8 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 
 ## Décisions prises
 
-- L'accueil dit « Release Candidate » depuis le 28 décembre 2026. Il vend d'abord : « prêt en moins de 10 minutes », sans jargon ni « code ouvert » ; le guide et les licences viennent après. Ses images (`docs/images/`) sont de vraies captures de la 0.9.6.4, mises en scène en 3D : à refaire si le bureau change.
+- L'accueil dit « Release Candidate » depuis le 28 décembre 2026. Il vend d'abord : « prêt en moins de 10 minutes », sans jargon ni « code ouvert » ; le guide et les licences viennent après. Ses images (`docs/images/`) sont de vraies captures mises en scène en 3D, à refaire si le bureau change : 0.9.8 pour `repare`, `protection`, `pilotes`, `pix`, `reglages`, `son-ecran`, `alerte`, `mise-a-jour` et `fonds`, 0.9.6.4 pour les autres. Matériel simulé sur `pilotes`, `son-ecran` et `alerte`. À la sortie de la 0.9.8, retirer de l'accueil les mentions « bientôt » et « en préparation ».
+- **But affiché** : devenir le système le plus facile à utiliser au quotidien. C'est un but, pas une promesse tenue : ne pas écrire « le plus facile » tout court.
 - Debian 13 et LXQt. Plume obligatoire. Pix salue au démarrage.
 - « Installer » reste le premier choix de la clé : un seul Enter suffit.
 - Aucune question à l'installation, sauf si le disque contient déjà quelque chose ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un disque occupé. Une partition au contenu inconnu compte comme occupée.
