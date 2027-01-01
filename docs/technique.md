@@ -203,6 +203,18 @@ sudo apt install debootstrap debian-archive-keyring squashfs-tools xorriso curl
 sudo ./cle-usb/fabriquer.sh
 ```
 
+## Mises à jour signées
+
+Les mises à jour viennent de GitHub, par une connexion chiffrée. Une signature ajoute une seconde serrure : même avec l'accès au dépôt, personne ne peut envoyer une mise à jour sans la clé de l'ASBL. Elle s'active quand la clé existe :
+
+1. Sur un ordinateur de l'ASBL, `sh maj/creer-cle.sh` crée la clé secrète, hors du dépôt, et `maj/cle-publique.pem`.
+2. Le contenu de la clé secrète va dans le secret GitHub `SIGNATURE_MAJ`, et sur deux clés USB rangées à deux endroits.
+3. `maj/cle-publique.pem` entre dans le dépôt. Dès la version suivante, `mise-a-jour.yml` signe, et les ordinateurs qui ont reçu cette clé refusent tout le reste.
+
+La clé secrète ne se met jamais dans le dépôt, un message ou une conversation. Perdue, les ordinateurs n'acceptent plus de mise à jour automatique : il faut ouvrir `Pixel-OS-mise-a-jour.deb` sur chacun.
+
+Limite : GitHub signe lui-même, avec le secret. Un pirate qui peut modifier les actions du dépôt pourrait donc s'en servir. La double authentification du compte GitHub reste la première protection.
+
 ## Installer sur une Debian 13 déjà installée
 
 Il faut une **Debian 13 en 64 bits** fraîchement installée, puis une seule commande, lancée depuis le dossier de Pixel OS :

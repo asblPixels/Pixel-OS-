@@ -36,6 +36,8 @@ jobs:
           # Le message reçu par les ordinateurs en dépend (bureau/ecrans/avis.py).
           grep -qxE 'Type : (correction|nouveautés|nouveautés et corrections)' paquet/nouveautes.md && grep -qE '^- \*\*[^*]+\*\*' paquet/nouveautes.md ||
             { echo "::error::docs/versions.md : sous « ## Pixel OS $(cat version) », il faut une ligne « Type : correction », « Type : nouveautés » ou « Type : nouveautés et corrections », puis des points qui commencent en gras"; exit 1; }
+          # Ce que les ordinateurs téléchargent quand ils vérifient la signature (maj/pixel-os-maj).
+          git archive --format=tar.gz --prefix=pixel-os/ -o paquet/pixel-os-sources.tar.gz HEAD
           cd paquet
           sha256sum Pixel-OS-mise-a-jour.deb | tee Pixel-OS-mise-a-jour.deb.sha256
           dpkg-deb --info Pixel-OS-mise-a-jour.deb
@@ -58,6 +60,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: mise-a-jour
+      # Une clé publique dans le dépôt : les ordinateurs n'acceptent plus que ce qui est signé. Sans signature, rien ne se publie.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: depot
+      - name: Signature
+        env:
+          SIGNATURE_MAJ: ${{ secrets.SIGNATURE_MAJ }}
+        run: |
+          [ -f depot/maj/cle-publique.pem ] || { echo "Pas encore de clé : rien à signer."; exit 0; }
+          [ -n "$SIGNATURE_MAJ" ] || { echo "::error::Il manque le secret SIGNATURE_MAJ (voir maj/creer-cle.sh)"; exit 1; }
+          umask 077
+          printf '%s\n' "$SIGNATURE_MAJ" > "$RUNNER_TEMP/cle.pem"
+          openssl pkeyutl -sign -rawin -inkey "$RUNNER_TEMP/cle.pem" -in pixel-os-sources.tar.gz -out pixel-os-sources.tar.gz.sig
+          rm -f "$RUNNER_TEMP/cle.pem"
+          openssl pkeyutl -verify -rawin -pubin -inkey depot/maj/cle-publique.pem -in pixel-os-sources.tar.gz -sigfile pixel-os-sources.tar.gz.sig
       - name: Petite mise à jour
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
@@ -65,6 +83,7 @@ jobs:
           # Un texte écrit à la main sur GitHub est gardé.
           [ -n "$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)" ] || gh release edit "$GITHUB_REF_NAME" --notes-file nouveautes.md
           gh release upload "$GITHUB_REF_NAME" Pixel-OS-mise-a-jour.deb Pixel-OS-mise-a-jour.deb.sha256 Mettre-a-jour-Pixel-OS.desktop --clobber
+          if [ -f pixel-os-sources.tar.gz.sig ]; then gh release upload "$GITHUB_REF_NAME" pixel-os-sources.tar.gz pixel-os-sources.tar.gz.sig --clobber; fi
       - name: Clé USB de la version d'avant
         run: |
           case $GITHUB_REF_NAME in v*.*.*.*) ;; *) echo "Version complète : iso.yml refait la clé."; exit 0 ;; esac
