@@ -65,7 +65,7 @@ La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà inst
 - VLC et les codecs (MP3, vidéo), les pilotes Wi-Fi, son et vidéo, et les correctifs des processeurs Intel et AMD.
 - Les mises à jour automatiques chaque jour, depuis le serveur Debian le plus proche, sans jamais imposer de redémarrage. Celles du cœur du système servent au prochain allumage.
 - La mémoire compressée, l'entretien des disques SSD et des journaux limités à 200 Mo.
-- Le pilote NVIDIA officiel, **seulement** avec `sudo ./installer.sh`, si Debian le recommande pour la carte et si Secure Boot est inactif. La clé garde le pilote libre.
+- Les pilotes propres au PC, par `bienvenue/pixel-os-pilotes`, seulement avec `sudo ./installer.sh`. Sur la clé, c'est Pix qui le propose.
 - Un démarrage allégé : seuls les pilotes de la carte graphique du PC sont chargés à l'allumage. Les autres restent sur le disque.
 - Trois modes d'énergie, selon ce que l'ordinateur accepte : Économie, Normal et Rapide.
 
@@ -97,6 +97,8 @@ La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà inst
 
 - À la première ouverture, Pix explique les réglages et laisse choisir : mot de passe, Internet, apparence, aides à la vue, énergie, outils et logiciels.
 - Il n'envoie rien. Les choix restent dans le dossier personnel.
+
+L'étape « Pilotes » lance `pixel-os-pilotes`, sans mot de passe. Il installe les micrologiciels que le noyau a réclamés, le pilote NVIDIA que `nvidia-detect` recommande et `broadcom-sta-dkms` pour les BCM4352, BCM4360 et BCM43142. `--cherche` dit ce qui serait installé. Un pilote qui ne se construit pas est retiré.
 
 L'étape « Protection » lance `pixel-os-protection`, avec le mot de passe. `pare-feu` allume `ufw` : rien n'entre, tout sort, sauf KDE Connect depuis le réseau de la maison. `vpn` ajoute le dépôt officiel de Proton VPN, après contrôle de son empreinte. Un pare-feu déjà allumé n'est pas modifié.
 
@@ -177,7 +179,7 @@ Pour proposer un logiciel de plus, ajoutez une ligne à [`logiciels/liste.txt`](
 1. Elle démarre Pixel OS depuis la clé et affiche Pix. « Essayer sans installer » s'arrête là : le bureau tourne en mémoire, et les étapes suivantes n'ont pas lieu.
 2. Elle cherche les disques internes. Les disques USB ne sont jamais proposés.
 3. **Sans Windows et avec un seul disque**, elle l'efface et crée les partitions de démarrage et du système.
-4. **Avec Windows**, elle demande quoi faire. S'il est gardé, elle crée ses partitions dans la place vide, dont une partition de démarrage à elle, puis ajoute Windows à son menu.
+4. **Avec Windows**, elle demande quoi faire. S'il est gardé, elle crée ses partitions dans la place vide, dont une partition de démarrage à elle, puis ajoute Windows et les autres systèmes à son menu. `maj/pixel-os-demarrage` les cherche : `--liste` montre ce qu'il trouve. En UEFI, chaque système est lancé par son propre programme de démarrage ; sur un ancien PC, par `os-prober`.
 5. Elle copie le système, installe le démarrage, puis éteint l'ordinateur.
 
 ## Fabriquer l'image vous-même

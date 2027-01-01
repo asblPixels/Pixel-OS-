@@ -132,7 +132,7 @@ for nom, y, taille in (("coucou3", 40, 0.80), ("titre", 440, 0.85)):
     i = Image.open(SORTIE / f"{nom}.png").convert("RGBA")
     i = i.resize((round(i.width * taille), round(i.height * taille)), Image.LANCZOS)
     menu.paste(i, ((1280 - i.width) // 2, y), i)
-menu.save(ICI.parents[1] / "cle-usb/choix.png", optimize=True)
+menu.save(ICI.parents[1] / "maj/menu/choix.png", optimize=True)
 
 # Fond d'écran et de connexion : halos de couleur, quelques pixels arrondis, Pix dans un coin.
 k = 2

@@ -32,7 +32,7 @@
 - [Sauvegarder](#sauvegarder)
   - [Vos documents](#vos-documents)
   - [Le système](#le-système)
-- [Cartes graphiques NVIDIA](#cartes-graphiques-nvidia)
+- [Pilotes](#pilotes)
 - [Entretenir Pixel OS](#entretenir-pixel-os)
   - [Les mises à jour](#les-mises-à-jour)
   - [Les nouvelles versions de Pixel OS](#les-nouvelles-versions-de-pixel-os)
@@ -261,11 +261,16 @@ Rangez ensuite le disque ailleurs que dans le sac de l'ordinateur : un vol empor
 
 « Remettre le système comme avant » (Timeshift) enregistre un point de retour. Si un réglage ou un logiciel pose problème, vous y revenez. Il ne garde pas vos documents.
 
-## Cartes graphiques NVIDIA
+## Pilotes
 
-Les cartes Intel et AMD marchent avec leurs pilotes libres, sans réglage. Pour NVIDIA, la clé installe le pilote libre, `nouveau`, suffisant pour la bureautique et les vidéos.
+**Réglages**, puis « Pilotes » (ou l'étape « Pilotes » de Pix) montre les pièces de l'ordinateur et leur pilote. **« Chercher et installer mes pilotes »** ajoute ce qui manque, avec Internet et sans mot de passe. Redémarrez ensuite si Pix le dit.
 
-Le pilote officiel est plus rapide dans les jeux. Pour l'ajouter, avec Internet : `sudo sh /opt/pixel-os/systeme/installer.sh`. Il ne s'installe que si Debian le recommande pour votre carte et si Secure Boot est inactif. Nous ne l'avons pas encore essayé sur une vraie carte.
+- Tout vient des dépôts signés de Debian, pilotes libres et pilotes des fabricants.
+- **Carte NVIDIA** : le pilote officiel s'installe si Debian le recommande pour votre carte. Les plus anciennes, comme la GTX 650, gardent le pilote libre `nouveau`, suffisant pour la bureautique et les vidéos.
+- **Wi-Fi Broadcom** : le pilote du fabricant s'ajoute pour les cartes qui n'en ont pas d'autre. Branchez un câble réseau le temps de l'installer.
+- **Secure Boot** bloque ces deux pilotes de fabricants. Pix vous le dit et n'y touche pas : il faut d'abord éteindre Secure Boot dans le BIOS.
+
+Nous n'avons pas encore essayé ces deux pilotes sur de vraies cartes. S'ils ne se construisent pas pour votre PC, Pix les retire et l'ancien pilote reste.
 
 ## Entretenir Pixel OS
 

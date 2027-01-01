@@ -5,6 +5,8 @@ After=network-online.target
 
 [Service]
 Type=oneshot
+# Un système ajouté ou retiré depuis hier : le menu de démarrage suit. Un échec n'empêche pas la mise à jour.
+ExecStartPre=-/usr/local/sbin/pixel-os-demarrage
 ExecStart=/usr/local/sbin/pixel-os-maj
 Restart=on-failure
 RestartPreventExitStatus=1

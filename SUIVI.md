@@ -1,6 +1,6 @@
 # Suivi de Pixel OS
 
-État au **28 décembre 2026**, version 0.9.6, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **1er janvier 2027**, version 0.9.7, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
@@ -20,6 +20,7 @@
 5. Corriger ce que ces essais révèlent, puis publier la 1.0.
 6. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
 
+7. Publier la 0.9.7 (trois nombres : la clé se refait), puis confirmer le menu de démarrage sur le PC où il manquait.
 
 En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
@@ -37,6 +38,10 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | Essayer sans installer, BIOS et Secure Boot | ✅ bureau ouvert, 0 écriture, même après un arrêt brutal | 0.9.4, image d'essai | `cle-usb/fabriquer.sh` |
 | Menu de la clé, BIOS, UEFI et Secure Boot | ✅ | 0.9.4, image d'essai | `cle-usb/fabriquer.sh`, `cle-usb/menu.png` |
 | Clé renommée | ⚠️ « Installer » démarre, « Essayer » non : écrit dans le dépannage | 0.9.4, image d'essai | `cle-usb/fabriquer.sh` |
+| Autres systèmes au menu (`pixel-os-demarrage`), UEFI | ✅ noyau Debian et vrai GRUB : Windows simulé sur une partition mal marquée, Ubuntu et Fedora simulés sur un 2e disque, chacun démarre ; Linux effacé et HOPINSTALL ignorés ; partitions voisines identiques au bit près. Sans Secure Boot | 0.9.7 | `maj/pixel-os-demarrage`, `maj/menu/` |
+| Autres systèmes au menu, BIOS | ⚠️ réponses d'`os-prober` simulées, sans démarrage | 0.9.7 | idem |
+| Installation complète avec le nouveau `installe`, et pose de la 0.9.7 sur un PC installé | ❌ | 0.9.7 | `cle-usb/installe`, `maj/` |
+| Étape « Pilotes » de Pix | ⚠️ choix vérifiés avec des cartes simulées ; `nvidia-driver` et `broadcom-sta-dkms` construits pour le noyau de Debian 13 ; jamais sur une vraie carte | 0.9.7 | `bienvenue/pixel-os-pilotes`, `bienvenue/pixel-os-bienvenue` |
 | Clavier, souris, accueil, terminal, Brave, Plume | ✅ | 0.9.2 | `bureau/`, `bienvenue/`, `plume/` |
 | Wi-Fi | ⚠️ simulé seulement | 0.9.2 | `bureau/installer.sh` |
 | Imprimantes | ⚠️ liste des modèles seulement | 0.9.2 | `bureau/installer.sh` |
@@ -74,7 +79,7 @@ En attente de sa décision : garder ou non Orca, Magnus et Onboard installés d'
 | BitLocker | ❌ | | |
 | Windows lancé depuis le menu avec Secure Boot | ❌ | | |
 | Son, veille, batterie, luminosité, webcam, scanner, téléphone | ❌ | | |
-| Pilote NVIDIA officiel, dictée de Plume | ❌ | | |
+| Dictée de Plume | ❌ | | |
 
 ## Refaire un essai
 
@@ -98,6 +103,8 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).
 - Belgique : logiciels officiels de l'État seulement, favoris aux adresses exactes, contrôlées une par une.  La liste de l'accueil doit suivre `belgique/favoris.txt` : `essais/liens.py` le vérifie.
 - Mises à jour automatiques, jamais de redémarrage imposé.
+- **Menu de démarrage** : tout système trouvé sur un disque interne y figure, lancé par son propre programme de démarrage, pour que ses mises à jour ne cassent rien. Rien trouvé : le menu ne change pas.
+- **Pilotes d'un clic, sans mot de passe** : seulement des paquets de Debian. Jamais un pilote que Secure Boot bloquerait.
 - **Protection gratuite et sans limite, proposée par Pix** : pare-feu `ufw` d'un clic, Proton VPN en option. Le mot de passe reste demandé.
 - **Une mise à jour ne demande pas de redémarrage** : demandée par la personne, elle se pose bureau ouvert ; faite toute seule, elle attend un clic ou le prochain allumage.
 - **Ajouts et corrections passent par de petites mises à jour**, jamais par une réinstallation : version à quatre nombres (0.9.6.1). La clé ne se refait que pour une version à trois nombres, ou à la demande.
@@ -114,6 +121,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **sign.belgium.be n'a pas de page d'accueil** : le service pour les citoyens est esign.belgium.be.
 - **`xserver-xorg-input-libinput` doit rester installé** : sans lui, ni clavier ni souris.
 - **Secure Boot** : GRUB n'accepte que sa police intégrée (`loadfont unicode`).
+- **« Fast Boot » du BIOS** : GRUB ne voit alors que le disque de démarrage (« no such device »). Le GRUB signé de Debian n'a pas de commande pour réveiller les autres.
 - **`sfdisk -F` ignore l'option `-o`** : la place libre se calcule avec le début et la fin.
 - **Pose d'une mise à jour au démarrage** : ne pas serrer sa limite de temps. À 60 s, un PC lent se retrouvait avec un bureau nu.
 - **`pkexec` ne connaît pas `/usr/local`** : y écrire les chemins en entier.
@@ -122,5 +130,5 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Pendant environ 20 minutes après une publication**, le lien de téléchargement ne marche pas : GitHub fabrique la clé.
 - **Écrire la clé avec balenaEtcher** : hop la refuse. Pixel Duo, notre version modifiée, l'accepte.
 - **Noms de fichiers sous Windows** : jusqu'à la 0.9.5, l'image n'a pas Joliet. Windows lit `_DISK` pour `.disk`, et GRUB s'arrête sur `grub>`. Pixel Duo 0.1.1 remet les vrais noms ; l'image a Joliet à partir de la suivante. Toujours essayer avec une copie faite **par Windows**.
-- **`cle-usb/installe` est recopié dans `pixel-duo/engine/Installe.ps1`** : changer les deux ensemble, `pixel-duo/verifier.ps1` le contrôle. Pixel Duo refuse une image dont le script lui est inconnu.
+- **`cle-usb/installe` est recopié dans `pixel-duo/engine/Installe.ps1`** : changer les deux ensemble, `pixel-duo/verifier.ps1` le contrôle. Changement de la 0.9.7 : sans effet pour les images que `Pixel-Duo.exe` 0.1.1 répare (0.9.5), il n'est donc pas refait. Pixel Duo refuse une image dont le script lui est inconnu.
 - **`pixel-duo/Pixel-Duo.exe` est le fichier que les gens téléchargent** : après un changement, y recopier celui fabriqué par l'action « Pixel Duo ».

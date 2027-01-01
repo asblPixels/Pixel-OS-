@@ -147,6 +147,7 @@ RANGS = {
     'clavier_ecran': ('Clavier à l’écran', 'Écrire avec la souris ou le doigt', 'clavier', GRIS, 'bascule', ('clavier_ecran', vue('onboard'))),
     'voix': ('Lecture à voix haute', 'Une voix lit ce qui est à l’écran', 'bulle', VIOLET, 'bascule', ('voix', vue('orca'))),
     'recents': ('Documents récents', 'Effacer la liste montrée dans les menus', 'lecteur', CIEL, 'geste', ('Effacer', lambda: Gtk.RecentManager.get_default().purge_items())),
+    'pilotes': ('Pilotes', 'Ceux de cet ordinateur, et ceux qui manquent', 'cle', BLEU, 'vers', pix('Pilotes')),
     'protection': ('Protection', 'Correctifs, pare-feu et VPN gratuit', 'bouclier', VERT, 'vers', pix('Protection')),
     'prive': ('Rien n’est envoyé à l’ASBL Pixel’s', 'Vos réglages et vos fichiers restent sur cet ordinateur', 'bouclier', VERT, 'info', lambda: ''),
     'maj': ('Mises à jour', 'Voir s’il y a du nouveau', 'boucle', VERT, 'geste', ('Vérifier', lambda: maj.voir())),
@@ -183,7 +184,7 @@ def pages(noms):
         'notifs': ('cloche', ROUGE, ['notifs']),
         'energie': ('eclair', VERT, ['mode', 'veille']),
         'stockage': ('archive', GRIS, ['disque', 'retirer']),
-        'infos': ('ecran', BLEU, ('Cet ordinateur', ['nom', 'processeur', 'memoire', 'disque']), ('Système', ['version', 'maj'])),
+        'infos': ('ecran', BLEU, ('Cet ordinateur', ['nom', 'processeur', 'memoire', 'disque']), ('Système', ['version', 'maj', 'pilotes'])),
         'bluetooth': ('bluetooth', BLEU, ['bluetooth', 'bluetooth_plus']),
         'imprimantes': ('impr', GRIS, ['imprimantes', 'scanner']),
         'souris': ('souris', GRIS, ['souris']),
@@ -277,7 +278,7 @@ def plan_pixel():
              P('energie', 'Énergie', '', 'eclair', VERT, ['mode', 'veille']),
              P('maj', 'Mises à jour et sauvegarde', '', 'boucle', VERT, ['maj', 'sauvegarde', 'retour']),
              P('prive', 'Protection et vie privée', '', 'bouclier', GRIS, ['protection', 'prive', 'recents', 'verrouiller']),
-             P('infos', 'Cet ordinateur', '', 'ecran', BLEU, ['nom', 'processeur', 'memoire', 'disque', 'version'], ['avance'])]]
+             P('infos', 'Cet ordinateur', '', 'ecran', BLEU, ['nom', 'processeur', 'memoire', 'disque', 'version'], ['pilotes', 'avance'])]]
 
 
 PLANS = {'windows': plan_10, 'windows11': plan_11, 'mac': plan_mac, 'gnome': plan_pixel}
