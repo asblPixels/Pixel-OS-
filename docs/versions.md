@@ -7,6 +7,7 @@
 **Contenu**
 
 - [Pixel OS 0.9.8](#pixel-os-098)
+- [Pixel OS 0.9.7.2](#pixel-os-0972)
 - [Pixel OS 0.9.7.1](#pixel-os-0971)
 - [Pixel OS 0.9.7](#pixel-os-097)
 - [Pixel OS 0.9.6.13](#pixel-os-09613)
@@ -43,6 +44,12 @@ Type : nouveautés et corrections
 - **Un petit PC ne se fige plus quand la mémoire est pleine** : Pix prévient à temps pour enregistrer. Ensuite, le programme le plus lourd se ferme, au lieu de tout bloquer.
 - **Envoyer un fichier à un appareil proche** : avec LocalSend, sans câble ni compte, vers un iPhone, un téléphone Android, Windows ou un Mac. Un clic dans les Réglages l'ajoute. Les fichiers restent chez vous, sur votre Wi-Fi.
 - **Le BIOS se met à jour depuis Pix** : dans « Pilotes », il cherche auprès du fabricant et propose ce qu'il trouve. Rien ne se pose sans votre accord et votre mot de passe. Beaucoup d'ordinateurs anciens n'ont rien de proposé.
+
+## Pixel OS 0.9.7.2
+
+Type : correction
+
+- **Les Réglages s'ouvrent à nouveau avec l'apparence Windows 10** : depuis la 0.9.7.1, rien ne se passait. Les autres apparences n'étaient pas touchées.
 
 ## Pixel OS 0.9.7.1
 
