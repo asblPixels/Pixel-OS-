@@ -1,13 +1,13 @@
 # Suivi de Pixel OS
 
-État au **1er janvier 2027**, version 0.9.7, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **1er janvier 2027**, version 0.9.8 en préparation, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
-| Dernière version | **0.9.6**, publiée |
-| Dernière clé prête | 0.9.5, contrôlée |
+| Dernière version | **0.9.7.1**, publiée le 1er janvier 2027 |
+| Dernière clé prête | 0.9.7, contrôlée ; la 0.9.8 la refera, avec un nouvel `installe` |
 | Prochaine étape | Corriger l'interface : ralentissements et clics mal pris en compte |
 | Objectif | 1.0, une fois l'interface corrigée |
 
@@ -20,7 +20,8 @@
 5. Corriger ce que ces essais révèlent, puis publier la 1.0.
 6. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
 
-7. Publier la 0.9.7 (trois nombres : la clé se refait), puis confirmer le menu de démarrage sur le PC où il manquait.
+7. ⏳ Confirmer le menu de démarrage de la 0.9.7 sur le PC où il manquait : noter le PC et les systèmes vus au menu.
+8. ⏳ Vérifier le nouveau message de mise à jour sur un vrai PC : un PC en 0.9.7 doit le montrer pour la 0.9.7.1.
 
 En attente de sa décision : activer les mises à jour signées ([trois gestes](docs/technique.md#mises-à-jour-signées)) ; garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
@@ -40,7 +41,10 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Clé renommée | ⚠️ « Installer » démarre, « Essayer » non : écrit dans le dépannage | 0.9.4, image d'essai | `cle-usb/fabriquer.sh` |
 | Autres systèmes au menu (`pixel-os-demarrage`), UEFI | ✅ noyau Debian et vrai GRUB : Windows simulé sur une partition mal marquée, Ubuntu et Fedora simulés sur un 2e disque, chacun démarre ; Linux effacé et HOPINSTALL ignorés ; partitions voisines identiques au bit près. Sans Secure Boot | 0.9.7 | `maj/pixel-os-demarrage`, `maj/menu/` |
 | Autres systèmes au menu, BIOS | ⚠️ réponses d'`os-prober` simulées, sans démarrage | 0.9.7 | idem |
-| Installation complète avec le nouveau `installe`, et pose de la 0.9.7 sur un PC installé | ❌ | 0.9.7 | `cle-usb/installe`, `maj/` |
+| Clé 0.9.7 publiée | ✅ téléchargée par le lien public : empreinte, contenu identique au dépôt, menu, démarrage UEFI. « Essayer sans installer » pas refait | 0.9.7 | jamais |
+| Installation complète avec la clé 0.9.7, disque vide, UEFI, faux Windows mal marqué sur un 2e disque | ✅ jusqu'à l'accueil de Pix ; Windows au menu, sans le lancer ; son disque reste identique au bit près. Sans Secure Boot | 0.9.7 | `cle-usb/installe`, `maj/pixel-os-demarrage` |
+| Paquet `Pixel-OS-mise-a-jour.deb` publié | ✅ empreinte et contenu | 0.9.7 | jamais |
+| Pose de la 0.9.7 sur un PC déjà installé ; clé 0.9.7 en BIOS ou avec Secure Boot | ❌ | 0.9.7 | `maj/`, `cle-usb/installe` |
 | Étape « Pilotes » de Pix | ⚠️ choix vérifiés avec des cartes simulées ; `nvidia-driver` et `broadcom-sta-dkms` construits pour le noyau de Debian 13 ; jamais sur une vraie carte | 0.9.7 | `bienvenue/pixel-os-pilotes`, `bienvenue/pixel-os-bienvenue` |
 | Clavier, souris, accueil, terminal, Brave, Plume | ✅ | 0.9.2 | `bureau/`, `bienvenue/`, `plume/` |
 | Wi-Fi | ⚠️ simulé seulement | 0.9.2 | `bureau/installer.sh` |
