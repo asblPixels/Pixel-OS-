@@ -158,6 +158,7 @@ RANGS = {
     'prive': ('Rien n’est envoyé à l’ASBL Pixel’s', 'Vos réglages et vos fichiers restent sur cet ordinateur', 'bouclier', VERT, 'info', lambda: ''),
     'maj': ('Mises à jour', 'Voir s’il y a du nouveau', 'boucle', VERT, 'geste', ('Vérifier', lambda: maj.voir())),
     'sauvegarde': ('Sauvegarder mes documents', 'Une copie régulière sur un disque externe', 'bouclier', VERT, 'vers', ('deja-dup',)),
+    'windows': ('Récupérer depuis Windows', 'Pix copie vos documents, vos photos et vos favoris', 'fenetres', BLEU, 'vers', pix('Windows')),
     'retour': ('Revenir à un état précédent', 'Remet le système comme avant, sans toucher aux documents', 'retour', ORANGE, 'vers', ('timeshift-launcher',)),
     'avance': ('Tous les réglages de LXQt', 'La liste technique complète', 'cle', GRIS, 'vers', ('lxqt-config',)),
 }
@@ -214,7 +215,7 @@ def pages(noms):
         'vue': ('oeil', BLEU, ('Vision', ['loupe', 'douce', 'voix']), ('Clavier', ['clavier_ecran'])),
         'prive': ('bouclier', VERT, ['protection', 'prive', 'recents', 'verrouiller']),
         'maj': ('boucle', VERT, ['maj', 'reparer']),
-        'sauvegarde': ('bouclier', VERT, ['sauvegarde']),
+        'sauvegarde': ('bouclier', VERT, ['sauvegarde', 'windows']),
         'retour': ('retour', ORANGE, ['retour']),
     }
     return {c: P(c, n, '', d[c][0], d[c][1], *d[c][2:]) for c, n in noms.items()}
@@ -282,7 +283,7 @@ def plan_pixel():
              P('applis', 'Mes logiciels', '', 'sac', VERT, ['ajouter', 'retirer', 'ouvrir_avec', 'outils']),
              P('comptes', 'Moi et ma famille', '', 'user', CIEL, ['motdepasse', 'comptes'], ['heure_auto', 'heure', 'langue']),
              P('energie', 'Énergie', '', 'eclair', VERT, ['mode', 'veille']),
-             P('maj', 'Mises à jour et sauvegarde', '', 'boucle', VERT, ['maj', 'reparer', 'sauvegarde', 'retour']),
+             P('maj', 'Mises à jour et sauvegarde', '', 'boucle', VERT, ['maj', 'reparer', 'sauvegarde', 'windows', 'retour']),
              P('prive', 'Protection et vie privée', '', 'bouclier', GRIS, ['protection', 'prive', 'recents', 'verrouiller']),
              P('infos', 'Cet ordinateur', '', 'ecran', BLEU, ['nom', 'processeur', 'memoire', 'disque', 'version'], ['pilotes', 'avance'])]]
 

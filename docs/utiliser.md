@@ -87,6 +87,7 @@ Pixel OS utilise la version de Debian, la 2.1. Des versions plus récentes exist
 | Voir toutes les applications | Touche Windows, ou « Activités » en haut à gauche |
 | Revoir les explications de Pix | « Premiers réglages », dans les applications |
 | Réparer Internet, le son, l'imprimante ou une mise à jour coupée | « Réparer mon ordinateur », dans les applications, ou Réglages, puis « Réparer » |
+| Reprendre ses documents, photos et favoris restés dans Windows | « Récupérer depuis Windows », dans les applications ou dans les Réglages, à côté des sauvegardes. Le disque de Windows ne change pas |
 | Voir s'il y a une mise à jour | Réglages, puis « Mises à jour » |
 | Changer l'apparence ou le fond d'écran | « Apparence » ou « Fonds d'écran », dans les applications |
 | Passer du thème clair au thème sombre | « Clair ou sombre », dans les applications |

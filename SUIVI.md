@@ -22,6 +22,7 @@
 
 7. ⏳ Confirmer le menu de démarrage de la 0.9.7 sur le PC où il manquait : noter le PC et les systèmes vus au menu.
 8. ⏳ Vérifier le nouveau message de mise à jour sur un vrai PC : un PC en 0.9.7 doit le montrer pour la 0.9.7.1.
+9. ⏳ « Récupérer depuis Windows » sur un vrai disque Windows, avec OneDrive ; surtout, qu'un fichier resté en ligne soit sauté et non copié vide.
 
 En attente de sa décision : activer les mises à jour signées ([trois gestes](docs/technique.md#mises-à-jour-signées)) ; garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
@@ -78,6 +79,8 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Mise à jour du BIOS | ⚠️ avec un faux `fwupdmgr` : trouvé, rien à faire, sans Internet, pose ; la liste Secure Boot est écartée. Jamais sur un vrai BIOS | 0.9.8 | `bienvenue/pixel-os-bios` |
 | « Installer et chiffrer » | en cours d'essai sur PC virtuel (`essais/pc.sh chiffre`) | 0.9.8 | `cle-usb/installe`, `cle-usb/fabriquer.sh` |
 | « Réparer » | ⚠️ outil essayé sur le même PC virtuel : imprimante en pause, service arrêté, installation coupée, place, réseau relancé. Page vue en session. Pas essayé : clic « Réparer » jusqu'au bout, son, Wi-Fi | 0.9.7.1 | `bienvenue/pixel-os-repare`, `bienvenue/pixel-os-bienvenue` |
+| « Récupérer depuis Windows » | ⚠️ `essais/windows.py` ✅ sur un faux disque : accents, noms déjà pris, liens, fichier illisible, OneDrive en ligne, favoris, arrêt, relance, place. Page vue et cliquée en session, avec de faux `lsblk` et `udisksctl`. Jamais essayé : vrai disque NTFS, vrai OneDrive, vrai BitLocker, Brave ouvert ensuite avec ces favoris | 0.9.8 | `bienvenue/pixel-os-windows`, `bienvenue/pixel-os-bienvenue`, `belgique/favoris.py` |
+| Réglages façon Windows 10 | ✅ s'ouvrent de nouveau ; cassés dans la 0.9.7.1 (`reparer` pris pour une page) | 0.9.8 | `bureau/ecrans/reglages.py` |
 | Étape « Protection » de Pix : Proton VPN | ❌ jamais installé : son serveur est refusé d'ici. Seule la panne d'Internet est essayée. Proton ne le garantit que sur GNOME, pas sur LXQt | 0.9.6.12 | idem |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
 | `belgique/` dans la clé | ✅ module eID relié dès la première session, lecteur en français | 0.9.5 | `cle-usb/fabriquer.sh`, `belgique/` |
