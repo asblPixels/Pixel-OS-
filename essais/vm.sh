@@ -1,13 +1,15 @@
 #!/bin/bash
 # Un PC virtuel pour essayer la clé : essais/vm.sh DOSSIER bios|uefi|secure cle|disque [image.iso]
 # Le DOSSIER garde le disque (64 Go, vide au départ) d'une fois à l'autre. Il faut qemu-system-x86 et ovmf.
+# MEMOIRE=2048 essais/vm.sh … donne 2 Go de mémoire au lieu de 3.
 # Ensuite : essais/vm.py DOSSIER photo|touche|ecritures|eteindre|quitter
 set -eu
 iso=$(realpath -m "${4:-pixel-os.iso}")
 mkdir -p "$1"; cd "$1"
 [ -f disque.raw ] || truncate -s 64G disque.raw
 rm -f mon.sock
-o=(-machine q35 -m 3072 -smp 2 -cpu SandyBridge -accel "tcg,thread=multi,tb-size=512")
+o=(-machine q35 -m "${MEMOIRE:-3072}" -smp 2)
+if [ -w /dev/kvm ]; then o+=(-cpu host -accel kvm); else o+=(-cpu SandyBridge -accel "tcg,thread=multi,tb-size=512"); fi
 case $2 in
   uefi) code=OVMF_CODE_4M.fd vars=OVMF_VARS_4M.fd ;;
   secure) code=OVMF_CODE_4M.secboot.fd vars=OVMF_VARS_4M.ms.fd
