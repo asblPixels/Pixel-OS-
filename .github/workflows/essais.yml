@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cas: [vide-bios, vide-secure, deux-go, windows, ubuntu, ubuntu-plein]
+        cas: [vide-bios, vide-secure, deux-go, windows, ubuntu, ubuntu-plein, chiffre, chiffre-windows]
     steps:
       - uses: actions/checkout@v4
         with:
