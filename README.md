@@ -6,6 +6,8 @@
 
 ### Votre PC, prêt en moins de 10 minutes.
 
+Notre but : le système le plus facile à utiliser au quotidien.
+
 **[Je l'essaie](docs/essayer.md)** &nbsp;·&nbsp; **[Je l'installe](#on-commence-)** &nbsp;·&nbsp; **[On me l'installe](#aide-et-contact)**
 
 </div>
@@ -24,9 +26,9 @@ Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape pa
 
 ## Pix ne vous laisse jamais seul
 
-<img src="docs/images/pix.jpg" width="100%" alt="L’écran de Pix, vu de biais : il propose de choisir clair ou sombre, une couleur et un style.">
+<img src="docs/images/pix.jpg" width="100%" alt="L’écran de Pix, vu de biais : il propose de choisir clair ou sombre, une couleur et un style. En bas, toutes les étapes.">
 
-**Il explique, vous décidez.** Mot de passe, Internet, couleurs, confort des yeux : une question à la fois, avec des mots simples. Vous passez une étape ? Aucun souci, tout se change plus tard.
+**Il explique, vous décidez.** Mot de passe, Internet, pilotes, couleurs, confort des yeux, protection : une question à la fois, avec des mots simples. Vous passez une étape ? Aucun souci, tout se change plus tard.
 
 <br>
 
@@ -54,7 +56,7 @@ Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape pa
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/applications.jpg" width="100%" alt="Très gros plan sur les icônes des applications : Plume, Tableur, Photos, Musique, Vidéos."><br><b>Tout est compris</b><br>Documents, courriel, photos, musique, films. Sans abonnement.</td>
-<td width="50%" valign="top"><img src="docs/images/reglages.jpg" width="100%" alt="La fenêtre des Réglages flotte devant le bureau, vue de biais."><br><b>À votre façon</b><br>Des réglages en images, avec des noms que l'on comprend.</td>
+<td width="50%" valign="top"><img src="docs/images/reglages.jpg" width="100%" alt="La fenêtre des Réglages flotte devant le bureau, vue de biais."><br><b>À votre façon</b><br>Des réglages en images, avec des noms que l'on comprend. Même la couleur des dossiers se choisit.</td>
 </tr>
 </table>
 
@@ -65,6 +67,44 @@ Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape pa
 <img src="docs/images/nuit.jpg" width="100%" alt="Pixel OS en thème sombre, sur un coucher de soleil derrière un terril.">
 
 **Un clic, et tout l'écran s'adoucit.** Même le terril a son coucher de soleil.
+
+<br>
+
+## Un souci ? Pix s'en occupe
+
+<img src="docs/images/repare.jpg" width="100%" alt="L’écran « Réparer » de Pix, vu de biais. Il a vérifié Internet, le son, les imprimantes, les mises à jour et la place libre. Une imprimante est en pause : il propose de la réveiller.">
+
+**Il cherche, il montre, et il répare si vous cliquez.** Plus de son ? Une imprimante muette ? Ouvrez « Réparer mon ordinateur ». Pas de code d'erreur, pas de jargon.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/mise-a-jour.jpg" width="100%" alt="Gros plan sur un message : Nouveautés à installer, Pixel OS 0.9.7.1, avec les boutons Mettre à jour, Détails et Plus tard."><br><b>Des mises à jour claires</b><br>Un message dit ce qui change. Vous cliquez, et vous continuez : rien à redémarrer.</td>
+<td width="50%" valign="top"><img src="docs/images/alerte.jpg" width="100%" alt="Gros plan sur un message : Votre disque fatigue. Copiez vos documents sur un disque externe dès aujourd’hui. Boutons Sauvegarder et Plus tard."><br><b>Prévenu avant la panne</b> <sub>bientôt, avec la 0.9.8</sub><br>Disque fatigué, disque presque plein ou batterie usée : Pix vous le dit à temps.</td>
+</tr>
+</table>
+
+<br>
+
+## Protégé, sans être un expert
+
+<img src="docs/images/protection.jpg" width="100%" alt="L’étape « Protection » de Pix, vue de biais : correctifs de sécurité, pare-feu, retour en arrière et VPN gratuit, chacun avec son bouton.">
+
+**Une ligne, un bouton.** Les correctifs de sécurité arrivent seuls, chaque jour. Le pare-feu s'allume d'un clic. Et si une mise à jour vous gêne, un point de retour, à activer ici, ramène le système comme avant, sans toucher à vos documents.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/pilotes.jpg" width="100%" alt="L’étape « Pilotes » de Pix, vue de biais : la carte graphique, le réseau et le son sont prêts, il manque le pilote du Wi-Fi."><br><b>Les pilotes, trouvés pour vous</b><br>Pix montre ce qui manque et l'installe, pilotes des fabricants compris.</td>
+<td width="50%" valign="top"><img src="docs/images/son-ecran.jpg" width="100%" alt="La page « Son et écran » des Réglages, vue de biais : volume, sortie du son, second écran, place et durée des messages."><br><b>Son et écran au même endroit</b> <sub>bientôt, avec la 0.9.8</sub><br>Casque, télévision, projecteur : vous choisissez dans une liste. Image illisible ? Elle revient seule après 15 secondes.</td>
+</tr>
+</table>
+
+<br>
+
+## 94 fonds d'écran, et une famille
+
+<img src="docs/images/fonds.jpg" width="100%" alt="Un mur de fonds d’écran vu de biais : Pix en cuisine, au skate, à la mine, devant la friterie, Pixelle sur un arc-en-ciel, et des fonds sobres au nom de Pixel OS.">
+
+**Pix a désormais Pixelle, sa complice, et Grospix, l'ancien.** Ils se promènent à Boussu, à la mer du Nord, à la friterie et jusque dans l'espace. Pour le bureau, dix fonds sobres restent discrets.
 
 <br>
 
@@ -90,13 +130,16 @@ Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape pa
 <tr><td width="50%" align="center"><img src="docs/mac.png" alt="Façon Mac"><br>Façon Mac</td><td width="50%" align="center"><img src="docs/reglages.png" alt="Réglages"><br>Réglages</td></tr>
 <tr><td width="50%" align="center"><img src="docs/fichiers.png" alt="Thème clair"><br>Thème clair</td><td width="50%" align="center"><img src="docs/sombre.png" alt="Thème sombre"><br>Thème sombre</td></tr>
 <tr><td width="50%" align="center"><img src="docs/plume.png" alt="Plume"><br>Plume</td><td width="50%" align="center"><img src="docs/tableur.png" alt="Tableur"><br>Tableur</td></tr>
+<tr><td width="50%" align="center"><img src="docs/reparer.png" alt="Réparer mon ordinateur"><br>Réparer mon ordinateur</td><td width="50%" align="center"><img src="docs/protection.png" alt="Protection"><br>Protection</td></tr>
+<tr><td width="50%" align="center"><img src="docs/pilotes.png" alt="Pilotes"><br>Pilotes</td><td width="50%" align="center"><img src="docs/mise-a-jour.png" alt="Message de mise à jour"><br>Message de mise à jour</td></tr>
+<tr><td width="50%" align="center"><img src="docs/son-ecran.png" alt="Son et écran"><br>Son et écran (0.9.8)</td><td width="50%" align="center"><img src="docs/alerte.png" alt="Alerte avant la panne"><br>Alerte avant la panne (0.9.8)</td></tr>
 <tr><td width="50%" align="center"><img src="docs/connexion.png" alt="Connexion"><br>Connexion</td><td width="50%" align="center"><img src="docs/a-propos.png" alt="Aide et contact"><br>Aide et contact</td></tr>
 <tr><td width="50%" align="center"><img src="docs/menu-cle.png" alt="Menu de la clé USB"><br>Menu de la clé USB</td><td width="50%" align="center"><img src="docs/choix.png" alt="Choix au démarrage"><br>Choix au démarrage</td></tr>
 </table>
 
 <img src="docs/installation.png" width="800" alt="Trois temps de l'installation : Enter, la barre de progression, puis « C'est prêt ! »">
 
-<img src="docs/fonds.jpg" width="800" alt="Galerie de cinquante fonds d'écran">
+<img src="docs/fonds.jpg" width="800" alt="Les 94 fonds d'écran, rangés en neuf familles">
 
 </details>
 
@@ -106,13 +149,14 @@ La suite dans la [visite en images](docs/decouvrir.md).
 
 # Le guide
 
-<sub>ASBL Pixel's · Dernière mise à jour : décembre 2026</sub>
+<sub>ASBL Pixel's · Dernière mise à jour : janvier 2027</sub>
 
 **Contenu**
 
 - [Qu'est-ce que l'ASBL Pixel's ?](#quest-ce-que-lasbl-pixels-)
 - [Qu'est-ce que Pixel OS ?](#quest-ce-que-pixel-os-)
   - [Fait pour la Belgique](#fait-pour-la-belgique)
+- [Les dernières nouveautés](#les-dernières-nouveautés)
 - [Suivre le guide](#suivre-le-guide)
 - [Installer en trois étapes](#installer-en-trois-étapes)
 - [Déjà installé ? Mettre à jour](#déjà-installé--mettre-à-jour)
@@ -132,7 +176,7 @@ Beaucoup d'ordinateurs fonctionnent encore très bien, mais Windows 11 les refus
 
 La même que celle de l'ASBL : **la simplicité pour tous, mais pas au détriment du reste.**
 
-- **Simple.** Les tâches de tous les jours doivent tenir en trois clics maximum.
+- **Simple.** Notre but est de devenir le système le plus facile à utiliser au quotidien. Les tâches de tous les jours doivent tenir en trois clics maximum.
 - **Pas bridé.** Les outils avancés sont rangés, pas supprimés. Un réglage les fait revenir.
 - **Familier.** Vous venez de Windows ou d'un Mac ? Le bureau peut prendre la même disposition.
 - **Sûr.** Les corrections de sécurité s'installent seules, sans redémarrage imposé.
@@ -201,9 +245,22 @@ Le lecteur de cartes n'a pas encore été essayé avec une vraie carte. [Le mode
 
 <img src="docs/bureau.png" width="800" alt="Le bureau de Pixel OS : l'accueil en tuiles, Pix qui salue, une barre fine en haut et un dock arrondi en bas">
 
-Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il a sa propre apparence, et peut aussi prendre la disposition de Windows 10, de Windows 11 ou d'un Mac, en clair ou en sombre, avec huit couleurs au choix.
+Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il a sa propre apparence, et peut aussi prendre la disposition de Windows 10, de Windows 11 ou d'un Mac, en clair ou en sombre, avec huit couleurs au choix, et dix pour les dossiers.
 
 Pour les documents, nous utilisons **Plume**, le traitement de texte de l'ASBL, et **LibreOffice** pour les tableaux et les présentations. **Brave** sert à aller sur Internet, **Thunderbird** au courrier et **VLC** à la musique et aux vidéos.
+
+## Les dernières nouveautés
+
+| Version | Ce qu'elle vous apporte |
+|---|---|
+| **0.9.8**<br><sub>en préparation</sub> | Pix prévient avant la panne. Son, écran et messages se règlent dans nos Réglages. L'installation demande avant d'effacer tout disque déjà occupé, pas seulement Windows |
+| **0.9.7.1** | « Réparer mon ordinateur ». Un point de retour automatique avant les correctifs, si vous l'activez |
+| **0.9.7** | Un message clair pour chaque mise à jour. Windows, Ubuntu, Fedora et les autres au menu de démarrage. Pix cherche les pilotes |
+| **0.9.6.12** et **0.9.6.13** | L'étape « Protection » : pare-feu et VPN gratuit. Dix fonds sobres. Favoris belges revus |
+| **0.9.6.7** à **0.9.6.11** | Pixelle, Grospix, Manneken-Pix et Boussu en fonds d'écran. Dix couleurs pour les dossiers |
+| **0.9.6.5** et **0.9.6.6** | Transparence, flou et animations si le PC a une vraie carte graphique. Les mises à jour se posent sans redémarrer |
+
+Le détail est dans les [notes de version](docs/versions.md).
 
 ## Suivre le guide
 
@@ -229,7 +286,7 @@ L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier dé
 
 ## Déjà installé ? Mettre à jour
 
-Pixel OS se met à jour tout seul. Pour vérifier vous-même : « Réglages », puis « Mises à jour » (à partir de la 0.9.6.1).
+Pixel OS se met à jour tout seul. À partir de la 0.9.7, un message vous propose aussi chaque nouvelle version : « Mettre à jour », « Détails » ou « Plus tard ». Pour vérifier vous-même : « Réglages », puis « Mises à jour » (à partir de la 0.9.6.1).
 
 Une version plus ancienne, ou pas d'Internet ? Pas besoin de la clé complète : [téléchargez la mise à jour](docs/utiliser.md#télécharger-la-mise-à-jour), 8 Mo.
 
@@ -271,7 +328,8 @@ Pixel OS est en **Release Candidate** : tout est en place, il reste à polir l'i
 | ✅ Fonctionnel | Le système : clé USB, essai sans installer, installation, démarrage, bureau, applications et mises à jour |
 | ✅ Fonctionnel | Pixel Duo, à partir de la version 0.1.1 |
 | 🔧 À corriger | L'interface : quelques ralentissements, et des clics parfois mal pris en compte |
-| ⏳ À confirmer | La carte d'identité, avec un vrai lecteur et une vraie carte |
+| 🚧 En préparation | La 0.9.8 : alertes avant la panne, son et écran dans les Réglages, installation plus prudente |
+| ⏳ À confirmer | La carte d'identité, avec un vrai lecteur et une vraie carte. Les pilotes des fabricants, sur de vraies cartes. Proton VPN, pas encore essayé sur notre bureau |
 
 ## Aide et contact
 
@@ -358,6 +416,7 @@ La licence indiquée est la principale. La [liste complète](docs/licences.md) d
 | [X.Org](https://www.x.org) et [Mesa](https://mesa3d.org) | Affichage | MIT |
 | [PipeWire](https://pipewire.org), [WirePlumber](https://gitlab.freedesktop.org/pipewire/wireplumber), [BlueZ](http://www.bluez.org), [Blueman](https://github.com/blueman-project/blueman) | Son et Bluetooth | MIT ; MIT ; GPL 2+ ; GPL 3+ |
 | [NetworkManager](https://networkmanager.dev) et [nm-tray](https://github.com/palinek/nm-tray) | Réseau et Wi-Fi | GPL 2+ |
+| [ufw](https://launchpad.net/ufw) et [Timeshift](https://github.com/linuxmint/timeshift) | Pare-feu et points de retour | GPL 3 ; GPL 2+ |
 | [CUPS et OpenPrinting](https://openprinting.github.io), [HPLIP](https://developers.hp.com/hp-linux-imaging-and-printing), [SANE](http://www.sane-project.org) | Imprimantes et scanners | Apache 2.0 ; GPL 2+ ; GPL 2+ |
 | [NTFS-3G](https://github.com/tuxera/ntfs-3g/wiki) et [exfatprogs](https://github.com/exfatprogs/exfatprogs) | Clés USB et disques Windows | GPL 2+ ; GPL 2 |
 | Micrologiciels Intel, AMD, NVIDIA, Realtek, Atheros, Broadcom, MediaTek | Wi-Fi, son et graphismes | **Non libres**, redistribuables |
