@@ -37,7 +37,7 @@ except FileNotFoundError:
 belges = {}
 with open(liste, encoding='utf-8') as f:
     for ligne in f:
-        if ligne.startswith('#'): continue
+        if ligne.startswith('#') or not ligne.strip(): continue
         rayon, nom, url = ligne.rstrip('\n').split('|')
         belges.setdefault(rayon, dossier(rayon))['children'].append(
             {'type': 'url', 'name': nom, 'url': url, 'guid': str(uuid.uuid4()), 'date_added': date})

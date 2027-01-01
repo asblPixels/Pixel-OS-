@@ -176,7 +176,7 @@ fond() {
   # Noms des icônes du bureau : foncés sur un fond de jour, clairs ailleurs. Le bureau ne relit cette couleur
   # qu'en redémarrant ; si des fenêtres de Fichiers sont ouvertes, elles fermeraient avec lui : on attend l'ouverture de session.
   encre=#E9EDF1 ombre=#2A323C
-  case $1 in "$nous"/fonds/*) if [ -f "${1%.jpg} nuit.jpg" ] || [ "${1##*/}" = "Collines claires.jpg" ]; then encre=#1B2733 ombre=#FFFFFF; fi ;; esac
+  case $1 in "$nous"/fonds/*) if [ -f "${1%.jpg} nuit.jpg" ] || case ${1##*/} in "Collines claires.jpg" | Porcelaine.jpg | Lignes.jpg | Aube.jpg | Façade.jpg) ;; *) false ;; esac; then encre=#1B2733 ombre=#FFFFFF; fi ;; esac
   printf '%s %s\n' "$encre" "$ombre" > "$config/pixel-os/bureau"
   if ! fichiers_ouverts; then encre_du_bureau; fi
   veille_bureau >/dev/null 2>&1 </dev/null &

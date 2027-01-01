@@ -4,8 +4,8 @@ Usage : CHROMIUM=chemin python3 bureau/sources/fonds.py [scène…]   (besoin : 
 import base64, io, math, os, random, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from PIL import Image, ImageFilter
-import scenes
+from PIL import Image, ImageChops, ImageFilter
+import scenes, sobres
 from famille import bo, fo, ici, ov, tr
 from pantin import pantin
 
@@ -524,6 +524,7 @@ def _():
 
 
 scenes.installe(SCENES, degrade, plein, crete, etoiles, foret, sapin, nuage, tr, fo, bo, ov, ici, echarpe)
+sobres.installe(SCENES, degrade, plein)
 
 
 FILTRES = ''.join(f'<filter id="{n}" {z}>{f}</filter>' for n, z, f in (
@@ -545,7 +546,10 @@ def fabrique(nom):
                         "--window-size=1920,1080", f"--user-data-dir={t}/profil", f"--screenshot={image}", page.as_uri()], check=True, capture_output=True, timeout=60)
         i = Image.open(image).convert("RGB")
         assert i.width >= 2560 and i.height >= 1440, (nom, i.size)
-        i.crop((0, 0, 2560, 1440)).save(SORTIE / f"{nom}.jpg", quality=88, optimize=True, progressive=False)
+        i = i.crop((0, 0, 2560, 1440))
+        if nom in sobres.NOMS:  # un grain invisible : sans lui, les longs dégradés se découpent en bandes
+            i = ImageChops.add(i, Image.merge("RGB", [Image.effect_noise(i.size, 3)] * 3), 1, -128)
+        i.save(SORTIE / f"{nom}.jpg", optimize=True, progressive=False, **(dict(quality=95, subsampling=0) if nom in sobres.NOMS else dict(quality=88)))
 
 
 if __name__ == "__main__":
@@ -553,9 +557,9 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(4) as e:
         list(e.map(fabrique, sys.argv[1:] or SCENES))
     noms = {f: n for f, n in scenes.FAMILLES.items()}
-    sobres = ["Pixels", "Collines", "Terrils", "Vagues", "Aurore", "Uni"]
-    ranges = {n for l in noms.values() for n in l} | set(sobres)
-    noms = {"Boussu": noms.pop("Boussu"), "Pix en action": [n for n in SCENES if n not in ranges and not n.endswith(" nuit")], **noms, "Paysages et couleurs": sobres}
+    paysages = ["Pixels", "Collines", "Terrils", "Vagues", "Aurore", "Uni"]
+    ranges = {n for l in noms.values() for n in l} | set(paysages) | set(sobres.NOMS)
+    noms = {"Sobre et pro": sobres.NOMS, "Boussu": noms.pop("Boussu"), "Pix en action": [n for n in SCENES if n not in ranges and not n.endswith(" nuit")], **noms, "Paysages et couleurs": paysages}
     (SORTIE / "familles.txt").write_text("".join(f"{f}|{n}\n" for f, l in noms.items() for n in l), "utf-8")  # lu par les Réglages
     # Versions floutées et assombries, derrière la grille des applications. En 4/3, étirées sur la largeur :
     # elles couvrent ainsi tous les écrans, le flou cache la déformation.
