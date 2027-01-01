@@ -92,7 +92,7 @@ Pixel OS utilise la version de Debian, la 2.1. Des versions plus récentes exist
 | Se connecter au Wi-Fi | Icône réseau, près de l'heure |
 | Ajouter une application | « Ajouter des logiciels » : cochez, puis « Installer ». Ou « Logithèque », pour tout le reste |
 | Sauvegarder ses documents | « Sauvegarder mes documents » |
-| Revenir à un système qui marchait | « Remettre le système comme avant », après y avoir créé un premier point de retour |
+| Revenir à un système qui marchait | « Remettre le système comme avant », si [les points de retour](#le-système) sont activés |
 | Échanger avec son téléphone | « Mon téléphone », avec l'application KDE Connect sur le téléphone et le même Wi-Fi |
 | Mieux voir l'écran | « Aide à la vue » : loupe, lecture à voix haute, clavier à l'écran, lumière douce le soir |
 | Faire durer la batterie | « Énergie », puis « Économie » |
@@ -259,7 +259,9 @@ Rangez ensuite le disque ailleurs que dans le sac de l'ordinateur : un vol empor
 
 ### Le système
 
-« Remettre le système comme avant » (Timeshift) enregistre un point de retour. Si un réglage ou un logiciel pose problème, vous y revenez. Il ne garde pas vos documents.
+Dans l'étape « Protection » de Pix (Réglages, puis « Protection »), activez **« Retour en arrière »**. Pix crée un point de retour tout de suite, puis un avant chaque série de correctifs, et garde les trois derniers. La première fois prend une dizaine de minutes et plusieurs Go. Un bouton « Arrêter » coupe tout.
+
+Si quelque chose ne marche plus, ouvrez « Remettre le système comme avant » et choisissez un point. Vos documents n'y sont pas copiés et ne changent pas : [sauvegardez-les à part](#vos-documents).
 
 ## Pilotes
 

@@ -103,6 +103,8 @@ L'étape « Pilotes » lance `pixel-os-pilotes`, sans mot de passe. Il installe 
 
 L'étape « Protection » lance `pixel-os-protection`, avec le mot de passe. `pare-feu` allume `ufw` : rien n'entre, tout sort, sauf KDE Connect depuis le réseau de la maison. `vpn` ajoute le dépôt officiel de Proton VPN, après contrôle de son empreinte. Un pare-feu déjà allumé n'est pas modifié.
 
+`pixel-os-protection retour` règle Timeshift (copie `rsync` sur le disque du système, sans `/home` ni `/root`) et crée un premier point. Ensuite, `apt-daily-upgrade.service` appelle `pixel-os-protection avant` : un point par jour au plus, seulement s'il y a des paquets à mettre à jour et 10 Go libres. Un échec ne retarde pas les correctifs. Un Timeshift déjà réglé n'est pas modifié.
+
 ### Traitement de texte (`plume/`)
 
 - Plume, vérifié avant d'être installé. S'il est abîmé, l'installation s'arrête.
