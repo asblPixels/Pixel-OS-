@@ -1,0 +1,38 @@
+#!/bin/sh
+# Remet en marche ce qui bloque. C'est le bouton « Réparer » de Pix : il a d'abord cherché, puis montré, et la personne a dit oui.
+#   pixel-os-repare internet imprimantes maj place    un ou plusieurs de ces noms, rien d'autre
+# Jamais un document, un réglage de la personne ou un logiciel en moins. La dernière ligne affichée est lue par Pix.
+set -eu
+[ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+apt_() { apt-get -o DPkg::Lock::Timeout=600 "$@" >&2; }
+[ $# -gt 0 ] || { sed -n '2,4s/^# //p' "$0" >&2; exit 2; }
+for quoi in "$@"; do case $quoi in internet|imprimantes|maj|place) ;; *) echo "Je ne sais pas réparer cela."; exit 2 ;; esac; done
+rate=''
+# Le disque plein d'abord : il fait échouer tout le reste. Internet ensuite, pour les mises à jour.
+for quoi in place internet imprimantes maj; do
+  case " $* " in *" $quoi "*) ;; *) continue ;; esac
+  case $quoi in
+    place) # seulement ce qui se retélécharge ou se réécrit tout seul
+      apt_ clean || true
+      journalctl --vacuum-size=100M >&2 || true
+      if command -v flatpak >/dev/null; then flatpak uninstall --system --unused -y --noninteractive >&2 || true; fi ;;
+    internet)
+      rfkill unblock all >&2 || true
+      systemctl restart NetworkManager >&2 || rate=oui
+      nm-online -q -t 30 || true ;;
+    imprimantes)
+      systemctl restart cups >&2 || rate=oui
+      systemctl try-restart cups-browsed >&2 || true
+      # Une imprimante qui a refusé une page reste en pause, parfois sans que rien ne le dise.
+      lpstat -e 2>/dev/null | while read -r i; do cupsenable "$i" >&2 || true; cupsaccept "$i" >&2 || true; done ;;
+    maj) # une installation coupée en route ; sans jamais retirer un logiciel
+      dpkg --configure -a --force-confdef --force-confold >&2 || rate=oui
+      apt_ -y --no-remove -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -f install || rate=oui
+      apt_ update || rate=oui
+      systemctl reset-failed apt-daily.service apt-daily-upgrade.service pixel-os-maj.service 2>/dev/null || true ;;
+  esac
+done
+[ -z "$rate" ] || { echo "Une partie n'a pas pu se réparer."; exit 1; }
+echo "C'est fait."

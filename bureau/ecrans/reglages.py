@@ -147,6 +147,7 @@ RANGS = {
     'clavier_ecran': ('Clavier à l’écran', 'Écrire avec la souris ou le doigt', 'clavier', GRIS, 'bascule', ('clavier_ecran', vue('onboard'))),
     'voix': ('Lecture à voix haute', 'Une voix lit ce qui est à l’écran', 'bulle', VIOLET, 'bascule', ('voix', vue('orca'))),
     'recents': ('Documents récents', 'Effacer la liste montrée dans les menus', 'lecteur', CIEL, 'geste', ('Effacer', lambda: Gtk.RecentManager.get_default().purge_items())),
+    'reparer': ('Réparer', 'Pix vérifie Internet, le son, l’imprimante, les mises à jour et la place libre', 'cle', VERT, 'vers', pix('Réparer')),
     'pilotes': ('Pilotes', 'Ceux de cet ordinateur, et ceux qui manquent', 'cle', BLEU, 'vers', pix('Pilotes')),
     'protection': ('Protection', 'Correctifs, pare-feu et VPN gratuit', 'bouclier', VERT, 'vers', pix('Protection')),
     'prive': ('Rien n’est envoyé à l’ASBL Pixel’s', 'Vos réglages et vos fichiers restent sur cet ordinateur', 'bouclier', VERT, 'info', lambda: ''),
@@ -184,7 +185,7 @@ def pages(noms):
         'notifs': ('cloche', ROUGE, ['notifs']),
         'energie': ('eclair', VERT, ['mode', 'veille']),
         'stockage': ('archive', GRIS, ['disque', 'retirer']),
-        'infos': ('ecran', BLEU, ('Cet ordinateur', ['nom', 'processeur', 'memoire', 'disque']), ('Système', ['version', 'maj', 'pilotes'])),
+        'infos': ('ecran', BLEU, ('Cet ordinateur', ['nom', 'processeur', 'memoire', 'disque']), ('Système', ['version', 'maj', 'pilotes', 'reparer'])),
         'bluetooth': ('bluetooth', BLEU, ['bluetooth', 'bluetooth_plus']),
         'imprimantes': ('impr', GRIS, ['imprimantes', 'scanner']),
         'souris': ('souris', GRIS, ['souris']),
@@ -207,7 +208,7 @@ def pages(noms):
         'langue': ('drapeau', ROUGE, ['langue', 'clavier']),
         'vue': ('oeil', BLEU, ('Vision', ['loupe', 'douce', 'voix']), ('Clavier', ['clavier_ecran'])),
         'prive': ('bouclier', VERT, ['protection', 'prive', 'recents', 'verrouiller']),
-        'maj': ('boucle', VERT, ['maj']),
+        'maj': ('boucle', VERT, ['maj', 'reparer']),
         'sauvegarde': ('bouclier', VERT, ['sauvegarde']),
         'retour': ('retour', ORANGE, ['retour']),
     }
@@ -230,7 +231,7 @@ def plan_10():
              c('temps', 'Heure et langue', 'Date, région, clavier', 'horloge', ORANGE, 'heure', 'langue'),
              c('ergonomie', 'Options d’ergonomie', 'Loupe, narrateur, clavier à l’écran', 'oeil', BLEU, 'vue'),
              c('vieprivee', 'Confidentialité', 'Documents récents, verrouillage', 'cadenas', GRIS, 'prive'),
-             c('securite', 'Mise à jour et sécurité', 'Mises à jour, sauvegarde, récupération', 'boucle', VERT, 'maj', 'sauvegarde', 'retour')]]
+             c('securite', 'Mise à jour et sécurité', 'Mises à jour, sauvegarde, récupération', 'boucle', VERT, 'maj', 'reparer', 'sauvegarde', 'retour')]]
 
 
 def plan_11():
@@ -252,7 +253,7 @@ def plan_11():
              P('temps', 'Heure et langue', '', 'horloge', CIEL, g('heure', 'langue', 'clavier')),
              P('vue', 'Accessibilité', '', 'oeil', BLEU, ('Vision', ['loupe', 'voix', 'douce']), ('Interaction', ['clavier_ecran'])),
              P('prive', 'Confidentialité et sécurité', '', 'bouclier', GRIS, ['protection', 'prive', 'recents', 'verrouiller']),
-             P('maj', 'Mises à jour', '', 'boucle', VERT, ['maj'])]]
+             P('maj', 'Mises à jour', '', 'boucle', VERT, ['maj', 'reparer'])]]
 
 
 def plan_mac():
@@ -276,7 +277,7 @@ def plan_pixel():
              P('applis', 'Mes logiciels', '', 'sac', VERT, ['ajouter', 'retirer', 'ouvrir_avec', 'outils']),
              P('comptes', 'Moi et ma famille', '', 'user', CIEL, ['motdepasse', 'comptes'], ['heure_auto', 'heure', 'langue']),
              P('energie', 'Énergie', '', 'eclair', VERT, ['mode', 'veille']),
-             P('maj', 'Mises à jour et sauvegarde', '', 'boucle', VERT, ['maj', 'sauvegarde', 'retour']),
+             P('maj', 'Mises à jour et sauvegarde', '', 'boucle', VERT, ['maj', 'reparer', 'sauvegarde', 'retour']),
              P('prive', 'Protection et vie privée', '', 'bouclier', GRIS, ['protection', 'prive', 'recents', 'verrouiller']),
              P('infos', 'Cet ordinateur', '', 'ecran', BLEU, ['nom', 'processeur', 'memoire', 'disque', 'version'], ['pilotes', 'avance'])]]
 
