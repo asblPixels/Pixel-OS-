@@ -1,13 +1,13 @@
 # Suivi de Pixel OS
 
-État au **1er janvier 2027**, version 0.9.7.1, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **1er janvier 2027**, version 0.9.8 en préparation, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
 | Dernière version | **0.9.7.1**, publiée le 1er janvier 2027 |
-| Dernière clé prête | 0.9.7, contrôlée |
+| Dernière clé prête | 0.9.7, contrôlée ; la 0.9.8 la refera, avec un nouvel `installe` |
 | Prochaine étape | Corriger l'interface : ralentissements et clics mal pris en compte |
 | Objectif | 1.0, une fois l'interface corrigée |
 
