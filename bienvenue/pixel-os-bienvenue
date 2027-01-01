@@ -14,6 +14,7 @@ CONFIG = os.path.join(GLib.get_user_config_dir(), 'pixel-os')
 FAIT = os.path.join(CONFIG, 'bienvenue')
 MAJ = '/usr/local/sbin/pixel-os-maj'
 PROTECTION = '/usr/local/sbin/pixel-os-protection'
+PILOTES = '/usr/local/sbin/pixel-os-pilotes'
 
 CLAIR = dict(surface='#FAFBFC', creux='#EDF1F5', trait='#D3DAE1', encre='#2A323C', doux='#55616E', uni='#C9D6E2')
 SOMBRE = dict(surface='#212A35', creux='#2B3643', trait='#425060', encre='#E9EDF1', doux='#B4BFCA', uni='#141B23')
@@ -129,6 +130,20 @@ def joint_wifi(nom, protection, cle):
     return r
 
 
+def materiel():
+    """[(rôle, nom, pilote)] des cartes de ce PC, d'après lspci."""
+    roles = {'03': 'Carte graphique', '0280': 'Wi-Fi', '02': 'Réseau par câble', '0403': 'Son', '04': 'Son et vidéo', '0d': 'Sans fil'}
+    vus = []
+    for bloc in sortie('lspci', '-vmmknn')[1].split('\n\n'):
+        c = dict(l.split(':\t', 1) for l in bloc.split('\n') if ':\t' in l)
+        code = re.search(r'\[([0-9a-f]{4})\]$', c.get('Class', ''))
+        role = code and (roles.get(code[1]) or roles.get(code[1][:2]))
+        if role:
+            marque, nom = (re.sub(r' \[[0-9a-f]{4}\]$', '', c.get(k, '')) for k in ('Vendor', 'Device'))
+            vus.append((role, f'{marque.split()[0] if marque else ""} {nom}'.strip(), c.get('Driver', '')))
+    return sorted(vus, key=lambda c: (bool(c[2]), c))  # ce qui manque d'abord
+
+
 def classe(w, *noms):
     for n in noms: w.get_style_context().add_class(n)
     return w
@@ -176,6 +191,7 @@ class Accueil(Gtk.Window):
                   ('Mot de passe', 'ecoute', 'Au départ, le mot de passe de tous les Pixel OS est « pixel ». Tout le monde le connaît !\n\nChoisissez le vôtre : il protège votre ordinateur et votre écran verrouillé.', self.passe),
                   ('Internet', 'montre', 'Avec Internet, l’ordinateur se met à jour tout seul, chaque jour, sans vous déranger.\n\nVoyons si vous êtes connecté.', self.internet),
                   *([('Mises à jour', 'content', 'Je reçois les nouveautés tout seul, chaque jour. Vous n’avez rien à faire.\n\nVous êtes pressé ? Un clic, et je m’en occupe tout de suite.', self.mises_a_jour)] if os.path.exists(MAJ) else []),
+                  *([('Pilotes', 'montre', 'Un pilote fait marcher une pièce de l’ordinateur : l’écran, le son, le Wi-Fi.\n\nUn clic, et je cherche tous ceux qui manquent, même ceux des fabricants.', self.pilotes)] if os.path.exists(PILOTES) else []),
                   ('Apparence', 'content', 'Clair ou sombre ? Et quelle couleur ? La barre, plutôt façon Windows, façon Mac ou à notre façon ?\n\nCliquez : vous verrez le résultat en fermant cet accueil.', self.apparence),
                   ('Confort', 'ecoute', 'Vos yeux se fatiguent ? Le clavier vous gêne ?\n\nActivez une aide, elle démarre tout de suite. Vous pouvez l’arrêter ici même.', self.confort)]
         if len(self.modes) > 1:
@@ -448,6 +464,37 @@ class Accueil(Gtk.Window):
                          texte(f'Votre version : Pixel OS {version}.' if version else 'Votre Pixel OS peut recevoir des nouveautés.', 'nom'),
                          texte('Les nouveautés de Pixel OS, Plume, les favoris belges et la carte d’identité arrivent ici. Vos fichiers et vos réglages ne changent pas.', 'texte'),
                          bouton, attente, etat, texte('Il faut Internet. Pour y revenir : Réglages, puis « Mises à jour ».', 'note'))
+
+    def pilotes(self):
+        etat, attente = texte('', 'etat'), Gtk.Spinner(halign=Gtk.Align.START)
+        bouton = classe(Gtk.Button(label='Chercher et installer mes pilotes', halign=Gtk.Align.START), 'principal')
+        liste = boite(True, 8)
+        def montre(cartes):
+            for c in liste.get_children(): c.destroy()
+            for role, nom, pilote in cartes:
+                liste.add(classe(boite(False, 16, texte('✓' if pilote else '!', 'etat'),
+                                       boite(True, 2, texte(role, 'nom'), texte(f'{nom} : {"pilote " + pilote if pilote else "pas de pilote"}', 'texte'))), 'option'))
+            if not cartes: liste.add(texte('Je ne reconnais aucune carte sur cet ordinateur.', 'texte'))
+            liste.show_all()
+        def fini(r):
+            attente.stop()
+            bouton.set_sensitive(True)
+            dit = r[1].split('\n')[-1] if r[1] else ''
+            redemarrer = dit.startswith('[redémarrer] ')
+            dit = dit.removeprefix('[redémarrer] ')
+            etat.set_text(dit if r[0] or dit.endswith('.') else 'La recherche n’a pas abouti. Votre ordinateur garde ses pilotes.')
+            if r[0]: self.regles['pilotes'] = 'Pilotes installés : redémarrez pour vous en servir' if redemarrer else 'Pilotes vérifiés'
+            if self.ici == len(self.noms) - 1: self.resume()
+            au_calme(materiel, montre)
+        def lance(_):
+            bouton.set_sensitive(False)
+            attente.start()
+            etat.set_text('Je cherche et j’installe. Cela peut prendre dix minutes : continuez les autres étapes, sans éteindre l’ordinateur.')
+            au_calme(lambda: sortie('pkexec', PILOTES, delai=7200), fini)
+        bouton.connect('clicked', lance)
+        au_calme(materiel, montre)
+        return self.page('Vos pilotes', bouton, attente, etat, liste,
+                         texte('Il faut Internet. Tout vient de Debian, pilotes libres et pilotes des fabricants. Pour y revenir : Réglages, puis « Pilotes ».', 'note'))
 
     def protection(self):
         etat = texte('', 'etat')

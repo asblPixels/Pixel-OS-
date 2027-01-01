@@ -1,0 +1,86 @@
+#!/bin/sh
+# Cherche les pilotes et micrologiciels qui manquent à ce PC, et les installe depuis les dépôts signés de Debian.
+#   pixel-os-pilotes           cherche et installe (c'est le bouton de Pix, et systeme/installer.sh)
+#   pixel-os-pilotes --cherche dit ce qui serait installé, sans rien changer
+# La dernière ligne affichée est lue par Pix : elle s'écrit pour tout le monde. « [redémarrer] » au début : à faire ensuite.
+set -eu
+[ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+apt_() { apt-get -o DPkg::Lock::Timeout=600 "$@" >&2; }
+rate() { echo "$1"; exit 1; }
+la() { [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null)" = installed ]; }
+voulus=''
+veut() { for p in "$@"; do la "$p" || case " $voulus " in *" $p "*) ;; *) voulus="$voulus $p" ;; esac; done; }
+note=''
+
+# 1. Ce que tout PC doit avoir : micrologiciels Wi-Fi, son, graphismes et processeur, accélération vidéo.
+veut firmware-linux firmware-iwlwifi firmware-realtek firmware-atheros firmware-brcm80211 firmware-mediatek firmware-sof-signed \
+  intel-microcode amd64-microcode mesa-va-drivers mesa-vulkan-drivers i965-va-driver intel-media-va-driver
+
+# 2. Ce que le noyau a réclamé sans le trouver depuis l'allumage.
+manque=$( { dmesg 2>/dev/null || journalctl -k -b --no-pager 2>/dev/null || true; } |
+  sed -n 's/.*firmware: failed to load \([^ ]*\).*/\1/p; s/.*Direct firmware load for \([^ ]*\) failed.*/\1/p; s/.*b43.*Firmware file "\([^"]*\)" not found.*/\1/p' | sort -u)
+for f in $manque; do
+  [ ! -e "/usr/lib/firmware/$f" ] || continue
+  case $f in
+    b43legacy/*) veut firmware-b43legacy-installer ;;
+    b43/*|b43-open/*) veut firmware-b43-installer ;;
+    libertas/*|mrvl/*|mwl8k/*|mwlwifi/*|sd8*|usb8*) veut firmware-libertas ;;
+    ti-connectivity/*) veut firmware-ti-connectivity ;;
+    ipw2*) veut firmware-ipw2x00 ;;
+    zd1211/*) veut firmware-zd1211 ;;
+    cirrus/*) veut firmware-cirrus ;;
+    intel/avs/*|intel/catpt/*|intel/dsp_fw*|intel/IntcSST*) veut firmware-intel-sound ;;
+    intel/*) veut firmware-intel-misc ;;
+    bnx2x/*) veut firmware-bnx2x ;;
+    bnx2/*) veut firmware-bnx2 ;;
+    dvb-*|v4l-*) veut firmware-misc-nonfree firmware-ivtv ;;
+  esac
+done
+
+# 3. Les cartes qui demandent le pilote de leur fabricant.
+secure=non
+if mokutil --sb-state 2>/dev/null | grep -q enabled; then secure=oui; fi
+fabricant=''
+# Wi-Fi Broadcom BCM4352, BCM4360 et BCM43142 : aucun pilote libre ne les connaît.
+if lspci -n | grep -qiE ' 0280: 14e4:(43a0|43b1|4365)'; then fabricant=broadcom-sta-dkms; fi
+# NVIDIA : seulement ce que Debian recommande pour CETTE carte. Sinon (ex. GTX 650, abandonnée par NVIDIA) le pilote libre reste.
+if lspci -n | grep -qE ' 03[0-9a-f]{2}: 10de:'; then
+  command -v nvidia-detect >/dev/null || [ "${1:-}" = --cherche ] || { apt_ update && apt_ install -y nvidia-detect; } || rate "Internet ne répond pas. Vérifiez la connexion, puis recommencez."
+  nvidia=$(nvidia-detect 2>/dev/null | sed -n 's/^ *\(nvidia-[a-z0-9-]*driver\) *$/\1/p' | head -n 1)
+  if [ -n "$nvidia" ]; then fabricant="$fabricant $nvidia"; else note="Votre carte NVIDIA garde le pilote libre : Debian n'en a pas d'autre pour elle. "; fi
+fi
+for p in $fabricant; do
+  la "$p" && continue
+  # Secure Boot n'accepte que les pilotes signés : celui-ci serait bloqué, et l'écran pourrait rester noir.
+  if [ $secure = oui ]; then note="${note}Le pilote $p attend : Secure Boot est allumé et le bloquerait. Éteignez Secure Boot dans le BIOS, puis recommencez. "
+  else veut linux-headers-amd64 "$p"; fi
+done
+
+if [ "${1:-}" = --cherche ]; then echo "À installer :${voulus:- rien}"; [ -z "$note" ] || echo "$note"; exit 0; fi
+if [ -z "$voulus" ]; then echo "${note}Tous les autres pilotes connus sont déjà là."; exit 0; fi
+
+apt_ update || rate "Internet ne répond pas. Vérifiez la connexion, puis recommencez."
+mis=''
+# Un par un : un paquet refusé n'empêche pas les autres.
+for p in $voulus; do
+  if apt_ install -y "$p"; then mis="$mis $p"; else note="${note}$p n'a pas pu s'installer. "; fi
+done
+# Le pilote d'un fabricant se construit sur place. S'il n'existe pas pour le noyau du prochain allumage, on le retire :
+# il a déjà écarté le pilote libre, et l'écran ou le Wi-Fi resterait sans rien.
+noyau=$(find /lib/modules -mindepth 1 -maxdepth 1 -printf '%f\n' | sort -V | tail -n 1)
+for p in $fabricant; do
+  case " $voulus " in *" $p "*) ;; *) continue ;; esac
+  case $p in nvidia-*) module='nvidia*' ;; *) module=wl ;; esac
+  [ -z "$(find "/lib/modules/$noyau" -path '*dkms*' -name "$module.ko*" 2>/dev/null)" ] || continue
+  # Retirer ces trois-là enlève tout ce qui en dépend, et rend la carte au pilote libre.
+  case $p in nvidia-*) apt_ purge -y "$p" "${p%-driver}-alternative" "${p%-driver}-kernel-support" || true ;; *) apt_ purge -y "$p" || true ;; esac
+  update-initramfs -u >&2 || true
+  mis=$(echo "$mis" | sed "s/ $p//")
+  note="${note}$p ne convient pas à ce PC : il a été retiré, l'ancien pilote reste. "
+done
+case $mis in
+  '') echo "${note}Rien d'autre n'a changé." ;;
+  *) echo "[redémarrer] ${note}Pilotes installés :$mis. Ils serviront au prochain allumage." ;;
+esac

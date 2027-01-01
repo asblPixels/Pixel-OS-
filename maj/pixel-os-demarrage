@@ -1,0 +1,145 @@
+#!/bin/sh
+# Cherche les autres systèmes de ce PC (Windows, Ubuntu, Fedora…) et les ajoute au menu de démarrage.
+#   pixel-os-demarrage          met le menu à jour, seulement si quelque chose a changé
+#   pixel-os-demarrage --liste  montre ce qui est trouvé, sans rien changer
+# Ne fait que lire les autres systèmes. Rien trouvé : le menu reste comme il est.
+# Lancé par cle-usb/installe, puis à chaque mise à jour et chaque jour (pixel-os-maj.service).
+set -eu
+[ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export LC_ALL=C.UTF-8
+entrees=/etc/grub.d/11_pixel_os_autres
+reglage=/etc/default/grub.d/pixel-os-menu.cfg
+decor=/usr/share/pixel-os-demarrage
+memoire=/var/lib/pixel-os/autres-systemes
+command -v update-grub >/dev/null && [ -d /boot/grub ] || exit 0
+
+t=$(mktemp -d)
+ferme() { if mountpoint -q "$t/$1"; then umount "$t/$1" || umount -l "$t/$1"; fi; }
+trap 'ferme esp; ferme racine; rm -rf "$t"' EXIT
+mkdir "$t/esp" "$t/racine"
+: > "$t/trouves"
+
+type_de() { blkid -p -s "$2" -o value "$1" 2>/dev/null || true; }
+# Dossier où lire une partition : là où elle est déjà ouverte, sinon ouverte en lecture seule un instant.
+ouvre() { # partition, esp|racine
+  ou=$(findmnt -nro TARGET -S "$1" | head -n 1)
+  [ -z "$ou" ] || { echo "$ou"; return; }
+  lecture=ro
+  case $(type_de "$1" TYPE) in ext3|ext4) lecture=ro,noload ;; xfs) lecture=ro,norecovery ;; esac # ne répare rien chez le voisin
+  mount -o "$lecture" "$1" "$t/$2" 2>/dev/null && echo "$t/$2"
+}
+# Partitions des disques internes : un système sur un disque USB ne serait pas là au prochain allumage.
+partitions() {
+  lsblk -nrpo NAME,TYPE | awk '$2 == "part" { print $1 }' | while read -r p; do
+    case $(readlink -f "/sys/class/block/${p##*/}") in */usb*) ;; *) echo "$p" ;; esac
+  done
+}
+
+# Le nom d'un Linux, d'après le dossier de son programme de démarrage. Rien s'il a été effacé du disque.
+nom_linux() { # dossier de la partition de démarrage, dossier dans EFI/
+  nom=
+  id=$(sed -n 's/^ *search.*[ =]\([0-9a-fA-F]\{8\}-[0-9a-fA-F-]\{27\}\).*/\1/p' "$1/EFI/$2/grub.cfg" 2>/dev/null | head -n 1)
+  if [ -n "$id" ]; then
+    racine=$(for p in $(partitions); do [ "$(type_de "$p" UUID)" != "$id" ] || { echo "$p"; break; }; done)
+    if [ -n "$racine" ] && r=$(ouvre "$racine" racine); then
+      for d in "$r" "$r/@" "$r/root"; do # Ubuntu et Fedora en Btrfs rangent le système dans un sous-dossier
+        [ -n "$nom" ] || [ ! -e "$d/usr/lib/os-release" ] || nom=$(sed -n 's/^PRETTY_NAME=//p' "$d/usr/lib/os-release" | tr -d '"')
+        [ ! -d "$d/usr/share/pixel-os" ] || nom="Pixel OS, autre installation"
+      done
+      ferme racine
+    elif [ -z "$racine" ] && ! lsblk -nro FSTYPE | grep -qE 'crypto_LUKS|LVM2_member|linux_raid_member'; then return 0
+    fi
+  elif [ "$(echo "$2" | tr '[:upper:]' '[:lower:]')" = systemd ]; then
+    nom=$(cat "$1"/loader/entries/*.conf 2>/dev/null | sed -n 's/^title[[:space:]]*//p' | head -n 1)
+  fi
+  [ -n "$nom" ] || nom=$(echo "$2" | awk '{ print toupper(substr($0, 1, 1)) substr($0, 2) }')
+  echo "$nom"
+}
+
+ajoute() { # partition, chemin du programme, sorte, nom
+  # Le nom vient d'un autre système : ni apostrophe ni signe qui sortirait du menu.
+  printf '%s|%s|%s|%s|%s\n' "$(type_de "$1" UUID)" "$2" "$3" "$1" "$(echo "$4" | tr -cd '[:alnum:] .,()/_+!-' | cut -c1-60)" >> "$t/trouves"
+}
+
+if [ -d /sys/firmware/efi ]; then
+  # Chaque système démarre par son propre programme : ses mises à jour de noyau ne cassent donc rien ici.
+  # Toutes les partitions FAT sont lues, pas seulement celles marquées « EFI » : certains PC les marquent mal.
+  notre=$(findmnt -nro SOURCE -M /boot/efi || true)
+  for p in $(partitions); do
+    [ "$(type_de "$p" TYPE)" = vfat ] || continue
+    case $(type_de "$p" LABEL) in HOPINSTALL|PIXEL_OS) continue ;; esac # l'installateur de Pixel Duo
+    e=$(ouvre "$p" esp) || continue
+    for d in "$e"/[Ee][Ff][Ii]/*/; do
+      [ -d "$d" ] || continue
+      dossier=$(basename "$d")
+      sorte=$(echo "$dossier" | tr '[:upper:]' '[:lower:]')
+      case $sorte in
+        boot) continue ;;
+        debian) [ "$p" != "$notre" ] || continue ;;
+        microsoft)
+          f=$(find "$d" -ipath '*/boot/bootmgfw.efi' | head -n 1)
+          [ -z "$f" ] || ajoute "$p" "${f#"$e"}" windows Windows
+          continue ;;
+      esac
+      for programme in shimx64.efi grubx64.efi systemd-bootx64.efi refind_x64.efi; do
+        f=$(find "$d" -maxdepth 1 -iname $programme | head -n 1)
+        [ -n "$f" ] || continue
+        nom=$(nom_linux "$e" "$dossier")
+        [ -z "$nom" ] || ajoute "$p" "$(echo "${f#"$e"}" | tr -s /)" linux "$nom"
+        break
+      done
+    done
+    ferme esp
+  done
+else
+  # Anciens PC (BIOS) : l'outil de Debian, qui connaît leur façon de démarrer.
+  command -v os-prober >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends os-prober >/dev/null 2>&1 || exit 0
+  os-prober 2>/dev/null > "$t/trouves" || true
+fi
+# Deux systèmes du même nom : la partition les distingue.
+if [ -d /sys/firmware/efi ]; then
+  awk -F'|' -v OFS='|' 'NR == FNR { n[$5]++; next } n[$5] > 1 { sub(".*/", "", $4); $5 = $5 " (" $4 ")" } { print $1, $2, $3, $5 }' \
+    "$t/trouves" "$t/trouves" > "$t/liste"
+else cp "$t/trouves" "$t/liste"; fi
+cp "$t/liste" "$t/marque"
+# Anciens PC : le menu nomme le noyau de l'autre Linux, donc il se refait quand ce noyau change.
+[ -d /sys/firmware/efi ] || sed -n 's/:.*:linux$//p' "$t/liste" | while read -r p; do linux-boot-prober "$p" 2>/dev/null || true; done >> "$t/marque"
+
+if [ "${1:-}" = --liste ]; then cat "$t/liste"; exit 0; fi
+if [ ! -s "$t/liste" ]; then echo "Aucun autre système trouvé : menu de démarrage inchangé."; exit 0; fi
+if cmp -s "$t/marque" "$memoire" && [ -e "$reglage" ]; then echo "Menu de démarrage déjà à jour."; exit 0; fi
+
+if [ -d /sys/firmware/efi ]; then
+  {
+    printf '#!/bin/sh\n# Écrit par pixel-os-demarrage : vos changements seraient perdus.\ncat <<'\''MENU'\''\n'
+    while IFS='|' read -r id programme sorte nom; do
+      printf "menuentry '%s' --class %s {\n  insmod part_gpt\n  insmod part_msdos\n  insmod fat\n  search --no-floppy --fs-uuid --set=root %s\n  chainloader %s\n}\n" \
+        "$nom" "$sorte" "$id" "$programme"
+    done < "$t/liste"
+    echo MENU
+  } > "$t/entrees"
+  install -m 755 "$t/entrees" "$entrees"
+  rm -f /etc/grub.d/11_windows # l'entrée écrite par l'installation : celle-ci la remplace
+fi
+# Les entrées de Debian, à notre nom. GRUB_DISTRIBUTOR ne convient pas : il change aussi le dossier de démarrage.
+cat > "$t/linux" <<'FIN'
+#!/bin/sh
+sh /etc/grub.d/10_linux | sed 's/Advanced options for Debian GNU\/Linux/Options avancées/; s/Debian GNU\/Linux/Pixel OS/g'
+FIN
+install -m 755 "$t/linux" /etc/grub.d/10_pixel_os
+chmod a-x /etc/grub.d/10_linux
+[ ! -e /etc/grub.d/30_uefi-firmware ] || chmod a-x /etc/grub.d/30_uefi-firmware
+mkdir -p /boot/grub/pixel-os "${memoire%/*}"
+cp "$decor/choix.png" "$decor/choix.txt" /boot/grub/pixel-os/
+printf 'GRUB_TIMEOUT_STYLE=menu\nGRUB_TIMEOUT=10\nGRUB_GFXMODE=1280x800,auto\nGRUB_THEME=/boot/grub/pixel-os/choix.txt\n' > "$reglage"
+[ -d /sys/firmware/efi ] || echo 'GRUB_DISABLE_OS_PROBER=false' >> "$reglage"
+update-grub
+# Windows garde l'heure locale dans l'horloge du PC : la même règle pour les deux.
+if grep -qi windows "$t/liste" && ! grep -qx LOCAL /etc/adjtime 2>/dev/null; then
+  if [ -d /run/systemd/system ]; then timedatectl set-local-rtc 1 || true; else printf '0.0 0 0.0\n0\nLOCAL\n' > /etc/adjtime; fi
+fi
+cp "$t/marque" "$memoire" # en dernier : interrompu, tout recommence la fois d'après
+sync
+echo "Menu de démarrage à jour :"
+if [ -d /sys/firmware/efi ]; then sed 's/.*|/- /' "$t/liste"; else cut -d: -f2 "$t/liste" | sed 's/^/- /'; fi

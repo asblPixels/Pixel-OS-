@@ -41,7 +41,9 @@ Trouvez votre situation, puis suivez la solution. Rien ne marche ? [Appelez Pixe
 |---|---|
 | Pix ne propose pas « 1 = garder Windows » | Éteignez : rien n'a été modifié. Il faut un PC UEFI et 25 Go « Non alloués ». [Refaites la préparation](installation.md#garder-windows-à-côté) |
 | Windows demande une clé BitLocker | Elle se trouve sur [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey) |
-| Le menu de choix n'apparaît pas | Choisissez `debian` avec la touche de démarrage du PC |
+| Le PC démarre Windows sans montrer le menu | Choisissez `debian` avec la touche de démarrage du PC |
+| Le PC démarre Pixel OS sans montrer le menu | Réglages, « Mises à jour », puis installez la 0.9.7 ou plus récente. Rallumez : les autres systèmes sont au menu |
+| « no such device » en choisissant un système d'un autre disque | Éteignez « Fast Boot » dans le BIOS : il ne réveille qu'un disque |
 
 ## Écran grub après Pixel Duo
 

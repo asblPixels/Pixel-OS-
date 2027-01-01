@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.7](#pixel-os-097)
 - [Pixel OS 0.9.6.13](#pixel-os-09613)
 - [Pixel OS 0.9.6.12](#pixel-os-09612)
 - [Pixel OS 0.9.6.11](#pixel-os-09611)
@@ -29,6 +30,11 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.7
+
+- **Tous vos systèmes au démarrage** : Windows, Ubuntu, Fedora et les autres sont cherchés sur les disques internes et ajoutés au menu. Avant, seul Windows l'était, et pas toujours : le PC démarrait alors directement sur Pixel OS. Un Pixel OS déjà installé se corrige avec cette mise à jour, et le menu suit ensuite chaque jour.
+- **Pix cherche vos pilotes** : une nouvelle étape « Pilotes » montre ceux de votre ordinateur et installe d'un clic ceux qui manquent, pilotes des fabricants compris (NVIDIA, Wi-Fi Broadcom). On y revient par les Réglages.
 
 ## Pixel OS 0.9.6.13
 

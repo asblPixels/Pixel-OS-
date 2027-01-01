@@ -76,6 +76,8 @@ Pixel OS s'installe alors dans une place vide du disque et ne touche à aucune p
 
 Au démarrage, choisissez avec les flèches, puis Enter. Sans choix, Pixel OS démarre après 10 secondes.
 
+Le menu montre aussi les autres systèmes des disques internes : un second Windows, Ubuntu, Fedora… Pixel OS les cherche à l'installation, puis chaque jour. Il ne fait que les lire.
+
 Si le PC démarre toujours Windows sans montrer le menu, choisissez `debian` avec la touche de démarrage du PC, souvent F9, F11 ou F12.
 
 ### Sans clé USB, avec Pixel Duo

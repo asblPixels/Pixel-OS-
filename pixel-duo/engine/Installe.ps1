@@ -185,6 +185,8 @@ barre 97
 # Le démarrage de ce PC, sans les pilotes graphiques des autres. En cas d'échec, celui de la clé reste.
 chroot $cible env PIXEL_OS_PC=1 update-initramfs -u || cp /run/live/medium/live/initrd "$cible/boot/initrd.img-$noyau"
 chroot $cible update-grub
+# Tous les autres systèmes (Ubuntu, Fedora, un second Windows…) au menu. Les images d'avant la 0.9.7 n'ont pas ce programme.
+[ ! -x $cible/usr/local/sbin/pixel-os-demarrage ] || chroot $cible /usr/local/sbin/pixel-os-demarrage || true
 sync
 # À 100 %, Pix demande de retirer la clé : sans clé, on s'arrête juste avant.
 if [ -n "$duo" ]; then barre 99; dis "C'est prêt ! L'ordinateur redémarre tout seul."; else barre 100; dis " "; fi

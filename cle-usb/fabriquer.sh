@@ -73,7 +73,7 @@ printf '[Autologin]\nUser=pixel\nSession=lxqt\n' > $r/etc/sddm.conf.d/pixel-os-s
 echo "== Image =="
 cp $r/boot/vmlinuz-* travail/live/vmlinuz
 cp $r/boot/initrd.img-* travail/live/initrd
-cp cle-usb/installe cle-usb/choix.png cle-usb/choix.txt travail/live/
+cp cle-usb/installe maj/menu/choix.png maj/menu/choix.txt travail/live/
 # Langues gardées dans les logiciels : celles de Belgique, l'anglais et quelques langues parlées ici.
 # Les autres pèsent lourd ; elles reviennent à la mise à jour ou à la réinstallation d'un logiciel.
 langues='fr|nl|de|en|it|es|pt|ar|tr|pl|ro|uk'
