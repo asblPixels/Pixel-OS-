@@ -2,6 +2,9 @@
 # Protège l'ordinateur, à la demande de la personne : c'est Pix qui lance ceci, en administrateur.
 #   pixel-os-protection pare-feu   bloque ce qui veut entrer, laisse sortir ; le téléphone reste relié à la maison
 #   pixel-os-protection vpn        ajoute Proton VPN depuis son dépôt officiel (gratuit et sans limite de données, avec un compte)
+#   pixel-os-protection retour     crée un point de retour maintenant, puis avant chaque série de correctifs ; les trois derniers sont gardés
+#   pixel-os-protection sans-retour  n'en crée plus ; ceux qui existent restent
+#   pixel-os-protection avant      lancé par le système juste avant les correctifs (apt-daily-upgrade.service)
 # La dernière ligne affichée est lue par Pix : elle s'écrit pour tout le monde.
 set -eu
 [ "$(id -u)" = 0 ] || { echo "À lancer avec sudo." >&2; exit 1; }
@@ -11,6 +14,12 @@ apt_() { apt-get -o DPkg::Lock::Timeout=600 "$@" >&2; }
 rate() { echo "$1"; exit 1; }
 la() { [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null)" = installed ]; }
 installe() { la "$1" || { apt_ update && apt_ install -y --no-install-recommends "$1"; }; }
+
+retour=/var/lib/pixel-os/points-de-retour # présent : la personne en veut
+reglage=/etc/timeshift/timeshift.json
+libre() { echo $(($(df --output=avail -B1M / | tail -n 1) / 1024)); } # Go
+points() { timeshift --list --scripted 2>/dev/null | sed -n 's/^[0-9]* *> *\([0-9_-]*\) .*Pixel OS : avant .*/\1/p'; }
+point() { timeshift --create --scripted --quiet --comments "Pixel OS : avant $1" >&2; }
 
 case ${1:-} in
   pare-feu)
@@ -39,5 +48,35 @@ case ${1:-} in
     # Il se met à jour tout seul, comme le reste.
     echo 'Unattended-Upgrade::Origins-Pattern:: "site=repo.protonvpn.com";' > /etc/apt/apt.conf.d/53pixel-os-vpn
     echo "Proton VPN est ajouté : il est dans le menu." ;;
-  *) sed -n '2,5s/^# //p' "$0" >&2; exit 2 ;;
+  retour)
+    installe timeshift || rate "Internet ne répond pas. Vérifiez la connexion, puis recommencez."
+    # La première copie prend la taille du système ; il faut encore de la place pour travailler ensuite.
+    taille=$(($(du -sxcm /usr /var /opt /etc /boot 2>/dev/null | tail -n 1 | cut -f1) / 1024 + 1))
+    [ "$(libre)" -ge $((taille + 15)) ] || rate "Il faut $((taille + 15)) Go libres et il en reste $(libre). Rien n'a changé."
+    # Un Timeshift déjà réglé par la personne reste comme elle l'a voulu.
+    if ! grep -qs '"backup_device_uuid" *: *"[^"]' "$reglage"; then
+      id=$(findmnt -nro UUID /)
+      [ -n "$id" ] || rate "Ce disque ne permet pas les points de retour. Rien n'a changé."
+      mkdir -p "${reglage%/*}"
+      sed -e "s/\"backup_device_uuid\" *: *\"\"/\"backup_device_uuid\" : \"$id\"/" -e 's/"do_first_run" *: *"true"/"do_first_run" : "false"/' \
+        /etc/timeshift/default.json > "$reglage"
+    fi
+    if [ -z "$(points)" ] && ! { point "les prochaines mises à jour" && [ -n "$(points)" ]; }; then
+      if [ -n "${id:-}" ]; then rm -f "$reglage"; fi
+      rate "Le point de retour n'a pas pu se créer. Rien n'a changé."
+    fi
+    mkdir -p "${retour%/*}"; touch "$retour"
+    echo "C'est fait. Je garde les trois derniers points de retour, sans vos documents." ;;
+  sans-retour)
+    rm -f "$retour"
+    echo "Je ne crée plus de points de retour. Ceux qui existent restent." ;;
+  avant)
+    [ -e "$retour" ] && la timeshift || exit 0
+    apt-get -s -o Debug::NoLocking=1 dist-upgrade 2>/dev/null | grep -q '^Inst ' || exit 0
+    dernier=$(points | tail -n 1)
+    [ "$(echo "$dernier" | cut -c1-10)" != "$(date +%F)" ] || exit 0
+    [ "$(libre)" -ge 10 ] || { echo "Moins de 10 Go libres : pas de point de retour cette fois." >&2; exit 0; }
+    point "les correctifs du $(date +%d/%m/%Y)"
+    points | head -n -3 | while read -r p; do timeshift --delete --scripted --snapshot "$p" >&2 || true; done ;;
+  *) sed -n '2,8s/^# //p' "$0" >&2; exit 2 ;;
 esac
