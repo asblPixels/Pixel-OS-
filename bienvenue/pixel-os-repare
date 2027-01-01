@@ -21,10 +21,11 @@ for quoi in place internet imprimantes maj; do
     internet)
       rfkill unblock all >&2 || true
       systemctl restart NetworkManager >&2 || rate=oui
+      nmcli networking on >&2 || true; nmcli radio all on >&2 || true # le mode avion, oublié
       nm-online -q -t 30 || true ;;
     imprimantes)
       systemctl restart cups >&2 || rate=oui
-      systemctl try-restart cups-browsed >&2 || true
+      systemctl --no-block try-restart cups-browsed >&2 || true # parfois 90 s à s'arrêter : sans l'attendre
       # Une imprimante qui a refusé une page reste en pause, parfois sans que rien ne le dise.
       lpstat -e 2>/dev/null | while read -r i; do cupsenable "$i" >&2 || true; cupsaccept "$i" >&2 || true; done ;;
     maj) # une installation coupée en route ; sans jamais retirer un logiciel

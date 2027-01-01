@@ -101,6 +101,8 @@ La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà inst
 
 L'étape « Pilotes » lance `pixel-os-pilotes`, sans mot de passe. Il installe les micrologiciels que le noyau a réclamés, le pilote NVIDIA que `nvidia-detect` recommande et `broadcom-sta-dkms` pour les BCM4352, BCM4360 et BCM43142. `--cherche` dit ce qui serait installé. Un pilote qui ne se construit pas est retiré.
 
+La page « Réparer » n'apparaît qu'avec `pixel-os-bienvenue --etape Réparer`. Elle vérifie sans droits, puis lance `pixel-os-repare` avec les seuls noms en panne (`internet`, `imprimantes`, `maj`, `place`) ; le son se relance dans la session.
+
 L'étape « Protection » lance `pixel-os-protection`, avec le mot de passe. `pare-feu` allume `ufw` : rien n'entre, tout sort, sauf KDE Connect depuis le réseau de la maison. `vpn` ajoute le dépôt officiel de Proton VPN, après contrôle de son empreinte. Un pare-feu déjà allumé n'est pas modifié.
 
 `pixel-os-protection retour` règle Timeshift (copie `rsync` sur le disque du système, sans `/home` ni `/root`) et crée un premier point. Ensuite, `apt-daily-upgrade.service` appelle `pixel-os-protection avant` : un point par jour au plus, seulement s'il y a des paquets à mettre à jour et 10 Go libres. Un échec ne retarde pas les correctifs. Un Timeshift déjà réglé n'est pas modifié.
