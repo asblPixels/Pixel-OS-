@@ -102,7 +102,14 @@ Pixel Duo installe Pixel OS à côté de Windows, depuis Windows. Il ne sait pas
 
 ### Et le chiffrement ?
 
-Pixel OS ne chiffre pas le disque. Si l'ordinateur est volé, vos fichiers peuvent être lus. Sur un portable qui voyage, gardez les documents sensibles ailleurs.
+Sans chiffrement, celui qui vole l'ordinateur peut lire vos fichiers. Pour un portable qui voyage, choisissez **« Installer et chiffrer »** dans le menu de la clé.
+
+Pix vous demande un mot de passe de 8 signes au moins, deux fois. Il faudra ensuite le taper à chaque allumage.
+
+> [!CAUTION]
+> **Notez ce mot de passe et gardez-le chez vous, loin de l'ordinateur.** S'il est perdu, vos documents le sont aussi : personne ne peut les récupérer, pas même nous. Gardez toujours une sauvegarde ailleurs.
+
+Le choix se fait à l'installation seulement. Ce mot de passe n'est pas celui de votre session, et changer l'un ne change pas l'autre.
 
 ## Étape 4 : personnalisez votre compte
 

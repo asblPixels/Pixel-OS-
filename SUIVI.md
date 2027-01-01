@@ -73,6 +73,10 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Alertes : disque fatigué, disque plein, batterie usée | ⚠️ trois messages vus en session avec de fausses mesures, bouton essayé, pas de répétition ; « disque plein » se tait en mode « Essayer sans installer », vérifié avec de fausses mesures ; jamais sur un vrai disque en fin de vie | 0.9.8 | `bureau/ecrans/sante.py` |
 | Réglages : sortie du son, micro, résolution, second écran, messages | ⚠️ page vue et commandes vérifiées avec un faux son et deux faux écrans, retour après 15 s ; jamais sur deux vrais écrans | 0.9.8 | `bureau/ecrans/appareils.py`, `bureau/ecrans/reglages.py`, `bureau/pixel-os` |
 | Mises à jour signées (`recoit` dans `maj/pixel-os-maj`) | ⚠️ avec une clé d'essai : bonne signature acceptée ; fichier changé, autre clé et vieille version renommée refusés ; pas encore publiée : réessaie plus tard. Signature par GitHub jamais lancée | 0.9.8 | `maj/pixel-os-maj`, `.github/workflows/mise-a-jour.yml` |
+| Mémoire pleine : avis, puis fermeture du plus lourd | ⚠️ décision de l'avis vérifiée avec de fausses mesures ; blocage en cours d'essai sur un PC virtuel de 2 Go | 0.9.8 | `bureau/ecrans/sante.py`, `bienvenue/installer.sh` |
+| Envoyer à un appareil proche (LocalSend) | ❌ jamais installé : Flathub est refusé d'ici. Réglages et question vus en session | 0.9.8 | `logiciels/pixel-os-logiciels`, `logiciels/liste.txt` |
+| Mise à jour du BIOS | ⚠️ avec un faux `fwupdmgr` : trouvé, rien à faire, sans Internet, pose ; la liste Secure Boot est écartée. Jamais sur un vrai BIOS | 0.9.8 | `bienvenue/pixel-os-bios` |
+| « Installer et chiffrer » | en cours d'essai sur PC virtuel (`essais/pc.sh chiffre`) | 0.9.8 | `cle-usb/installe`, `cle-usb/fabriquer.sh` |
 | « Réparer » | ⚠️ outil essayé sur le même PC virtuel : imprimante en pause, service arrêté, installation coupée, place, réseau relancé. Page vue en session. Pas essayé : clic « Réparer » jusqu'au bout, son, Wi-Fi | 0.9.7.1 | `bienvenue/pixel-os-repare`, `bienvenue/pixel-os-bienvenue` |
 | Étape « Protection » de Pix : Proton VPN | ❌ jamais installé : son serveur est refusé d'ici. Seule la panne d'Internet est essayée. Proton ne le garantit que sur GNOME, pas sur LXQt | 0.9.6.12 | idem |
 | Extension de signature | ✅ s'installe seule, parle au module 2.12, « aucun lecteur » | après 0.9.4 | `belgique/` |
@@ -108,6 +112,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **But affiché** : devenir le système le plus facile à utiliser au quotidien. C'est un but, pas une promesse tenue : ne pas écrire « le plus facile » tout court.
 - Debian 13 et LXQt. Plume obligatoire. Pix salue au démarrage.
 - « Installer » reste le premier choix de la clé : un seul Enter suffit.
+- **Chiffrement au choix**, dans le menu de la clé : `/boot` reste lisible, le reste est en LUKS2. Aucun double de la clé : un mot de passe perdu ne se récupère pas.
 - Aucune question à l'installation, sauf si le disque contient déjà quelque chose ou s'il y a plusieurs disques. Le numéro 1 n'efface jamais un disque occupé. Une partition au contenu inconnu compte comme occupée.
 - Français, clavier belge, compte `pixel`, session ouverte d'office.
 - Ne pas écrire que les programmes Windows tournent grâce à Flatpak : c'est faux. Dire que beaucoup d'applications connues existent aussi sur Flathub (présence contrôlée le 26 décembre 2026).

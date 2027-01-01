@@ -114,7 +114,7 @@ def degrade(l, h, haut=(69, 82, 97), bas=(33, 40, 48)):
     return Image.fromarray((np.float32(haut) * (1 - y) + np.float32(bas) * y + bruit).round().clip(0, 255).astype(np.uint8))
 
 
-# Menu de la clé USB : Pix, le nom, l'avertissement. Les deux choix s'affichent entre les deux.
+# Menu de la clé USB : Pix, le nom, l'avertissement. Les trois choix s'affichent entre les deux.
 menu = degrade(800, 600)
 for nom, y, taille in (("coucou3", 20, 0.72), ("titre", 385, 0.75)):
     i = Image.open(SORTIE / f"{nom}.png").convert("RGBA")
@@ -122,8 +122,8 @@ for nom, y, taille in (("coucou3", 20, 0.72), ("titre", 385, 0.75)):
     menu.paste(i, ((800 - i.width) // 2, y), i)
 ecrit = ImageDraw.Draw(menu)
 police = ImageFont.truetype(str(POLICES / "Exo2-Medium.ttf"), 18)
-ecrit.text((400, 525), "Flèches et Enter pour choisir. Essayer ne modifie rien.", font=police, fill="#F3F6F5", anchor="mm")
-ecrit.text((400, 553), "Installer efface tout, sauf ce que vous gardez : Pix vous le demande.", font=police, fill="#C3CCD5", anchor="mm")
+ecrit.text((400, 544), "Flèches et Enter pour choisir. Essayer ne modifie rien.", font=police, fill="#F3F6F5", anchor="mm")
+ecrit.text((400, 570), "Installer efface tout, sauf ce que vous gardez : Pix vous le demande.", font=police, fill="#C3CCD5", anchor="mm")
 menu.save(ICI.parents[1] / "cle-usb/menu.png", optimize=True)
 
 # Fond du menu qui propose Pixel OS ou Windows. Les deux choix s'affichent sous le nom.

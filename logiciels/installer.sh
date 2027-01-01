@@ -17,9 +17,12 @@ if [ "${1:-}" = --retirer ]; then
   exit 0
 fi
 
+# --fichiers : la liste et la commande seules, pour les mises à jour (maj/installer.sh).
+if [ "${1:-}" != --fichiers ]; then
 # Sans les paquets « recommandés » : ils ajouteraient des morceaux d'autres bureaux.
 # shellcheck disable=SC2046 # plusieurs paquets
 apt-get install -y --no-install-recommends zenity whiptail pkexec $(awk -F'|' '$2 == "oui" { print $6 }' "$ici/liste.txt")
+fi
 install -D -m 755 "$ici/pixel-os-logiciels" "$commande"
 install -D -m 644 "$ici/liste.txt" "$liste"
 # La demande de mot de passe, en français et sans jargon

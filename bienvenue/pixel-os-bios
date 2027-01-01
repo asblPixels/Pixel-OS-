@@ -1,0 +1,57 @@
+#!/usr/bin/python3
+"""Mises à jour du BIOS, avec les fichiers signés que les fabricants publient (fwupd, LVFS). C'est Pix qui lance ceci.
+  pixel-os-bios cherche   dit s'il y en a une ; en administrateur, ajoute d'abord fwupd s'il manque
+  pixel-os-bios pose      met de côté ce que « cherche » a montré ; le BIOS le pose lui-même au prochain allumage
+La dernière ligne est lue par Pix. « [à poser] » : il y en a une ; « [redémarrer] » : elle est prête ; « [outil] » : fwupd manque."""
+import glob, json, os, shutil, subprocess, sys
+
+os.environ.update(PATH='/usr/sbin:/usr/bin:/sbin:/bin', LC_ALL='C.UTF-8', DEBIAN_FRONTEND='noninteractive')
+
+
+def lance(*cmd):
+    return subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+
+
+def dit(mots, code=0):
+    print(mots)
+    sys.exit(code)
+
+
+def trouve():
+    """[(identifiant, version d'ici, version neuve)] : le BIOS seulement. Ni clavier, ni liste Secure Boot, qui pourrait bloquer un autre système."""
+    try: appareils = json.loads(lance('fwupdmgr', 'get-updates', '--json').stdout).get('Devices', [])
+    except ValueError: return []
+    return [(a['DeviceId'], a.get('Version', '?'), a['Releases'][0].get('Version', '?')) for a in appareils if a.get('Plugin') == 'uefi_capsule' and a.get('Releases')]
+
+
+def sur_secteur():
+    sources = [os.path.dirname(t) for t in glob.glob('/sys/class/power_supply/*/type') if open(t).read().strip() in ('Mains', 'USB')]
+    return not glob.glob('/sys/class/power_supply/BAT*') or any(open(f'{s}/online').read().strip() == '1' for s in sources if os.path.exists(f'{s}/online'))
+
+
+def main():
+    geste = sys.argv[1] if len(sys.argv) == 2 else ''
+    if geste not in ('cherche', 'pose'): sys.exit(__doc__)
+    if not os.path.isdir('/sys/firmware/efi'): dit('Cet ordinateur est trop ancien pour mettre son BIOS à jour d’ici. Il marche très bien comme ça.')
+    if not shutil.which('fwupdmgr'):
+        if os.geteuid(): dit('[outil] Il me manque un petit outil pour parler au BIOS. Je l’ajoute ?')
+        attend = ('apt-get', '-o', 'DPkg::Lock::Timeout=600')
+        if lance(*attend, 'update').returncode or lance(*attend, 'install', '-y', 'fwupd').returncode: dit('Internet ne répond pas. Vérifiez la connexion, puis recommencez.', 1)
+    if geste == 'cherche':
+        if lance('fwupdmgr', 'refresh', '--force').returncode: dit('Internet ne répond pas. Vérifiez la connexion, puis recommencez.', 1)
+        t = trouve()
+        if not t: dit('Rien à faire : le fabricant ne propose pas de BIOS plus récent par ce chemin. Beaucoup d’ordinateurs sont dans ce cas.')
+        dit(f'[à poser] Votre fabricant propose un BIOS plus récent : {t[0][2]}. Vous avez {t[0][1]}.')
+    if os.geteuid(): dit('À lancer en administrateur.', 1)
+    if not sur_secteur(): dit('Branchez d’abord le chargeur : une coupure pendant la pose abîmerait l’ordinateur.', 1)
+    t = trouve()
+    if not t: dit('Il n’y a plus rien à poser.')
+    for appareil, _, _ in t:
+        r = lance('fwupdmgr', 'update', appareil, '--assume-yes', '--no-reboot-check')
+        if r.returncode:
+            print(r.stdout, r.stderr, file=sys.stderr)
+            dit('Le BIOS a refusé cette mise à jour. Rien n’a changé.', 1)
+    dit('[redémarrer] C’est prêt. Au prochain allumage, le BIOS se met à jour : quelques minutes, écran parfois noir. Laissez le chargeur et n’éteignez pas.')
+
+
+main()

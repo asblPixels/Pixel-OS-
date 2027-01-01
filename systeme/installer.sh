@@ -43,7 +43,8 @@ apt-get install -y \
   firmware-linux firmware-iwlwifi firmware-realtek firmware-atheros firmware-brcm80211 \
   firmware-mediatek firmware-sof-signed intel-microcode amd64-microcode \
   mesa-va-drivers mesa-vulkan-drivers i965-va-driver intel-media-va-driver \
-  unattended-upgrades ufw systemd-zram-generator nvidia-detect mokutil pciutils os-prober power-profiles-daemon zstd
+  unattended-upgrades ufw systemd-zram-generator nvidia-detect mokutil pciutils os-prober power-profiles-daemon zstd \
+  fwupd fwupd-amd64-signed
 
 # Les pilotes propres à ce PC, ceux des fabricants compris. Pas pendant la fabrication de la clé : ce PC n'est pas le bon,
 # et Pix le propose à l'arrivée.

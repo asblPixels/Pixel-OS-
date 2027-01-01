@@ -41,6 +41,10 @@ Type : nouveautés et corrections
 - **L'installation n'efface plus un autre système sans demander** : avant, seul Windows était protégé. Un PC avec Ubuntu, un autre Linux ou des documents reçoit maintenant la même question, et le 1 ne les efface jamais. Une clé USB plus ancienne est à refaire.
 - **Pix prévient avant la panne** : disque qui fatigue, disque presque plein ou batterie usée, un message clair propose quoi faire. Rien ne part de votre ordinateur.
 - **Son, écran et messages dans nos Réglages** : où sort le son, quel micro, la résolution, le second écran, la place et la durée des messages se choisissent sans ouvrir un autre programme. Un écran mal réglé revient tout seul après 15 secondes.
+- **Un petit PC ne se fige plus quand la mémoire est pleine** : Pix prévient à temps pour enregistrer. Ensuite, le programme le plus lourd se ferme, au lieu de tout bloquer.
+- **Envoyer un fichier à un appareil proche** : avec LocalSend, sans câble ni compte, vers un iPhone, un téléphone Android, Windows ou un Mac. Un clic dans les Réglages l'ajoute. Les fichiers restent chez vous, sur votre Wi-Fi.
+- **Le BIOS se met à jour depuis Pix** : dans « Pilotes », il cherche auprès du fabricant et propose ce qu'il trouve. Rien ne se pose sans votre accord et votre mot de passe. Beaucoup d'ordinateurs anciens n'ont rien de proposé.
+- **Chiffrer le disque à l'installation** : le menu de la clé a un troisième choix. Un mot de passe est alors demandé à chaque allumage, et un ordinateur volé ne livre pas ses fichiers. Perdu, ce mot de passe ne se récupère pas.
 
 ## Pixel OS 0.9.7.2
 

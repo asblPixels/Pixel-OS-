@@ -58,9 +58,9 @@ Pour vérifier le téléchargement, dans PowerShell : `Get-FileHash pixel-os.iso
 
 **Depuis un ordinateur éteint :** branchez la clé, allumez, et appuyez aussitôt et plusieurs fois sur la touche de choix du démarrage. Elle dépend de la marque. Les plus fréquentes sont **F12**, **F11**, **F9**, **F10**, **F2**, **Échap** et **Suppr**. Elle est souvent écrite sur le premier écran.
 
-Pix s'affiche avec deux choix :
+Pix s'affiche avec trois choix :
 
-<img src="menu-cle.png" width="600" alt="Menu de la clé USB : Pix salue, avec les choix Installer Pixel OS et Essayer sans installer">
+<img src="menu-cle.png" width="600" alt="Menu de la clé USB : Pix salue, avec les choix Installer Pixel OS, Essayer sans installer, et Installer et chiffrer">
 
 > [!WARNING]
 > **« Installer Pixel OS » est choisi d'avance.** Pour essayer, descendez d'une ligne avec la flèche **↓**, puis appuyez sur Enter.

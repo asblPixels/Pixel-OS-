@@ -1,5 +1,5 @@
-"""Prévient avant la panne : disque fatigué, disque plein, batterie usée. Regarde une fois par jour, ne change rien, n'insiste pas."""
-import glob, json, os, shutil, time
+"""Prévient avant la panne : disque fatigué, disque plein, batterie usée, une fois par jour ; mémoire pleine, tout de suite. Ne change rien, n'insiste pas."""
+import glob, json, os, re, shutil, time
 from commun import CONFIG, Gio, GLib, lit
 from maj import au_calme
 
@@ -46,12 +46,21 @@ def regarde():
     return r
 
 
+def memoire():
+    """Le souci de mémoire, à temps pour enregistrer son travail : après, le noyau ferme lui-même le plus gros programme."""
+    m = {k: int(v) for k, v in re.findall(r'^(\w+): +(\d+)', lit('/proc/meminfo'), re.M)}
+    # Le disque de secours (zram) est lui-même en mémoire : tant qu'il a de la place, tout va bien.
+    if not m or m['MemAvailable'] > .08 * m['MemTotal'] or m['SwapFree'] > .25 * m['SwapTotal']: return []
+    return [('memoire', 1 / 48, 'La mémoire est presque pleine', 'Enregistrez votre travail, puis fermez des onglets ou un programme. Sinon, le plus lourd se fermera tout seul, pour que l’ordinateur ne se fige pas.', '', None)]
+
+
 def dits():
     try: return {str(c): float(t) for c, t in json.loads(lit(MEMOIRE, '{}')).items()}
     except (ValueError, TypeError, AttributeError): return {}
 
 
 def previent(soucis):
+    if not soucis: return
     vus, ici = dits(), time.time()
     for cle, jours, titre, phrase, bouton, commande in soucis:
         if 0 <= ici - vus.get(cle, 0) < jours * JOUR: continue
@@ -85,3 +94,4 @@ def commence():
     Gio.bus_get_sync(Gio.BusType.SESSION).signal_subscribe(NOTES[0], NOTES[2], 'ActionInvoked', NOTES[1], None, Gio.DBusSignalFlags.NONE, clic)
     GLib.timeout_add_seconds(120, lambda: passe() and False)  # après l'ouverture, quand le bureau est calme
     GLib.timeout_add_seconds(JOUR, passe)
+    GLib.timeout_add_seconds(5, lambda: previent(memoire()) or True)
