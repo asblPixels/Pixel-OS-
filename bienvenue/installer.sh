@@ -8,7 +8,7 @@ nous=/usr/share/pixel-os
 
 rm -rf /usr/local/bin/pixel-os-bienvenue "$nous/bienvenue" /usr/share/applications/pixel-os-bienvenue.desktop \
   /usr/local/sbin/pixel-os-pilotes /usr/local/sbin/pixel-os-repare /usr/share/applications/pixel-os-repare.desktop \
-  /etc/systemd/system/apt-daily-upgrade.service.d/pixel-os.conf \
+  /etc/systemd/system/apt-daily-upgrade.service.d/pixel-os.conf /etc/tmpfiles.d/pixel-os-memoire.conf \
   /usr/share/polkit-1/actions/be.asblpixels.pixel-os.pilotes.policy /usr/share/polkit-1/actions/be.asblpixels.pixel-os.repare.policy
 if [ "${1:-}" = --retirer ]; then
   rmdir --ignore-fail-on-non-empty "$nous" 2>/dev/null || true
@@ -24,7 +24,9 @@ install -D -m 755 "$ici/pixel-os-repare" /usr/local/sbin/pixel-os-repare
 # Un point de retour avant les correctifs de Debian, si la personne l'a demandé à Pix. Un échec ne les retarde pas.
 mkdir -p /etc/systemd/system/apt-daily-upgrade.service.d
 printf '[Service]\nExecStartPre=-/usr/local/sbin/pixel-os-protection avant\n' > /etc/systemd/system/apt-daily-upgrade.service.d/pixel-os.conf
-[ ! -d /run/systemd/system ] || systemctl daemon-reload
+# Mémoire pleine : le noyau garde ce qui a servi depuis une seconde, et ferme le programme le plus lourd plutôt que de figer l'ordinateur.
+printf 'w /sys/kernel/mm/lru_gen/enabled - - - - y\nw /sys/kernel/mm/lru_gen/min_ttl_ms - - - - 1000\n' > /etc/tmpfiles.d/pixel-os-memoire.conf
+[ ! -d /run/systemd/system ] || { systemctl daemon-reload; systemd-tmpfiles --create /etc/tmpfiles.d/pixel-os-memoire.conf || true; }
 install -D -m 644 -t /usr/share/polkit-1/actions "$ici"/be.asblpixels.pixel-os.*.policy
 mkdir -p "$nous"
 cp -r "$ici/images" "$nous/bienvenue"

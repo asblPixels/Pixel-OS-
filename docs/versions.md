@@ -40,6 +40,7 @@ Type : nouveautés et corrections
 - **L'installation n'efface plus un autre système sans demander** : avant, seul Windows était protégé. Un PC avec Ubuntu, un autre Linux ou des documents reçoit maintenant la même question, et le 1 ne les efface jamais. Une clé USB plus ancienne est à refaire.
 - **Pix prévient avant la panne** : disque qui fatigue, disque presque plein ou batterie usée, un message clair propose quoi faire. Rien ne part de votre ordinateur.
 - **Son, écran et messages dans nos Réglages** : où sort le son, quel micro, la résolution, le second écran, la place et la durée des messages se choisissent sans ouvrir un autre programme. Un écran mal réglé revient tout seul après 15 secondes.
+- **Un petit PC ne se fige plus quand la mémoire est pleine** : Pix prévient à temps pour enregistrer. Ensuite, le programme le plus lourd se ferme, au lieu de tout bloquer.
 
 ## Pixel OS 0.9.7.1
 
