@@ -123,7 +123,7 @@ for nom, y, taille in (("coucou3", 20, 0.72), ("titre", 385, 0.75)):
 ecrit = ImageDraw.Draw(menu)
 police = ImageFont.truetype(str(POLICES / "Exo2-Medium.ttf"), 18)
 ecrit.text((400, 525), "Flèches et Enter pour choisir. Essayer ne modifie rien.", font=police, fill="#F3F6F5", anchor="mm")
-ecrit.text((400, 553), "Installer efface tout, sauf si vous gardez Windows : Pix vous le demande.", font=police, fill="#C3CCD5", anchor="mm")
+ecrit.text((400, 553), "Installer efface tout, sauf ce que vous gardez : Pix vous le demande.", font=police, fill="#C3CCD5", anchor="mm")
 menu.save(ICI.parents[1] / "cle-usb/menu.png", optimize=True)
 
 # Fond du menu qui propose Pixel OS ou Windows. Les deux choix s'affichent sous le nom.

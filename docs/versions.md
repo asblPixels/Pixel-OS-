@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.8](#pixel-os-098)
 - [Pixel OS 0.9.7.1](#pixel-os-0971)
 - [Pixel OS 0.9.7](#pixel-os-097)
 - [Pixel OS 0.9.6.13](#pixel-os-09613)
@@ -31,6 +32,12 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.8
+
+Type : nouveautés et corrections
+
+- **L'installation n'efface plus un autre système sans demander** : avant, seul Windows était protégé. Un PC avec Ubuntu, un autre Linux ou des documents reçoit maintenant la même question, et le 1 ne les efface jamais. Une clé USB plus ancienne est à refaire.
 
 ## Pixel OS 0.9.7.1
 

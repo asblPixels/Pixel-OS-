@@ -20,7 +20,7 @@
 Ce chapitre met Pixel OS sur votre ordinateur, à la place de Windows ou à côté. Vous avez déjà [préparé la clé USB](essayer.md#préparer-la-clé-usb), et si possible [essayé Pixel OS](essayer.md). Pas de clé ? Voyez [Pixel Duo](#sans-clé-usb-avec-pixel-duo).
 
 > [!CAUTION]
-> **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows](#garder-windows-à-côté). C'est définitif.
+> **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows ou l'autre système](#garder-windows-à-côté). C'est définitif.
 
 ## Étape 1 : sauvegardez vos données
 
@@ -54,7 +54,7 @@ Il faut un disque interne d'au moins 15 Go. Sur un portable, branchez le secteur
 | Une barre de progression | Rien |
 | « C'est prêt ! », puis l'ordinateur s'éteint | Retirez la clé et rallumez |
 
-Pix ne pose une question que dans deux cas : si Windows est là, ou s'il y a plusieurs disques internes. Il ne devine pas, pour ne pas effacer vos photos par erreur. Les disques USB ne sont jamais proposés.
+Pix ne pose une question que dans deux cas : si le disque contient déjà quelque chose (Windows, Ubuntu, un autre système, des documents), ou s'il y a plusieurs disques internes. Il ne devine pas, pour ne pas effacer vos photos par erreur. Les disques USB ne sont jamais proposés.
 
 L'installation s'arrête en route ? Voyez le [dépannage](depannage.md#si-linstallation-sarrête).
 
@@ -70,7 +70,7 @@ Pixel OS s'installe alors dans une place vide du disque et ne touche à aucune p
 4. **Laissez cette place « Non allouée »** : n'y créez pas de volume.
 5. **Éteignez complètement** : maintenez Maj en cliquant sur « Arrêter ».
 
-**Ensuite, avec la clé :** Pix écrit « 1 = garder Windows » et la place trouvée. **Tapez 1, puis Enter.** S'il ne propose pas ce choix, éteignez l'ordinateur : rien n'a été modifié. Vérifiez la place libre, puis recommencez.
+**Ensuite, avec la clé :** Pix écrit « 1 = garder Windows » et la place trouvée. **Tapez 1, puis Enter.** Avec Ubuntu ou un autre système, il écrit « 1 = garder l'autre système ». S'il ne propose pas ce choix, éteignez l'ordinateur : rien n'a été modifié. Vérifiez la place libre, puis recommencez.
 
 <img src="choix.png" width="600" alt="Menu de démarrage : Pix, puis les choix Pixel OS, Options avancées et Windows">
 
