@@ -25,7 +25,7 @@ systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc
 pkill -x plank || true
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
   "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
-  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" "$nous/couleurs" "$nous/habillage" /usr/local/bin/pixel-os \
+  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/file-manager" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" "$nous/couleurs" "$nous/habillage" /usr/local/bin/pixel-os \
   /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/bin/lxqt-sudo \
   /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
   /usr/share/plank/themes/Pixel-OS* /opt/brave.com/brave/initial_preferences \
@@ -130,7 +130,7 @@ cp -r "$ici/ecrans" "$nous/ecrans"
 # Le service déjà prêt répond sans attendre le démarrage de Python, sensible sur un vieux PC.
 cat > /usr/local/bin/pixel-os-ecran <<FIN
 #!/bin/sh
-case "\${1:-}" in demarrer | recherche | centre | accueil | applis | maj | reglages | actualise)
+case "\${1:-}" in demarrer | recherche | centre | accueil | applis | maj | reglages | capture | actualise)
   e=be.asblpixels.PixelOS.Ecran
   ! dbus-send --session --print-reply --dest=\$e /be/asblpixels/PixelOS/Ecran \$e.Bascule "string:\$1" >/dev/null 2>&1 || exit 0 ;;
 esac
@@ -383,6 +383,23 @@ printf '[General]\nsingle_click_activate=true\n' > "$reglages/clic-simple/lxqt/l
 printf '#!/bin/sh\nXDG_CONFIG_DIRS=%s:${XDG_CONFIG_DIRS:-/etc/xdg} exec /usr/bin/lxqt-config "$@"\n' "$reglages/clic-simple" > /usr/local/bin/lxqt-config
 chmod +x /usr/local/bin/lxqt-config
 
+# Dans Fichiers, clic droit sur une image : en copier le texte
+mkdir -p "$nous/file-manager/actions"
+cat > "$nous/file-manager/actions/pixel-os-texte.desktop" <<'FIN'
+[Desktop Entry]
+Type=Action
+Name=Copier le texte de l'image
+Icon=edit-copy
+Profiles=une;
+
+[X-Action-Profile une]
+MimeTypes=image/*;
+SelectionCount==1
+Exec=pixel-os-ecran texte %f
+FIN
+# La liste des logiciels à ajouter suit les mises à jour, si elle est là
+[ ! -f "$nous/logiciels.txt" ] || cp "$ici/../logiciels/liste.txt" "$nous/logiciels.txt"
+
 # Lanceurs de la barre et des favoris du menu.
 # Un programme absent n'apparaît simplement pas (TryExec).
 lanceur() { # fichier, nom, commande, programme requis, icône, dossiers
@@ -402,6 +419,7 @@ lanceur musique "Musique" "sh $nous/ouvre-dossier MUSIC $vlc" vlc elisa "barre m
 lanceur videos "Vidéos" "sh $nous/ouvre-dossier VIDEOS $vlc" vlc vlc "barre menu"
 lanceur camera "Appareil photo" cheese cheese cheese menu
 lanceur scanner "Numériser" simple-scan simple-scan simple-scan menu
+lanceur capture "Capturer l'écran" "pixel-os-ecran capture" pixel-os-ecran screengrab menu
 lanceur imprimante "Imprimantes" system-config-printer system-config-printer system-config-printer menu
 lanceur calculatrice "Calculatrice" kcalc kcalc accessories-calculator menu
 lanceur logitheque "Logithèque" plasma-discover plasma-discover plasmadiscover "barre menu"
@@ -435,6 +453,6 @@ done
 echo "[$ordre]" > "$nous/dock/ordre"
 
 # Ce qui, en changeant, demande de refaire la barre de chacun à sa prochaine ouverture de session (pixel-os habillage)
-cat "$nous/ecrans/icones.py" "$nous"/apparences/*/panel.conf "$nous"/apparences/*/barre.qss "$nous"/couleurs/*.sed "$themes"/Pixel-OS*/*.qss /usr/share/themes/Pixel-OS*/gtk-3.0/gtk.css "$kvantum"/* | cksum > "$nous/habillage"
+cat "$reglages/lxqt/globalkeyshortcuts.conf" "$nous/ecrans/icones.py" "$nous"/apparences/*/panel.conf "$nous"/apparences/*/barre.qss "$nous"/couleurs/*.sed "$themes"/Pixel-OS*/*.qss /usr/share/themes/Pixel-OS*/gtk-3.0/gtk.css "$kvantum"/* | cksum > "$nous/habillage"
 
 echo "Bureau installé. Redémarrez pour le voir."

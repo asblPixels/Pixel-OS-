@@ -397,6 +397,7 @@ La licence indiquée est la principale. La [liste complète](docs/licences.md) d
 | [LibreOffice](https://www.libreoffice.org) | Tableur et présentations | The Document Foundation et contributeurs | MPL 2.0 |
 | [VLC](https://www.videolan.org/vlc/) et [x264](https://www.videolan.org/developers/x264.html) | Films et musique | VideoLAN et contributeurs | GPL 2+ |
 | [FFmpeg](https://ffmpeg.org) et [GStreamer](https://gstreamer.freedesktop.org) | Lecture des formats, dont le MP3 | Leurs contributeurs | LGPL 2.1+, GPL 2+ |
+| [Tesseract](https://github.com/tesseract-ocr/tesseract) | Texte d'une image | Google, HP et contributeurs | Apache 2.0 |
 | [Flatpak](https://flatpak.org) et [Flathub](https://flathub.org) | Applications en plus | Alexander Larsson, Red Hat et contributeurs | LGPL 2.1+ |
 | [Discover](https://apps.kde.org/discover/) et [KCalc](https://apps.kde.org/kcalc/) | Logithèque et calculatrice | La communauté KDE | GPL 2 ou 3 ; GPL 2+ |
 | [qpdfview](https://launchpad.net/qpdfview) | PDF, en complément de Plume | Adam Reichold | GPL 2+ |

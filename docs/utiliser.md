@@ -74,7 +74,7 @@ Pixel OS utilise la version de Debian, la 2.1. Des versions plus récentes exist
 | Touche | Effet |
 |---|---|
 | Windows | Toutes les applications |
-| Impr. écran | Capture d'écran |
+| Impr. écran, ou Maj + Windows + S | Capturer l'écran |
 | Ctrl + Alt + T | Terminal |
 | Luminosité + ou − | Règle l'écran d'un portable |
 
@@ -99,7 +99,7 @@ Pixel OS utilise la version de Debian, la 2.1. Des versions plus récentes exist
 | Mieux voir l'écran | « Aide à la vue » : loupe, lecture à voix haute, clavier à l'écran, lumière douce le soir |
 | Faire durer la batterie | « Énergie », puis « Économie » |
 | Écrire une image ISO sur une clé | « Créer une clé USB » |
-| Faire une capture d'écran | Touche Impr. écran |
+| Capturer l'écran, le filmer ou en copier le texte | Touche Impr. écran |
 | Retrouver le terminal, le dessin ou les réglages techniques | Réglages, « Outils avancés » |
 | Éteindre | Bouton en haut à droite (Pixel OS), logo en haut à gauche (Mac), menu Démarrer (Windows 10) |
 
@@ -205,7 +205,7 @@ Votre modèle n'est pas reconnu ? Écrivez-nous avec sa référence exacte.
 - **« Musique et vidéos »** (VLC) lit les formats courants, dont le MP3 et le MP4, sans rien ajouter.
 - **« Photos »** affiche vos images. Un double-clic suffit.
 - **« Appareil photo »** utilise la webcam.
-- **Impr. écran** fait une capture de l'écran.
+- **« Capturer l'écran »**, ou la touche Impr. écran, prend tout l'écran ou une zone, filme, et copie le texte d'une image sans rien envoyer sur Internet.
 
 ### Pour créer
 

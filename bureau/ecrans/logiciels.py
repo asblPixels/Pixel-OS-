@@ -40,6 +40,11 @@ TRAITS = {
     'bulle': 'M4.5 5h15v11.5h-6L10 20v-3.5H4.5z',
     'curseurs': 'M7.2 4.5h9.6a3 3 0 0 1 0 6H7.2a3 3 0 0 1 0-6M7.2 13.5h9.6a3 3 0 0 1 0 6H7.2a3 3 0 0 1 0-6M7.4 7.5v.1M16.6 16.5v.1',
     'fleche': 'M4 12h14M13 6l6 6-6 6',
+    'capture': 'M4 8.5V4h4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+    'ecran': 'M3.5 5h17v11.5h-17zM12 16.5V20M8.5 20h7',
+    'zone': 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M11 4h2M11 20h2M4 11v2M20 11v2',
+    'texte': 'M5 7.5V5h14v2.5M12 5v14M9 19h6',
+    'rond': 'M12 12v.1',
 }
 # identifiant : (nom, dessin, couleur, lanceur posé par bureau/installer.sh, mots qui aident à le trouver)
 LOGICIELS = {
@@ -56,6 +61,7 @@ LOGICIELS = {
     'imprimante': ('Imprimantes', 'impr', GRIS, 'menu/imprimante', 'imprimer papier'),
     'scanner': ('Numériser', 'scan', CIEL, 'menu/scanner', 'scanner copie'),
     'camera': ('Appareil photo', 'cam', ROSE, 'menu/camera', 'webcam'),
+    'capture': ('Capturer l’écran', 'capture', VIOLET, 'menu/capture', 'impression capture copie image film filmer texte screenshot'),
     'calculatrice': ('Calculatrice', 'calc', ENCRE, 'menu/calculatrice', 'compter'),
     'logitheque': ('Logithèque', 'sac', VERT, 'menu/logitheque', 'installer logiciel application store magasin'),
     'aide': ('Aide', 'aide', BLEU, 'menu/aide', 'contact pixel’s secours'),

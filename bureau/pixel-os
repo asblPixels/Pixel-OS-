@@ -283,6 +283,11 @@ range_themes() {
 barre() {
   a_soi lxqt/globalkeyshortcuts.conf
   sed -i -E "s#^(Exec=pixel-os, applis|Exec=pixel-os-ecran, (applis|demarrer)|path=/panel/fancymenu/show_hide)\$#Exec=pixel-os-ecran, $menu_super#" "$config/lxqt/globalkeyshortcuts.conf"
+  # Jusqu'à la 0.9.7, Impr. écran ouvrait ScreenGrab. Une touche changée par la personne reste à elle.
+  if grep -qx 'Exec=screengrab, -f' "$config/lxqt/globalkeyshortcuts.conf"; then
+    sed -i 's/^Exec=screengrab, -f$/Exec=pixel-os-ecran, capture/' "$config/lxqt/globalkeyshortcuts.conf"
+    grep -q '^\[Shift%2BMeta%2BS\.' "$config/lxqt/globalkeyshortcuts.conf" || printf "\n[Shift%%2BMeta%%2BS.99]\nComment=Capture d'écran\nEnabled=true\nExec=pixel-os-ecran, capture\n" >> "$config/lxqt/globalkeyshortcuts.conf"
+  fi
   # Les applications épinglées dans la barre restent celles de la personne.
   epingles=$(awk '/^\[/ { garde = $0 == "[quicklaunch]" } garde' "$config/lxqt/panel.conf" 2>/dev/null) || true
   colore "$nous/apparences/$style/panel.conf" > "$config/lxqt/panel.conf"

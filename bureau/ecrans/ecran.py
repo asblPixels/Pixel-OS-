@@ -1,20 +1,23 @@
 """Les écrans de Pixel OS, à la forme du thème en cours.
 pixel-os-ecran service (à l'ouverture de session) | sudo (la question de sudo) | NOM (ouvre un écran, le referme s'il est ouvert)
-Noms : demarrer, recherche, centre, accueil, applis, maj, reglages
+Noms : demarrer, recherche, centre, accueil, applis, maj, reglages, capture
+texte IMAGE : copier le texte d'une photo
 actualise : l'apparence, le thème, la couleur ou le fond a changé"""
 import atexit, importlib.util, os, signal, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import Gio, GLib, Gtk
 
 # Chaque module donne une fonction bascule(nom) : ouvre l'écran, ou le referme.
-ECRANS = {'demarrer': 'menus', 'recherche': 'menus', 'centre': 'centre', 'accueil': 'accueil', 'applis': 'accueil', 'maj': 'maj', 'reglages': 'reglages'}
+ECRANS = {'demarrer': 'menus', 'recherche': 'menus', 'centre': 'centre', 'accueil': 'accueil', 'applis': 'accueil', 'maj': 'maj', 'reglages': 'reglages', 'capture': 'capture'}
 NOM, CHEMIN = 'be.asblpixels.PixelOS.Ecran', '/be/asblpixels/PixelOS/Ecran'
 INTERFACE = f'<node><interface name="{NOM}"><method name="Bascule"><arg type="s" direction="in"/></method></interface></node>'
 
 
 def bascule(quoi):
+    quoi, _, chemin = quoi.partition(':')
     if quoi == 'actualise':
         if importlib.util.find_spec('accueil'): importlib.import_module('accueil').actualise()
+    elif quoi == 'texte' and os.path.isfile(chemin): importlib.import_module('capture').bascule(quoi, chemin)
     elif quoi in ECRANS: importlib.import_module(ECRANS[quoi]).bascule(quoi)
 
 
@@ -25,8 +28,9 @@ def appel(_bus, _qui, _chemin, _interface, _methode, arguments, reponse):
 
 GLib.set_prgname('pixel-os-ecran')
 quoi = sys.argv[1] if len(sys.argv) > 1 else ''
-if quoi not in ('service', 'sudo', 'actualise', *ECRANS): sys.exit(__doc__)
-if quoi == 'actualise' or quoi in ECRANS:  # le service, déjà prêt, répond plus vite
+if quoi == 'texte' and len(sys.argv) > 2: quoi = f'texte:{os.path.abspath(sys.argv[2])}'
+if quoi not in ('service', 'sudo', 'actualise', *ECRANS) and not quoi.startswith('texte:'): sys.exit(__doc__)
+if quoi not in ('service', 'sudo'):  # le service, déjà prêt, répond plus vite
     try:
         bus = Gio.bus_get_sync(Gio.BusType.SESSION)
         bus.call_sync(NOM, CHEMIN, NOM, 'Bascule', GLib.Variant('(s)', (quoi,)), None, Gio.DBusCallFlags.NO_AUTO_START, 3000, None)
@@ -55,5 +59,5 @@ if quoi == 'service':
     sante.commence()
 else:  # sans service : cet écran seul, jusqu'à ce qu'on le ferme
     bascule(quoi)
-    GLib.timeout_add(500, lambda: any(f.get_visible() for f in Gtk.Window.list_toplevels()) or Gtk.main_quit())
+    GLib.timeout_add(500, lambda: any(f.get_visible() for f in Gtk.Window.list_toplevels()) or 'capture' in sys.modules and sys.modules['capture'].occupe() or Gtk.main_quit())
 Gtk.main()

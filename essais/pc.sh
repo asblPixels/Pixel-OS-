@@ -79,13 +79,14 @@ glisse() { # programme d'essai, attente
   printf '[Desktop Entry]\nType=Application\nName=Essai\nExec=sh -c "sleep %s; exec /usr/local/bin/essai"\n' "$2" > "$m/etc/xdg/autostart/essai.desktop"
   umount "$m"; losetup -d "$b"
 }
-case $cas in deux-go) glisse memoire.py 90 ;; windows) glisse recupere.sh 60 ;; esac # mémoire pleine ; photo à reprendre à Windows
+case $cas in vide-bios) glisse capture.sh 60 ;; deux-go) glisse memoire.py 90 ;; windows) glisse recupere.sh 60 ;; esac # mémoire pleine ; photo à reprendre à Windows
 lance disque; photo 5-demarrage
 case $cas in chiffre*) sleep 20; photo 5-mot-de-passe; secret ;; esac
 sleep 120; photo 6-bureau; sleep 60; photo 7-bureau
 if [ "$cas" = deux-go ]; then for n in 1 2 3 4; do sleep 45; photo "7-memoire-$n"; done; fi
 arrete eteindre
-if [ -n "$autre" ]; then lance disque; vm touche end up ret; sleep 8; photo 8-autre-systeme; arrete quitter; fi
+if [ -n "$autre" ]; then "$ici/vm.sh" "$pc" "$mode" disque; sleep 7; photo 8-menu; vm touche end ret; sleep 8; photo 9-autre-systeme; arrete quitter; # le menu n'attend que 10 s
+  fi
 
 # Ce que le système a noté pendant son premier allumage.
 b=$(losetup -fP --show "$pc/disque.raw"); udevadm settle
@@ -110,6 +111,7 @@ journalctl -D "$m/var/log/journal" -p err --no-pager > "$sortie/$cas-erreurs.txt
 journalctl -D "$m/var/log/journal" --no-pager 2>/dev/null | grep -E 'Failed to start|dumped core|Out of memory' | sort -u > "$sortie/$cas-pannes.txt" || true
 note "Journal : $(journalctl -D "$m/var/log/journal" --no-pager 2>/dev/null | wc -l) lignes. Services en échec ou programmes plantés :"
 note "$(sed 's/^.* pixel-os //' "$sortie/$cas-pannes.txt" | sort -u | head -n 20)"
+if [ "$cas" = vide-bios ]; then note "$(cat "$m/var/tmp/essai-capture.txt")"; juge "film et texte d'image prêts" grep -q "film : oui" "$m/var/tmp/essai-capture.txt"; fi
 if [ "$cas" = windows ]; then note "$(cat "$m/var/tmp/essai-windows.txt")"; juge "photo de Windows récupérée" grep -qx 'une photo' "$m/home/pixel/Images/Été à Mons.jpg"; juge "Windows toujours identique" diff "$pc/avant" <(empreintes); fi
 if [ "$cas" = deux-go ]; then note "$(cat "$m/var/tmp/essai-memoire.txt")"; juge "mémoire pleine : jamais plus de 5 s sans réponse" grep -q 'OK$' "$m/var/tmp/essai-memoire.txt"; fi
 umount "$m"; losetup -d "$b"
