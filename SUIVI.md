@@ -32,10 +32,10 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 
 | Essai | Résultat | Version | À refaire si |
 |---|---|---|---|
-| Installation sur disque vide, BIOS et UEFI | ✅ jusqu'au bureau | 0.9.3 | `cle-usb/installe`, `cle-usb/fabriquer.sh` |
-| Installation avec Secure Boot | ✅ jusqu'au bureau | 0.9.3 | idem |
-| À côté d'un Windows simulé | ✅ ses partitions restent identiques, les deux systèmes démarrent | 0.9.3 | `cle-usb/installe` |
-| Windows sans place libre | ✅ Enter et 1 n'effacent rien | 0.9.3 | `cle-usb/installe` |
+| Installation sur disque vide, BIOS, UEFI et 2 Go de mémoire | ✅ jusqu'au bureau, aucune panne au journal | 0.9.8 | `cle-usb/installe`, `cle-usb/fabriquer.sh` |
+| Installation avec Secure Boot | ✅ jusqu'au bureau | 0.9.8 | idem |
+| À côté d'un Windows ou d'un Ubuntu simulé | ✅ partitions identiques au bit près, Pixel OS démarre | 0.9.8 | `cle-usb/installe` |
+| Windows ou Ubuntu sans place libre | ✅ 1 n'écrit rien (Ubuntu) ; Enter et 1 n'effacent rien (Windows, 0.9.3) | 0.9.8 | `cle-usb/installe` |
 | Chiffres belges, avec et sans Maj | ✅ | 0.9.3 | `cle-usb/installe` |
 | Essayer sans installer, BIOS et Secure Boot | ✅ bureau ouvert, 0 écriture, même après un arrêt brutal | 0.9.4, image d'essai | `cle-usb/fabriquer.sh` |
 | Menu de la clé, BIOS, UEFI et Secure Boot | ✅ | 0.9.4, image d'essai | `cle-usb/fabriquer.sh`, `cle-usb/menu.png` |
@@ -75,10 +75,10 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Réglages : sortie du son, micro, résolution, second écran, messages | ⚠️ page vue et commandes vérifiées avec un faux son et deux faux écrans, retour après 15 s ; jamais sur deux vrais écrans | 0.9.8 | `bureau/ecrans/appareils.py`, `bureau/ecrans/reglages.py`, `bureau/pixel-os` |
 | « Capturer l'écran » : écran, zone, film, texte | ⚠️ vus en session sur LXQt 2.1 d'Ubuntu, en 1366 × 768 : Impr. écran et Maj+Win+S, copie, enregistrement, film H.264 relu par FFmpeg, même après un arrêt brutal, texte français accentué, clic droit dans Fichiers, ajout de Tesseract d'un clic. Micro simulé. Pas essayé : vrai micro, VLC et téléphone, deux écrans, effets riches, paquets de Debian (tailles relevées sur les mêmes versions d'Ubuntu) | 0.9.8 | `bureau/ecrans/capture.py`, `bureau/ecrans/ecran.py`, `bureau/xdg/lxqt/globalkeyshortcuts.conf`, `logiciels/liste.txt` |
 | Mises à jour signées (`recoit` dans `maj/pixel-os-maj`) | ⚠️ avec une clé d'essai : bonne signature acceptée ; fichier changé, autre clé et vieille version renommée refusés ; pas encore publiée : réessaie plus tard. Signature par GitHub jamais lancée | 0.9.8 | `maj/pixel-os-maj`, `.github/workflows/mise-a-jour.yml` |
-| Mémoire pleine : avis, puis fermeture du plus lourd | ⚠️ décision de l'avis vérifiée avec de fausses mesures ; blocage en cours d'essai sur un PC virtuel de 2 Go | 0.9.8 | `bureau/ecrans/sante.py`, `bienvenue/installer.sh` |
+| Mémoire pleine : avis, puis fermeture du plus lourd | ✅ PC virtuel de 2 Go : un programme trop gourmand est fermé en 5 s, 0,2 s d'attente au pire, la session reste. Avis vérifié avec de fausses mesures seulement | 0.9.8 | `bureau/ecrans/sante.py`, `bienvenue/installer.sh` |
 | Envoyer à un appareil proche (LocalSend) | ❌ jamais installé : Flathub est refusé d'ici. Réglages et question vus en session | 0.9.8 | `logiciels/pixel-os-logiciels`, `logiciels/liste.txt` |
 | Mise à jour du BIOS | ⚠️ avec un faux `fwupdmgr` : trouvé, rien à faire, sans Internet, pose ; la liste Secure Boot est écartée. Jamais sur un vrai BIOS | 0.9.8 | `bienvenue/pixel-os-bios` |
-| « Installer et chiffrer » | en cours d'essai sur PC virtuel (`essais/pc.sh chiffre`) | 0.9.8 | `cle-usb/installe`, `cle-usb/fabriquer.sh` |
+| « Installer et chiffrer » | ✅ PC virtuels, seul avec Secure Boot et à côté de Windows : mot de passe trop court refusé, clavier belge, ouverture jusqu'à la session. Un mot de passe faux affiche encore un message anglais | 0.9.8 | `cle-usb/installe`, `cle-usb/fabriquer.sh` |
 | « Réparer » | ⚠️ outil essayé sur le même PC virtuel : imprimante en pause, service arrêté, installation coupée, place, réseau relancé. Page vue en session. Pas essayé : clic « Réparer » jusqu'au bout, son, Wi-Fi | 0.9.7.1 | `bienvenue/pixel-os-repare`, `bienvenue/pixel-os-bienvenue` |
 | « Récupérer depuis Windows » | ⚠️ `essais/windows.py` ✅ sur un faux disque : accents, noms déjà pris, liens, fichier illisible, OneDrive en ligne, favoris, arrêt, relance, place. Page vue et cliquée en session, avec de faux `lsblk` et `udisksctl`. Jamais essayé : vrai disque NTFS, vrai OneDrive, vrai BitLocker, Brave ouvert ensuite avec ces favoris | 0.9.8 | `bienvenue/pixel-os-windows`, `bienvenue/pixel-os-bienvenue`, `belgique/favoris.py` |
 | Réglages façon Windows 10 | ✅ s'ouvrent de nouveau ; cassés dans la 0.9.7.1 (`reparer` pris pour une page) | 0.9.8 | `bureau/ecrans/reglages.py` |
