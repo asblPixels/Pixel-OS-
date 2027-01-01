@@ -41,6 +41,7 @@ Type : nouveautés et corrections
 - **Pix prévient avant la panne** : disque qui fatigue, disque presque plein ou batterie usée, un message clair propose quoi faire. Rien ne part de votre ordinateur.
 - **Son, écran et messages dans nos Réglages** : où sort le son, quel micro, la résolution, le second écran, la place et la durée des messages se choisissent sans ouvrir un autre programme. Un écran mal réglé revient tout seul après 15 secondes.
 - **Un petit PC ne se fige plus quand la mémoire est pleine** : Pix prévient à temps pour enregistrer. Ensuite, le programme le plus lourd se ferme, au lieu de tout bloquer.
+- **Envoyer un fichier à un appareil proche** : avec LocalSend, sans câble ni compte, vers un iPhone, un téléphone Android, Windows ou un Mac. Un clic dans les Réglages l'ajoute. Les fichiers restent chez vous, sur votre Wi-Fi.
 
 ## Pixel OS 0.9.7.1
 

@@ -10,4 +10,5 @@ onboard|oui|Aide à la vue|Onboard|Clavier à l'écran|onboard onboard-data
 redshift|oui|Aide à la vue|Redshift|Lumière douce le soir|redshift
 cleusb|oui|Quotidien|ISO Image Writer|Créer une clé USB à partir d'une image ISO|isoimagewriter
 qbittorrent|non|Internet|qBittorrent|Télécharger des torrents|qbittorrent
+partage|non|Quotidien|LocalSend|Envoyer un fichier à un téléphone ou un ordinateur proche, sans câble ni compte|flatpak:org.localsend.localsend_app
 bitwarden|non|Internet|Bitwarden|Coffre à mots de passe en ligne|flatpak:com.bitwarden.desktop

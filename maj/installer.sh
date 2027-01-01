@@ -24,6 +24,8 @@ install -m 644 "$ici"/pixel-os-maj.service "$ici"/pixel-os-maj.timer "$ici"/pixe
 install -D -m 644 "$ici/${regle##*/}" "$regle"
 mkdir -p "${lanceur%/*}"
 printf '[Desktop Entry]\nType=Application\nName=Mises à jour\nComment=Voir s’il y a des nouveautés\nExec=pixel-os-ecran maj\nTryExec=pixel-os-ecran\nIcon=system-software-update\nCategories=Settings;DesktopSettings;Qt;LXQt;\n' > "$lanceur"
+# La liste des logiciels à ajouter suit les mises à jour. Ici, car la version déjà installée ne connaît pas encore ce module.
+[ "${1:-}" != --fichiers ] || sh "$ici/../logiciels/installer.sh" --fichiers
 # Les autres systèmes du PC dans le menu de démarrage. Pendant la fabrication de la clé, le PC n'est pas le bon.
 install -m 755 "$ici/pixel-os-demarrage" "$demarrage"
 install -D -m 644 -t /usr/share/pixel-os-demarrage "$ici/menu/choix.png" "$ici/menu/choix.txt"
