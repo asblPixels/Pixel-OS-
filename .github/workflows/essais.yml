@@ -50,12 +50,15 @@ jobs:
       - name: ${{ matrix.cas }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf imagemagick ntfs-3g dosfstools fdisk grub-common grub-efi-amd64-bin
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf imagemagick ntfs-3g dosfstools fdisk grub-common grub-efi-amd64-bin cryptsetup-bin
           sudo essais/pc.sh ${{ matrix.cas }} pixel-os.iso photos
       - if: always()
         run: |
           sudo chown -R "$USER" photos
           cat photos/bilan.txt >> "$GITHUB_STEP_SUMMARY"
+          # Une planche de toutes les photos, dans le journal : base64 -d la rend, sans rien télécharger d'autre.
+          montage photos/*.png -tile 3x -geometry 560x420+4+4 -label '%t' -quality 55 /tmp/planche.jpg
+          echo "PLANCHE $(base64 -w0 /tmp/planche.jpg)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

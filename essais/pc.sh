@@ -36,6 +36,7 @@ if [ -n "$autre" ]; then
   if [ $autre = windows ]; then mkfs.ntfs -Q -q -L Windows "${b}p3"; else mkfs.ext4 -qF "${b}p3"; fi
   mount "${b}p3" "$m"
   if [ $autre = windows ]; then mkdir -p "$m/Windows/System32" "$m/Users/Test/Pictures"
+  printf 'une photo' > "$m/Users/Test/Pictures/Été à Mons.jpg"
   else mkdir -p "$m/etc" "$m/usr/lib" "$m/boot/grub"; printf 'NAME="Ubuntu"\nPRETTY_NAME="Ubuntu 24.04.3 LTS"\nID=ubuntu\n' | tee "$m/etc/os-release" > "$m/usr/lib/os-release"; fi
   head -c 300M /dev/urandom > "$m/photos.bin"; umount "$m"
   printf 'echo "=== %s A DEMARRE ==="\nsleep 9999\n' "${autre^^}" > "$pc/g.cfg"
@@ -71,14 +72,14 @@ if vit; then photo 4-bloque; note "❌ l'installation ne finit pas en 15 minutes
 note "✅ installation finie, puis PC éteint ($((($(date +%s) - debut) / 60)) min)"
 [ -z "$autre" ] || juge "les trois partitions de $autre sont identiques au bit près" diff "$pc/avant" <(empreintes)
 
-if [ "$cas" = deux-go ]; then # un programme prend toute la mémoire : le reste doit continuer à répondre
-  b=$(losetup -fP --show "$pc/disque.raw"); udevadm settle; m=$(mktemp -d); mount "$(blkid -t LABEL=pixel-os -o device "$b"p*)" "$m"
-  install -m 755 "$ici/memoire.py" "$m/usr/local/sbin/essai-memoire"
-  printf '[Service]\nUser=pixel\nExecStart=/usr/local/sbin/essai-memoire\n' > "$m/etc/systemd/system/essai-memoire.service"
-  printf '[Timer]\nOnBootSec=150\n[Install]\nWantedBy=timers.target\n' > "$m/etc/systemd/system/essai-memoire.timer"
-  ln -s ../essai-memoire.timer "$m/etc/systemd/system/timers.target.wants/essai-memoire.timer"
+# Ce qui se lance tout seul à l'ouverture de la session, comme un programme de la personne.
+glisse() { # programme d'essai, attente
+  local b m; b=$(losetup -fP --show "$pc/disque.raw"); udevadm settle; m=$(mktemp -d); mount "$(blkid -t LABEL=pixel-os -o device "$b"p*)" "$m"
+  install -m 755 "$ici/$1" "$m/usr/local/bin/essai"; mkdir -p "$m/etc/xdg/autostart"
+  printf '[Desktop Entry]\nType=Application\nName=Essai\nExec=sh -c "sleep %s; exec /usr/local/bin/essai"\n' "$2" > "$m/etc/xdg/autostart/essai.desktop"
   umount "$m"; losetup -d "$b"
-fi
+}
+case $cas in deux-go) glisse memoire.py 90 ;; windows) glisse recupere.sh 60 ;; esac # mémoire pleine ; photo à reprendre à Windows
 lance disque; photo 5-demarrage
 case $cas in chiffre*) sleep 20; photo 5-mot-de-passe; secret ;; esac
 sleep 120; photo 6-bureau; sleep 60; photo 7-bureau
@@ -91,7 +92,15 @@ b=$(losetup -fP --show "$pc/disque.raw"); udevadm settle
 racine=$(blkid -t LABEL=pixel-os -o device "$b"p* | head -n 1); m=$(mktemp -d)
 case $cas in chiffre*) # seul le noyau se lit ; le reste est fermé, et le journal avec
   juge "disque chiffré" blkid -t TYPE=crypto_LUKS -o device "$b"p*
-  mount -o ro,noload "$racine" "$m"; note "Lisible sans mot de passe : $(ls "$m" | tr '\n' ' ')"
+  mount -o ro,noload "$racine" "$m"; note "Lisible sans mot de passe : $(ls "$m" | tr '\n' ' ')"; umount "$m"
+  coffre=$(blkid -t TYPE=crypto_LUKS -o device "$b"p*)
+  # Les touches tapées donnent un mot ou l'autre, selon le clavier que Pix a compris.
+  for essai in 'belge:azerty&ém' 'belge, chiffres:azerty12m' 'américain:qwerty12;'; do
+    if printf %s "${essai#*:}" | cryptsetup open --key-file - "$coffre" essai-pixel 2>/dev/null; then note "Clavier du mot de passe : ${essai%%:*}"; break; fi
+  done
+  mount -o ro,noload /dev/mapper/essai-pixel "$m"
+  juge "le PC chiffré s'est ouvert jusqu'à la session" grep -rqs . "$m/home/pixel/.config/pixel-os"
+  umount "$m"; cryptsetup close essai-pixel
   losetup -d "$b"; exit $defaut ;;
 esac
 mount -o ro,noload "$racine" "$m"
@@ -99,7 +108,9 @@ juge "version $(cat "$ici/../version")" diff "$ici/../version" "$m/opt/pixel-os/
 juge "session ouverte" grep -rqs . "$m/home/pixel/.config/pixel-os"
 journalctl -D "$m/var/log/journal" -p err --no-pager > "$sortie/$cas-erreurs.txt" 2>/dev/null || true
 journalctl -D "$m/var/log/journal" --no-pager 2>/dev/null | grep -E 'Failed to start|dumped core|Out of memory' | sort -u > "$sortie/$cas-pannes.txt" || true
-note "Services en échec ou programmes plantés : $(wc -l < "$sortie/$cas-pannes.txt")"
+note "Journal : $(journalctl -D "$m/var/log/journal" --no-pager 2>/dev/null | wc -l) lignes. Services en échec ou programmes plantés :"
+note "$(sed 's/^.* pixel-os //' "$sortie/$cas-pannes.txt" | sort -u | head -n 20)"
+if [ "$cas" = windows ]; then note "$(cat "$m/var/tmp/essai-windows.txt")"; juge "photo de Windows récupérée" grep -qx 'une photo' "$m/home/pixel/Images/Été à Mons.jpg"; juge "Windows toujours identique" diff "$pc/avant" <(empreintes); fi
 if [ "$cas" = deux-go ]; then note "$(cat "$m/var/tmp/essai-memoire.txt")"; juge "mémoire pleine : jamais plus de 5 s sans réponse" grep -q 'OK$' "$m/var/tmp/essai-memoire.txt"; fi
 umount "$m"; losetup -d "$b"
 exit $defaut
