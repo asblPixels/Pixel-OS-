@@ -1,6 +1,6 @@
 # Suivi de Pixel OS
 
-État au **2 janvier 2027**, version 0.9.8.2 en préparation, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **2 janvier 2027**, version 0.9.8.2 en préparation, **Release Candidate**. Le détail des essais et des décisions ; pour reprendre, lire [REPRISE.md](REPRISE.md). À tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
