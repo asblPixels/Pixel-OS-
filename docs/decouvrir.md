@@ -19,7 +19,7 @@ Voici à quoi ressemble Pixel OS et ce qu'il contient. Tout ce que vous voyez ic
 
 ## Le bureau
 
-Une barre fine en haut, vos applications en bas, et rien d'autre.
+Une barre fine en haut, vos applications en bas, et rien d'autre. La pastille aux deux yeux, en haut à gauche, c'est Pix : il ouvre vos applications.
 
 <img src="bureau.png" width="800" alt="Le bureau de Pixel OS : l'accueil en tuiles, Pix qui salue, une barre fine en haut avec Applications et l'heure, et un dock arrondi en bas">
 
@@ -45,13 +45,13 @@ LibreOffice complète Plume pour les tableaux et les présentations. Au premier 
 
 Pixel OS, façon Windows 10, façon Windows 11, façon Mac, et les trois de Pixstyle, en verre dépoli : Givre, Obsidienne et Prisme. Le changement est immédiat, sans redémarrer.
 
-<img src="pixstyle.jpg" width="100%" alt="Trois bureaux côte à côte. Givre : clair, un bonjour au centre et un dock en bas. Obsidienne : sombre, une grande horloge et un dock à gauche. Prisme : coloré, une seule barre en bas.">
+<img src="pixstyle.jpg" width="100%" alt="Trois bureaux côte à côte. Givre : clair, un bonjour au centre et un dock en bas. Obsidienne : sombre, une grande horloge et un dock à gauche. Prisme : clair, une seule barre en bas, avec Pix à gauche.">
 
 Chaque apparence a ses icônes : celles de Pix, façon Windows ou façon Mac. Vous pouvez aussi les mélanger, dans les Réglages. Sur un PC modeste, le flou laisse la place à un fond uni, plus rapide.
 
 <table>
-<tr><td><img src="bureau.png" alt="Façon Pixel OS : accueil en tuiles, barre en haut et dock en bas"></td><td><img src="windows.png" alt="Façon Windows 10 : barre des tâches en bas, menu ouvert à gauche"></td><td><img src="mac.png" alt="Façon Mac : barre claire en haut, dock clair et boutons ronds à gauche de la fenêtre"></td></tr>
-<tr><td align="center"><b>Pixel OS</b></td><td align="center"><b>Façon Windows 10</b></td><td align="center"><b>Façon Mac</b></td></tr>
+<tr><td><img src="bureau.png" alt="Façon Pixel OS : accueil en tuiles, barre en haut et dock en bas"></td><td><img src="windows.png" alt="Façon Windows 10 : barre des tâches en bas, menu ouvert à gauche"></td><td><img src="windows11.png" alt="Façon Windows 11 : barre de verre détachée du bord, Pix à gauche, applications au milieu"></td><td><img src="mac.png" alt="Façon Mac : barre claire en haut, dock clair et boutons ronds à gauche de la fenêtre"></td></tr>
+<tr><td align="center"><b>Pixel OS</b></td><td align="center"><b>Façon Windows 10</b></td><td align="center"><b>Façon Windows 11</b></td><td align="center"><b>Façon Mac</b></td></tr>
 </table>
 
 ## Clair ou sombre
@@ -69,7 +69,7 @@ Une application déjà ouverte peut demander d'être fermée puis rouverte pour 
 
 Rangés par famille : les sobres pour le travail, Boussu, Pix en action, le logo Pixel OS, le cyberpunk, Pixelle, la Belgique (dont Manneken-Pix), Pix et Pixelle ensemble, et des paysages plus sobres.
 
-<img src="fonds.jpg" width="800" alt="Les 94 fonds d'écran, rangés en neuf familles">
+<img src="fonds.jpg" width="800" alt="Un aperçu des fonds d'écran, rangés par famille">
 
 ## Et le reste
 

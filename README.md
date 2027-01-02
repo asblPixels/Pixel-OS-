@@ -1,12 +1,12 @@
 <div align="center">
 
-# Pixel OS
+# Pixel OS 1.0
 
-<img src="docs/images/accueil-cafe.jpg" width="100%" alt="Un ordinateur portable et une tasse de café fumante. Faites-vous un café. On s’occupe du reste. Installé, réglé avec vous et à jour en moins de 10 minutes.">
+<img src="docs/images/accueil-cafe.jpg" width="100%" alt="Un ordinateur portable sous Pixel OS et une tasse de café aux yeux de Pix. Faites-vous un café. On s’occupe du reste. Installé, réglé avec vous et à jour en moins de 10 minutes.">
 
 ### Votre PC, prêt en moins de 10 minutes.
 
-Notre but : le système le plus facile à utiliser au quotidien.
+Le système belge, gratuit et en français, qui redonne une vie à votre ordinateur.
 
 **[Je l'essaie](docs/essayer.md)** &nbsp;·&nbsp; **[Je l'installe](#on-commence-)** &nbsp;·&nbsp; **[On me l'installe](#aide-et-contact)**
 
@@ -24,39 +24,31 @@ Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape pa
 
 <br>
 
-## Pix ne vous laisse jamais seul
+## Sept apparences, un clic pour changer
 
-<img src="docs/images/pix.jpg" width="100%" alt="L’écran de Pix, vu de biais : il propose de choisir clair ou sombre, une couleur et un style. En bas, toutes les étapes.">
+<img src="docs/images/sept-apparences.jpg" width="100%" alt="Les sept apparences : Givre, Obsidienne, Prisme, Pixel OS, façon Windows 10, façon Windows 11 et façon Mac.">
 
-**Il explique, vous décidez.** Mot de passe, Internet, pilotes, couleurs, confort des yeux, protection : une question à la fois, avec des mots simples. Vous passez une étape ? Aucun souci, tout se change plus tard.
-
-<br>
-
-## Vous êtes déjà chez vous
-
-<img src="docs/images/quatre-styles.jpg" width="100%" alt="Quatre écrans en cascade : façon Pixel OS, façon Mac, façon Windows 11 et façon Windows 10.">
-
-**Quatre styles, un clic pour changer.** Gardez vos habitudes, ou prenez les nôtres.
+**Gardez vos habitudes, ou prenez les nôtres.** Trois apparences en verre dépoli, la nôtre, et trois qui ressemblent à ce que vous connaissez. Partout, la pastille aux deux yeux, c'est Pix : cliquez, et vos applications s'ouvrent.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/facon-windows.jpg" width="100%" alt="Gros plan de biais sur le menu façon Windows 10, ses tuiles en relief."><br><b>Façon Windows 10 ou 11</b><br>Le menu, la barre, la recherche : tout est là où votre main va déjà.</td>
-<td width="50%" valign="top"><img src="docs/images/facon-mac.jpg" width="100%" alt="Gros plan de biais sur l’écran façon Mac, avec la recherche au centre et le dock."><br><b>Façon Mac</b><br>Un dock, une recherche au centre, et rien qui dépasse.</td>
+<td width="50%" valign="top"><img src="docs/images/facon-windows.jpg" width="100%" alt="Gros plan de biais sur la façon Windows 11 : le menu ouvert, le bonjour et la recherche sur un fond clair."><br><b>Façon Windows 10 ou 11</b><br>Le menu, la barre, les icônes : tout est là où votre main va déjà.</td>
+<td width="50%" valign="top"><img src="docs/images/facon-mac.jpg" width="100%" alt="La façon Mac, vue de biais : la recherche au centre, le dock en bas, des collines colorées."><br><b>Façon Mac</b><br>Une barre en haut, un dock en bas, une recherche au milieu.</td>
 </tr>
 </table>
 
 <br>
 
-## Que voulez-vous faire ?
+## Pix ne vous laisse jamais seul
 
-<img src="docs/images/accueil.jpg" width="100%" alt="L’accueil de Pixel OS vu de biais : de grandes tuiles en relief, Aller sur Internet, Écrire, Mes démarches, et Pix qui salue.">
+<img src="docs/images/pix.jpg" width="100%" alt="L’écran de Pix, vu de biais : il propose de choisir clair ou sombre, une couleur et l’une des sept apparences. En bas, toutes les étapes.">
 
-**L'accueil vous pose la question, et vous cliquez sur la réponse.** Écrire une lettre, retrouver une photo, faire une démarche : les logiciels sont déjà installés.
+**Il explique, vous décidez.** Mot de passe, Internet, pilotes, couleurs, confort des yeux, protection : une question à la fois, avec des mots simples. Vous passez une étape ? Aucun souci, tout se change plus tard.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/applications.jpg" width="100%" alt="Très gros plan sur les icônes des applications : Plume, Tableur, Photos, Musique, Vidéos."><br><b>Tout est compris</b><br>Documents, courriel, photos, musique, films. Sans abonnement.</td>
-<td width="50%" valign="top"><img src="docs/images/reglages.jpg" width="100%" alt="La fenêtre des Réglages flotte devant le bureau, vue de biais."><br><b>À votre façon</b><br>Des réglages en images, avec des noms que l'on comprend. Même la couleur des dossiers se choisit.</td>
+<td width="50%" valign="top"><img src="docs/images/applications.jpg" width="100%" alt="Gros plan sur la grille des applications : Tableur, Présentations, Internet, Courriel, Fichiers, Musique."><br><b>Tout est compris</b><br>Documents, courriel, photos, musique, films. Sans abonnement.</td>
+<td width="50%" valign="top"><img src="docs/images/reglages.jpg" width="100%" alt="Les Réglages en gros plan : les sept apparences, clair ou sombre, et les couleurs."><br><b>À votre façon</b><br>Des réglages en images, avec des noms que l'on comprend. Trois styles d'icônes, huit couleurs.</td>
 </tr>
 </table>
 
@@ -78,8 +70,8 @@ Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape pa
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/mise-a-jour.jpg" width="100%" alt="Gros plan sur un message : Nouveautés à installer, Pixel OS 0.9.7.1, avec les boutons Mettre à jour, Détails et Plus tard."><br><b>Des mises à jour claires</b><br>Un message dit ce qui change. Vous cliquez, et vous continuez : rien à redémarrer.</td>
-<td width="50%" valign="top"><img src="docs/images/alerte.jpg" width="100%" alt="Gros plan sur un message : Votre disque fatigue. Copiez vos documents sur un disque externe dès aujourd’hui. Boutons Sauvegarder et Plus tard."><br><b>Prévenu avant la panne</b> <sub>bientôt, avec la 0.9.8</sub><br>Disque fatigué, disque presque plein ou batterie usée : Pix vous le dit à temps.</td>
+<td width="50%" valign="top"><img src="docs/images/mise-a-jour.jpg" width="100%" alt="Gros plan sur un message : Nouveautés à installer, Pixel OS 1.0, avec les boutons Mettre à jour, Détails et Plus tard."><br><b>Des mises à jour claires</b><br>Un message dit ce qui change. Vous cliquez, et vous continuez : rien à redémarrer.</td>
+<td width="50%" valign="top"><img src="docs/images/alerte.jpg" width="100%" alt="Gros plan sur un message : Votre disque fatigue. Copiez vos documents sur un disque externe dès aujourd’hui. Boutons Sauvegarder et Plus tard."><br><b>Prévenu avant la panne</b><br>Disque fatigué, disque presque plein ou batterie usée : Pix vous le dit à temps.</td>
 </tr>
 </table>
 
@@ -94,13 +86,13 @@ Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape pa
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/images/pilotes.jpg" width="100%" alt="L’étape « Pilotes » de Pix, vue de biais : la carte graphique, le réseau et le son sont prêts, il manque le pilote du Wi-Fi."><br><b>Les pilotes, trouvés pour vous</b><br>Pix montre ce qui manque et l'installe, pilotes des fabricants compris.</td>
-<td width="50%" valign="top"><img src="docs/images/son-ecran.jpg" width="100%" alt="La page « Son et écran » des Réglages, vue de biais : volume, sortie du son, second écran, place et durée des messages."><br><b>Son et écran au même endroit</b> <sub>bientôt, avec la 0.9.8</sub><br>Casque, télévision, projecteur : vous choisissez dans une liste. Image illisible ? Elle revient seule après 15 secondes.</td>
+<td width="50%" valign="top"><img src="docs/a-propos.png" width="100%" alt="La page d’aide : téléphone, WhatsApp, e-mail et site de l’ASBL Pixel’s."><br><b>De vraies personnes</b><br>L'aide est à Boussu. La page « À propos » des Réglages réunit la fiche complète de votre PC : elle nous dit tout de suite de quoi il s'agit.</td>
 </tr>
 </table>
 
 <br>
 
-## 94 fonds d'écran, et une famille
+## 97 fonds d'écran, et une famille
 
 <img src="docs/images/fonds.jpg" width="100%" alt="Un mur de fonds d’écran vu de biais : Pix en cuisine, au skate, à la mine, devant la friterie, Pixelle sur un arc-en-ciel, et des fonds sobres au nom de Pixel OS.">
 
@@ -119,27 +111,28 @@ Vous lancez l'installation. Pix règle ensuite l'ordinateur avec vous, étape pa
 </table>
 
 > [!NOTE]
-> **Release Candidate : la dernière étape avant la version 1.0.** Pixel OS est fonctionnel. Il reste quelques soucis d'interface : des ralentissements et des clics parfois mal pris en compte. Comme avant toute installation, sauvegardez d'abord vos fichiers.
+> **Version 1.0, la première version finale.** Elle contient toutes les nouveautés et corrections publiées depuis le début. Comme avant toute installation, sauvegardez d'abord vos fichiers.
 
 <details>
 <summary><b>Voir toutes les captures en entier</b></summary>
 
 <table>
-<tr><td width="50%" align="center"><img src="docs/bureau.png" alt="Le bureau"><br>Le bureau</td><td width="50%" align="center"><img src="docs/menu.png" alt="Les applications"><br>Les applications</td></tr>
+<tr><td width="50%" align="center"><img src="docs/bureau.png" alt="Pixel OS"><br>Pixel OS</td><td width="50%" align="center"><img src="docs/menu.png" alt="Les applications"><br>Les applications</td></tr>
 <tr><td width="50%" align="center"><img src="docs/windows.png" alt="Façon Windows 10"><br>Façon Windows 10</td><td width="50%" align="center"><img src="docs/windows11.png" alt="Façon Windows 11"><br>Façon Windows 11</td></tr>
 <tr><td width="50%" align="center"><img src="docs/mac.png" alt="Façon Mac"><br>Façon Mac</td><td width="50%" align="center"><img src="docs/reglages.png" alt="Réglages"><br>Réglages</td></tr>
 <tr><td width="50%" align="center"><img src="docs/fichiers.png" alt="Thème clair"><br>Thème clair</td><td width="50%" align="center"><img src="docs/sombre.png" alt="Thème sombre"><br>Thème sombre</td></tr>
 <tr><td width="50%" align="center"><img src="docs/plume.png" alt="Plume"><br>Plume</td><td width="50%" align="center"><img src="docs/tableur.png" alt="Tableur"><br>Tableur</td></tr>
 <tr><td width="50%" align="center"><img src="docs/reparer.png" alt="Réparer mon ordinateur"><br>Réparer mon ordinateur</td><td width="50%" align="center"><img src="docs/protection.png" alt="Protection"><br>Protection</td></tr>
-<tr><td width="50%" align="center"><img src="docs/pilotes.png" alt="Pilotes"><br>Pilotes</td><td width="50%" align="center"><img src="docs/mise-a-jour.png" alt="Message de mise à jour"><br>Message de mise à jour</td></tr>
-<tr><td width="50%" align="center"><img src="docs/son-ecran.png" alt="Son et écran"><br>Son et écran (0.9.8)</td><td width="50%" align="center"><img src="docs/alerte.png" alt="Alerte avant la panne"><br>Alerte avant la panne (0.9.8)</td></tr>
-<tr><td width="50%" align="center"><img src="docs/connexion.png" alt="Connexion"><br>Connexion</td><td width="50%" align="center"><img src="docs/a-propos.png" alt="Aide et contact"><br>Aide et contact</td></tr>
+<tr><td width="50%" align="center"><img src="docs/pilotes.png" alt="Pilotes"><br>Pilotes</td><td width="50%" align="center"><img src="docs/connexion.png" alt="Connexion"><br>Connexion</td></tr>
+<tr><td width="50%" align="center"><img src="docs/mise-a-jour.png" alt="Message de mise à jour"><br>Message de mise à jour</td><td width="50%" align="center"><img src="docs/alerte.png" alt="Alerte avant la panne"><br>Alerte avant la panne</td></tr>
 <tr><td width="50%" align="center"><img src="docs/menu-cle.png" alt="Menu de la clé USB"><br>Menu de la clé USB</td><td width="50%" align="center"><img src="docs/choix.png" alt="Choix au démarrage"><br>Choix au démarrage</td></tr>
 </table>
 
+<img src="docs/pixstyle.jpg" width="800" alt="Givre, Obsidienne et Prisme, les trois apparences en verre dépoli">
+
 <img src="docs/installation.png" width="800" alt="Trois temps de l'installation : Enter, la barre de progression, puis « C'est prêt ! »">
 
-<img src="docs/fonds.jpg" width="800" alt="Les 94 fonds d'écran, rangés en neuf familles">
+<img src="docs/fonds.jpg" width="800" alt="Un aperçu des fonds d'écran, rangés par famille">
 
 </details>
 
@@ -253,7 +246,8 @@ Pour les documents, nous utilisons **Plume**, le traitement de texte de l'ASBL, 
 
 | Version | Ce qu'elle vous apporte |
 |---|---|
-| **0.9.8**<br><sub>en préparation</sub> | Pix prévient avant la panne. Son, écran et messages se règlent dans nos Réglages. L'installation demande avant d'effacer tout disque déjà occupé, pas seulement Windows |
+| **1.0** | La première version finale. Pix devient le bouton du menu, « Façon Windows 11 » et les apparences en verre ont leur vrai dessin, « À propos » montre la fiche complète du PC, et le clavier à l'écran est à notre style |
+| **0.9.8** à **0.9.8.2** | Trois apparences en verre dépoli, trois styles d'icônes. Pix prévient avant la panne. Son, écran et messages se règlent dans nos Réglages. L'installation demande avant d'effacer tout disque déjà occupé, pas seulement Windows |
 | **0.9.7.1** | « Réparer mon ordinateur ». Un point de retour automatique avant les correctifs, si vous l'activez |
 | **0.9.7** | Un message clair pour chaque mise à jour. Windows, Ubuntu, Fedora et les autres au menu de démarrage. Pix cherche les pilotes |
 | **0.9.6.12** et **0.9.6.13** | L'étape « Protection » : pare-feu et VPN gratuit. Dix fonds sobres. Favoris belges revus |
@@ -288,7 +282,7 @@ L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier dé
 
 Pixel OS se met à jour tout seul. À partir de la 0.9.7, un message vous propose aussi chaque nouvelle version : « Mettre à jour », « Détails » ou « Plus tard ». Pour vérifier vous-même : « Réglages », puis « Mises à jour » (à partir de la 0.9.6.1).
 
-Une version plus ancienne, ou pas d'Internet ? Pas besoin de la clé complète : [téléchargez la mise à jour](docs/utiliser.md#télécharger-la-mise-à-jour), 8 Mo.
+Une version plus ancienne, ou pas d'Internet ? Pas besoin de la clé complète : [téléchargez la mise à jour](docs/utiliser.md#télécharger-la-mise-à-jour), 33 Mo.
 
 ## Pixel Duo : installer sans clé USB
 
@@ -321,15 +315,13 @@ Pixel Duo est une version modifiée de [hop](https://github.com/Arjun-Ingole/hop
 
 ## État du projet
 
-Pixel OS est en **Release Candidate** : tout est en place, il reste à polir l'interface avant la version 1.0. [Dites-nous ce qui ne va pas](docs/contribuer.md#signaler-un-problème), c'est ainsi qu'il y arrivera.
+Pixel OS est en **version 1.0**. Les améliorations continuent, par petites mises à jour, sans réinstaller. [Dites-nous ce qui ne va pas](docs/contribuer.md#signaler-un-problème).
 
 | | |
 |---|---|
 | ✅ Fonctionnel | Le système : clé USB, essai sans installer, installation, démarrage, bureau, applications et mises à jour |
 | ✅ Fonctionnel | Pixel Duo, à partir de la version 0.1.1 |
-| 🔧 À corriger | L'interface : quelques ralentissements, et des clics parfois mal pris en compte |
-| 🚧 En préparation | La 0.9.8 : alertes avant la panne, son et écran dans les Réglages, installation plus prudente |
-| ⏳ À confirmer | La carte d'identité, avec un vrai lecteur et une vraie carte. Les pilotes des fabricants, sur de vraies cartes. Proton VPN, pas encore essayé sur notre bureau |
+| ⏳ À confirmer | La fluidité sur les PC les plus lents. La carte d'identité, avec un vrai lecteur et une vraie carte. Les pilotes des fabricants, sur de vraies cartes. Proton VPN, pas encore essayé sur notre bureau |
 
 ## Aide et contact
 
