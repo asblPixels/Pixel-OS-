@@ -5,7 +5,8 @@ Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget
     color: #2A323C; border-radius: 0px; margin: 0px 1px; min-width: 46px; min-height: 48px; padding: 0; qproperty-iconSize: 26px;
 }
 Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover, Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(42, 50, 60, 0.12); }
-Plugin CustomButton, CustomButton { qproperty-iconSize: 22px; padding: 0 10px 0 14px; min-width: 22px; }
+Plugin CustomButton, CustomButton { padding: 0 8px; min-width: 34px; }
+CustomButton[text=""] { qproperty-iconSize: 34px 22px; }
 CustomButton[text^="Taper"] { background: #F3F5F8; color: #5F6B78; font: 11pt "Exo 2"; min-width: 246px; padding: 0 12px; border: 1px solid #B9C3CD; qproperty-iconSize: 18px; }
 CustomButton[text^="Taper"]:hover { background: #FAFBFC; border-color: #0A7C6A; }
 #TaskBar QToolButton { color: #2A323C; padding: 0; min-width: 46px; max-width: 46px; min-height: 45px; max-height: 45px; margin: 0; border-bottom: 3px solid #7B8895; qproperty-iconSize: 26px; }

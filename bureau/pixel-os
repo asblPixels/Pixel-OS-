@@ -199,11 +199,10 @@ encre_du_bureau() {
 fond_de() {
   case $1 in
     gnome) echo "$nous/fond.jpg" ;;
-    windows | windows11) echo "$nous/fonds/Lumière bleue.jpg" ;;
+    windows) echo "$nous/fonds/Lumière bleue.jpg" ;;
     mac) echo "$nous/fonds/Collines claires.jpg" ;;
-    givre) echo "$nous/fonds/Givre.jpg" ;;
+    givre | prisme | windows11) echo "$nous/fonds/Givre.jpg" ;;
     obsidienne) echo "$nous/fonds/Obsidienne.jpg" ;;
-    prisme) echo "$nous/fonds/Prisme.jpg" ;;
   esac
 }
 
@@ -317,13 +316,12 @@ centre_barre() {
   case $style in windows11 | prisme) ;; *) return 0 ;; esac
   large=$(xdpyinfo 2>/dev/null | sed -n 's/.*dimensions: *\([0-9]*\)x.*/\1/p')
   ecran=$(xrandr --current 2>/dev/null | sed -n 's/.* connected primary \([0-9]*\)x.*/\1/p')
-  large=${ecran:-${large:-1366}} boutons_larges=240  # Démarrer et la recherche
+  large=${ecran:-${large:-1366}} pix=200 applis=0
   for f in $(sed -n 's/^apps.*desktop=//p' "$config/lxqt/panel.conf"); do
-    if [ -f "$f" ] && command -v "$(sed -n 's/^TryExec=//p' "$f" | grep . || echo true)" >/dev/null; then boutons_larges=$((boutons_larges + 45)); fi
+    if [ -f "$f" ] && command -v "$(sed -n 's/^TryExec=//p' "$f" | grep . || echo true)" >/dev/null; then applis=$((applis + 50)); fi
   done
-  gauche=$(((large - boutons_larges - 135) / 2))
-  [ "$style" != prisme ] || gauche=$((gauche - 90))  # la recherche est à gauche : elle compte une fois, pas au centre
-  reste=$((large - 240 - boutons_larges - 200))  # la zone d'état, et au moins quatre applications ouvertes
+  gauche=$(((large - applis) / 2 - pix))
+  reste=$((large - 240 - pix - applis - 200))  # la zone d'état, et au moins quatre applications ouvertes
   [ $gauche -le $reste ] || gauche=$reste
   [ $gauche -ge 1 ] || gauche=1
   regle lxqt/panel.conf gauche size $gauche
@@ -429,7 +427,8 @@ apparence() {
   case $style in mac | givre | obsidienne) regle_dock zoom-enabled true ;; *) regle_dock zoom-enabled false ;; esac
   if [ "$style" = obsidienne ]; then regle_dock position left; elif [ "$precedent" = obsidienne ]; then regle_dock position bottom; fi
   dock
-  # Le fond suit l'apparence, sauf si l'utilisateur a choisi le sien.
+  # Le fond suit l'apparence, sauf si l'utilisateur a choisi le sien. Jusqu'à la 0.9.8.3, Prisme et Windows 11 en avaient un autre.
+  case $precedent:${actuel##*/} in *:Prisme.jpg | "windows11:Lumière bleue.jpg") actuel=$avant ;; esac
   if [ -z "$actuel" ] || [ "$actuel" = "$avant" ]; then fond "$(fond_de "$style")"; fi
   actualise
 }

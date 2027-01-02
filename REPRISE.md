@@ -4,13 +4,14 @@
 
 ## Maintenant (2 janvier 2027)
 
-- Publiée : 0.9.8.2. En attente : **0.9.8.3** (page « À propos », clavier à l'écran), « À propos » est dans `main` (n° 56) ; le clavier et le numéro de version sont sur la branche `clavier`, pas encore fusionnée.
-- Attendu du président : accord pour fusionner `clavier`, puis publication par lien prérempli.
+- Publiée : 0.9.8.2. En attente : **0.9.8.3** (page « À propos », clavier à l'écran, bouton Pix, apparences fidèles aux maquettes) : tout est dans `main`, pas encore publiée.
+- Attendu du président : publication par lien prérempli.
 - Ensuite : 1. mesurer la lenteur sur le PC concerné ; 2. essais sur vrai matériel (Pixstyle, carte d'identité, Windows) ; 3. clé des mises à jour signées, créée par le président seul.
 
 ## Déjà fait, à ne pas refaire
 
 - Pixstyle, trois familles d'icônes, corbeille, sons, dock qui grossit : codés et vus en session, effets riches et légers.
+- Bouton Pix (`pix.svg`) dans toutes les barres ; Windows 11 et Prisme partagent la barre flottante et l'accueil à cartes, comme les maquettes : vus en session.
 - Page « À propos » des Réglages : faite, à voir sur un vrai PC (batterie, numéro de série, cartes).
 - Clavier à l'écran : thème Onboard à notre style, vu dans six apparences.
 - Double-clic sur la barre, « Capturer l'écran » absent de la grille, coins noirs : corrigés.

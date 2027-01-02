@@ -6,4 +6,5 @@ Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget
 }
 Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover, Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(42, 50, 60, 0.13); }
 Plugin CustomButton, CustomButton { padding: 0 8px; }
+CustomButton[text=""] { qproperty-iconSize: 30px 19px; }
 #WorldClockContent { color: #2A323C; font: 600 11pt "Exo 2"; padding: 0 14px 0 8px; }

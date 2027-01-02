@@ -43,6 +43,9 @@ Type : nouveautés
 
 - **« À propos », la fiche complète de votre ordinateur** : modèle, numéro de série, processeur, mémoire, carte graphique, disques, écran, état de la batterie, réseau, versions du système, et nos coordonnées. Dans les Réglages, rangée en huit parties ; la recherche des Réglages y mène aussi.
 - **Le clavier à l'écran est à notre style** : touches rondes, notre police, votre couleur, en clair ou en sombre. Il suit chaque apparence, prend toute la largeur en bas de l'écran et ne cache plus le dock.
+- **Pix est le bouton du menu** : sa pastille noire aux deux yeux remplace le petit carré, dans toutes les apparences. Un clic ouvre vos applications.
+- **« Façon Windows 11 » et Prisme ont leur vrai dessin** : une barre de verre détachée du bord, Pix à gauche, les applications au milieu, un bonjour, une recherche et l'heure sur un fond clair. La recherche quitte la barre : elle est sur le bureau et dans le menu. Pour prendre aussi le nouveau fond, choisissez de nouveau l'apparence dans Réglages, « À ma façon ».
+- **Givre et Obsidienne plus légers** : une barre presque transparente pour l'un, une courte pastille en haut et une recherche sous l'horloge pour l'autre.
 
 ## Pixel OS 0.9.8.2
 
