@@ -328,7 +328,7 @@ Pas de compte à créer, et Pixel OS n'envoie aucune donnée à l'ASBL. L'ordina
 
 ## Obtenir de l'aide
 
-Regardez d'abord le [dépannage](depannage.md). Ensuite, « Aide et contact », dans les applications, donne nos coordonnées. Précisez toujours la version de Pixel OS, le modèle de l'ordinateur, ce que vous faisiez et ce qui s'est passé.
+Regardez d'abord le [dépannage](depannage.md). Ensuite, « Aide et contact », dans les applications, donne nos coordonnées. Précisez toujours la version de Pixel OS, le modèle de l'ordinateur (les deux sont dans Réglages, « À propos » ; façon Windows, « Informations système »), ce que vous faisiez et ce qui s'est passé.
 
 **Vous voilà utilisateur de Linux !** Fermez ce guide, regardez un film ou écrivez une lettre. Il sera encore là quand vous aurez une question.
 

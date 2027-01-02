@@ -64,6 +64,7 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Message de mise à jour : genre, contenu, trois boutons, rappel, fermeture | ⚠️ vrai `lxqt-notificationd` d'Ubuntu, fausse version, installation simulée | 0.9.7 | `bureau/ecrans/avis.py`, `bureau/ecrans/maj.py` |
 | Icônes, trois familles : menus, dock, barre, tuiles, dossiers, corbeille | ✅ en session sur LXQt d'Ubuntu ; choix séparé de l'apparence, dossiers de couleur | 0.9.8.2 | `bureau/ecrans/familles.py`, `formes.py`, `icones.py` |
 | Grille « Applications » complète, pages des Réglages, scripts, liens | ✅ `essais/controle.sh`, en quelques secondes, lancé par GitHub à chaque envoi | 0.9.8.2 | tout |
+| Page « À propos » des Réglages : fiche du PC, numéro de série, aide | ⚠️ vue dans les quatre styles de Réglages, avec un matériel d'exemple ; textes vérifiés par `essais/infos.py` ; numéro de série essayé avec un faux service. Pas essayé : vrai PC | 0.9.8.2 | `bureau/ecrans/infos.py`, `reglages.py` |
 | Clics sur la barre : Applications et panneau rapide | ✅ 12 doubles-clics et 16 clics simples en session ; avant, 12 doubles-clics sur 12 refermaient l'écran | 0.9.8.2 | `bureau/ecrans/ecran.py`, `menus.py`, `centre.py` |
 | Réglages des quatre habillages | ⚠️ pages vues sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son et luminosité pas essayés là | 0.9.6.4 | `bureau/ecrans/reglages.py` |
 | Veille du bureau (`veille_bureau`) | ✅ sur un vrai blocage de `pcmanfm-qt` | 0.9.6.4 | `bureau/pixel-os` |

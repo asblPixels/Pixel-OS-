@@ -391,7 +391,7 @@ do
   copie "$f" "NoDisplay=true"
 done
 # Le logo en bas du menu ouvre notre page « À propos », pas celle de LXQt.
-printf '#!/bin/sh\nexec xdg-open %s/a-propos.html\n' "$nous" > /usr/local/bin/lxqt-about
+printf '#!/bin/sh\nexec pixel-os-ecran infos\n' > /usr/local/bin/lxqt-about
 chmod +x /usr/local/bin/lxqt-about
 
 # Réglages : un seul clic ouvre. Pour eux seuls ; le bureau et les fichiers gardent le double-clic, comme sous Windows.

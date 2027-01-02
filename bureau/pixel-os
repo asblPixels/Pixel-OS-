@@ -518,7 +518,7 @@ case ${1:-} in
       image "Éteindre" system-shutdown
     } | rofi_ "$menu" -dmenu -i -theme-str 'window { location: north west; anchor: north west; y-offset: 30px; }') || exit 0
     case $r in
-      À*) exec xdg-open "$nous/a-propos.html" ;;
+      À*) exec pixel-os-ecran infos ;;
       Rég*) exec pixel-os-ecran reglages ;;
       Mis*) exec pixel-os-ecran maj ;;
       App*) exec "$0" apparence ;;

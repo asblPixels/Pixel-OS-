@@ -16,7 +16,7 @@ while IFS= read -r f; do
   esac
 done < "$liste"
 rm -f "$liste"
-for essai in reglages liens windows; do python3 "essais/$essai.py" > /tmp/controle.$$ 2>&1 || { cat /tmp/controle.$$; ko "essais/$essai.py"; }; done
+for essai in reglages infos liens windows; do python3 "essais/$essai.py" > /tmp/controle.$$ 2>&1 || { cat /tmp/controle.$$; ko "essais/$essai.py"; }; done
 rm -f /tmp/controle.$$
 grep -qxF "## Pixel OS $(cat version)" docs/versions.md || ko "docs/versions.md ne parle pas de la version $(cat version)"
 [ $rate = 0 ] && echo "Tout est bon."
