@@ -273,7 +273,7 @@ Pour aller plus loin : [Visite en images](docs/decouvrir.md) · [Guide technique
 > **L'installation efface tout le contenu de l'ordinateur**, sauf si vous [gardez Windows à côté](docs/installation.md#garder-windows-à-côté). Sauvegardez d'abord vos fichiers.
 
 1. Téléchargez **[pixel-os.iso](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/pixel-os.iso)**.
-2. Écrivez-le sur une clé USB de 4 Go ou plus avec [balenaEtcher](https://etcher.balena.io).
+2. Écrivez-le sur une clé USB de 4 Go ou plus avec [balenaEtcher](https://etcher.balena.io). Sous Debian ou Pixel OS, [Pixel Duo](docs/essayer.md#préparer-la-clé-usb) fait les étapes 1 et 2 tout seul.
 3. Démarrez l'ordinateur sur la clé et appuyez sur Enter.
 
 L'identifiant est `pixel` et le mot de passe `pixel` : changez-le au premier démarrage. Tout est détaillé dans [Installer définitivement](docs/installation.md).

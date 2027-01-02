@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pixel Duo
+Comment=Fabriquer la clé USB de Pixel OS
+Exec=pixel-duo
+Icon=pixel-duo
+Categories=System;
+Keywords=Pixel OS;clé;USB;iso;graver;installer;
+StartupWMClass=pixel-duo

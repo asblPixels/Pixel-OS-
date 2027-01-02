@@ -4,3 +4,7 @@ obj/
 
 .claude/
 __pycache__/
+
+# Pixel Duo pour Debian : ici, bin/ est du code et le paquet se télécharge depuis le dépôt
+!debian/fichiers/usr/bin/
+!debian/Pixel-Duo.deb

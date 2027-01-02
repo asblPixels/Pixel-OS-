@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/software/polkit/policyconfig-1.dtd">
+<policyconfig>
+  <vendor>Pixel's ASBL</vendor>
+  <action id="be.asblpixels.pixel-duo">
+    <description>Fabriquer une clé USB de Pixel OS</description>
+    <message>Pixel Duo a besoin de votre mot de passe pour écrire la clé USB.</message>
+    <icon_name>pixel-duo</icon_name>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/pixel-duo/moteur</annotate>
+  </action>
+</policyconfig>

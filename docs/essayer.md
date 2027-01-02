@@ -45,6 +45,16 @@ S'il vous plaît, vous pourrez ensuite :
 > [!WARNING]
 > Tout le contenu de la clé USB sera effacé.
 
+**Sous Debian ou Pixel OS, avec Pixel Duo :**
+
+1. **Téléchargez et ouvrez** [Pixel-Duo.deb](https://github.com/asblPixels/Pixel-OS-/raw/main/pixel-duo/debian/Pixel-Duo.deb), puis « Installer ».
+2. **Branchez la clé** et ouvrez Pixel Duo dans le menu des applications.
+3. **Cliquez** sur « Créer la clé », puis sur « Effacer et créer ». Pixel Duo télécharge Pixel OS, écrit la clé, la relit en entier et l'éjecte.
+
+<img src="pixel-duo-debian.png" width="600" alt="Pixel Duo sous Debian : la clé USB branchée est choisie, avec le bouton Créer la clé">
+
+**Sous Windows ou Mac, avec balenaEtcher :**
+
 1. **Téléchargez** [pixel-os.iso](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/pixel-os.iso). Ne l'ouvrez pas et ne copiez pas le fichier sur la clé : cela ne suffit pas.
 2. **Installez** [balenaEtcher](https://etcher.balena.io), un logiciel gratuit.
 3. **Écrivez la clé** : « Flash from file » et choisissez `pixel-os.iso`, « Select target » et choisissez la clé, puis « Flash ». Etcher vérifie la copie à la fin.

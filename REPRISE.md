@@ -11,6 +11,7 @@
 
 ## Déjà fait, à ne pas refaire
 
+- Pixel Duo pour Debian et Pixel OS (`pixel-duo/debian/`) : fabrique la clé USB, essayé sur PC virtuels ; reste une vraie clé.
 - Pixstyle, trois familles d'icônes, corbeille, sons, dock qui grossit : codés et vus en session, effets riches et légers.
 - Bouton Pix (`pix.svg`) dans toutes les barres ; Windows 11 et Prisme partagent la barre flottante et l'accueil à cartes, comme les maquettes : vus en session.
 - Page « À propos » des Réglages : faite, à voir sur un vrai PC (batterie, numéro de série, cartes).

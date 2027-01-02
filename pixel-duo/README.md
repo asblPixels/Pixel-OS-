@@ -1,6 +1,7 @@
 # Pixel Duo
 
-Installe Pixel OS à côté de Windows, sans clé USB.
+- **Sous Windows** : installe Pixel OS à côté de Windows, sans clé USB. C'est l'objet de cette page.
+- **Sous Debian et Pixel OS** : fabrique la clé USB de Pixel OS. Voir [debian/](debian/README.md).
 
 > **Version 0.1.1, fonctionnelle.** Elle corrige l'arrêt sur l'écran `grub>` au redémarrage : ne gardez pas la 0.1.0. Sauvegardez toujours vos fichiers avant de commencer, et notez votre clé de récupération BitLocker.
 
