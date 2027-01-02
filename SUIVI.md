@@ -110,7 +110,7 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Installation par clé avec le nouveau `installe`, disque vide, Secure Boot | ✅ jusqu'à l'accueil | idem | `cle-usb/installe` |
 | Pixel Duo : contrôles, compilation et ouverture sur un vrai Windows | ✅ Windows Server 2025 : lecture du disque, téléchargement, empreinte, refus faute de place | 0.1.1 | `pixel-duo/` |
 | Pixel Duo : réduction de Windows, copie et menu de démarrage sur un vrai Windows | ❌ pas assez de place sur la machine de GitHub | | |
-| Pixel Duo pour Debian 0.1.0 : clé USB | ✅ clé écrite depuis un PC virtuel Debian 13, identique à l'image 1.0, éjectée ; elle démarre en BIOS, UEFI et Secure Boot. Refus : disque interne, autre clé, trop petite, occupée, image incomplète, arrêt, fausse clé. Fenêtre vue avec un faux moteur. Pas essayé : vraie clé, mot de passe `pkexec` en session, Debian 12 | 0.1.0 | `pixel-duo/debian/` |
+| Pixel Duo pour Debian 0.1.0 : clé USB | ✅ clé écrite depuis un PC virtuel Debian 13, identique à l'image 1.0, éjectée ; elle démarre en BIOS, UEFI et Secure Boot, jusqu'au bureau avec Secure Boot. Refus : disque interne, autre clé, trop petite, occupée, image incomplète, arrêt, fausse clé. Parcours complet en session LXQt, mot de passe compris, avec un fichier déjà là. Téléchargement essayé à part, reprise comprise. Pas essayé : vraie clé, Debian 12, GNOME | 0.1.0 | `pixel-duo/debian/` |
 | Pixel Duo 0.1.0 sur un PC du président | ❌ `grub>` au redémarrage, reproduit puis corrigé en 0.1.1 | 0.1.0 | à refaire en 0.1.1 |
 | Vrai PC | ✅ « tout fonctionne » selon l'association le 28 décembre 2026, sauf l'interface, parfois lente ; détail par matériel non noté | | |
 | BitLocker | ❌ | | |

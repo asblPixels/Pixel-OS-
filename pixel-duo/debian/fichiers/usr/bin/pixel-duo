@@ -87,7 +87,8 @@ class Fenetre(Gtk.ApplicationWindow):
         self.enfant = None
         if code == 0: ensuite(reponse); return
         self.travail = False
-        if code in (126, 127): self.page_choix()  # mot de passe refusé ou fenêtre fermée
+        if code == 126: self.page_choix()  # fenêtre du mot de passe fermée
+        elif code == 127: self.probleme("Le mot de passe n'a pas été accepté. Il faut celui d'un administrateur de ce PC. Rien n'a été effacé.")
         elif erreur == 'Arrêté.': self.page_choix()
         else: self.probleme(erreur or "Pixel Duo s'est arrêté.")
 
