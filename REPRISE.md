@@ -4,8 +4,8 @@
 
 ## Maintenant (2 janvier 2027)
 
-- Publiée : 0.9.8.2. En attente : **0.9.8.3** (page « À propos », clavier à l'écran : dans `main` ; bouton Pix et apparences fidèles aux maquettes : branche `fidele`), pas encore publiée.
-- Attendu du président : accord pour fusionner `fidele`, puis publication par lien prérempli.
+- Publiée : 0.9.8.2. En attente : **0.9.8.3** (page « À propos », clavier à l'écran, bouton Pix, apparences fidèles aux maquettes) : tout est dans `main`, pas encore publiée.
+- Attendu du président : publication par lien prérempli.
 - Ensuite : 1. mesurer la lenteur sur le PC concerné ; 2. essais sur vrai matériel (Pixstyle, carte d'identité, Windows) ; 3. clé des mises à jour signées, créée par le président seul.
 
 ## Déjà fait, à ne pas refaire
