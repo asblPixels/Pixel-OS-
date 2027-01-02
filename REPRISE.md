@@ -4,8 +4,8 @@
 
 ## Maintenant (2 janvier 2027)
 
-- Publiée : 0.9.8.2. En attente : **0.9.8.3** (page « À propos », clavier à l'écran), « À propos » est dans `main` (n° 56) ; le clavier et le numéro de version sont sur la branche `clavier`, pas encore fusionnée.
-- Attendu du président : accord pour fusionner `clavier`, puis publication par lien prérempli.
+- Publiée : 0.9.8.2. En attente : **0.9.8.3** (page « À propos », clavier à l'écran), tout est dans `main`, pas encore publiée.
+- Attendu du président : publication par lien prérempli.
 - Ensuite : 1. mesurer la lenteur sur le PC concerné ; 2. essais sur vrai matériel (Pixstyle, carte d'identité, Windows) ; 3. clé des mises à jour signées, créée par le président seul.
 
 ## Déjà fait, à ne pas refaire
