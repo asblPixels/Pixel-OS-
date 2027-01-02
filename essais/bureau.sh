@@ -20,7 +20,10 @@ session() {
   unset XDG_CONFIG_HOME XDG_DATA_HOME
 }
 case $geste in
-  pose) sh "$ici/bureau/installer.sh" --fichiers; rm -rf "$ici/bureau/ecrans/__pycache__" ;;
+  pose) sh "$ici/bureau/installer.sh" --fichiers; rm -rf "$ici/bureau/ecrans/__pycache__"
+    # Le python3 de certains conteneurs n'a pas GTK : prendre celui pour lequel python3-gi est fait.
+    py=$(ls /usr/lib/python3/dist-packages/gi/_gi.cpython-*.so | sed 's/.*cpython-\(3\)\([0-9]*\)-.*/python\1.\2/' | head -n 1)
+    sed -i "s#/usr/bin/python3 #/usr/bin/$py #" /usr/local/bin/pixel-os-ecran ;;
   ouvre)
     "$0" ferme
     session

@@ -2,8 +2,8 @@
 
 Les réglages sont les mêmes partout (RANGS) ; seuls le plan (PLANS), les mots (MOTS) et la forme changent.
 Un réglage que ce PC n'a pas, ou dont le programme manque, ne s'affiche pas."""
-import os, shutil, socket, threading
-import appareils, centre, familles, maj
+import os, re, shutil, socket, threading
+import appareils, centre, familles, infos, maj
 from centre import Regle, commande, lance
 from commun import CONFIG, COULEURS, FORMES, NOUS, PIXSTYLE, Ecran, Gdk, GdkPixbuf, Gio, GLib, Gtk, apparence, boite, classe, couleur, famille, habillage, image, joue, lit, sombre, texte
 from formes import BLEU, CIEL, ENCRE, GRIS, ORANGE, ROSE, ROUGE, VERT, VIOLET
@@ -109,12 +109,12 @@ def disque():
     d = shutil.disk_usage(os.path.expanduser('~'))
     return d.used / d.total, f'{taille(d.free)} libres sur {taille(d.total)}'
 def processeur():
-    return next((l.split(':', 1)[1].strip() for l in lit('/proc/cpuinfo').split('\n') if l.startswith('model name')), 'Inconnu')
+    return next((re.sub(r'\((R|TM)\)| CPU| Processor', '', l.split(':', 1)[1]).strip() for l in lit('/proc/cpuinfo').split('\n') if l.startswith('model name')), 'Inconnu')
 def memoire(): return f'{round(int(lit("/proc/meminfo").split()[1]) / 1048576 + 0.4)} Go'
 
 
 # Chaque réglage : (nom, explication, dessin, couleur, sorte, ce qu'il fait)
-#   vers : ouvre un programme ; bascule et curseur : (clé de l'état, action) ; info : une valeur ; geste : une action ; special : une pièce de Page
+#   fiche : une valeur lue par infos.py ; vers : ouvre un programme ; bascule et curseur : (clé de l'état, action) ; info : une valeur ; geste : une action ; special : une pièce de Page
 RANGS = {
     'lumiere': ('Luminosité', '', 'soleil', ORANGE, 'curseur', ('lumiere', eclaire, 5)),
     'douce': ('Lumière douce', 'Des couleurs plus chaudes le soir', 'lune', VIOLET, 'bascule', ('douce', vue('redshift'))),
@@ -177,6 +177,37 @@ RANGS = {
     'sauvegarde': ('Sauvegarder mes documents', 'Une copie régulière sur un disque externe', 'bouclier', VERT, 'vers', ('deja-dup',)),
     'windows': ('Récupérer depuis Windows', 'Pix copie vos documents, vos photos et vos favoris', 'fenetres', BLEU, 'vers', pix('Windows')),
     'retour': ('Revenir à un état précédent', 'Remet le système comme avant, sans toucher aux documents', 'retour', ORANGE, 'vers', ('timeshift-launcher',)),
+    'modele': ('Modèle', 'Utile pour trouver une pièce ou un chargeur', 'fenetres', CIEL, 'fiche', 0),
+    'genre': ('Type', '', 'ecran', CIEL, 'fiche', 0),
+    'serie': ('Numéro de série', 'Demandé pour une garantie. Votre mot de passe l’affiche', 'archive', CIEL, 'special', 'serie'),
+    'bios': ('BIOS', 'Le programme qui allume l’ordinateur', 'activite', CIEL, 'fiche', 0),
+    'coeurs': ('Cœurs et vitesse', '', 'eclair', GRIS, 'fiche', 0),
+    'memoire_prise': ('Mémoire utilisée', '', 'fenetres', BLEU, 'fiche', 0),
+    'graphique': ('Carte graphique', '', 'photo', VIOLET, 'fiche', 0),
+    'disques': ('Disques', 'Marque, taille et type', 'archive', GRIS, 'fiche', 0),
+    'chiffre': ('Disque chiffré', 'Illisible pour un voleur', 'cadenas', GRIS, 'fiche', 0),
+    'dalle': ('Écran', '', 'ecran', ORANGE, 'fiche', 0),
+    'carte_son': ('Carte son', '', 'son', ROSE, 'fiche', 0),
+    'batterie': ('Batterie', '', 'batterie', VERT, 'fiche', 0),
+    'usure': ('État de la batterie', 'Sous 60 %, pensez à la remplacer', 'batterie', VERT, 'fiche', 0),
+    'connexion': ('Connexion', '', 'globe', BLEU, 'fiche', 0),
+    'ip': ('Adresse IP', 'Dans votre réseau, à la maison', 'globe', BLEU, 'fiche', 0),
+    'mac': ('Adresse MAC', 'Le numéro de chaque carte réseau', 'globe', BLEU, 'fiche', 0),
+    'carte_reseau': ('Carte réseau', '', 'globe', BLEU, 'fiche', 0),
+    'installe': ('Installé le', '', 'horloge', VERT, 'fiche', 0),
+    'dernier': ('Dernière mise à jour d’un logiciel', '', 'boucle', VERT, 'fiche', 0),
+    'allume': ('Allumé depuis', '', 'horloge', VERT, 'fiche', 0),
+    'suivi': ('Correctifs de sécurité', 'Assurés par Debian, puis par son équipe de suivi prolongé', 'bouclier', VERT, 'info', lambda: 'Jusqu’en août 2028, puis juin 2030'),
+    'debian': ('Base du système', '', 'archive', GRIS, 'fiche', 0),
+    'noyau': ('Noyau', '', 'activite', GRIS, 'fiche', 0),
+    'bureau': ('Bureau', '', 'fenetres', GRIS, 'fiche', 0),
+    'amorce': ('Démarrage', '', 'marche', GRIS, 'fiche', 0),
+    'aide_tel': ('Téléphone', 'Prenez rendez-vous avant d’apporter un appareil', 'telephone', VERT, 'info', lambda: '+32 456 96 03 28'),
+    'aide_whatsapp': ('WhatsApp', 'Écrire à l’ASBL Pixel’s', 'bulle', VERT, 'vers', ('xdg-open', 'https://wa.me/32456960328')),
+    'aide_mail': ('E-mail', 'infos@asblpixels.be', 'mail', BLEU, 'vers', ('xdg-open', 'mailto:infos@asblpixels.be')),
+    'aide_site': ('Site', 'www.asblpixels.be', 'globe', CIEL, 'vers', ('xdg-open', 'https://www.asblpixels.be')),
+    'aide_guide': ('Guide d’utilisation', 'Tout Pixel OS, expliqué pas à pas', 'lecteur', ORANGE, 'vers', ('xdg-open', 'https://github.com/asblPixels/Pixel-OS-/blob/main/docs/utiliser.md')),
+    'aide_mentions': ('Mentions légales et licences', 'Éditeur, vie privée, garantie', 'aide', GRIS, 'vers', ('xdg-open', f'{NOUS}/a-propos.html')),
     'avance': ('Tous les réglages de LXQt', 'La liste technique complète', 'cle', GRIS, 'vers', ('lxqt-config',)),
 }
 
@@ -208,7 +239,10 @@ def pages(noms):
         'notifs': ('cloche', ROUGE, ['avis_place', 'avis_duree']),
         'energie': ('eclair', VERT, ['mode', 'veille']),
         'stockage': ('archive', GRIS, ['disque', 'retirer']),
-        'infos': ('ecran', BLEU, ('Cet ordinateur', ['nom', 'processeur', 'memoire', 'disque']), ('Système', ['version', 'maj', 'pilotes', 'reparer'])),
+        'infos': ('ecran', BLEU, ('Cet ordinateur', ['nom', 'modele', 'genre', 'serie', 'bios']), ('Puissance', ['processeur', 'coeurs', 'memoire', 'memoire_prise', 'graphique']), ('Stockage', ['disque', 'disques', 'chiffre']),
+                  ('Écran, son et batterie', ['dalle', 'carte_son', 'batterie', 'usure']), ('Internet', ['connexion', 'ip', 'mac', 'carte_reseau']),
+                  ('Pixel OS', ['version', 'installe', 'dernier', 'allume', 'suivi', 'debian', 'noyau', 'bureau', 'amorce']), ('Entretien', ['maj', 'pilotes', 'reparer', 'avance']),
+                  ('Aide et contact', ['aide_tel', 'aide_whatsapp', 'aide_mail', 'aide_site', 'aide_guide', 'aide_mentions'])),
         'bluetooth': ('bluetooth', BLEU, ['bluetooth', 'bluetooth_plus']),
         'imprimantes': ('impr', GRIS, ['imprimantes', 'scanner']),
         'souris': ('souris', GRIS, ['souris']),
@@ -302,7 +336,7 @@ def plan_pixel():
              P('energie', 'Énergie', '', 'eclair', VERT, ['mode', 'veille']),
              P('maj', 'Mises à jour et sauvegarde', '', 'boucle', VERT, ['maj', 'reparer', 'sauvegarde', 'windows', 'retour']),
              P('prive', 'Protection et vie privée', '', 'bouclier', GRIS, ['protection', 'prive', 'recents', 'verrouiller']),
-             P('infos', 'Cet ordinateur', '', 'ecran', BLEU, ['nom', 'processeur', 'memoire', 'disque', 'version'], ['pilotes', 'avance'])]]
+             pages(dict(infos='À propos'))['infos']]]
 
 
 PLANS = {'windows': plan_10, 'windows11': plan_11, 'mac': plan_mac, 'gnome': plan_pixel}
@@ -336,7 +370,7 @@ class Reglages(Ecran):
         self.set_position(Gtk.WindowPosition.CENTER)
         classe(self, 'reg')
         self.habille()
-        self.e, self.plan, self.page = {}, PLANS[self.style](), None
+        self.e, self.fiche, self.plan, self.page = {}, {}, PLANS[self.style](), None
         self.toutes = [x for g in self.plan for p in g for x in (p, *p.filles())]
         self.champ = Gtk.Entry(placeholder_text={'windows': 'Rechercher un paramètre', 'windows11': 'Rechercher un paramètre', 'mac': 'Rechercher', 'gnome': 'Que voulez-vous régler ?'}[self.style], primary_icon_name='system-search-symbolic')
         self.champ.get_accessible().set_name('Rechercher un réglage')
@@ -377,7 +411,12 @@ class Reglages(Ecran):
             if Reglages.ici is not self: return
             self.e = e
             if not self.champ.get_text(): self.va(self.page, garde=True)
+        def lue(f):
+            if Reglages.ici is not self: return
+            self.fiche = f
+            if self.page and self.page.cle == 'infos' and not self.champ.get_text(): self.va(self.page, garde=True)
         au_calme(etat, pret)
+        au_calme(infos.fiche, lue)
 
     def habille(self):
         s, t = self.style, self.teintes
@@ -510,6 +549,11 @@ class Reglages(Ecran):
             if not GLib.find_program_in_path(quoi[0]): return None
             return bouton(self.ligne(nom, dit, forme, teinte, texte('›', 'titre')), lambda: self.lance(quoi), 'rang', nom=nom)
         if sorte == 'info': return pose(texte(quoi(), 'note', max_width_chars=34, selectable=True, can_focus=False))
+        if sorte == 'fiche':
+            if r not in self.fiche: return None
+            valeur = texte(self.fiche[r], 'note', max_width_chars=38, selectable=True, can_focus=False)
+            valeur.set_justify(Gtk.Justification.RIGHT)
+            return pose(valeur)
         if sorte == 'geste': return pose(bouton(texte(quoi[0]), lambda: self.geste(quoi[1]), nom=f'{quoi[0]} : {nom}'))
         if sorte == 'special': return getattr(self, f'piece_{quoi}')(nom, dit, forme, teinte)
         v = self.e.get(quoi[0])
@@ -656,6 +700,25 @@ class Reglages(Ecran):
         barre.get_accessible().set_name(f'{nom}, rempli à {part:.0%}')
         return classe(self.ligne(nom, dit, forme, teinte, barre), 'rang')
 
+    def piece_serie(self, nom, dit, forme, teinte):
+        """Seul l'administrateur peut lire ce numéro : systemd le donne après le mot de passe."""
+        if not os.path.exists(f'{infos.DMI}/product_serial'): return None
+        place = Gtk.Box()
+        def reponse(bus, r):
+            try: t = bus.call_finish(r).unpack()[0]
+            except GLib.Error as e:
+                if 'NotAuthorized' in e.message or 'AccessDenied' in e.message or 'InteractiveAuthorization' in e.message: return b.set_sensitive(True)  # mot de passe refusé ou annulé
+                t = 'Le fabricant ne l’a pas inscrit'
+            vide(place)
+            place.add(texte(t, 'note', selectable=True, can_focus=False)); place.show_all()
+        def demande():
+            b.set_sensitive(False)
+            ou = 'org.freedesktop.hostname1'
+            Gio.bus_get_sync(Gio.BusType.SYSTEM).call(ou, '/org/freedesktop/hostname1', ou, 'GetHardwareSerial', None, None, Gio.DBusCallFlags.ALLOW_INTERACTIVE_AUTHORIZATION, 120000, None, reponse)
+        b = bouton(texte('Afficher'), demande, nom=f'Afficher : {nom}')
+        place.add(b)
+        return classe(self.ligne(nom, dit, forme, teinte, place), 'rang')
+
     def piece_fonds(self, nom, dit, *_):
         actuel = next((l[10:] for l in lit(f'{CONFIG}/../pcmanfm-qt/lxqt/settings.conf').split('\n') if l.startswith('Wallpaper=')), '')
         dossier, choix = f'{NOUS}/fonds', [('Pixel OS', f'{NOUS}/fond.jpg')]
@@ -707,7 +770,11 @@ class Reglages(Ecran):
         self.droite.show_all()
 
 
-def bascule(_nom):
-    if Reglages.ici is None: Reglages.ici = Reglages(); Reglages.ici.present()
+def bascule(nom):
+    if nom == 'infos':
+        if Reglages.ici is None: Reglages.ici = Reglages(nom)
+        else: Reglages.ici.va(next(p for p in Reglages.ici.toutes if p.cle == nom))
+        Reglages.ici.present_with_time(Gdk.CURRENT_TIME)
+    elif Reglages.ici is None: Reglages.ici = Reglages(); Reglages.ici.present()
     elif Reglages.ici.is_active(): Reglages.ici.destroy()
     else: Reglages.ici.present_with_time(Gdk.CURRENT_TIME)
