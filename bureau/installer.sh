@@ -25,12 +25,12 @@ systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc
 pkill -x plank || true
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
   "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
-  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/file-manager" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" "$nous/couleurs" "$nous/habillage" /usr/local/bin/pixel-os \
+  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/file-manager" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" "$nous/couleurs" "$nous/sons" "$nous/habillage" /usr/local/bin/pixel-os \
   /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/bin/lxqt-sudo \
   /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
   /usr/share/plank/themes/Pixel-OS* /opt/brave.com/brave/initial_preferences \
   /usr/lib/libreoffice/share/registry/pixel-os.xcd /usr/local/bin/lxqt-about /usr/local/bin/lxqt-config /usr/share/polkit-1/rules.d/40-pixel-os.rules "$reglages" "$session" "$connexion" \
-  "$polices" "$gnome" "$icones" "$icones-barre" "$icones"-dossiers-* "$icones-barre"-dossiers-* /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
+  "$polices" "$gnome" "$icones" "$icones-barre" "$icones"-dossiers-* "$icones-barre"-dossiers-* "$icones"-Windows* "$icones"-Mac* /usr/share/themes/Pixel-OS* /usr/share/fonts/truetype/pixel-os \
   /usr/share/sddm/themes/pixel-os "$kvantum"
 
 # Fichier partagé avec le module plume/ : on n'y touche que nos lignes.
@@ -121,7 +121,7 @@ mkdir -p "$reglages" "$nous/applications" "$nous/barre" "$nous/menu" "${connexio
 cp -r "$ici"/xdg/. "$reglages"/
 cp -r "$ici"/partage/. /usr/share/
 
-# Quatre apparences : Pixel OS (par défaut), façon Windows 10, façon Windows 11 et façon Mac
+# Sept apparences : Pixel OS (par défaut), Pixstyle (Givre, Obsidienne, Prisme), façon Windows 10, façon Windows 11 et façon Mac
 cp "$ici/pixel-os" /usr/local/bin/pixel-os
 chmod 755 /usr/local/bin/pixel-os
 install -m 755 "$ici/pixel-os-terminal" /usr/local/bin/pixel-os-terminal
@@ -139,6 +139,9 @@ FIN
 # Une couleur au choix : les règles qui passent de notre turquoise à chacune, et leurs pastilles
 mkdir -p "$nous/couleurs"
 python3 -I "$nous/ecrans/couleurs.py" "$nous/couleurs"
+# Les petits sons de Pixstyle
+mkdir -p "$nous/sons"
+python3 -I "$nous/ecrans/sons.py" "$nous/sons"
 printf '#!/bin/sh\nexec /usr/local/bin/pixel-os-ecran sudo\n' > /usr/local/bin/pixel-os-sudo
 cp "$ici/lxqt-sudo" /usr/local/bin/lxqt-sudo
 chmod 755 /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/bin/lxqt-sudo
@@ -146,23 +149,37 @@ chmod 755 /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/
 install -D -m 644 "$ici/40-pixel-os.rules" /usr/share/polkit-1/rules.d/40-pixel-os.rules
 cp -r "$ici/apparences" "$nous/apparences"
 cp "$reglages/lxqt/panel.conf" "$nous/apparences/gnome/panel.conf"
-# Effets des fenêtres (apparence, thème, coins, rayon et force de l'ombre, flou), puis barre et menus de chaque apparence
+# Pixstyle part des barres existantes : celle de Pixel OS, plus fine, et celle façon Windows 11, avec la recherche à gauche.
+a=$nous/apparences
+sed 's/^panelSize=.*/panelSize=32/;s/<\(\/*\)b>/<\1span>/g' "$a/gnome/panel.conf" > "$a/givre/panel.conf"
+sed 's/^panelSize=.*/panelSize=34\nwidth=640\nwidth-percent=false\nalignment=0/;s/^plugins=.*/plugins=activites,gauche,worldclock,droite,mount,statusnotifier,tray,volume,centre/;s/<\(\/*\)b>/<\1span>/g' \
+  "$a/gnome/panel.conf" > "$a/obsidienne/panel.conf"
+sed 's/^plugins=gauche,demarrer,recherche,/plugins=recherche,gauche,demarrer,/;s/^text=Rechercher/text=Demander à Pix/;s/^click=pixel-os-ecran demarrer/click=pixel-os-ecran applis/' "$a/windows11/panel.conf" > "$a/prisme/panel.conf"
+# Effets des fenêtres (apparence, thème, coins, rayon et force de l'ombre, flou, coins de la barre), puis barre et menus de chaque apparence
 themes=/usr/share/lxqt/themes
-while read -r a t coin ombre force flou; do
+while read -r a t coin ombre force flou barre; do
   for e in riches legers; do
     # Sans carte graphique, une ombre deux fois plus étroite : elle se recalcule à chaque changement de taille.
     [ $e = riches ] || ombre=$((ombre / 2))
-    sed -e "s/^$e: //;/^\(riches\|legers\): /d" -e "s/@OMBRE@/$ombre/;s/@HAUT@/$((ombre * 2 / 3))/;s/@FORCE@/$force/;s/@COIN@/$coin/;s/@FLOU@/$flou/" \
+    sed -e "s/^$e: //;/^\(riches\|legers\): /d" -e "s/@OMBRE@/$ombre/;s/@HAUT@/$((ombre * 2 / 3))/;s/@FORCE@/$force/;s/@COIN@/$coin/;s/@FLOU@/$flou/;s/@BARRE@/$barre/" \
       "$reglages/picom.conf" > "$nous/apparences/$a/picom-$e.conf"
   done
   t=$themes/$t
   [ "$t" = "$themes/Pixel-OS" ] || cp -rT "$ici/partage/lxqt/themes/Pixel-OS" "$t"
   cat "$ici/apparences/$a/barre.qss" >> "$t/lxqt-panel.qss"
+  case $a in givre | obsidienne | prisme)
+    sed -i 's/"Exo 2"/"Geist"/' "$t"/*.qss
+    # Leurs fenêtres : celles de Pixel OS, sous leur nom
+    for n in "" -Sombre; do mkdir -p "/usr/share/themes/${t##*/}$n"; cp -rT "$ici/partage/themes/Pixel-OS$n/xfwm4" "/usr/share/themes/${t##*/}$n/xfwm4"; done ;;
+  esac
 done <<FIN
-gnome Pixel-OS 14 30 0.45 6
-windows Pixel-OS-Windows 0 16 0.40 7
-windows11 Pixel-OS-Windows11 10 26 0.40 8
-mac Pixel-OS-Mac 18 40 0.50 7
+gnome Pixel-OS 14 30 0.45 6 0
+givre Pixel-OS-Givre 18 44 0.28 9 0
+obsidienne Pixel-OS-Obsidienne 16 44 0.55 9 17
+prisme Pixel-OS-Prisme 18 40 0.38 9 0
+windows Pixel-OS-Windows 0 16 0.40 7 0
+windows11 Pixel-OS-Windows11 10 26 0.40 8 0
+mac Pixel-OS-Mac 18 40 0.50 7 0
 FIN
 rm "$reglages/picom.conf"  # le modèle ne sert qu'ici
 # Le dock façon Mac est plus rond. « Verre » : plus transparent, pour les effets riches.
@@ -180,7 +197,7 @@ done
 # Leur version sombre : les mêmes fichiers, aux couleurs de sombre.sed
 cp "$ici/sombre.sed" "$nous/sombre.sed"
 sombre() { sed -f "$nous/sombre.sed" "$1" > "$2"; }
-for t in Pixel-OS Pixel-OS-Windows Pixel-OS-Windows11 Pixel-OS-Mac; do
+for t in Pixel-OS Pixel-OS-Givre Pixel-OS-Obsidienne Pixel-OS-Prisme Pixel-OS-Windows Pixel-OS-Windows11 Pixel-OS-Mac; do
   cp -rT "$themes/$t" "$themes/$t-Sombre"
   for f in lxqt-panel.qss lxqt-notificationd.qss; do sombre "$themes/$t/$f" "$themes/$t-Sombre/$f"; done
   # Avec les effets riches, la barre prend la transparence écrite à côté de sa couleur (barre.qss).
@@ -301,7 +318,7 @@ for f in audio-volume*.svg network*.svg nm-*.svg battery*.svg bluetooth*.svg blu
   done
 done
 cd "$ici"
-# Nos icônes, dessinés comme dans nos menus. En cas d'échec, ceux de Papirus restent.
+# Nos icônes, dessinées comme dans nos menus, en trois familles. En cas d'échec, celles de Papirus restent.
 python3 -I "$nous/ecrans/icones.py" "$icones" "$icones-barre" || echo "Nos icônes : celles de Papirus restent." >&2
 
 # Menu : des noms simples, et les outils techniques masqués (toujours lançables).
@@ -453,6 +470,6 @@ done
 echo "[$ordre]" > "$nous/dock/ordre"
 
 # Ce qui, en changeant, demande de refaire la barre de chacun à sa prochaine ouverture de session (pixel-os habillage)
-cat "$reglages/lxqt/globalkeyshortcuts.conf" "$nous/ecrans/icones.py" "$nous"/apparences/*/panel.conf "$nous"/apparences/*/barre.qss "$nous"/couleurs/*.sed "$themes"/Pixel-OS*/*.qss /usr/share/themes/Pixel-OS*/gtk-3.0/gtk.css "$kvantum"/* | cksum > "$nous/habillage"
+cat "$reglages/lxqt/globalkeyshortcuts.conf" "$nous/ecrans/icones.py" "$nous/ecrans/familles.py" "$nous"/apparences/*/panel.conf "$nous"/apparences/*/barre.qss "$nous"/couleurs/*.sed "$themes"/Pixel-OS*/*.qss /usr/share/themes/Pixel-OS*/gtk-3.0/gtk.css "$kvantum"/* | cksum > "$nous/habillage"
 
 echo "Bureau installé. Redémarrez pour le voir."

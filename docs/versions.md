@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 0.9.8.2](#pixel-os-0982)
 - [Pixel OS 0.9.8.1](#pixel-os-0981)
 - [Pixel OS 0.9.8](#pixel-os-098)
 - [Pixel OS 0.9.7.2](#pixel-os-0972)
@@ -34,6 +35,17 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 0.9.8.2
+
+Type : nouveautés et corrections
+
+- **Pixstyle, trois nouvelles apparences en verre dépoli** : Givre, clair et calme ; Obsidienne, sombre, avec une grande horloge et le dock à gauche ; Prisme, coloré, avec tout dans une seule barre. Réglages, puis « À ma façon ». Votre apparence actuelle ne change pas toute seule.
+- **Des icônes redessinées, en trois styles** : Pix, façon Windows et façon Mac. Elles suivent l'apparence, ou restent celles que vous choisissez. La corbeille a aussi la sienne, vide ou pleine.
+- **Des petits sons et un dock qui grossit** : un son léger aux clics dans les menus de Pixstyle, et des icônes qui s'agrandissent sous la souris. Chacun se coupe dans les Réglages.
+- **Un double-clic ne referme plus le menu** : sur la barre, deux clics rapprochés ouvraient puis refermaient aussitôt l'écran demandé, comme si rien ne s'était passé.
+- **« Capturer l'écran » est dans la grille des applications** : il y manquait.
+- **Les coins du bureau ne sont plus noirs** : avec les effets, les quatre coins de l'écran étaient coupés.
 
 ## Pixel OS 0.9.8.1
 

@@ -19,4 +19,12 @@ def regarde(page):
 for p in plans:
     for groupe in d[p]():
         for page in groupe: regarde(page)
+# Chaque logiciel a sa place dans la grille « Applications » : « Capturer l'écran » y manquait (0.9.8.1).
+def tableau(fichier, nom):
+    arbre = ast.parse((pathlib.Path(__file__).parent.parent / 'bureau/ecrans' / fichier).read_text(encoding='utf-8'))
+    return next(b.value for b in arbre.body if isinstance(b, ast.Assign) and getattr(b.targets[0], 'id', '') == nom)
+
+
+oublies = {c.value for c in tableau('logiciels.py', 'LOGICIELS').keys} - {i for _, ids in ast.literal_eval(tableau('accueil.py', 'GROUPES')) for i in ids}
+if oublies: exit(f'Absents de la grille « Applications » : {oublies}')
 print(f'{len(plans)} habillages, {len(connus)} réglages : toutes les pages se construisent')

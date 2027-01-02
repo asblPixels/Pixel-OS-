@@ -559,7 +559,7 @@ if __name__ == "__main__":
     noms = {f: n for f, n in scenes.FAMILLES.items()}
     paysages = ["Pixels", "Collines", "Terrils", "Vagues", "Aurore", "Uni"]
     ranges = {n for l in noms.values() for n in l} | set(paysages) | set(sobres.NOMS)
-    noms = {"Sobre et pro": sobres.NOMS, "Boussu": noms.pop("Boussu"), "Pix en action": [n for n in SCENES if n not in ranges and not n.endswith(" nuit")], **noms, "Paysages et couleurs": paysages}
+    noms = {"Pixstyle": ["Givre", "Obsidienne", "Prisme"], "Sobre et pro": sobres.NOMS, "Boussu": noms.pop("Boussu"), "Pix en action": [n for n in SCENES if n not in ranges and not n.endswith(" nuit")], **noms, "Paysages et couleurs": paysages}
     (SORTIE / "familles.txt").write_text("".join(f"{f}|{n}\n" for f, l in noms.items() for n in l), "utf-8")  # lu par les Réglages
     # Versions floutées et assombries, derrière la grille des applications. En 4/3, étirées sur la largeur :
     # elles couvrent ainsi tous les écrans, le flou cache la déformation.

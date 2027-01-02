@@ -222,7 +222,7 @@ class Menu(Ecran):
     def couleur(self, c): return {ENCRE: '#46566A', GRIS: '#5F6E7E'}.get(c, c) if self.nuit else c  # l'encre se perdrait sur un fond sombre
 
     def dessine(self, trait, couleur):
-        return lambda taille: dessin(trait, taille, fond=self.couleur(couleur), rayon=0 if self.style == 'windows' else 0.26)
+        return lambda taille: dessin(trait, taille, fond=self.couleur(couleur))
 
     def applications(self):
         a = [Chose(LOGICIELS[i][0], 'Réglage' if i == 'reglages' else 'Application', LOGICIELS[i][4], self.dessine(*LOGICIELS[i][1:3]), lambda i=i: ouvre(i)) for i in presents()]
@@ -406,7 +406,7 @@ class Menu(Ecran):
         self.pages.set_margin_start(24); self.pages.set_margin_end(24); self.pages.set_margin_bottom(12)
         chez, nom = GLib.filename_to_uri(GLib.get_home_dir()), GLib.get_real_name()
         nom = GLib.get_user_name() if nom in ('', 'Unknown') else nom
-        compte = self.bouton(boite(False, 12, dessin('user', 32, fond=self.teintes['plein'], rayon=0.5), texte(nom, 'nom')), lambda: (self.destroy(), ouvre_uri(chez)), 'ligne', tooltip_text='Ouvrir mon dossier personnel')
+        compte = self.bouton(boite(False, 12, dessin('user', 32, fond=self.teintes['plein']), texte(nom, 'nom')), lambda: (self.destroy(), ouvre_uri(chez)), 'ligne', tooltip_text='Ouvrir mon dossier personnel')
         rang = Gtk.Box(margin=6, margin_start=18, margin_end=18)
         rang.pack_start(compte, False, False, 0)
         rang.pack_end(self.bouton_arret(), False, False, 0)

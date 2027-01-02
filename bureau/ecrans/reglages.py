@@ -3,9 +3,9 @@
 Les réglages sont les mêmes partout (RANGS) ; seuls le plan (PLANS), les mots (MOTS) et la forme changent.
 Un réglage que ce PC n'a pas, ou dont le programme manque, ne s'affiche pas."""
 import os, shutil, socket, threading
-import appareils, centre, formes, maj
+import appareils, centre, familles, maj
 from centre import Regle, commande, lance
-from commun import CONFIG, COULEURS, FORMES, NOUS, Ecran, Gdk, GdkPixbuf, Gio, GLib, Gtk, apparence, boite, classe, couleur, image, lit, sombre, texte
+from commun import CONFIG, COULEURS, FORMES, NOUS, PIXSTYLE, Ecran, Gdk, GdkPixbuf, Gio, GLib, Gtk, apparence, boite, classe, couleur, famille, habillage, image, joue, lit, sombre, texte
 from formes import BLEU, CIEL, ENCRE, GRIS, ORANGE, ROSE, ROUGE, VERT, VIOLET
 from icones import TEINTES
 from logiciels import dessin, vecteur
@@ -61,6 +61,18 @@ def vue(nom): return lambda oui: lance('pixel-os', 'vue', nom, 'oui' if oui else
 def pix(etape): return ('pixel-os-bienvenue', '--etape', etape)
 
 
+DOCK = ('net.launchpad.plank.dock.settings', '/net/launchpad/plank/docks/dock1/')
+def grossit(oui=None):
+    """Les icônes du dock qui grossissent sous la souris. Sans dock dans cet habillage, rien à régler."""
+    if Gio.SettingsSchemaSource.get_default().lookup(DOCK[0], True) is None or habillage() in ('windows', 'windows11', 'prisme'): return None
+    d = Gio.Settings.new_with_path(*DOCK)
+    if oui is None: return d.get_boolean('zoom-enabled')
+    d.set_boolean('zoom-enabled', oui); d.sync()
+def sonne_ou_non(oui):
+    GLib.file_set_contents(f'{CONFIG}/sons', b'oui' if oui else b'non')
+    if oui: joue('ouverture')
+
+
 def eclaire(v): lance('pkexec', '/usr/bin/lxqt-backlight_backend', str(v), '%', limite=5)
 def sonne(v):
     commande('wpctl', 'set-volume', '-l', '1.0', centre.SINK, f'{v}%')
@@ -84,6 +96,8 @@ def etat():
     e['heure_auto'] = heure_auto()
     e['clavier_ecran'], e['voix'] = centre.tourne('onboard'), centre.tourne('orca')
     e['outils'] = os.path.lexists(f'{GLib.get_user_data_dir()}/applications/qterminal.desktop')
+    e['sons'] = lit(f'{CONFIG}/sons') != 'non' if habillage() in PIXSTYLE else None
+    e['grossit'] = grossit()
     e['modes'] = [m for m in ('power-saver', 'balanced', 'performance') if f'{m}:' in (commande('powerprofilesctl', 'list') or '')]
     e['mode'] = (commande('powerprofilesctl', 'get') or '').strip()
     e['sorties'], e['micros'], e['ecrans'] = appareils.sons('Sinks'), appareils.sons('Sources'), appareils.ecrans()
@@ -135,6 +149,9 @@ RANGS = {
     'teinte': ('Choisissez votre mode', 'Clair le jour, sombre le soir', 'demi', ENCRE, 'special', 'teinte'),
     'couleurs': ('Couleur d’accentuation', '', 'gouttes', ROSE, 'special', 'couleurs'),
     'dossiers': ('Couleur des dossiers', 'Celle des dossiers dans Fichiers et sur le bureau', 'dossier', ORANGE, 'special', 'dossiers'),
+    'icones': ('Style des icônes', 'Celles des logiciels et des dossiers', 'plus', VIOLET, 'special', 'icones'),
+    'grossit': ('Dock qui grossit', 'Les icônes s’agrandissent sous la souris', 'loupe', CIEL, 'bascule', ('grossit', grossit)),
+    'sons': ('Petits sons', 'Un son léger quand vous cliquez ou ouvrez un menu', 'son', ROSE, 'bascule', ('sons', sonne_ou_non)),
     'apparences': ('Choisissez votre habillage', '', 'fenetres', BLEU, 'special', 'apparences'),
     'effets': ('Effets de transparence', 'Automatique : selon la force de votre PC', 'gouttes', VIOLET, 'special', 'effets'),
     'verrouiller': ('Verrouiller maintenant', 'Votre mot de passe sera demandé pour revenir', 'cadenas', GRIS, 'vers', ('lxqt-leave', '--lockscreen')),
@@ -202,7 +219,7 @@ def pages(noms):
         'reseau': ('globe', BLEU, ['wifi', 'wifi_choix', 'avion']),
         'avion': ('fleche', ORANGE, ['avion']),
         'fonds': ('photo', CIEL, ['fonds']),
-        'couleurs': ('gouttes', ROSE, ['teinte', 'couleurs', 'dossiers', 'effets']),
+        'couleurs': ('gouttes', ROSE, ['teinte', 'couleurs', 'icones', 'dossiers', 'effets', 'grossit', 'sons']),
         'themes': ('fenetres', BLEU, ['apparences']),
         'verrou': ('cadenas', GRIS, ['verrouiller', 'motdepasse', 'veille']),
         'applis': ('fenetres', BLEU, ['retirer', 'ajouter', 'outils']),
@@ -268,14 +285,14 @@ def plan_mac():
                    comptes='Utilisateurs et groupes', clavier='Clavier', souris='Souris', imprimantes='Imprimantes et scanners', telephone='Téléphone', defaut='Ouvrir avec'))
     general = P('general', 'Général', 'Les réglages principaux de cet ordinateur : mises à jour, langue, stockage.', 'roue', GRIS, [p[x] for x in ('infos', 'maj', 'stockage')],
                 [p[x] for x in ('heure', 'langue', 'demarrage', 'applis', 'defaut')], [p[x] for x in ('sauvegarde', 'retour')])
-    apparence = P('couleurs', 'Apparence', '', 'demi', ENCRE, ['teinte', 'couleurs', 'dossiers', 'effets'])
+    apparence = P('couleurs', 'Apparence', '', 'demi', ENCRE, ['teinte', 'couleurs', 'icones', 'dossiers', 'effets', 'grossit', 'sons'])
     dock = P('themes', 'Bureau et Dock', '', 'fenetres', ENCRE, ['apparences'])
     return [[p['wifi'], p['bluetooth'], p['reseau'], p['energie']], [general, p['vue'], apparence, dock, p['ecran'], p['fonds']], [p['notifs'], p['son']],
             [p['verrou'], p['prive'], p['comptes']], [p['clavier'], p['souris'], p['imprimantes'], p['telephone']]]
 
 
 def plan_pixel():
-    return [[P('perso', 'À ma façon', '', 'gouttes', ROSE, ['apparences'], ['teinte', 'couleurs', 'dossiers', 'effets'], ['fonds']),
+    return [[P('perso', 'À ma façon', '', 'gouttes', ROSE, ['apparences'], ['teinte', 'couleurs', 'icones', 'dossiers', 'effets', 'grossit', 'sons'], ['fonds']),
              P('reseau', 'Internet', '', 'globe', BLEU, ['wifi', 'wifi_choix', 'avion']),
              P('ecran', 'Son et écran', '', 'son', ORANGE, ['volume', 'sortie', 'micro'], ['lumiere', 'douce', 'resolution', 'second'], ['avis_place', 'avis_duree']),
              P('vue', 'Mieux voir, mieux entendre', '', 'oeil', VIOLET, ['loupe', 'voix', 'clavier_ecran', 'douce']),
@@ -290,7 +307,7 @@ def plan_pixel():
 
 PLANS = {'windows': plan_10, 'windows11': plan_11, 'mac': plan_mac, 'gnome': plan_pixel}
 TITRES = {'windows': 'Paramètres', 'windows11': 'Paramètres', 'mac': 'Réglages Système', 'gnome': 'Réglages'}
-HABILLAGES = {'gnome': 'Pixel OS', 'windows': 'Façon Windows 10', 'windows11': 'Façon Windows 11', 'mac': 'Façon Mac'}
+HABILLAGES = {'gnome': 'Pixel OS', 'givre': 'Givre', 'obsidienne': 'Obsidienne', 'prisme': 'Prisme', 'windows': 'Façon Windows 10', 'windows11': 'Façon Windows 11', 'mac': 'Façon Mac'}
 
 
 def bouton(dedans, action, *classes, nom=''):
@@ -382,11 +399,11 @@ class Reglages(Ecran):
     def identite(self, haut):
         nom = GLib.get_real_name()
         nom = nom if nom not in ('', 'Unknown') else GLib.get_user_name()
-        return boite(False, 12, dessin('user', haut, fond=self.teintes['plein'], rayon=0.5), boite(True, 0, texte(nom.capitalize(), 'nom'), texte('Compte de cet ordinateur', 'note'), valign=Gtk.Align.CENTER))
+        return boite(False, 12, dessin('user', haut, fond=self.teintes['plein']), boite(True, 0, texte(nom.capitalize(), 'nom'), texte('Compte de cet ordinateur', 'note'), valign=Gtk.Align.CENTER))
 
     def lien(self, p, petite=False):
         t = {'windows': 20, 'windows11': 22, 'mac': 22, 'gnome': 30}[self.style]
-        img = dessin(p.forme, t, fond=self.teinte(p.teinte), rayon=0 if self.style == 'windows' else 0.26)
+        img = dessin(p.forme, t, fond=self.teinte(p.teinte))
         dedans = boite(False, 11, img, texte(p.nom, ellipsize=3, valign=Gtk.Align.CENTER))
         if self.style.startswith('windows'): dedans = boite(False, 8, classe(Gtk.Box(valign=Gtk.Align.CENTER), 'repere'), dedans)
         ouverte = self.page and (p is self.page or p is self.page.pere)
@@ -445,7 +462,7 @@ class Reglages(Ecran):
         haut.pack_end(self.champ, False, False, 0)
         grille = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=4, min_children_per_line=2, homogeneous=True, row_spacing=10, column_spacing=10, margin=20, valign=Gtk.Align.START)
         for p in self.plan[0]:
-            img = dessin(p.forme, 40, fond=self.teinte(p.teinte), rayon=0)
+            img = dessin(p.forme, 40, fond=self.teinte(p.teinte))
             grille.add(bouton(boite(False, 14, img, boite(True, 1, texte(p.nom, 'nom', max_width_chars=20), texte(p.sous, 'note', max_width_chars=22), valign=Gtk.Align.CENTER)), lambda p=p: self.va(p), 'cat', nom=p.nom))
         for c in grille.get_children(): c.set_can_focus(False)
         self.droite.pack_start(haut, False, False, 0)
@@ -459,7 +476,7 @@ class Reglages(Ecran):
             corps.pack_start(chemin, False, False, 0)
         else: corps.pack_start(texte(p.nom, 'grand', margin_bottom=8), False, False, 0)
         if s == 'mac' and p.sous and not p.pere:
-            corps.pack_start(classe(boite(True, 8, dessin(p.forme, 60, fond=self.teinte(p.teinte), rayon=0.26), texte(p.nom, 'titre', centre=True), texte(p.sous, 'note', centre=True, max_width_chars=50), margin=0), 'carte', 'rang'), False, False, 0)
+            corps.pack_start(classe(boite(True, 8, dessin(p.forme, 60, fond=self.teinte(p.teinte)), texte(p.nom, 'titre', centre=True), texte(p.sous, 'note', centre=True, max_width_chars=50), margin=0), 'carte', 'rang'), False, False, 0)
         if s == 'windows11' and p.cle == 'systeme': corps.pack_start(self.entete(), False, False, 6)
         for titre, rangs in p.groupes:
             faits = [w for w in (self.rang(r) for r in rangs if s != 'windows' or not isinstance(r, P)) if w]
@@ -498,7 +515,7 @@ class Reglages(Ecran):
         v = self.e.get(quoi[0])
         if v is None: return None
         if sorte == 'curseur':
-            c = Regle(nom, v, quoi[1], quoi[2], (self.teintes['fort'], self.teintes['trait']) if self.style == 'gnome' else None)
+            c = Regle(nom, v, quoi[1], quoi[2], self.carres)
             c.connect('value-changed', lambda c: self.e.__setitem__(quoi[0], round(c.get_value())))
             return pose(c)
         i = Gtk.Switch(active=v, valign=Gtk.Align.CENTER)
@@ -512,7 +529,7 @@ class Reglages(Ecran):
     def ligne(self, nom, dit, forme, teinte, bout):
         l = Gtk.Box(spacing=14)
         petit = {'windows': 24, 'windows11': 26, 'mac': 24, 'gnome': 34}[self.style]
-        l.pack_start(dessin(forme, petit, fond=self.teinte(teinte), rayon=0 if self.style == 'windows' else 0.26), False, False, 0)
+        l.pack_start(dessin(forme, petit, fond=self.teinte(teinte)), False, False, 0)
         l.pack_start(boite(True, 0, texte(nom, *(() if self.style != 'gnome' else ('nom',))), *([texte(dit, 'note', max_width_chars=60)] if dit else []), valign=Gtk.Align.CENTER), True, True, 0)
         bout.set_valign(Gtk.Align.CENTER)
         l.pack_end(bout, False, False, 0)
@@ -549,10 +566,10 @@ class Reglages(Ecran):
 
     def piece_apparences(self, nom, dit, *_):
         choix = [(a, n, image(f'{NOUS}/apparences/{a}/apercu.jpg', 78)) for a, n in HABILLAGES.items()]
-        return self.bloc(nom, dit, self.tuiles(choix, self.style, lambda a: self.refait('pixel-os', 'apparence', a), 4))
+        return self.bloc(nom, dit, self.tuiles(choix, habillage(), lambda a: self.refait('pixel-os', 'apparence', a), 4))
 
     def piece_teinte(self, nom, dit, *_):
-        choix = [('clair', 'Clair', dessin('soleil', 56, fond='#C2570C', rayon=0.2)), ('sombre', 'Sombre', dessin('lune', 56, fond='#2B333D', rayon=0.2))]
+        choix = [('clair', 'Clair', dessin('soleil', 56, fond='#C2570C')), ('sombre', 'Sombre', dessin('lune', 56, fond='#2B333D'))]
         return self.bloc(nom, dit, self.tuiles(choix, 'sombre' if sombre() else 'clair', lambda v: self.refait('pixel-os', 'theme', v), 4))
 
     def piece_couleurs(self, nom, dit, *_):
@@ -564,9 +581,15 @@ class Reglages(Ecran):
         return self.bloc(nom, dit, rang)
 
     def piece_dossiers(self, nom, dit, *_):
-        choix = [(n, n.capitalize(), vecteur(formes.dossier(base=c))) for n, c in TEINTES.items()]
+        choix = [(n, n.capitalize(), vecteur(familles.dossier(famille(), base=None if n == familles.ORIGINE[famille()] else c))) for n, c in TEINTES.items()]
         def change(n): au_calme(lambda: lance('pixel-os', 'dossiers', n), lambda _: Reglages.ici is self and self.va(self.page, garde=True))
-        return self.bloc(nom, dit, self.tuiles(choix, lit(f'{CONFIG}/dossiers', 'turquoise'), change, 5))
+        return self.bloc(nom, dit, self.tuiles(choix, lit(f'{CONFIG}/dossiers', familles.ORIGINE[famille()]), change, 5))
+
+    def piece_icones(self, nom, dit, *_):
+        choix = [('auto', 'Comme l’habillage'), ('pix', 'Pix'), ('windows', 'Façon Windows'), ('mac', 'Façon Mac')]
+        def vue(f): return boite(False, 4, *(vecteur(familles.icone(f, n, c, 38)) for n, c in (('globe', BLEU), ('photo', ORANGE), ('note', VIOLET))), halign=Gtk.Align.CENTER)
+        auto = {'windows': 'windows', 'windows11': 'windows', 'mac': 'mac'}.get(self.style, 'pix')
+        return self.bloc(nom, dit, self.tuiles([(f, n, vue(auto if f == 'auto' else f)) for f, n in choix], lit(f'{CONFIG}/icones', 'auto'), lambda f: self.refait('pixel-os', 'icones', f), 4))
 
     def choix(self, options, actuel, action, nom):
         """Une liste courte, à droite de la ligne."""

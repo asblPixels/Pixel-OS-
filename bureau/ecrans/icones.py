@@ -1,9 +1,10 @@
 """Dessine les icônes de nos logiciels, des réglages, des dossiers et de la barre, pour nos deux thèmes d'icônes.
 python3 icones.py THEME_CLAIR THEME_SOMBRE
-À côté de chacun, THEME-dossiers-COULEUR n'a que les dossiers d'une autre couleur, et hérite du reste."""
+Trois familles (familles.py) : ces deux thèmes pour pix ; à côté, Pixel-OS-Windows et Pixel-OS-Mac, qui héritent du reste.
+Pour chaque thème, THEME-dossiers-COULEUR n'a que les dossiers d'une autre couleur, et hérite du reste."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import formes
+import familles
 from formes import BLEU, CIEL, ENCRE, GRIS, ORANGE, ROSE, ROUGE, VERT, VIOLET
 from logiciels import LOGICIELS, svg
 
@@ -45,9 +46,15 @@ DOSSIERS = [
 TEINTES = {'turquoise': '#14A58E', 'bleu': '#2F7FD6', 'violet': '#8457C6', 'rose': '#D8508F', 'rouge': '#D34A4F', 'orange': '#E07B1F', 'jaune': '#E3A414', 'vert': '#45A049', 'gris': '#6E7F91', 'noir': '#3A4552'}
 
 
-def dossiers(theme, base):
+def dossiers(famille, theme, base):
     for signe, noms in DOSSIERS:
-        for nom in noms.split(): pose(f'{theme}/places/{nom}.svg', formes.dossier(signe, base))
+        for nom in noms.split(): pose(f'{theme}/places/{nom}.svg', familles.dossier(famille, signe, base))
+
+
+def index(theme, nom, herite, *ranges):
+    os.makedirs(theme, exist_ok=True)
+    pose(f'{theme}/index.theme', f'[Icon Theme]\nName=Pixel OS ({nom})\nHidden=true\nInherits={os.path.basename(herite)},hicolor\nDirectories={",".join(ranges)}\n\n'
+         + '\n\n'.join(f'[{r}]\nSize=64\nMinSize=16\nMaxSize=512\nType=Scalable\nContext={dict(apps="Applications", places="Places")[r]}' for r in ranges))
 
 
 def pose(chemin, dessin):
@@ -56,13 +63,18 @@ def pose(chemin, dessin):
 
 
 # Le fond presque noir de Plume, de la calculatrice et du terminal s'éclaircit pour une barre sombre.
-for theme, encre, noir in zip(sys.argv[1:] if __name__ == '__main__' else (), ('#2A323C', '#E9EDF1'), (ENCRE, '#4A5764')):
-    for trait, fond, noms in [(LOGICIELS[i][1], LOGICIELS[i][2], noms) for i, noms in NOMS.items()] + AUTRES:
-        for nom in noms.split(): pose(f'{theme}/apps/{nom}.svg', formes.icone(trait, noir if fond == ENCRE else fond))
-    for couleur, base in TEINTES.items():
-        autre = theme if couleur == 'turquoise' else f'{theme}-dossiers-{couleur}'
-        os.makedirs(f'{autre}/places', exist_ok=True)
-        dossiers(autre, base)
-        if autre != theme: pose(f'{autre}/index.theme', f'[Icon Theme]\nName=Pixel OS (dossiers : {couleur})\nHidden=true\nInherits={os.path.basename(theme)},hicolor\nDirectories=places\n\n'
-                                '[places]\nSize=64\nMinSize=16\nMaxSize=512\nType=Scalable\nContext=Places')
-    for nom, trait in BARRE.items(): pose(f'{theme}/apps/pixel-os-{nom}.svg', svg(trait, 24, encre))
+for principal, encre, noir in zip(sys.argv[1:] if __name__ == '__main__' else (), ('#2A323C', '#E9EDF1'), (ENCRE, '#4A5764')):
+    for famille, suite in (('pix', ''), ('windows', '-Windows'), ('mac', '-Mac')):
+        theme = f'{os.path.dirname(principal)}/{os.path.basename(principal).replace("Pixel-OS", "Pixel-OS" + suite)}'
+        if suite: index(theme, famille, principal, 'apps', 'places')
+        os.makedirs(f'{theme}/apps', exist_ok=True)
+        for trait, fond, noms in [(LOGICIELS[i][1], LOGICIELS[i][2], noms) for i, noms in NOMS.items()] + AUTRES:
+            for nom in noms.split(): pose(f'{theme}/apps/{nom}.svg', familles.icone(famille, trait, noir if fond == ENCRE else fond))
+        for nom, pleine in (('user-trash', False), ('user-trash-full', True)): pose(f'{theme}/apps/{nom}.svg', familles.corbeille(famille, pleine))
+        for couleur, base in TEINTES.items():
+            origine = couleur == familles.ORIGINE[famille]
+            autre = theme if origine else f'{theme}-dossiers-{couleur}'
+            os.makedirs(f'{autre}/places', exist_ok=True)
+            dossiers(famille, autre, None if origine else base)
+            if not origine: index(autre, f'dossiers : {couleur}', theme, 'places')
+    for nom, trait in BARRE.items(): pose(f'{principal}/apps/pixel-os-{nom}.svg', svg(trait, 24, encre))

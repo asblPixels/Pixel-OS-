@@ -1,21 +1,22 @@
 # Suivi de Pixel OS
 
-État au **1er janvier 2027**, version 0.9.8.1 en préparation, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **2 janvier 2027**, version 0.9.8.2 en préparation, **Release Candidate**. À lire en premier, à tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
-| Dernière version | **0.9.8**, publiée le 1er janvier 2027 |
+| Dernière version | **0.9.8.1**, publiée le 1er janvier 2027 |
 | Dernière clé prête | 0.9.8, essayée sur huit PC virtuels (`essais/pc.sh`) ; la dernière avant la 1.0 |
-| Prochaine étape | Corriger l'interface : ralentissements et clics mal pris en compte |
+| Prochaine étape | Publier la 0.9.8.2, puis confirmer sur un vrai PC que les clics et la vitesse vont bien |
 | Objectif | 1.0, une fois l'interface corrigée |
 
 ## À faire
 
 1. ⏳ Essayer un vrai lecteur et une vraie carte d'identité : lecture, connexion CSAM, signature sur esign.belgium.be.
 2. ⏳ Chronométrer sur trois vrais PC l'installation (3 min annoncées), les réglages (3 min) et le total avec mises à jour (moins de 10 min) : la page d'accueil l'affiche.
-3. Interface : trouver la cause des ralentissements et des clics mal pris en compte.
+3. ⏳ Pixstyle (0.9.8.2) sur un vrai PC, avec et sans vraie carte graphique : flou, fluidité, sons, noms des icônes du bureau.
+   Clics mal pris en compte : une cause trouvée et corrigée, le double-clic sur la barre. À confirmer sur le PC lent. Lenteurs : rien trouvé ici (menus ouverts en 30 à 220 ms, apparence changée en 2 s environ) ; il faut mesurer sur le PC concerné.
 4. ⏳ Confirmer Pixel Duo 0.1.1 sur un vrai PC : réduction de Windows, redémarrage, installation, retrait de l'installateur.
 5. Corriger ce que ces essais révèlent, puis publier la 1.0.
 6. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
@@ -61,12 +62,15 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Quatre apparences, tuiles, panneau rapide, couleurs, fenêtre « Mises à jour » | ⚠️ sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son, luminosité et veille simulés | 0.9.6.1 | `bureau/` |
 | Double-clic sur `Pixel-OS-mise-a-jour.deb` | ❌ rien ne s'ouvre sur une 0.9.6 : le fichier `.desktop` d'abord | 0.9.6 | `bureau/associations.txt` |
 | Message de mise à jour : genre, contenu, trois boutons, rappel, fermeture | ⚠️ vrai `lxqt-notificationd` d'Ubuntu, fausse version, installation simulée | 0.9.7 | `bureau/ecrans/avis.py`, `bureau/ecrans/maj.py` |
-| Icônes : menus, dock, barre, tuiles, dossiers, clair et sombre | ✅ sur LXQt 2.1 d'Ubuntu | 0.9.6.3 | `bureau/ecrans/formes.py`, `bureau/ecrans/icones.py` |
+| Icônes, trois familles : menus, dock, barre, tuiles, dossiers, corbeille | ✅ en session sur LXQt d'Ubuntu ; choix séparé de l'apparence, dossiers de couleur | 0.9.8.2 | `bureau/ecrans/familles.py`, `formes.py`, `icones.py` |
+| Grille « Applications » complète, pages des Réglages, scripts, liens | ✅ `essais/controle.sh`, en quelques secondes, lancé par GitHub à chaque envoi | 0.9.8.2 | tout |
+| Clics sur la barre : Applications et panneau rapide | ✅ 12 doubles-clics et 16 clics simples en session ; avant, 12 doubles-clics sur 12 refermaient l'écran | 0.9.8.2 | `bureau/ecrans/ecran.py`, `menus.py`, `centre.py` |
 | Réglages des quatre habillages | ⚠️ pages vues sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son et luminosité pas essayés là | 0.9.6.4 | `bureau/ecrans/reglages.py` |
 | Veille du bureau (`veille_bureau`) | ✅ sur un vrai blocage de `pcmanfm-qt` | 0.9.6.4 | `bureau/pixel-os` |
 | Effets riches et légers (`pixel-os effets`) | ⚠️ rendu logiciel seulement, jamais sur une vraie carte graphique | 0.9.6.5 | `bureau/xdg/picom.conf`, `bureau/pixel-os` |
 | Mise à jour posée bureau ouvert, sans redémarrer | ❌ jamais essayée | 0.9.6.6 | `maj/pixel-os-maj`, `bureau/ecrans/avis.py`, `pixel-os rafraichis` |
 | Couleur des dossiers (`pixel-os dossiers`) | ✅ bureau et Fichiers ouverts, clair et sombre, sur LXQt 2.1 d'Ubuntu | 0.9.6.8 | `bureau/ecrans/icones.py`, `bureau/pixel-os` |
+| Pixstyle : Givre, Obsidienne, Prisme ; accueil, menus, grille, centre, Réglages, dock, clair et sombre | ⚠️ vus en session sur LXQt d'Ubuntu avec le picom 12.5 de Debian, en 1366 × 768 et 1920 × 1080, effets riches et légers. Sept changements d'apparence à la suite. Sons fabriqués, jamais entendus. Pas essayé : vraie carte graphique, Kvantum, deux écrans | 0.9.8.2 | `bureau/apparences/`, `bureau/ecrans/scene.py`, `bureau/ecrans/commun.py`, `bureau/pixel-os`, `bureau/installer.sh` |
 | Dix fonds « Sobre et pro » | ✅ toutes les images vues ; trois essayés dans une session en 1440 × 900 | 0.9.6.13 | `bureau/sources/sobres.py`, `fonds.py`, `bureau/pixel-os` (couleur des noms d'icônes) |
 | Fonds avec Pix et Pixelle, page des Réglages par famille | ✅ toutes les images vues | 0.9.6.11 | `bureau/sources/pantin.py`, `fonds.py`, `scenes.py`, `famille.py`, `bureau/ecrans/reglages.py` |
 | Étape « Protection » de Pix : pare-feu | ⚠️ allumé d'un clic, relancé, PC sans IPv6, sur Ubuntu ; fenêtre de mot de passe simulée ; téléphone et imprimante pas essayés | 0.9.6.12 | `bienvenue/pixel-os-protection`, `bienvenue/pixel-os-bienvenue` |
@@ -136,7 +140,8 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Un clic dans les Réglages et les menus, double-clic sur le bureau et dans les fichiers**, pour ne pas changer les habitudes.
 - Pas de mot de passe pour les gestes courants. Il reste pour supprimer un logiciel, un paquet venu d'ailleurs, les sauvegardes et le Terminal.
 - **La demande de mot de passe est la nôtre** (`bureau/ecrans/`) : elle suit le thème en cours et nomme toujours le programme. Si elle ne démarre pas, celle de LXQt prend sa place.
-- **Nos icônes sont dessinées par le code** (`bureau/ecrans/formes.py`), en SVG : formes pleines, deux tons de blanc, coins doux. Une nouvelle icône s'ajoute là, pas en image.
+- **Nos icônes sont dessinées par le code**, en SVG, en trois familles : Pix, façon Windows, façon Mac (`bureau/ecrans/familles.py`). Une forme nouvelle s'ajoute dans `formes.py` et marche dans les trois. Jamais de copie des icônes ou logos de Microsoft et d'Apple.
+- **Pixstyle** (Givre, Obsidienne, Prisme), choisi sur maquettes le 1er janvier 2027 : mêmes menus et mêmes mots que Pixel OS, en verre, avec la police Geist. Il se choisit ; il ne remplace l'apparence de personne. Pas de flou derrière le dock : picom flouterait toute sa fenêtre, plus large que lui.
 - **Captures sans rien envoyer** : le texte d'une image est lu sur l'ordinateur, par Tesseract (30 Mo installés, d'office sur les prochaines clés). Le film utilise GStreamer et x264, déjà présents.
 - Documentation sur le modèle du guide Fedora, avec nos propres phrases. Crédits et licences sur l'accueil.
 
@@ -151,6 +156,8 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Pose d'une mise à jour au démarrage** : ne pas serrer sa limite de temps. À 60 s, un PC lent se retrouvait avec un bureau nu.
 - **`pkexec` ne connaît pas `/usr/local`** : y écrire les chemins en entier.
 - **Fenêtre noire sans carte graphique** : avec picom 12.5 en effets légers, la fenêtre active devient parfois noire quand la souris passe sur le dock. Vu sur le banc d'Ubuntu ; absent avec `use-damage` coupé. À vérifier sur un vrai PC.
+- **Effets riches forcés sans carte graphique** : picom 12.5 peut figer l'image sur un écran virtuel, où il n'a pas de synchronisation verticale. Le mode automatique choisit alors les effets légers.
+- **Banc d'essai sous Ubuntu** : son `/etc/gtk-3.0/settings.ini` passe avant le nôtre et rend des icônes blanches ; Debian n'a pas ce fichier. Une seule session à la fois : `pixel-os` arrête les modules par nom.
 - **L'image doit rester sous 2 Gio**, limite de GitHub.
 - **Les versions se publient à la main** : les sessions Claude ne peuvent ni créer de version, ni changer la description ou les mots-clés du dépôt. Préparer un lien prérempli `releases/new?tag=…`.
 - **Pendant environ 20 minutes après une publication**, le lien de téléchargement ne marche pas : GitHub fabrique la clé.

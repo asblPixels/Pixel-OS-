@@ -3,7 +3,7 @@ pixel-os-ecran service (à l'ouverture de session) | sudo (la question de sudo) 
 Noms : demarrer, recherche, centre, accueil, applis, maj, reglages, capture
 texte IMAGE : copier le texte d'une photo
 actualise : l'apparence, le thème, la couleur ou le fond a changé"""
-import atexit, importlib.util, os, signal, subprocess, sys
+import atexit, importlib.util, os, signal, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commun import Gio, GLib, Gtk
 
@@ -21,9 +21,18 @@ def bascule(quoi):
     elif quoi in ECRANS: importlib.import_module(ECRANS[quoi]).bascule(quoi)
 
 
+fait = '', 0  # le dernier écran demandé, et quand
+
+
 def appel(_bus, _qui, _chemin, _interface, _methode, arguments, reponse):
+    global fait
     reponse.return_value(None)
-    bascule(arguments.unpack()[0])
+    quoi = arguments.unpack()[0]
+    # Un double-clic, ou un second clic d'impatience sur un PC lent, refermait l'écran à peine ouvert.
+    # Le délai part de la fin du travail : un clic reçu pendant l'ouverture compte aussi comme le second.
+    if quoi in ECRANS and quoi == fait[0] and time.monotonic() - fait[1] < 0.6: return
+    bascule(quoi)
+    if quoi in ECRANS: fait = quoi, time.monotonic()
 
 
 GLib.set_prgname('pixel-os-ecran')

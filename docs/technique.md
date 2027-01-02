@@ -89,7 +89,7 @@ La clé contient le résultat de ces huit étapes. Sur une Debian 13 déjà inst
 
 - Internet (Brave), courriel, tableur et présentations (LibreOffice), photos, musique, vidéos, appareil photo, scanner, imprimantes, Bluetooth et captures d'écran.
 - La Logithèque, avec les applications de Debian et de Flathub (Flatpak), mises à jour toutes seules.
-- Trois apparences (Pixel OS, façon Windows 10, façon Mac) en clair ou en sombre, et quatre-vingt-quatorze fonds d'écran : Réglages, puis « Apparence », « Clair ou sombre » ou « Fonds d'écran ».
+- Sept apparences (Pixel OS, Givre, Obsidienne, Prisme, façon Windows 10, façon Windows 11, façon Mac) en clair ou en sombre, trois familles d'icônes, et quatre-vingt-dix-sept fonds d'écran : Réglages, puis « Apparence », « Clair ou sombre » ou « Fonds d'écran ».
 - Pas de mot de passe pour les gestes courants : la liste est dans `40-pixel-os.rules`. Elle ne vaut que devant l'écran, pour un compte administrateur. Un programme malveillant déjà lancé dans la session pourrait donc installer un logiciel de Debian ou de Flathub sans le demander.
 - Un menu réduit à l'essentiel. Terminal, dessin, archives, lecteur PDF et réglages techniques reviennent avec Réglages, « Outils avancés ».
 - Les couleurs, les polices et les icônes de Pixel OS, sans modifier les fichiers des paquets Debian.
@@ -129,7 +129,8 @@ L'étape « Protection » lance `pixel-os-protection`, avec le mot de passe. `pa
 Elle change dans un terminal ce que les menus changent à la souris.
 
 ```sh
-pixel-os apparence windows   # gnome, windows ou mac
+pixel-os apparence windows   # gnome, givre, obsidienne, prisme, windows, windows11 ou mac
+pixel-os icones auto         # auto, pix, windows ou mac
 pixel-os theme sombre        # clair ou sombre
 pixel-os fonds ~/Images/photo.jpg
 pixel-os dossiers bleu       # turquoise, violet, rose, rouge, orange, jaune, vert, gris ou noir
