@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!-- Les couleurs du clavier à l'écran (Onboard). pixel-os les passe à la couleur de la personne, et au thème sombre (fonction clavier). -->
+<color_scheme name="@NOM@" format="2.1">
+  <window type="key-popup">
+    <color element="border" rgb="#D5DCE2" opacity="1.0"/>
+  </window>
+  <layer> <color element="background" rgb="#F1F4F6" opacity="1.0"/> </layer>
+  <layer> <color element="background" rgb="#F1F4F6" opacity="1.0"/> </layer>
+  <layer> <color element="background" rgb="#F1F4F6" opacity="1.0"/> </layer>
+  <key_group>
+    <color element="fill" rgb="#FDFEFE"/>
+    <color element="fill" pressed="true" rgb="#CFEDE6"/>
+    <color element="fill" active="true" rgb="#CFEDE6"/>
+    <color element="stroke" rgb="#D5DCE2"/>
+    <color element="label" rgb="#1F2730"/>
+    icon0
+    <key_group>
+      <color element="fill" rgb="#E3E8EC"/>
+      <color element="fill" pressed="true" rgb="#CFEDE6"/>
+      <color element="fill" active="true" rgb="#CFEDE6"/>
+      <color element="fill" locked="true" rgb="#0D6B5C"/>
+      <color element="label" locked="true" rgb="#FFFFFF"/>
+      icon1, icon2, icon3, RCTL, LCTL, RALT, LALT, LWIN, CAPS, LFSH, RTSH, NMLK, MENU, RWIN, BKSP, TAB,
+      KPDL, KPSU, KPDV, KPAD, KPMU, LEFT, RGHT, UP, DOWN, INS, DELE, HOME, END, PGUP, PGDN,
+      F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, Prnt, Pause, ESC, Scroll,
+      secondaryclick, middleclick, doubleclick, dragclick, hoverclick, hide, showclick, move, layer, quit, inputline, settings,
+      prediction, wordlist, pause-learning.wordlist, language.wordlist, hide.wordlist,
+      m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15
+    </key_group>
+    <key_group>
+      <color element="fill" rgb="#0D6B5C"/>
+      <color element="fill" pressed="true" rgb="#128371"/>
+      <color element="stroke" rgb="#0D6B5C"/>
+      <color element="label" rgb="#FFFFFF"/>
+      RTRN, KPEN
+    </key_group>
+  </key_group>
+</color_scheme>

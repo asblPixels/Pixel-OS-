@@ -4,14 +4,15 @@
 
 ## Maintenant (2 janvier 2027)
 
-- Publiée : 0.9.8.1. En attente : **0.9.8.2**, fusionnée dans `main` (n° 54), pas encore publiée.
-- Attendu du président : publication par lien prérempli ; fusion de la branche `a-propos` avant de publier (page « À propos », cette fiche, `essais/bureau.sh` ; contient `reprise`).
+- Publiée : 0.9.8.2. En attente : **0.9.8.3** (page « À propos », clavier à l'écran), « À propos » est dans `main` (n° 56) ; le clavier et le numéro de version sont sur la branche `clavier`, pas encore fusionnée.
+- Attendu du président : accord pour fusionner `clavier`, puis publication par lien prérempli.
 - Ensuite : 1. mesurer la lenteur sur le PC concerné ; 2. essais sur vrai matériel (Pixstyle, carte d'identité, Windows) ; 3. clé des mises à jour signées, créée par le président seul.
 
 ## Déjà fait, à ne pas refaire
 
 - Pixstyle, trois familles d'icônes, corbeille, sons, dock qui grossit : codés et vus en session, effets riches et légers.
 - Page « À propos » des Réglages : faite, à voir sur un vrai PC (batterie, numéro de série, cartes).
+- Clavier à l'écran : thème Onboard à notre style, vu dans six apparences.
 - Double-clic sur la barre, « Capturer l'écran » absent de la grille, coins noirs : corrigés.
 - Vitesse mesurée : menus 30 à 220 ms, apparence 2 s environ. Rien à gagner là sans mesure sur un vrai PC lent.
 
@@ -24,6 +25,7 @@
 | Accueil ; celui de Pixstyle | `bureau/ecrans/accueil.py` ; `scene.py` |
 | Icônes | `bureau/ecrans/familles.py`, `formes.py`, `icones.py` |
 | Réglages ; fiche « À propos » | `bureau/ecrans/reglages.py` (`RANGS`, `plan_*`) ; `infos.py` |
+| Clavier à l'écran | `bureau/clavier/`, fonction `clavier` de `bureau/pixel-os` |
 | Pose des fichiers et des thèmes | `bureau/installer.sh` |
 | Barres, couleurs des effets | `bureau/apparences/`, `bureau/xdg/picom.conf` |
 

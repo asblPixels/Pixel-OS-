@@ -25,7 +25,7 @@ systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc
 pkill -x plank || true
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
   "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
-  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/file-manager" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" "$nous/couleurs" "$nous/sons" "$nous/habillage" /usr/local/bin/pixel-os \
+  "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/file-manager" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" "$nous/couleurs" "$nous/clavier" "$nous/sons" "$nous/habillage" /usr/local/bin/pixel-os \
   /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/bin/lxqt-sudo \
   /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
   /usr/share/plank/themes/Pixel-OS* /opt/brave.com/brave/initial_preferences \
@@ -127,6 +127,7 @@ chmod 755 /usr/local/bin/pixel-os
 install -m 755 "$ici/pixel-os-terminal" /usr/local/bin/pixel-os-terminal
 # Les écrans de Pixel OS, à la forme du thème en cours : la demande de mot de passe, pour polkit et pour sudo
 cp -r "$ici/ecrans" "$nous/ecrans"
+cp -r "$ici/clavier" "$nous/clavier"
 # Le service déjà prêt répond sans attendre le démarrage de Python, sensible sur un vieux PC.
 cat > /usr/local/bin/pixel-os-ecran <<FIN
 #!/bin/sh
@@ -470,6 +471,6 @@ done
 echo "[$ordre]" > "$nous/dock/ordre"
 
 # Ce qui, en changeant, demande de refaire la barre de chacun à sa prochaine ouverture de session (pixel-os habillage)
-cat "$reglages/lxqt/globalkeyshortcuts.conf" "$nous/ecrans/icones.py" "$nous/ecrans/familles.py" "$nous"/apparences/*/panel.conf "$nous"/apparences/*/barre.qss "$nous"/couleurs/*.sed "$themes"/Pixel-OS*/*.qss /usr/share/themes/Pixel-OS*/gtk-3.0/gtk.css "$kvantum"/* | cksum > "$nous/habillage"
+cat "$reglages/lxqt/globalkeyshortcuts.conf" "$nous/ecrans/icones.py" "$nous/ecrans/familles.py" "$nous"/apparences/*/panel.conf "$nous"/apparences/*/barre.qss "$nous"/couleurs/*.sed "$themes"/Pixel-OS*/*.qss /usr/share/themes/Pixel-OS*/gtk-3.0/gtk.css "$kvantum"/* "$nous"/clavier/* | cksum > "$nous/habillage"
 
 echo "Bureau installé. Redémarrez pour le voir."

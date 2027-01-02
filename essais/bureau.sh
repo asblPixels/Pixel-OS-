@@ -9,6 +9,7 @@
 #   python3-gi-cairo gir1.2-gtk-3.0 imagemagick xdotool wmctrl
 # Pièges : picom d'Ubuntu (v10) refuse nos règles, prendre celui de Debian 13 et libconfig11 ; /etc/gtk-3.0/settings.ini
 #   d'Ubuntu rend des icônes blanches, l'écarter ; Qt 5 affiche mal les accents de la barre, Debian non.
+#   Onboard d'Ubuntu 24.04 plante au premier clic (corrigé dans Debian 13) : gsettings set org.onboard.keyboard input-event-source GTK
 set -eu
 ici=$(cd "$(dirname "$0")/.." && pwd)
 base=${BANC:-/tmp/pixel-os-banc}
@@ -43,5 +44,5 @@ case $geste in
     done
     umount -l "$base/run/gvfs" "$base/run/doc" 2>/dev/null || true  # laissés montés par la session
     rm -rf "$base" /tmp/.X97-lock /tmp/.X11-unix/X97 ;;
-  *) sed -n '2,10p' "$0"; exit 2 ;;
+  *) sed -n '2,11p' "$0"; exit 2 ;;
 esac
