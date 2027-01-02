@@ -54,7 +54,7 @@ Pixel OS est installé. Ce chapitre vous accompagne ensuite : trouver ses repèr
 | En bas, le dock | Vos applications préférées, et celles qui sont ouvertes |
 | Sur le bureau | La corbeille et votre dossier personnel |
 
-Façon Windows 10, le menu est en bas à gauche. Façon Windows 11, il est en bas au milieu. Façon Mac, il est en haut à gauche. [Voyez les apparences](decouvrir.md#sept-apparences).
+Façon Windows 10, le menu est en bas à gauche. Façon Windows 11, il est en bas à gauche, sur Pix. Façon Mac, il est en haut à gauche. [Voyez les apparences](decouvrir.md#sept-apparences).
 
 ### Le bureau LXQt
 

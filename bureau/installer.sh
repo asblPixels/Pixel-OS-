@@ -24,7 +24,7 @@ systeme="etc/locale.gen etc/default/locale etc/default/keyboard etc/timezone etc
 # Un dock ouvert efface ses icônes dès que leurs lanceurs disparaissent : il reviendra au redémarrage.
 pkill -x plank || true
 rm -rf "$nous/applications" "$nous/barre" "$nous/menu" "$nous/desktop-directories" "$nous/fond.svg" "$nous/fond.jpg" \
-  "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/applis.svg" "$nous/verrou.png" \
+  "$nous/ouvre-dossier" "$nous/symbole.svg" "$nous/symbole-clair.svg" "$nous/pix.svg" "$nous/applis.svg" "$nous/verrou.png" \
   "$nous/fonds" "$nous/rofi" "$nous/dock" "$nous/grille" "$nous/file-manager" "$nous/avances" "$nous/apparences" "$nous/sombre.sed" "$nous/ecrans" "$nous/couleurs" "$nous/clavier" "$nous/sons" "$nous/habillage" /usr/local/bin/pixel-os \
   /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/bin/lxqt-sudo \
   /usr/local/bin/pixel-os-terminal /usr/share/qtermwidget6/color-schemes/Pixel-OS.colorscheme \
@@ -150,13 +150,13 @@ chmod 755 /usr/local/bin/pixel-os-ecran /usr/local/bin/pixel-os-sudo /usr/local/
 install -D -m 644 "$ici/40-pixel-os.rules" /usr/share/polkit-1/rules.d/40-pixel-os.rules
 cp -r "$ici/apparences" "$nous/apparences"
 cp "$reglages/lxqt/panel.conf" "$nous/apparences/gnome/panel.conf"
-# Pixstyle part des barres existantes : celle de Pixel OS, plus fine, et celle façon Windows 11, avec la recherche à gauche.
+# Pixstyle part des barres existantes : celle de Pixel OS, plus fine, et celle façon Windows 11.
 a=$nous/apparences
-sed 's/^panelSize=.*/panelSize=32/;s/<\(\/*\)b>/<\1span>/g' "$a/gnome/panel.conf" > "$a/givre/panel.conf"
-sed 's/^panelSize=.*/panelSize=34\nwidth=640\nwidth-percent=false\nalignment=0/;s/^plugins=.*/plugins=activites,gauche,worldclock,droite,mount,statusnotifier,tray,volume,centre/;s/<\(\/*\)b>/<\1span>/g' \
+sed 's/^panelSize=.*/panelSize=34/;s/^text=Applications/text=Pixel OS/;s/^plugins=.*/plugins=activites,gauche,mount,statusnotifier,tray,volume,centre,worldclock/;s/<\(\/*\)b>/<\1span>/g' "$a/gnome/panel.conf" > "$a/givre/panel.conf"
+sed 's/^panelSize=.*/panelSize=46\nwidth=480\nwidth-percent=false\nalignment=0/;s/^text=Applications/text=/;s/^plugins=.*/plugins=activites,gauche,worldclock,droite,mount,statusnotifier,tray,volume,centre/;s/<\(\/*\)b>/<\1span>/g' \
   "$a/gnome/panel.conf" > "$a/obsidienne/panel.conf"
-sed 's/^plugins=gauche,demarrer,recherche,/plugins=recherche,gauche,demarrer,/;s/^text=Rechercher/text=Demander à Pix/;s/^click=pixel-os-ecran demarrer/click=pixel-os-ecran applis/' "$a/windows11/panel.conf" > "$a/prisme/panel.conf"
-# Effets des fenêtres (apparence, thème, coins, rayon et force de l'ombre, flou, coins de la barre), puis barre et menus de chaque apparence
+sed 's/^click=pixel-os-ecran demarrer/click=pixel-os-ecran applis/' "$a/windows11/panel.conf" > "$a/prisme/panel.conf"
+# Effets des fenêtres (apparence, thème, coins, rayon et force de l'ombre, flou, flou derrière la barre), puis barre et menus de chaque apparence
 themes=/usr/share/lxqt/themes
 while read -r a t coin ombre force flou barre; do
   for e in riches legers; do
@@ -174,13 +174,13 @@ while read -r a t coin ombre force flou barre; do
     for n in "" -Sombre; do mkdir -p "/usr/share/themes/${t##*/}$n"; cp -rT "$ici/partage/themes/Pixel-OS$n/xfwm4" "/usr/share/themes/${t##*/}$n/xfwm4"; done ;;
   esac
 done <<FIN
-gnome Pixel-OS 14 30 0.45 6 0
-givre Pixel-OS-Givre 18 44 0.28 9 0
-obsidienne Pixel-OS-Obsidienne 16 44 0.55 9 17
-prisme Pixel-OS-Prisme 18 40 0.38 9 0
-windows Pixel-OS-Windows 0 16 0.40 7 0
-windows11 Pixel-OS-Windows11 10 26 0.40 8 0
-mac Pixel-OS-Mac 18 40 0.50 7 0
+gnome Pixel-OS 14 30 0.45 6 true
+givre Pixel-OS-Givre 18 44 0.28 9 true
+obsidienne Pixel-OS-Obsidienne 16 44 0.55 9 false
+prisme Pixel-OS-Prisme 18 40 0.38 9 false
+windows Pixel-OS-Windows 0 16 0.40 7 true
+windows11 Pixel-OS-Windows11 10 26 0.40 8 false
+mac Pixel-OS-Mac 18 40 0.50 7 true
 FIN
 rm "$reglages/picom.conf"  # le modèle ne sert qu'ici
 # Le dock façon Mac est plus rond. « Verre » : plus transparent, pour les effets riches.

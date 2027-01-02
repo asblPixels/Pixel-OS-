@@ -168,7 +168,7 @@ class Menu(Ecran):
     def place(self):
         z, (l, h) = self.zone, self.get_size()
         if self.style == 'windows': self.move(z.x, z.y + z.height - h)
-        elif self.style == 'windows11': self.move(z.x + (z.width - l) // 2, z.y + z.height - h - 12)
+        elif self.style == 'windows11': self.move(z.x + 12, z.y + z.height - h - 8)
         else: self.move(z.x + (z.width - l) // 2, z.y + int(z.height * 0.19))
 
     def retient(self, essais):

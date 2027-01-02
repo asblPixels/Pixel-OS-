@@ -1,9 +1,10 @@
 
-/* Obsidienne : une courte barre de verre fumé, au milieu, que picom arrondit */
-LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.96); } /* verre 0.58 */
+/* Obsidienne : une courte barre de verre fumé, au milieu, détachée du bord */
+LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.72); border: 1px solid rgba(42, 50, 60, 0.12); border-radius: 19px; margin: 8px 0 0 0; }
 Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton {
     color: #2A323C; border-radius: 12px; margin: 4px 1px; min-width: 26px; min-height: 26px; padding: 0 3px; qproperty-iconSize: 17px;
 }
 Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover, Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(42, 50, 60, 0.13); }
 Plugin CustomButton, CustomButton { font: 500 10pt "Exo 2"; padding: 0 10px; }
+CustomButton[text=""] { qproperty-iconSize: 34px 22px; }
 #WorldClockContent { color: #2A323C; font: 500 10pt "Exo 2"; padding: 0 12px; }

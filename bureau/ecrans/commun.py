@@ -14,6 +14,7 @@ SOMBRE = dict(fond='#1B2129', creux='#252D37', trait='#39434F', encre='#EEF2F5',
 # Rayon des fenêtres et des boutons. Le premier est posé par picom (voir corner-radius-rules).
 # Pixstyle : trois habillages de verre. Mêmes menus et mêmes mots que Pixel OS ('gnome'), en plus fin.
 PIXSTYLE = ('givre', 'obsidienne', 'prisme')
+SCENES = (*PIXSTYLE, 'windows11')  # l'accueil posé sur le bureau
 FORMES = {'gnome': (24, 14), 'windows': (0, 0), 'windows11': (10, 6), 'mac': (26, 12)}
 
 CSS = '''

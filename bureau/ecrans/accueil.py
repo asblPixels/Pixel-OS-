@@ -1,6 +1,6 @@
 """L'accueil en tuiles, posé sur le bureau, et toutes les applications en plein écran."""
 import datetime, os, unicodedata, importlib
-from commun import CONFIG, NOUS, Ecran, Gdk, GdkPixbuf, Gio, GLib, Gtk, PIXSTYLE, boite, classe, couleur, famille, habillage, lit, sombre, texte
+from commun import CONFIG, NOUS, Ecran, Gdk, GdkPixbuf, Gio, GLib, Gtk, SCENES, boite, classe, couleur, famille, habillage, lit, sombre, texte
 from logiciels import ENCRE, LOGICIELS, dessin, ouvre, ouvre_info, present, presents, tous
 
 # Une tuile par besoin, dans l'ordre : logiciel, ce qu'on veut faire, taille d'origine
@@ -241,7 +241,7 @@ def actualise():
     if ici['veille'] is None: surveille()
     f = ici['fenetre']
     style = habillage()
-    if style not in ('gnome', *PIXSTYLE) or os.path.exists(SANS):
+    if style not in ('gnome', *SCENES) or os.path.exists(SANS):
         if f: f.destroy()
         ici.update(fenetre=None, etat=None)
         return
@@ -277,7 +277,7 @@ def surveille():
     for v in ici['veille']: v.connect('changed', bientot)
     e = Gdk.Screen.get_default()
     for signal in ('monitors-changed', 'size-changed'): e.connect(signal, bientot)
-    ecran_principal().connect('notify::workarea', lambda *_: habillage() in PIXSTYLE and bientot())
+    ecran_principal().connect('notify::workarea', lambda *_: habillage() in SCENES and bientot())
     e.connect('composited-changed', lambda _: opaque())
     GLib.timeout_add_seconds(600, lambda: actualise() or True)  # bonjour devient bonsoir
 

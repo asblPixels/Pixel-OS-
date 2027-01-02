@@ -1,9 +1,10 @@
 
-/* Givre : une lame de verre clair en haut */
-LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.96); border-bottom: 1px solid rgba(255, 255, 255, 0.55); } /* verre 0.56 */
+/* Givre : un voile clair en haut, presque invisible */
+LXQtPanel #BackgroundWidget { background: rgba(250, 251, 252, 0.50); }
 Plugin > QToolButton, Plugin > QWidget > QToolButton, Plugin > QWidget > QWidget > QToolButton {
     color: #2A323C; border-radius: 9px; margin: 3px 1px; min-width: 26px; min-height: 24px; padding: 0 3px; qproperty-iconSize: 17px;
 }
 Plugin > QToolButton:hover, Plugin > QWidget > QToolButton:hover, Plugin > QWidget > QWidget > QToolButton:hover { background: rgba(42, 50, 60, 0.10); }
-Plugin CustomButton, CustomButton { font: 500 10pt "Exo 2"; padding: 0 9px; }
+Plugin CustomButton, CustomButton { font: 500 10pt "Exo 2"; padding: 0 9px; qproperty-iconSize: 17px; }
+CustomButton[text^="Pix"] { qproperty-iconSize: 38px 21px; }
 #WorldClockContent { color: #2A323C; font: 500 10pt "Exo 2"; padding: 0 14px; }
