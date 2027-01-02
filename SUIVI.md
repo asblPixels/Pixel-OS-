@@ -1,6 +1,6 @@
 # Suivi de Pixel OS
 
-État au **2 janvier 2027**, version 0.9.8.3 publiée, **1.0** prête sur sa branche. Le détail des essais et des décisions ; pour reprendre, lire [REPRISE.md](REPRISE.md). À tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **2 janvier 2027**, version 0.9.8.3 publiée, **1.0** dans `main`, à publier. Le détail des essais et des décisions ; pour reprendre, lire [REPRISE.md](REPRISE.md). À tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
@@ -8,8 +8,8 @@
 |---|---|
 | Dernière version | **0.9.8.3**, publiée le 2 janvier 2027 |
 | Dernière clé prête | 0.9.8, essayée sur huit PC virtuels (`essais/pc.sh`) ; la dernière avant la 1.0 |
-| Prochaine étape | Voir la 0.9.8.3 et confirmer sur un vrai PC que les clics et la vitesse vont bien |
-| Objectif | 1.0, une fois la 0.9.8.3 validée par le président sur son PC (branche `version-1.0`) |
+| Prochaine étape | Publier la 1.0, vérifier sa mise à jour et sa clé en ligne, et confirmer sur un vrai PC que les clics et la vitesse vont bien |
+| Objectif | 1.0 : la 0.9.8.3 est validée par le président sur son PC, le 2 janvier 2027 |
 
 ## À faire
 
