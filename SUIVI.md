@@ -8,7 +8,7 @@
 |---|---|
 | Dernière version | **0.9.8.1**, publiée le 1er janvier 2027 |
 | Dernière clé prête | 0.9.8, essayée sur huit PC virtuels (`essais/pc.sh`) ; la dernière avant la 1.0 |
-| Prochaine étape | Corriger l'interface : ralentissements et clics mal pris en compte |
+| Prochaine étape | Publier la 0.9.8.2, puis confirmer sur un vrai PC que les clics et la vitesse vont bien |
 | Objectif | 1.0, une fois l'interface corrigée |
 
 ## À faire
@@ -16,7 +16,7 @@
 1. ⏳ Essayer un vrai lecteur et une vraie carte d'identité : lecture, connexion CSAM, signature sur esign.belgium.be.
 2. ⏳ Chronométrer sur trois vrais PC l'installation (3 min annoncées), les réglages (3 min) et le total avec mises à jour (moins de 10 min) : la page d'accueil l'affiche.
 3. ⏳ Pixstyle (0.9.8.2) sur un vrai PC, avec et sans vraie carte graphique : flou, fluidité, sons, noms des icônes du bureau.
-   Interface : trouver la cause des ralentissements et des clics mal pris en compte.
+   Clics mal pris en compte : une cause trouvée et corrigée, le double-clic sur la barre. À confirmer sur le PC lent. Lenteurs : rien trouvé ici (menus ouverts en 30 à 220 ms, apparence changée en 2 s environ) ; il faut mesurer sur le PC concerné.
 4. ⏳ Confirmer Pixel Duo 0.1.1 sur un vrai PC : réduction de Windows, redémarrage, installation, retrait de l'installateur.
 5. Corriger ce que ces essais révèlent, puis publier la 1.0.
 6. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
@@ -63,7 +63,8 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Double-clic sur `Pixel-OS-mise-a-jour.deb` | ❌ rien ne s'ouvre sur une 0.9.6 : le fichier `.desktop` d'abord | 0.9.6 | `bureau/associations.txt` |
 | Message de mise à jour : genre, contenu, trois boutons, rappel, fermeture | ⚠️ vrai `lxqt-notificationd` d'Ubuntu, fausse version, installation simulée | 0.9.7 | `bureau/ecrans/avis.py`, `bureau/ecrans/maj.py` |
 | Icônes, trois familles : menus, dock, barre, tuiles, dossiers, corbeille | ✅ en session sur LXQt d'Ubuntu ; choix séparé de l'apparence, dossiers de couleur | 0.9.8.2 | `bureau/ecrans/familles.py`, `formes.py`, `icones.py` |
-| Grille « Applications » complète, pages des Réglages | ✅ `essais/reglages.py`, lancé aussi par GitHub à chaque version | 0.9.8.2 | `bureau/ecrans/` |
+| Grille « Applications » complète, pages des Réglages, scripts, liens | ✅ `essais/controle.sh`, en quelques secondes, lancé par GitHub à chaque envoi | 0.9.8.2 | tout |
+| Clics sur la barre : Applications et panneau rapide | ✅ 12 doubles-clics et 16 clics simples en session ; avant, 12 doubles-clics sur 12 refermaient l'écran | 0.9.8.2 | `bureau/ecrans/ecran.py`, `menus.py`, `centre.py` |
 | Réglages des quatre habillages | ⚠️ pages vues sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son et luminosité pas essayés là | 0.9.6.4 | `bureau/ecrans/reglages.py` |
 | Veille du bureau (`veille_bureau`) | ✅ sur un vrai blocage de `pcmanfm-qt` | 0.9.6.4 | `bureau/pixel-os` |
 | Effets riches et légers (`pixel-os effets`) | ⚠️ rendu logiciel seulement, jamais sur une vraie carte graphique | 0.9.6.5 | `bureau/xdg/picom.conf`, `bureau/pixel-os` |

@@ -1,0 +1,19 @@
+# Contrôles rapides à chaque envoi : scripts lisibles, pages des Réglages, grille des applications, liens, copie depuis Windows.
+name: Contrôle
+on:
+  push:
+    branches: ['**']
+permissions:
+  contents: read
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  controle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: essais/controle.sh
