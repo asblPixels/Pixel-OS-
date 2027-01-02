@@ -2,11 +2,12 @@
 """La fiche « À propos » : des réponses connues de vrais PC donnent les bons textes. Sans écran."""
 import pathlib, sys, types
 ici = pathlib.Path(__file__).parent.parent / 'bureau/ecrans'
-fichiers, reponses = {}, {}
+fichiers, reponses, pilotes = {}, {}, {}
 sys.modules['centre'] = types.SimpleNamespace(commande=lambda *m, **_: reponses.get(m[0]))
 sys.modules['commun'] = types.SimpleNamespace(lit=lambda c, defaut='': fichiers.get(c, defaut))
 sys.path.insert(0, str(ici)); sys.dont_write_bytecode = True
 import infos
+infos.lien = lambda c: pilotes.get(c)  # jamais les pilotes de la machine qui fait l'essai
 
 def verifie(vu, voulu): vu == voulu or sys.exit(f'Attendu : {voulu!r}\nReçu :    {vu!r}')
 def dmi(**k): fichiers.clear(); fichiers.update({f'{infos.DMI}/{c}': v for c, v in k.items()})
@@ -25,7 +26,8 @@ reponses['lspci'] = '''0000:00:1b.0 "Audio device" "Intel Corporation" "7 Series
 0000:02:00.0 "VGA compatible controller" "Advanced Micro Devices, Inc. [AMD/ATI]" "Thames [Radeon HD 7550M]" "HP" "Device 1"
 0000:03:00.0 "Ethernet controller" "Realtek Semiconductor Co., Ltd." "RTL8111 Gigabit" "HP" "Device 2"
 '''
-verifie(infos.cartes(), {'carte_son': 'Intel 7 Series/C216 Chipset Family High Definition Audio Controller', 'graphique': 'NVIDIA GeForce GTX 650\nAMD Radeon HD 7550M', 'carte_reseau': 'Realtek RTL8111 Gigabit'})
+pilotes['/sys/bus/pci/devices/0000:01:00.0/driver'] = 'nvidia'
+verifie(infos.cartes(), {'carte_son': 'Intel 7 Series/C216 Chipset Family High Definition Audio Controller', 'graphique': 'NVIDIA GeForce GTX 650 (pilote nvidia)\nAMD Radeon HD 7550M', 'carte_reseau': 'Realtek RTL8111 Gigabit'})
 reponses['lsblk'] = '''{"blockdevices":[{"name":"sda","model":"CT250MX500SSD1","size":250059350016,"rota":false,"tran":"sata","type":"disk","rm":false},
 {"name":"sdb","model":null,"size":1000204886016,"rota":true,"tran":"usb","type":"disk","rm":false},{"name":"zram0","model":null,"size":4000000000,"rota":false,"tran":null,"type":"disk","rm":false}]}'''
 verifie(infos.disques(), 'CT250MX500SSD1, 250 Go, SSD\nDisque, 1,0 To, externe')
