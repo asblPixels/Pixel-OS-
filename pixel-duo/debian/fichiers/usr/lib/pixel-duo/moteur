@@ -1,0 +1,236 @@
+#!/usr/bin/python3
+"""Moteur de Pixel Duo pour Debian et Pixel OS : fabrique la clé USB de Pixel OS.
+
+  moteur cles                         les clés branchées, en JSON ; ne modifie rien, sans droits
+  moteur telecharger                  la dernière image, contrôlée, gardée dans ~/.cache/pixel-duo ; sans droits
+  moteur verifier fichier.iso         dit si cette image démarrera depuis une clé ; sans droits
+  moteur ecrire fichier.iso --sur sdb --suite 12 [--somme sha256]
+                                      efface la clé, écrit l'image, la relit en entier et éjecte la clé
+
+L'image est copiée telle quelle, octet par octet : c'est elle qui sait démarrer en ancien BIOS, en UEFI et avec
+Secure Boot. --suite est le numéro que le noyau donne à chaque branchement : une autre clé branchée entre-temps
+sous le même nom n'est donc jamais effacée.
+"""
+import argparse, fcntl, hashlib, json, mmap, os, re, select, shutil, struct, subprocess, sys, time, urllib.request
+import urllib.error
+
+SOURCE = 'https://github.com/asblPixels/Pixel-OS-/releases/latest/download/pixel-os.iso'
+Mio = 1 << 20
+BLOC = 4 * Mio
+SYSTEME = ('/', '/boot', '/boot/efi', '/usr', '/var', '/home', '/run/live/medium', '[SWAP]')
+BLKRRPART, BLKFLSBUF, BLKGETSIZE64 = 0x125F, 0x1261, 0x80081272
+
+
+class Refus(Exception):
+    """Un message à montrer tel quel."""
+
+
+def dis(pour_cent, texte, deja=[None]):
+    if deja[0] == (pour_cent, texte): return
+    deja[0] = (pour_cent, texte)
+    print(f'@{pour_cent} {texte}', flush=True)
+
+
+def go(octets): return f'{octets / 1e9:.1f}'.replace('.', ',')
+
+
+def lance(*commande):
+    return subprocess.run(commande, text=True, capture_output=True, env={**os.environ, 'LC_ALL': 'C.UTF-8'})
+
+
+def arret_demande(pilote):
+    """La fenêtre ferme notre entrée pour dire « arrête »."""
+    return pilote and select.select([sys.stdin], [], [], 0)[0] and not os.read(sys.stdin.fileno(), 1)
+
+
+# --- Les clés ---------------------------------------------------------------------------------------------------------
+
+def montages(appareil):
+    """Tous les endroits où ce disque est ouvert, partitions et volumes chiffrés compris."""
+    ici = [m for m in appareil.get('mountpoints') or [] if m]
+    for enfant in appareil.get('children') or []: ici += montages(enfant)
+    return ici
+
+
+def cles():
+    r = lance('lsblk', '-Jbo', 'NAME,TYPE,TRAN,RM,RO,SIZE,VENDOR,MODEL,LABEL,FSTYPE,MOUNTPOINTS')
+    if r.returncode: raise Refus("Pixel Duo n'a pas pu lire les disques de ce PC.")
+    trouvees = []
+    for d in json.loads(r.stdout)['blockdevices']:
+        # Jamais un disque interne, ni celui d'où le système tourne, même en USB.
+        if d['type'] != 'disk' or d['tran'] != 'usb' or not int(d['size'] or 0): continue
+        ouverts = montages(d)
+        if any(m in SYSTEME or m.startswith('/boot') for m in ouverts): continue
+        try:
+            with open(f"/sys/class/block/{d['name']}/diskseq") as f: suite = int(f.read())
+        except (OSError, ValueError): suite = 0
+        noms = [e.get('label') for e in [d] + (d.get('children') or []) if e.get('label')]
+        nom = ' '.join(f"{d['vendor'] or ''} {d['model'] or ''}".split()) or 'Clé USB'
+        trouvees.append({'sur': d['name'], 'suite': suite, 'nom': nom, 'taille': int(d['size']), 'contenu': ', '.join(dict.fromkeys(noms)),
+                         'amovible': d['rm'] in (True, '1'), 'protegee': d['ro'] in (True, '1')})
+    return sorted(trouvees, key=lambda c: (not c['amovible'], c['taille']))
+
+
+def cle_demandee(sur, suite):
+    c = next((c for c in cles() if c['sur'] == sur and c['suite'] == suite), None)
+    if not c: raise Refus("La clé a été débranchée ou changée. Rien n'a été effacé.")
+    if c['protegee']: raise Refus("Cette clé est protégée contre l'écriture. Rien n'a été effacé.")
+    return c
+
+
+# --- L'image ----------------------------------------------------------------------------------------------------------
+
+def examine(f):
+    """Dit si une image copiée telle quelle démarrera. Renvoie son nom et ses façons de démarrer."""
+    f.seek(0, 2); taille = f.tell()
+    f.seek(0); mbr = f.read(512)
+    f.seek(16 * 2048); volume = f.read(2048)
+    if len(volume) < 2048 or volume[1:6] != b'CD001': raise Refus("Ce fichier n'est pas une image de clé USB (.iso).")
+    nom = volume[40:72].decode('ascii', 'replace').strip()
+    if taille < struct.unpack('<I', volume[80:84])[0] * 2048: raise Refus("Ce fichier est incomplet. Téléchargez-le à nouveau.")
+    # Une image « hybride » a aussi une table de partitions et un programme de démarrage, comme un disque.
+    parts = [mbr[446 + 16 * i:462 + 16 * i] for i in range(4)]
+    if mbr[510:] != b'\x55\xaa' or not any(struct.unpack('<I', p[12:16])[0] for p in parts):
+        raise Refus("Cette image ne démarre pas depuis une clé faite ainsi. C'est le cas de celles de Windows, à préparer avec l'outil de Microsoft.")
+    bios = any(mbr[:440])
+    f.seek(512); entete = f.read(512)
+    uefi = any(p[4] == 0xEF for p in parts) or entete[:8] == b'EFI PART'
+    return {'nom': nom, 'taille': taille, 'bios': bios, 'uefi': uefi, 'pixel': nom == 'PIXEL_OS'}
+
+
+def verifie(chemin):
+    try:
+        with open(chemin, 'rb') as f: return examine(f)
+    except OSError as x: raise Refus("Ce fichier n'a pas pu être lu.") from x
+
+
+def telecharge(pilote):
+    dossier = os.path.join(os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.cache'), 'pixel-duo')
+    os.makedirs(dossier, exist_ok=True)
+    chemin, morceau = dossier + '/pixel-os.iso', dossier + '/pixel-os.iso.morceau'
+    dis(0, 'Recherche de la dernière version de Pixel OS')
+    try:
+        with urllib.request.urlopen(SOURCE + '.sha256', timeout=30) as r: attendue = (r.read(200).decode('ascii', 'replace').split() or [''])[0].lower()
+    except OSError as x: raise Refus("Pixel OS ne peut pas être téléchargé. Vérifiez Internet, puis réessayez.") from x
+    if not re.fullmatch('[0-9a-f]{64}', attendue): raise Refus("L'empreinte de Pixel OS est illisible. Réessayez plus tard.")
+    if os.path.exists(chemin):  # gardée d'une clé à l'autre, tant que c'est la dernière version
+        dis(0, "Contrôle de l'image déjà téléchargée")
+        with open(chemin, 'rb') as f:
+            if hashlib.file_digest(f, 'sha256').hexdigest() == attendue: return chemin, attendue
+        os.unlink(chemin)
+    for _ in range(8):
+        empreinte, deja, total = hashlib.sha256(), 0, 0
+        with open(morceau, 'ab+') as f:
+            f.seek(0)
+            while bloc := f.read(Mio): empreinte.update(bloc); deja += len(bloc)
+            try:
+                if empreinte.hexdigest() != attendue:
+                    with urllib.request.urlopen(urllib.request.Request(SOURCE, headers={'Range': f'bytes={deja}-'} if deja else {}), timeout=30) as r:
+                        if deja and r.status != 206: f.truncate(0); empreinte, deja = hashlib.sha256(), 0
+                        total = deja + int(r.headers.get('Content-Length') or 0)
+                        if shutil.disk_usage(dossier).free < total - deja + 200 * Mio: raise Refus(f'Il faut {go(total)} Go libres sur ce PC pour télécharger Pixel OS.')
+                        while bloc := r.read(Mio):
+                            if arret_demande(pilote): raise Refus('Arrêté.')
+                            f.write(bloc); empreinte.update(bloc); deja += len(bloc)
+                            if total: dis(deja * 100 // total, f'Téléchargement : {go(deja)} sur {go(total)} Go')
+            except urllib.error.HTTPError as x:
+                if x.code != 416: time.sleep(3); continue  # 416 : tout est là, mais d'une autre version
+            except OSError: time.sleep(3); continue        # coupure : on reprend où on en était
+        if empreinte.hexdigest() == attendue: os.replace(morceau, chemin); return chemin, attendue
+        if not total or deja >= total: os.unlink(morceau)  # complet mais différent : une nouvelle version vient de sortir
+    raise Refus("Le téléchargement n'aboutit pas. Vérifiez Internet, puis réessayez.")
+
+
+# --- L'écriture -------------------------------------------------------------------------------------------------------
+
+def libere(c):
+    """Ferme la clé si le bureau l'a ouverte."""
+    for d in json.loads(lance('lsblk', '-Jo', 'NAME,MOUNTPOINTS', '/dev/' + c['sur']).stdout or '{}').get('blockdevices', []):
+        for m in dict.fromkeys(montages(d)):
+            if lance('umount', m).returncode: raise Refus("La clé est utilisée par un autre programme. Fermez ses fichiers, puis réessayez. Rien n'a été effacé.")
+
+
+def ecris(chemin, sur, suite, somme, pilote):
+    c = cle_demandee(sur, suite)
+    with open(chemin, 'rb') as iso:
+        image = examine(iso)
+        n = image['taille']
+        if c['taille'] < n: raise Refus(f"Cette clé est trop petite : il faut {go(n)} Go. Rien n'a été effacé.")
+        dis(0, 'Préparation de la clé')
+        libere(c)
+        try: cle = os.open('/dev/' + sur, os.O_RDWR | os.O_EXCL | os.O_CLOEXEC)  # EXCL : refusé si quelqu'un l'a rouverte
+        except OSError as x: raise Refus("La clé est utilisée par un autre programme. Fermez ses fichiers, puis réessayez. Rien n'a été effacé.") from x
+        try:
+            cle_demandee(sur, suite)
+            if arret_demande(pilote): raise Refus('Arrêté.')  # rien n'est encore effacé
+            fin = struct.unpack('Q', fcntl.ioctl(cle, BLKGETSIZE64, b'\0' * 8))[0]
+            vide = bytes(Mio)
+            # Les anciennes tables de partitions, au début et à la fin : certains PC s'y fieraient encore.
+            os.pwrite(cle, vide, 0)
+            if fin - Mio >= n: os.pwrite(cle, vide, fin - Mio)
+            os.fsync(cle)
+            empreinte = hashlib.sha256()
+            iso.seek(0)
+            debut = iso.read(BLOC); empreinte.update(debut)
+            place = len(debut)
+            while bloc := iso.read(BLOC):
+                if arret_demande(pilote): raise Refus("Arrêté. La clé est vide : recommencez pour l'utiliser.")
+                empreinte.update(bloc)
+                vue = memoryview(bloc)
+                while vue: k = os.pwrite(cle, vue, place); place += k; vue = vue[k:]
+                os.fdatasync(cle)  # sinon tout part d'un coup à la fin et l'avancée ne veut rien dire
+                dis(place * 60 // n, 'Écriture de la clé')
+            # Le début en dernier : une clé interrompue ne fait pas semblant de démarrer.
+            if place != n or somme and empreinte.hexdigest() != somme: raise Refus("Le fichier de Pixel OS est abîmé. La clé est vide : recommencez.")
+            os.pwrite(cle, debut, 0)
+            os.fsync(cle)
+
+            # Relecture entière depuis la clé, pas depuis la mémoire du PC : les fausses clés se trahissent ici.
+            fcntl.ioctl(cle, BLKFLSBUF, 0)
+            lecteur = os.open('/dev/' + sur, os.O_RDONLY | os.O_DIRECT | os.O_CLOEXEC)
+            try:
+                relu, place, tampon = hashlib.sha256(), 0, mmap.mmap(-1, BLOC)
+                while place < n:
+                    k = os.preadv(lecteur, [tampon], place)
+                    if k <= 0: break
+                    relu.update(memoryview(tampon)[:min(k, n - place)]); place += k
+                    dis(60 + min(place, n) * 39 // n, 'Vérification de la clé')
+            finally: os.close(lecteur)
+            if relu.digest() != empreinte.digest():
+                os.pwrite(cle, vide, 0); os.fsync(cle)
+                raise Refus("La clé ne rend pas ce qui a été écrit : elle est défectueuse. Prenez-en une autre.")
+            try: fcntl.ioctl(cle, BLKRRPART, 0)
+            except OSError: pass
+        except OSError as x:
+            raise Refus("La clé ne répond plus. Rebranchez-la sur une autre prise, ou prenez-en une autre.") from x
+        finally: os.close(cle)
+    # Le bureau a pu l'ouvrir pour la montrer : on la referme, puis on l'éteint.
+    lance('udevadm', 'settle', '--timeout=10'); time.sleep(1)
+    try: libere(c)
+    except Refus: pass
+    if shutil.which('udisksctl'): lance('udisksctl', 'power-off', '--no-user-interaction', '-b', '/dev/' + sur)
+    dis(100, 'La clé est prête')
+
+
+def principal():
+    a = argparse.ArgumentParser(prog='moteur', description='Pixel Duo : la clé USB de Pixel OS')
+    a.add_argument('ordre', choices=['cles', 'telecharger', 'verifier', 'ecrire'])
+    a.add_argument('fichier', nargs='?')
+    a.add_argument('--sur'); a.add_argument('--suite', type=int); a.add_argument('--somme'); a.add_argument('--pilote', action='store_true')
+    o = a.parse_args()
+    if o.ordre in ('verifier', 'ecrire') and not o.fichier or o.ordre == 'ecrire' and (not o.sur or o.suite is None): a.error('il manque le fichier, --sur ou --suite')
+    os.environ['PATH'] = '/usr/sbin:/usr/bin:/sbin:/bin'
+    try:
+        if o.ordre == 'cles': print(json.dumps(cles(), ensure_ascii=False))
+        elif o.ordre == 'verifier': print(json.dumps(verifie(o.fichier), ensure_ascii=False))
+        elif o.ordre == 'telecharger': chemin, somme = telecharge(o.pilote); print(json.dumps({'fichier': chemin, 'somme': somme}))
+        else:
+            if os.geteuid(): raise Refus("Il faut les droits d'administrateur.")
+            ecris(o.fichier, o.sur, o.suite, o.somme, o.pilote)
+    except Refus as x: print(x, file=sys.stderr); return 2
+    except BrokenPipeError: return 1
+    except OSError as x: print(f"Un problème est survenu : {x.strerror or x}", file=sys.stderr); return 1
+    return 0
+
+
+if __name__ == '__main__': sys.exit(principal())
