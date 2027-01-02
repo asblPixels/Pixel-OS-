@@ -1,15 +1,15 @@
 # Suivi de Pixel OS
 
-État au **2 janvier 2027**, version 0.9.8.3 publiée, **1.0** dans `main`, à publier. Le détail des essais et des décisions ; pour reprendre, lire [REPRISE.md](REPRISE.md). À tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **2 janvier 2027**, version **1.0** publiée. Le détail des essais et des décisions ; pour reprendre, lire [REPRISE.md](REPRISE.md). À tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
-| Dernière version | **0.9.8.3**, publiée le 2 janvier 2027 |
-| Dernière clé prête | 0.9.8, essayée sur huit PC virtuels (`essais/pc.sh`) ; la dernière avant la 1.0 |
-| Prochaine étape | Publier la 1.0, vérifier sa mise à jour et sa clé en ligne, et confirmer sur un vrai PC que les clics et la vitesse vont bien |
-| Objectif | 1.0 : la 0.9.8.3 est validée par le président sur son PC, le 2 janvier 2027 |
+| Dernière version | **1.0**, publiée le 2 janvier 2027 |
+| Dernière clé prête | 1.0, en ligne ; la même fabrication essayée sur huit PC virtuels (`essais/pc.sh`) |
+| Prochaine étape | Voir la 1.0 sur de vrais PC : mise à jour, clé, clics et vitesse |
+| Objectif | Petites mises à jour, sans réinstaller |
 
 ## À faire
 
@@ -18,7 +18,7 @@
 3. ⏳ Pixstyle (0.9.8.2) sur un vrai PC, avec et sans vraie carte graphique : flou, fluidité, sons, noms des icônes du bureau.
    Clics mal pris en compte : une cause trouvée et corrigée, le double-clic sur la barre. À confirmer sur le PC lent. Lenteurs : rien trouvé ici (menus ouverts en 30 à 220 ms, apparence changée en 2 s environ) ; il faut mesurer sur le PC concerné.
 4. ⏳ Confirmer Pixel Duo 0.1.1 sur un vrai PC : réduction de Windows, redémarrage, installation, retrait de l'installateur.
-5. Corriger ce que ces essais révèlent, puis publier la 1.0.
+5. Corriger ce que ces essais révèlent.
 6. Ouvrir Brave pour la première fois sur un vrai PC et attendre une minute : sur PC virtuel sans accélération, il se ferme seul après 20 s la première fois, même sans nos favoris. Le même Brave tient hors émulation.
 
 7. ⏳ Confirmer le menu de démarrage de la 0.9.7 sur le PC où il manquait : noter le PC et les systèmes vus au menu.
@@ -141,7 +141,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Une mise à jour ne demande pas de redémarrage** : demandée par la personne, elle se pose bureau ouvert ; faite toute seule, elle attend un clic ou le prochain allumage.
 - **Ajouts et corrections passent par de petites mises à jour**, jamais par une réinstallation : version à quatre nombres (0.9.6.1). La clé ne se refait que pour une version à trois nombres, ou à la demande.
 - **Les anciennes versions et les branches restent en ligne**, décidé le 2 janvier 2027 : on n'efface rien, même après la 1.0.
-- **Pas de nouvelle clé USB avant la 1.0**, décidé le 1er janvier 2027 : celle de la 0.9.8 est la dernière. D'ici là, uniquement des versions à quatre nombres (0.9.8.1, 0.9.8.2…) : trois nombres, comme 0.9.9, referaient la clé. Un défaut de l'installateur ne se corrige donc pas par une mise à jour : le signaler au président, qui décide.
+- **Pas de nouvelle clé USB avant la 1.0**, décidé le 1er janvier 2027, règle terminée avec la sortie de la 1.0 le 2 janvier : celle de la 0.9.8 est la dernière. D'ici là, uniquement des versions à quatre nombres (0.9.8.1, 0.9.8.2…) : trois nombres, comme 0.9.9, referaient la clé. Un défaut de l'installateur ne se corrige donc pas par une mise à jour : le signaler au président, qui décide.
 - **Jamais de ligne de commande pour les utilisateurs** : une fenêtre, un bouton ou un fichier à ouvrir.
 - **Un clic dans les Réglages et les menus, double-clic sur le bureau et dans les fichiers**, pour ne pas changer les habitudes.
 - Pas de mot de passe pour les gestes courants. Il reste pour supprimer un logiciel, un paquet venu d'ailleurs, les sauvegardes et le Terminal.
