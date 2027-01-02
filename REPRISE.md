@@ -5,7 +5,7 @@
 ## Maintenant (2 janvier 2027)
 
 - Publiée : 0.9.8.2. Dans `main`, à publier : 0.9.8.3. Prête sur la branche `version-1.0` : la **1.0** (README et captures refaits, notes, numéro).
-- Attendu du président : publier la 0.9.8.3, la valider sur son PC, puis accord pour fusionner `version-1.0`. La 1.0 sortie et sa clé prête, effacer les anciennes versions qu'il aura confirmées.
+- Attendu du président : publier la 0.9.8.3, la valider sur son PC, puis accord pour fusionner `version-1.0`. La 1.0 sortie et sa clé prête, effacer les anciennes versions qu'il aura confirmées, jamais leurs étiquettes git : elles gardent le code de chaque version.
 - Ensuite : 1. mesurer la lenteur sur le PC concerné ; 2. essais sur vrai matériel (Pixstyle, carte d'identité, Windows) ; 3. clé des mises à jour signées, créée par le président seul.
 
 ## Déjà fait, à ne pas refaire
