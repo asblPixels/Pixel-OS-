@@ -4,8 +4,8 @@
 
 ## Maintenant (2 janvier 2027)
 
-- Publiée : 0.9.8.1. En attente : **0.9.8.2**, branche `pixstyle`, poussée, ni fusionnée ni publiée.
-- Attendu du président : accord pour la demande de fusion, puis publication par lien prérempli.
+- Publiée : 0.9.8.1. En attente : **0.9.8.2**, fusionnée dans `main` (n° 54), pas encore publiée.
+- Attendu du président : publication par lien prérempli ; fusion de la branche `reprise` (cette fiche, `essais/bureau.sh`).
 - Ensuite : 1. mesurer la lenteur sur le PC concerné ; 2. essais sur vrai matériel (Pixstyle, carte d'identité, Windows) ; 3. clé des mises à jour signées, créée par le président seul.
 
 ## Déjà fait, à ne pas refaire
