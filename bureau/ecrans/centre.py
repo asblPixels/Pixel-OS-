@@ -313,14 +313,13 @@ class Centre(Ecran):
         return rang
 
     def regles(self):
-        carres = (self.teintes['fort'], self.teintes['trait']) if self.style == 'gnome' else None
         def eclaire(v): lance('pkexec', '/usr/bin/lxqt-backlight_backend', str(v), '%', limite=5)
         def sonne(v):
             commande('wpctl', 'set-volume', '-l', '1.0', SINK, f'{v}%')
             commande('wpctl', 'set-mute', SINK, '0' if v else '1')
         for cle, nom, trait, va, bas in (('lumiere', 'Luminosité', 'soleil', eclaire, 5), ('son', 'Son', 'son', sonne, 0)):  # jamais un écran tout noir
             if self.e[cle] is None: continue
-            r = Regle(nom, self.e[cle], va, bas, carres)
+            r = Regle(nom, self.e[cle], va, bas, self.carres)
             if self.style.startswith('windows'): yield boite_large(dessin(trait, 24, self.teintes['encre']), r)
             elif self.style == 'mac': yield classe(boite(True, 2, texte(nom, 'nom', margin_start=14, margin_top=8), marges(r)), 'carte')
             else: yield boite(True, 6, texte(nom, 'nom'), r)

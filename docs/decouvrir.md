@@ -9,9 +9,9 @@
 - [Le bureau](#le-bureau)
 - [Les applications](#les-applications)
 - [Plume, intégré d'origine](#plume-intégré-dorigine)
-- [Trois apparences](#trois-apparences)
+- [Sept apparences](#sept-apparences)
 - [Clair ou sombre](#clair-ou-sombre)
-- [Quatre-vingt-quatorze fonds d'écran](#quatre-vingt-quatorze-fonds-décran)
+- [Quatre-vingt-dix-sept fonds d'écran](#quatre-vingt-dix-sept-fonds-décran)
 - [Et le reste](#et-le-reste)
 - [Ce que Pixel OS ajoute à Debian](#ce-que-pixel-os-ajoute-à-debian)
 
@@ -41,9 +41,13 @@ La touche Windows les montre toutes, avec des noms simples. Un clic en ouvre une
 
 LibreOffice complète Plume pour les tableaux et les présentations. Au premier lancement, Plume prend le thème clair ou sombre du bureau. Le détail est dans le [guide technique](technique.md#plume).
 
-## Trois apparences
+## Sept apparences
 
-Pixel OS (façon GNOME), façon Windows 10 ou façon Mac. Le changement est immédiat, sans redémarrer.
+Pixel OS, façon Windows 10, façon Windows 11, façon Mac, et les trois de Pixstyle, en verre dépoli : Givre, Obsidienne et Prisme. Le changement est immédiat, sans redémarrer.
+
+<img src="pixstyle.jpg" width="100%" alt="Trois bureaux côte à côte. Givre : clair, un bonjour au centre et un dock en bas. Obsidienne : sombre, une grande horloge et un dock à gauche. Prisme : coloré, une seule barre en bas.">
+
+Chaque apparence a ses icônes : celles de Pix, façon Windows ou façon Mac. Vous pouvez aussi les mélanger, dans les Réglages. Sur un PC modeste, le flou laisse la place à un fond uni, plus rapide.
 
 <table>
 <tr><td><img src="bureau.png" alt="Façon Pixel OS : accueil en tuiles, barre en haut et dock en bas"></td><td><img src="windows.png" alt="Façon Windows 10 : barre des tâches en bas, menu ouvert à gauche"></td><td><img src="mac.png" alt="Façon Mac : barre claire en haut, dock clair et boutons ronds à gauche de la fenêtre"></td></tr>
@@ -61,7 +65,7 @@ Un clic sur « Clair ou sombre », dans les applications, et tout le bureau chan
 
 Une application déjà ouverte peut demander d'être fermée puis rouverte pour changer tout à fait.
 
-## Quatre-vingt-quatorze fonds d'écran
+## Quatre-vingt-dix-sept fonds d'écran
 
 Rangés par famille : les sobres pour le travail, Boussu, Pix en action, le logo Pixel OS, le cyberpunk, Pixelle, la Belgique (dont Manneken-Pix), Pix et Pixelle ensemble, et des paysages plus sobres.
 
@@ -86,7 +90,7 @@ Pixel OS n'est pas meilleur que tout pour tout le monde. Il repose sur Debian, e
 | Musique et vidéos | Selon le bureau choisi | VLC et les formats courants |
 | Autres applications | Celles de Debian | Celles de Debian et de Flathub (Flatpak) |
 | Pilotes des fabricants | En partie à ajouter soi-même | Ajoutés, selon la carte graphique |
-| Apparence | Selon le bureau choisi | Trois au choix, en clair ou en sombre, et quatre-vingt-quatorze fonds d'écran |
+| Apparence | Selon le bureau choisi | Sept au choix, en clair ou en sombre, et quatre-vingt-dix-sept fonds d'écran |
 | Mises à jour | À régler | Automatiques, sans redémarrage imposé |
 | Mémoire pleine | Le PC peut se figer | Mémoire compressée pour l'éviter |
 | Besoin d'aide | Forums | Les coordonnées de Pixel's dans les applications |

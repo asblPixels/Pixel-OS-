@@ -245,7 +245,7 @@ Le lecteur de cartes n'a pas encore été essayé avec une vraie carte. [Le mode
 
 <img src="docs/bureau.png" width="800" alt="Le bureau de Pixel OS : l'accueil en tuiles, Pix qui salue, une barre fine en haut et un dock arrondi en bas">
 
-Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il a sa propre apparence, et peut aussi prendre la disposition de Windows 10, de Windows 11 ou d'un Mac, en clair ou en sombre, avec huit couleurs au choix, et dix pour les dossiers.
+Nous avons choisi le bureau **[LXQt](https://lxqt-project.org)** parce qu'il demande peu à l'ordinateur, puis nous l'avons habillé. Il a sa propre apparence, trois autres en verre dépoli, et peut aussi prendre la disposition de Windows 10, de Windows 11 ou d'un Mac, en clair ou en sombre, avec huit couleurs au choix, et dix pour les dossiers.
 
 Pour les documents, nous utilisons **Plume**, le traitement de texte de l'ASBL, et **LibreOffice** pour les tableaux et les présentations. **Brave** sert à aller sur Internet, **Thunderbird** au courrier et **VLC** à la musique et aux vidéos.
 
@@ -390,6 +390,7 @@ La licence indiquée est la principale. La [liste complète](docs/licences.md) d
 | [Kvantum](https://github.com/tsujan/Kvantum) | Style des applications ; notre thème dérive de KvYaru | Pedram Pourang (Tsu Jan) | GPL 3+ |
 | [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) | Icônes, dont certaines recolorées par nos soins | Alexey Varfolomeev, Sergei Eremenko et l'équipe Papirus | GPL 3 |
 | [Exo 2](https://github.com/googlefonts/Exo-2.0) | Police | The Exo 2 Project Authors | SIL OFL 1.1 |
+| [Geist](https://github.com/vercel/geist-font) | Police des apparences Pixstyle | Vercel, avec basement.studio | SIL OFL 1.1 |
 | [SDDM](https://github.com/sddm/sddm), [Plymouth](https://www.freedesktop.org/wiki/Software/Plymouth), [i3lock](https://i3wm.org/i3lock/) | Connexion, écran de démarrage, verrouillage | Abdurrahman Avcı ; Ray Strode, Charlie Brej ; Michael Stapelberg ; et contributeurs | GPL 2+ ; GPL 2+ ; BSD-3-Clause |
 | [Brave](https://brave.com) | Internet | Brave Software et contributeurs | MPL 2.0 |
 | [Logiciel eID](https://eid.belgium.be) et [BeIDConnect](https://github.com/Fedict/fts-beidconnect) | Carte d'identité et signature | SPF Stratégie et Appui (BOSA), Zetes et contributeurs | LGPL 3 ; MIT |
@@ -446,7 +447,7 @@ Un oubli ou une erreur dans ces crédits ? [Dites-le-nous](#aide-et-contact), no
 
 ## Licence
 
-Le code de Pixel OS est sous [GNU GPL version 3](LICENSE), sauf Pixel Duo, sous [licence MIT](pixel-duo/LICENSE). Chaque logiciel installé garde [sa propre licence](docs/licences.md). La police Exo 2, fournie avec Pixel OS, est sous licence [SIL Open Font 1.1](bureau/partage/fonts/truetype/pixel-os/OFL-Exo2.txt).
+Le code de Pixel OS est sous [GNU GPL version 3](LICENSE), sauf Pixel Duo, sous [licence MIT](pixel-duo/LICENSE). Chaque logiciel installé garde [sa propre licence](docs/licences.md). Les polices Exo 2 et Geist, fournies avec Pixel OS, sont sous licence SIL Open Font 1.1 ([Exo 2](bureau/partage/fonts/truetype/pixel-os/OFL-Exo2.txt), [Geist](bureau/partage/fonts/truetype/pixel-os/OFL-Geist.txt)).
 
 Pixel OS repose sur Debian, mais n'est ni édité ni approuvé par le projet Debian. Debian est une marque de Software in the Public Interest, Inc. GNOME, Windows et Mac appartiennent à leurs propriétaires : les apparences s'en inspirent, sans reprendre leurs logos ni leurs images.
 

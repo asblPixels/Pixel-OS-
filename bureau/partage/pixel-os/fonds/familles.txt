@@ -1,3 +1,6 @@
+Pixstyle|Givre
+Pixstyle|Obsidienne
+Pixstyle|Prisme
 Sobre et pro|Horizon
 Sobre et pro|Graphite
 Sobre et pro|Porcelaine

@@ -1,6 +1,6 @@
 """L'accueil en tuiles, posé sur le bureau, et toutes les applications en plein écran."""
 import datetime, os, unicodedata, importlib
-from commun import CONFIG, NOUS, Ecran, Gdk, GdkPixbuf, Gio, GLib, Gtk, apparence, boite, classe, couleur, lit, sombre, texte
+from commun import CONFIG, NOUS, Ecran, Gdk, GdkPixbuf, Gio, GLib, Gtk, PIXSTYLE, boite, classe, couleur, famille, habillage, lit, sombre, texte
 from logiciels import ENCRE, LOGICIELS, dessin, ouvre, ouvre_info, present, presents, tous
 
 # Une tuile par besoin, dans l'ordre : logiciel, ce qu'on veut faire, taille d'origine
@@ -13,7 +13,7 @@ CASE = 114  # une icône du bureau, avec son nom
 SANS, MEMOIRE = f'{CONFIG}/sans-tuiles', f'{CONFIG}/tuiles'
 
 GROUPES = [('Écrire et créer', ('plume', 'tableur', 'presentation', 'scanner', 'imprimante')), ('Parler et s’informer', ('internet', 'courriel', 'eid', 'aide')),
-           ('Se détendre', ('photos', 'musique', 'videos', 'camera')), ('L’ordinateur', ('fichiers', 'logitheque', 'reglages', 'calculatrice'))]
+           ('Se détendre', ('photos', 'musique', 'videos', 'camera')), ('L’ordinateur', ('fichiers', 'logitheque', 'reglages', 'calculatrice', 'capture'))]
 # Les mêmes logiciels, sous le nom de leur paquet : à ne pas montrer deux fois
 DOUBLES = {'pcmanfm-qt': 'fichiers', 'brave-browser': 'internet', 'thunderbird': 'courriel', 'plume': 'plume', 'lximage-qt': 'photos', 'vlc': 'videos', 'eid-viewer': 'eid',
            'libreoffice-calc': 'tableur', 'libreoffice-impress': 'presentation', 'system-config-printer': 'imprimante', 'simple-scan': 'scanner',
@@ -68,6 +68,7 @@ def feuille(ecran):
     turquoise = couleur() == 'turquoise'
     feuille.ici.load_from_data(CSS.format(encre_fond=encre, ombre_fond=ombre, verre='rgba(24,33,40,0.93)' if ecran.nuit else 'rgba(255,255,255,0.92)',
                                           une='#00E0BB' if turquoise else ecran.teintes['plein'], encre_une='#06211C' if turquoise else '#FFFFFF', **ecran.teintes).encode())
+    return encre, ombre
 
 
 feuille.ici = None
@@ -116,18 +117,34 @@ def place(ids, t):
     return ou, max((r for _, r in pris), default=-1) + 1
 
 
+def sous_les_fenetres(f):
+    """Comme une barre : sur tous les bureaux, jamais le clavier, et « afficher le bureau » ne la cache pas.
+    Sous les fenêtres, mais au-dessus du fond d'écran, même quand on clique sur lui."""
+    f.set_role('pixel-os-0')
+    f.set_type_hint(Gdk.WindowTypeHint.DOCK)
+    f.set_keep_below(True); f.stick()
+    f.set_accept_focus(False)
+    visuel = f.get_screen().get_rgba_visual()
+    if visuel: f.set_visual(visuel)
+
+
+def perce(fenetre, touchables):
+    """Entre ces pièces, la souris touche le bureau : son menu et ses icônes restent à portée."""
+    f = fenetre.get_window()
+    if f is None: return
+    import cairo
+    zone = cairo.Region()
+    for w in touchables:
+        a = w.get_allocation()
+        zone.union(cairo.RectangleInt(a.x, a.y, a.width, a.height))
+    f.input_shape_combine_region(zone, 0, 0)
+
+
 class Accueil(Ecran):
     def __init__(self, ids):
         super().__init__('Accueil')
         classe(self, 'accueil')
-        # Comme une barre : sur tous les bureaux, jamais le clavier, et « afficher le bureau » ne la cache pas.
-        # Sous les fenêtres, mais au-dessus du fond d'écran, même quand on clique sur lui.
-        self.set_role('pixel-os-0')
-        self.set_type_hint(Gdk.WindowTypeHint.DOCK)
-        self.set_keep_below(True); self.stick()
-        self.set_accept_focus(False)
-        visuel = self.get_screen().get_rgba_visual()
-        if visuel: self.set_visual(visuel)
+        sous_les_fenetres(self)
         self.ids, self.t, self.range = ids, tailles(), False
         g = ecran_principal().get_geometry()
         self.large = min(680, g.width // 2)
@@ -149,7 +166,7 @@ class Accueil(Ecran):
         self.tout = boite(True, ECART, tete, champ, self.tuiles, width_request=self.large, margin=4)
         self.add(self.tout)
         self.champ = champ
-        self.connect('size-allocate', lambda *_: GLib.idle_add(self.perce))
+        self.connect('size-allocate', lambda *_: GLib.idle_add(lambda: perce(self, (self.arranger, self.champ, *self.tuiles.get_children()))))
         feuille(self)
         self.dis_bonjour(); self.compose(); self.arrange(False)
         self.show_all()
@@ -178,8 +195,8 @@ class Accueil(Ecran):
         b = classe(Gtk.Button(width_request=case * l - ECART, height_request=(haut + ECART) * h - ECART), 'tuile', taille)
         if une: classe(b, 'premiere')
         turquoise = couleur() == 'turquoise'
-        if une: image = dessin('globe', cote, *(('#00E0BB', '#06211C') if turquoise else (self.teintes['plein'], '#FFFFFF')), rayon=0.28)
-        else: image = dessin(LOGICIELS[i][1], cote, fond=teinte(i, self.nuit), rayon=0.28)
+        if une: image = dessin('globe', cote, *(('#00E0BB', '#06211C') if turquoise else (self.teintes['plein'], '#FFFFFF')))
+        else: image = dessin(LOGICIELS[i][1], cote, fond=teinte(i, self.nuit))
         if taille == 'petite':
             dedans = boite(True, 5, image, texte(nom, centre=True, max_width_chars=9, lines=2, ellipsize=3), valign=Gtk.Align.CENTER)
         elif taille == 'large':
@@ -215,17 +232,6 @@ class Accueil(Ecran):
         self.arrange(True)
         GLib.idle_add(self.compose)  # pas pendant le clic de la tuile qu'on remplace
 
-    def perce(self):
-        """Entre les tuiles, la souris touche le bureau : son menu et ses icônes restent à portée."""
-        f = self.get_window()
-        if f is None: return
-        import cairo
-        zone = cairo.Region()
-        for w in (self.arranger, self.champ, *self.tuiles.get_children()):
-            a = w.get_allocation()
-            zone.union(cairo.RectangleInt(a.x, a.y, a.width, a.height))
-        f.input_shape_combine_region(zone, 0, 0)
-
 
 ici = dict(fenetre=None, etat=None, attente=0, veille=None)
 
@@ -234,16 +240,18 @@ def actualise():
     """À appeler quand l'apparence, le thème, la couleur ou le fond change : ouvre, redessine ou ferme les tuiles."""
     if ici['veille'] is None: surveille()
     f = ici['fenetre']
-    if apparence() != 'gnome' or os.path.exists(SANS):
+    style = habillage()
+    if style not in ('gnome', *PIXSTYLE) or os.path.exists(SANS):
         if f: f.destroy()
         ici.update(fenetre=None, etat=None)
         return
     g = ecran_principal().get_geometry()
+    if style != 'gnome': g = ecran_principal().get_workarea()  # Pixstyle se place à côté du dock, qui change de bord
     ids = [i for i, _, _ in TUILES if present(i)]
-    etat = (sombre(), couleur(), lit(f'{CONFIG}/bureau'), (g.x, g.y, g.width, g.height), ids, nombre_icones())
+    etat = (style, famille(), sombre(), couleur(), lit(f'{CONFIG}/bureau'), (g.x, g.y, g.width, g.height), ids, nombre_icones())
     if f and etat == ici['etat']: f.dis_bonjour()
     else:
-        ici.update(fenetre=Accueil(ids), etat=etat)
+        ici.update(fenetre=Accueil(ids) if style == 'gnome' else importlib.import_module('scene').Scene(nombre_icones()), etat=etat)
         if f: f.destroy()
     opaque()
 
@@ -269,6 +277,7 @@ def surveille():
     for v in ici['veille']: v.connect('changed', bientot)
     e = Gdk.Screen.get_default()
     for signal in ('monitors-changed', 'size-changed'): e.connect(signal, bientot)
+    ecran_principal().connect('notify::workarea', lambda *_: habillage() in PIXSTYLE and bientot())
     e.connect('composited-changed', lambda _: opaque())
     GLib.timeout_add_seconds(600, lambda: actualise() or True)  # bonjour devient bonsoir
 
@@ -295,12 +304,14 @@ class Applis(Ecran):
         classe(self, 'applis')
         self.set_role('pixel-os-0')
         self.mac = self.style == 'mac'
-        g = ecran_principal().get_geometry()
-        self.colonnes, self.cote = (6, 88 if g.height >= 760 else 72) if self.mac else (5, 84 if g.width >= 1300 else 64)
+        g, zone = ecran_principal().get_geometry(), ecran_principal().get_workarea()
+        self.colonnes, self.cote = (6, 88 if g.height >= 760 else 72) if self.mac else (5 if zone.width >= 1280 else 4, 84 if zone.width >= 1300 else 64)
         # Tout l'écran sans être « plein écran » : la barre et le dock restent visibles et utilisables.
-        self.set_size_request(g.width, g.height)
-        self.move(g.x, g.y)
-        flou = fond_flou()
+        # À côté d'un dock posé à gauche ou à droite : le gestionnaire de fenêtres la pousserait hors de l'écran.
+        self.set_size_request(zone.width, g.height)
+        self.move(zone.x, g.y)
+        # Pixstyle avec les beaux effets : picom floute le vrai bureau derrière le verre.
+        flou = None if self.pix and lit(os.path.join(GLib.get_user_runtime_dir(), 'pixel-os-effets')) == 'riches' else fond_flou()
         if flou:
             e = max(g.width / flou.get_width(), g.height / flou.get_height())
             self.flou = flou.scale_simple(int(flou.get_width() * e) + 1, int(flou.get_height() * e) + 1, GdkPixbuf.InterpType.BILINEAR)
@@ -317,7 +328,6 @@ class Applis(Ecran):
         self.corps.set_margin_start(cotes); self.corps.set_margin_end(cotes)
         self.rouleau = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.rouleau.add(self.corps)
-        zone = ecran_principal().get_workarea()
         tout = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=22, margin_top=zone.y - g.y + 24, margin_bottom=max(96, g.y + g.height - zone.y - zone.height + 12))
         tout.pack_start(self.champ, False, False, 0)
         tout.pack_start(self.rouleau, True, True, 0)
@@ -351,7 +361,7 @@ class Applis(Ecran):
     def liste(self):
         """(identifiant ou None, mots cherchés, bouton, caché tant qu'on ne cherche pas)"""
         nos, cases = presents(), []
-        for i in nos: cases.append((i, simple(f'{LOGICIELS[i][0]} {LOGICIELS[i][4]}'), self.case(LOGICIELS[i][0], dessin(LOGICIELS[i][1], self.cote, fond=teinte(i, self.nuit or self.mac), rayon=0.26), lambda i=i: ouvre(i)), False))
+        for i in nos: cases.append((i, simple(f'{LOGICIELS[i][0]} {LOGICIELS[i][4]}'), self.case(LOGICIELS[i][0], dessin(LOGICIELS[i][1], self.cote, fond=teinte(i, self.nuit or self.mac)), lambda i=i: ouvre(i)), False))
         for nom, info in tous():
             f = (info.get_id() or '').removesuffix('.desktop')
             if DOUBLES.get(f) in nos: continue

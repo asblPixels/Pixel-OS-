@@ -1,6 +1,6 @@
 """Les logiciels de Pixel OS : nom, couleur, dessin et lanceur. Un seul endroit pour tous les menus."""
-from commun import NOUS, GdkPixbuf, Gio, GLib, Gtk
-import formes
+from commun import NOUS, GdkPixbuf, Gio, GLib, Gtk, famille
+import familles, formes
 from formes import BLEU, CIEL, ENCRE, GRIS, ORANGE, ROSE, ROUGE, VERT, VIOLET
 
 TRAITS = {
@@ -91,8 +91,8 @@ def tous():
     return sorted(((a.get_display_name(), a) for a in Gio.AppInfo.get_all() if a.should_show()), key=lambda x: GLib.utf8_collate_key(x[0].casefold(), -1))
 
 
-def svg(trait, taille, couleur='#FFFFFF', fond=None, rayon=0.0, epais=1.7):
-    if fond and trait in formes.FORMES: return formes.icone(trait, fond, taille, rayon, couleur)
+def svg(trait, taille, couleur='#FFFFFF', fond=None, epais=1.7):
+    if fond and trait in formes.FORMES: return familles.icone(famille(), trait, fond, taille)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{taille}" height="{taille}" viewBox="0 0 24 24">'
             f'<path d="{TRAITS[trait]}" fill="none" stroke="{couleur}" stroke-width="{epais}" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
@@ -103,7 +103,7 @@ def vecteur(texte):
 
 
 def dessin(*trait, **forme):
-    """Avec un fond : une icône pleine, dont le rayon va de 0 (carrée) à 0.5 (ronde). Sans fond : un signe au trait, pour les boutons."""
+    """Avec un fond : une icône de la famille en cours. Sans fond : un signe au trait, pour les boutons."""
     return vecteur(svg(*trait, **forme))
 
 
@@ -112,6 +112,6 @@ def signe(i, taille, couleur):
     return vecteur(formes.seule(LOGICIELS[i][1], taille, couleur))
 
 
-def icone(i, taille, rayon=0.26):
+def icone(i, taille):
     """L'icône d'un de nos logiciels."""
-    return dessin(LOGICIELS[i][1], taille, fond=LOGICIELS[i][2], rayon=rayon)
+    return dessin(LOGICIELS[i][1], taille, fond=LOGICIELS[i][2])

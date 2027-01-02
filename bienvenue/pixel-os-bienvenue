@@ -357,7 +357,7 @@ class Accueil(Gtk.Window):
         ligne.pack_end(i, False, False, 0)
         return ligne
 
-    def cartes(self, choix, actuel, action):
+    def cartes(self, choix, actuel, action, colonnes=2):
         """Des images dont une seule est choisie : (valeur, nom, widget)."""
         rang, groupe = Gtk.Grid(row_spacing=10, column_spacing=14, column_homogeneous=True), None
         for n, (valeur, nom, dessin) in enumerate(choix):
@@ -367,7 +367,7 @@ class Accueil(Gtk.Window):
             b.set_active(valeur == actuel)
             b.connect('toggled', lambda b, v, n: b.get_active() and action(v, n), valeur, nom)
             b.set_hexpand(True)
-            rang.attach(b, n % 2, n // 2, 1, 1)
+            rang.attach(b, n % colonnes, n // colonnes, 1, 1)
         return rang
 
     def lance(self, *cmd, regle=None, dit=None, suite=None):
@@ -755,8 +755,11 @@ class Accueil(Gtk.Window):
             self.teinte = v
             self.habille()
             self.lance('pixel-os', 'theme', v, regle='theme', dit=f'Thème {nom.lower()}', suite=lambda _: self.habille())
+        def suit(_):  # Obsidienne arrive en sombre, Givre et Prisme en clair
+            self.teinte = lit(f'{CONFIG}/theme', 'clair')
+            self.habille()
         def barre(v, nom):
-            self.lance('pixel-os', 'apparence', v, regle='barre', dit=f'Apparence : {nom}', suite=lambda _: self.habille())
+            self.lance('pixel-os', 'apparence', v, regle='barre', dit=f'Apparence : {nom}', suite=suit)
         def nuance(b, v):
             if not b.get_active(): return
             self.couleur = v
@@ -764,7 +767,7 @@ class Accueil(Gtk.Window):
             self.lance('pixel-os', 'couleur', v, regle='couleur', dit=f'Couleur : {v}')
         t, haut = int(36 * self.e), min(self.h * 0.085, self.l * 0.062)
         apercus = [(v, n, image(f'{NOUS}/apparences/{v}/apercu.jpg', haut)) for v, n in
-                   (('gnome', 'Pixel OS'), ('windows', 'Façon Windows 10'), ('windows11', 'Façon Windows 11'), ('mac', 'Façon Mac'))]
+                   (('gnome', 'Pixel OS'), ('givre', 'Givre'), ('obsidienne', 'Obsidienne'), ('prisme', 'Prisme'), ('windows', 'Windows 10'), ('windows11', 'Windows 11'), ('mac', 'Mac'))]
         pastilles, groupe = boite(False, 6, texte('Couleur', 'nom', margin_end=8)), None
         for v in COULEURS:
             b = classe(Gtk.RadioButton(group=groupe, draw_indicator=False, child=image(f'{NOUS}/couleurs/{v}.svg', 30 * self.e), tooltip_text=v.capitalize(), valign=Gtk.Align.CENTER), 'pastille')
@@ -776,8 +779,8 @@ class Accueil(Gtk.Window):
         return self.page('Votre apparence',
                          self.cartes([('clair', 'Clair', Gtk.Image(icon_name='weather-clear', pixel_size=t)),
                                       ('sombre', 'Sombre', Gtk.Image(icon_name='weather-clear-night', pixel_size=t))], self.teinte, teinte),
-                         pastilles, self.cartes(apercus, lit(f'{CONFIG}/apparence', 'gnome'), barre),
-                         texte('Vos applications sont les mêmes partout : seule la barre change de place et de forme.', 'note'))
+                         pastilles, self.cartes(apercus, lit(f'{CONFIG}/apparence', 'gnome'), barre, 4),
+                         texte('Vos applications sont les mêmes partout : seuls la barre, le fond et les icônes changent.', 'note'))
 
     def confort(self):
         def aide(nom, icone, titre, role, savoir):

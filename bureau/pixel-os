@@ -1,6 +1,6 @@
 #!/bin/sh
 # Menus et apparence de Pixel OS.
-# pixel-os applis | systeme | fonds [image] | apparence [gnome|windows|windows11|mac] | theme [clair|sombre] | couleur [nom] | dossiers [nom] | outils [oui|non] | vue [aide oui|non] | energie [mode] | effets [auto|riches|legers] | habillage (avant l'ouverture, après une mise à jour) | session (à l'ouverture)
+# pixel-os applis | systeme | fonds [image] | apparence [gnome|givre|obsidienne|prisme|windows|windows11|mac] | theme [clair|sombre] | couleur [nom] | dossiers [nom] | icones [auto|pix|windows|mac] | outils [oui|non] | vue [aide oui|non] | energie [mode] | effets [auto|riches|legers] | habillage (avant l'ouverture, après une mise à jour) | session (à l'ouverture)
 set -eu
 cd  # les programmes lancés d'ici s'ouvrent dans le dossier personnel
 nous=/usr/share/pixel-os
@@ -13,10 +13,12 @@ couleur=$(cat "$config/pixel-os/couleur" 2>/dev/null || echo turquoise)
 connue() { case $1 in '' | *[!a-z]*) return 1 ;; esac; [ -f "$nous/couleurs/$1.sed" ]; }  # une de nos couleurs, rien d'autre
 connue "$couleur" || couleur=turquoise
 
-# Les dossiers ont leur propre couleur (voir icones.py). Turquoise : ceux d'origine.
-dossiers=$(cat "$config/pixel-os/dossiers" 2>/dev/null || echo turquoise)
+# Les dossiers ont leur propre couleur (voir icones.py). Origine : celle de la famille d'icônes.
+dossiers=$(cat "$config/pixel-os/dossiers" 2>/dev/null || echo origine)
 teinte_dossiers() { case $1 in turquoise | bleu | violet | rose | rouge | orange | jaune | vert | gris | noir) ;; *) return 1 ;; esac; }
-teinte_dossiers "$dossiers" || dossiers=turquoise
+teinte_dossiers "$dossiers" || dossiers=origine
+# La famille d'icônes (voir familles.py) : celle de l'apparence, ou celle que la personne a choisie.
+famille=$(cat "$config/pixel-os/icones" 2>/dev/null || echo auto)
 
 menu=systeme; [ "$teinte" != sombre ] || menu=systeme-sombre
 rofi_() {
@@ -38,7 +40,7 @@ ferme() { pkill -u "$(id -u)" -x "$1" || return 0; attend parti "$1"; }
 
 dock() {
   ferme plank
-  case $style in windows*) return 0 ;; esac
+  case $style in windows* | prisme) return 0 ;; esac
   theme_dock
   if [ ! -d "$config/plank/dock1/launchers" ]; then
     mkdir -p "$config/plank/dock1/launchers"
@@ -176,7 +178,7 @@ fond() {
   # Noms des icônes du bureau : foncés sur un fond de jour, clairs ailleurs. Le bureau ne relit cette couleur
   # qu'en redémarrant ; si des fenêtres de Fichiers sont ouvertes, elles fermeraient avec lui : on attend l'ouverture de session.
   encre=#E9EDF1 ombre=#2A323C
-  case $1 in "$nous"/fonds/*) if [ -f "${1%.jpg} nuit.jpg" ] || case ${1##*/} in "Collines claires.jpg" | Porcelaine.jpg | Lignes.jpg | Aube.jpg | Façade.jpg) ;; *) false ;; esac; then encre=#1B2733 ombre=#FFFFFF; fi ;; esac
+  case $1 in "$nous"/fonds/*) if [ -f "${1%.jpg} nuit.jpg" ] || case ${1##*/} in "Collines claires.jpg" | Porcelaine.jpg | Lignes.jpg | Aube.jpg | Façade.jpg | Givre.jpg) ;; *) false ;; esac; then encre=#1B2733 ombre=#FFFFFF; fi ;; esac
   printf '%s %s\n' "$encre" "$ombre" > "$config/pixel-os/bureau"
   if ! fichiers_ouverts; then encre_du_bureau; fi
   veille_bureau >/dev/null 2>&1 </dev/null &
@@ -197,6 +199,9 @@ fond_de() {
     gnome) echo "$nous/fond.jpg" ;;
     windows | windows11) echo "$nous/fonds/Lumière bleue.jpg" ;;
     mac) echo "$nous/fonds/Collines claires.jpg" ;;
+    givre) echo "$nous/fonds/Givre.jpg" ;;
+    obsidienne) echo "$nous/fonds/Obsidienne.jpg" ;;
+    prisme) echo "$nous/fonds/Prisme.jpg" ;;
   esac
 }
 
@@ -238,17 +243,22 @@ icones_libreoffice() {
 
 # Les noms que porte l'habillage choisi. Une autre couleur que le turquoise a ses propres thèmes, chez l'utilisateur.
 noms() {
+  police="Exo 2"
   case $style in
+    givre) theme=Pixel-OS-Givre boutons='|HMC' titre=center menu_super=applis dock=Pixel-OS-Mac police=Geist ;;
+    obsidienne) theme=Pixel-OS-Obsidienne boutons='|HMC' titre=center menu_super=applis dock=Pixel-OS-Mac police=Geist ;;
+    prisme) theme=Pixel-OS-Prisme boutons='|HMC' titre=center menu_super=applis dock= police=Geist ;;
     windows) theme=Pixel-OS-Windows boutons='|HMC' titre=left menu_super=demarrer dock= ;;
     windows11) theme=Pixel-OS-Windows11 boutons='|HMC' titre=left menu_super=demarrer dock= ;;
     mac) theme=Pixel-OS-Mac boutons='CHM|' titre=center menu_super=applis dock=Pixel-OS-Mac ;;
     *) style=gnome theme=Pixel-OS boutons='|HMC' titre=center menu_super=applis dock=Pixel-OS ;;
   esac
   gtk=Pixel-OS kvantum=Pixel-OS
+  case $famille:$style in windows:* | auto:windows*) icones=Pixel-OS-Windows ;; mac:* | auto:mac) icones=Pixel-OS-Mac ;; *) icones=Pixel-OS ;; esac
   if [ "$teinte" = sombre ]; then
-    theme=$theme-Sombre gtk=Pixel-OS-Sombre icones=Pixel-OS-barre qt=kvantum-dark prefere=1
+    theme=$theme-Sombre gtk=Pixel-OS-Sombre icones=$icones-barre qt=kvantum-dark prefere=1
   else
-    icones=Pixel-OS qt=kvantum prefere=0 dock=$dock-clair
+    qt=kvantum prefere=0 dock=$dock-clair
   fi
   # Installés avec le système : un logiciel ouvert ne verrait pas un thème d'icônes créé après lui, et perdrait toutes ses icônes.
   if [ -d "/usr/share/icons/$icones-dossiers-$dossiers" ]; then icones=$icones-dossiers-$dossiers; fi
@@ -296,12 +306,13 @@ barre() {
     printf '\n%s\n' "$epingles" >> "$config/lxqt/panel.conf.neuf"
     mv "$config/lxqt/panel.conf.neuf" "$config/lxqt/panel.conf"
   fi
+  sed -i "s/^iconTheme=.*/iconTheme=$icones/" "$config/lxqt/panel.conf"
   centre_barre
 }
-# Façon Windows 11 : les boutons au centre de l'écran, avec la place de trois applications ouvertes.
+# Façon Windows 11 et Prisme : les boutons au centre de l'écran, avec la place de trois applications ouvertes.
 # LXQt donne toute la place libre aux applications ouvertes : l'espace à gauche se calcule ici.
 centre_barre() {
-  [ "$style" = windows11 ] || return 0
+  case $style in windows11 | prisme) ;; *) return 0 ;; esac
   large=$(xdpyinfo 2>/dev/null | sed -n 's/.*dimensions: *\([0-9]*\)x.*/\1/p')
   ecran=$(xrandr --current 2>/dev/null | sed -n 's/.* connected primary \([0-9]*\)x.*/\1/p')
   large=${ecran:-${large:-1366}} boutons_larges=240  # Démarrer et la recherche
@@ -309,11 +320,25 @@ centre_barre() {
     if [ -f "$f" ] && command -v "$(sed -n 's/^TryExec=//p' "$f" | grep . || echo true)" >/dev/null; then boutons_larges=$((boutons_larges + 45)); fi
   done
   gauche=$(((large - boutons_larges - 135) / 2))
+  [ "$style" != prisme ] || gauche=$((gauche - 90))  # la recherche est à gauche : elle compte une fois, pas au centre
   reste=$((large - 240 - boutons_larges - 200))  # la zone d'état, et au moins quatre applications ouvertes
   [ $gauche -le $reste ] || gauche=$reste
   [ $gauche -ge 1 ] || gauche=1
   regle lxqt/panel.conf gauche size $gauche
 }
+
+# Le thème d'icônes, pour les deux sortes de logiciels : les fenêtres ouvertes suivent, rien ne se relance.
+pose_icones() {
+  a_soi lxqt/lxqt.conf
+  regle lxqt/lxqt.conf General icon_theme "$icones"
+  for v in 3 4; do
+    a_soi gtk-$v.0/settings.ini
+    regle gtk-$v.0/settings.ini Settings gtk-icon-theme-name "$icones"
+  done
+  gsettings set org.gnome.desktop.interface icon-theme "$icones"
+}
+# La police va avec l'apparence. Une autre, choisie par la personne, reste.
+nos_polices() { case $1 in '' | *"Exo 2"* | *Geist*) ;; *) return 1 ;; esac; }
 
 # Habille la barre, les menus et les fenêtres selon l'apparence, le thème et la couleur choisis.
 habille() {
@@ -334,6 +359,7 @@ habille() {
   regle lxqt/lxqt.conf.essai General icon_theme "$icones"
   regle lxqt/lxqt.conf.essai General palette_override true
   regle lxqt/lxqt.conf.essai Qt style "$qt"
+  if nos_polices "$(sed -n 's/^font=//p' "$config/lxqt/lxqt.conf.essai")"; then regle lxqt/lxqt.conf.essai Qt font "\"$police,11,-1,5,50,0,0,0,0,0\""; fi
   sections lxqt/lxqt.conf.essai lxqt/lxqt.conf Palette
   sections kdeglobals kdeglobals Colors:
   mv "$config/lxqt/lxqt.conf.essai" "$config/lxqt/lxqt.conf"
@@ -346,7 +372,11 @@ habille() {
     regle gtk-$v.0/settings.ini Settings gtk-theme-name "$gtk"
     regle gtk-$v.0/settings.ini Settings gtk-icon-theme-name "$icones"
     regle gtk-$v.0/settings.ini Settings gtk-application-prefer-dark-theme "$prefere"
+    if nos_polices "$(sed -n 's/^gtk-font-name=//p' "$config/gtk-$v.0/settings.ini")"; then regle gtk-$v.0/settings.ini Settings gtk-font-name "$police 11"; fi
   done
+  if nos_polices "$(gsettings get org.gnome.desktop.interface font-name)"; then
+    for c in font-name document-font-name; do gsettings set org.gnome.desktop.interface $c "$police 11"; done
+  fi
   gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
   gsettings set org.gnome.desktop.interface icon-theme "$icones"
   gsettings set org.gnome.desktop.interface color-scheme "$([ "$teinte" = sombre ] && echo prefer-dark || echo default)"
@@ -358,6 +388,7 @@ habille() {
   relance lxqt-globalkeyshortcuts lxqt-globalkeys
 
   xfconf-query -c xfwm4 -p /general/theme -n -t string -s "$fenetres"
+  if nos_polices "$(xfconf-query -c xfwm4 -p /general/title_font 2>/dev/null)"; then xfconf-query -c xfwm4 -p /general/title_font -n -t string -s "$police $([ "$police" = Geist ] && echo Medium || echo Semi-Bold) 11"; fi
   xfconf-query -c xfwm4 -p /general/button_layout -n -t string -s "$boutons"
   xfconf-query -c xfwm4 -p /general/title_alignment -n -t string -s "$titre"
   [ -z "${dock%-clair}" ] || regle_dock theme "$dock"
@@ -365,16 +396,20 @@ habille() {
 }
 
 apparence() {
-  case $1 in gnome | windows | windows11 | mac) ;; *) echo "Apparence inconnue : $1 (gnome, windows, windows11 ou mac)" >&2; exit 2 ;; esac
+  case $1 in gnome | givre | obsidienne | prisme | windows | windows11 | mac) ;; *) echo "Apparence inconnue : $1 (gnome, givre, obsidienne, prisme, windows, windows11 ou mac)" >&2; exit 2 ;; esac
   actuel=$(fond_actuel)
   avant=$(fond_de "$style")
-  style=$1
+  precedent=$style style=$1
   mkdir -p "${choix%/*}"
+  # Obsidienne est un verre fumé, Givre et Prisme un verre clair : on y arrive ainsi, puis la personne choisit. En quittant Obsidienne, le jour revient.
+  case $style:$precedent in obsidienne:obsidienne) ;; obsidienne:*) teinte=sombre ;; givre:* | prisme:* | *:obsidienne) teinte=clair ;; esac
+  echo "$teinte" > "$choix_theme"
   echo "$style" > "$choix"
   habille
 
   coins
-  regle_dock zoom-enabled "$([ "$style" = mac ] && echo true || echo false)"
+  case $style in mac | givre | obsidienne) regle_dock zoom-enabled true ;; *) regle_dock zoom-enabled false ;; esac
+  if [ "$style" = obsidienne ]; then regle_dock position left; elif [ "$precedent" = obsidienne ]; then regle_dock position bottom; fi
   dock
   # Le fond suit l'apparence, sauf si l'utilisateur a choisi le sien.
   if [ -z "$actuel" ] || [ "$actuel" = "$avant" ]; then fond "$(fond_de "$style")"; fi
@@ -409,13 +444,16 @@ dossiers() { # les fenêtres ouvertes suivent, rien ne se relance
   mkdir -p "$config/pixel-os"
   echo "$dossiers" > "$config/pixel-os/dossiers"
   noms
-  a_soi lxqt/lxqt.conf
-  regle lxqt/lxqt.conf General icon_theme "$icones"
-  for v in 3 4; do
-    a_soi gtk-$v.0/settings.ini
-    regle gtk-$v.0/settings.ini Settings gtk-icon-theme-name "$icones"
-  done
-  gsettings set org.gnome.desktop.interface icon-theme "$icones"
+  pose_icones
+}
+icones() {
+  case $1 in auto | pix | windows | mac) ;; *) echo "Icônes inconnues : $1 (auto, pix, windows ou mac)" >&2; exit 2 ;; esac
+  famille=$1
+  mkdir -p "$config/pixel-os"
+  echo "$famille" > "$config/pixel-os/icones"
+  habille
+  dock  # il ne relit ses icônes qu'en s'ouvrant
+  actualise
 }
 autre() { if [ "$teinte" = sombre ]; then echo clair; else echo sombre; fi; }
 
@@ -435,7 +473,7 @@ case ${1:-} in
       [ ! -e "$config/lxqt/panel.conf" ] || centre_barre  # l'écran a pu changer
       exit 0
     fi
-    if [ -e "$config/lxqt/panel.conf" ]; then teint_themes; barre; fi
+    if [ -e "$config/lxqt/panel.conf" ]; then teint_themes; barre; pose_icones || true; fi
     fond_garde  # une mise à jour retire parfois un fond
     mkdir -p "$config/pixel-os"
     cp "$nous/habillage" "$config/pixel-os/habillage" ;;
@@ -511,12 +549,15 @@ case ${1:-} in
     if [ $# -gt 1 ]; then apparence "$2"; exit; fi
     r=$({
       image "Pixel OS" "$nous/apparences/gnome/apercu.jpg"
+      image "Givre" "$nous/apparences/givre/apercu.jpg"
+      image "Obsidienne" "$nous/apparences/obsidienne/apercu.jpg"
+      image "Prisme" "$nous/apparences/prisme/apercu.jpg"
       image "Façon Windows 10" "$nous/apparences/windows/apercu.jpg"
       image "Façon Windows 11" "$nous/apparences/windows11/apercu.jpg"
       image "Façon Mac" "$nous/apparences/mac/apercu.jpg"
     } | rofi_ vignettes -dmenu -i -theme-str "$(flou)" -mesg "Choisissez votre apparence" \
-      -theme-str 'listview { columns: 4; lines: 1; } element-icon { size: 260px; }') || exit 0
-    case $r in *OS) apparence gnome ;; *10) apparence windows ;; *11) apparence windows11 ;; *Mac) apparence mac ;; esac ;;
+      -theme-str 'listview { columns: 4; lines: 2; } element-icon { size: 220px; }') || exit 0
+    case $r in *OS) apparence gnome ;; Givre) apparence givre ;; Obsidienne) apparence obsidienne ;; Prisme) apparence prisme ;; *10) apparence windows ;; *11) apparence windows11 ;; *Mac) apparence mac ;; esac ;;
   couleur)
     if [ $# -gt 1 ]; then couleur "$2"; exit; fi
     r=$(for c in $(cat "$nous/couleurs/liste"); do image "$c" "$nous/couleurs/$c.svg"; done |
@@ -524,6 +565,7 @@ case ${1:-} in
         -theme-str 'listview { columns: 4; lines: 2; } element-icon { size: 96px; }') || exit 0
     couleur "$r" ;;
   dossiers) dossiers "${2:-turquoise}" ;;
+  icones) icones "${2:-auto}" ;;
   theme) theme "${2:-$(autre)}" ;;
   outils)
     # Les versions visibles, posées chez l'utilisateur, passent devant celles que Pixel OS masque.

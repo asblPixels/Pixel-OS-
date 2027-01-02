@@ -95,26 +95,6 @@ def forme(nom, coupe, blanc='#FFFFFF'):
     return FORMES[nom].replace('{b}', blanc).replace('{d}', melange(coupe, blanc, 0.62)).replace('{c}', coupe)
 
 
-def icone(nom, fond, taille=64, rayon=0.26, blanc='#FFFFFF'):
-    """Une icône entière : la forme sur un carré aux coins doux, éclairé par le haut."""
-    clair, b = eclaire(fond), 2 if rayon else 0
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{taille}" height="{taille}" viewBox="0 0 64 64">'
-            f'<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{clair}"/><stop offset="1" stop-color="{fond}"/></linearGradient>'
-            f'<rect x="{b}" y="{b}" width="{64 - 2 * b}" height="{64 - 2 * b}" rx="{60 * rayon:g}" fill="url(#f)"/>'
-            f'<g transform="translate(1.3 1.3) scale(.96)">{forme(nom, melange(fond, clair, 0.4), blanc)}</g></svg>')
-
-
 def seule(nom, taille, coupe, blanc='#FFFFFF'):
     """La forme sans son carré, pour une tuile déjà colorée."""
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{taille}" height="{taille}" viewBox="10 10 44 44">{forme(nom, coupe, blanc)}</svg>'
-
-
-def dossier(signe=None, base='#14A58E'):
-    """Un dossier : le fond, le papier qui dépasse, le devant éclairé, et son signe."""
-    clair, sombre = eclaire(base, 0.16), melange(base, '#000000', 0.22)
-    marque = f'<g transform="translate(19 25.5) scale(.42)" opacity=".95">{forme(signe, base)}</g>' if signe else ''
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
-            f'<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{clair}"/><stop offset="1" stop-color="{base}"/></linearGradient>'
-            f'<path d="M4 17a6 6 0 0 1 6-6h13.5a6 6 0 0 1 4.3 1.8L31.5 17H54a6 6 0 0 1 6 6v24H4z" fill="{sombre}"/>'
-            '<rect x="9" y="20" width="46" height="20" rx="3" fill="#FFFFFF" opacity=".85"/>'
-            f'<rect x="4" y="24" width="56" height="31" rx="6.5" fill="url(#f)"/>{marque}</svg>')
