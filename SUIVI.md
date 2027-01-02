@@ -27,6 +27,16 @@
 
 En attente de sa décision : activer les mises à jour signées ([trois gestes](docs/technique.md#mises-à-jour-signées)) ; garder ou non Orca, Magnus et Onboard installés d'office ; nettoyage de l'historique du dépôt.
 
+
+## Mots de passe (prochaine mise à jour, méthode à valider)
+
+- Aujourd'hui `pixel-os-windows` copie les dossiers et les favoris de Chrome, Edge, Brave et Firefox, jamais les mots de passe.
+- Famille Firefox (Firefox, Floorp, Zen) : devrait être lisible depuis le disque Windows, avec le mot de passe principal s'il y en a un.
+- Famille Chrome (Chrome, Edge, Brave, Opera) : chiffrés par la session Windows, illisibles depuis Pixel OS. Il faut l'export du navigateur, fait par la personne dans Windows, avant l'installation.
+- Safari : export fait par la personne sur son Mac.
+- Règles : accord de la personne, rien d'envoyé, rien dans les journaux, aucun mot de passe affiché, fichier d'export effacé après l'import, doublons écartés. Clés d'accès (passkeys) et codes à deux étapes : non repris, à dire clairement.
+- Plume : « Traduire le document » demande LibreTranslate sur `127.0.0.1:5000`, absent de Pixel OS 1.0. Essayé avec le moteur installé à la main : ✅ français vers néerlandais.
+
 ## Essais
 
 ✅ fait · ⚠️ partiel · ❌ jamais fait. Tous sur PC virtuels, sauf mention contraire.
