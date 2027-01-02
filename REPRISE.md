@@ -6,6 +6,7 @@
 
 - Publiée : **1.0**, le 2 janvier 2027, mise à jour et clé USB vérifiées en ligne. Rien en attente de publication.
 - Attendu du président : la 1.0 vue sur de vrais PC (mise à jour et clé). Ne rien effacer : ni anciennes versions, ni branches (décidé le 2 janvier 2027).
+- **Prochaine mise à jour, sujet unique (demandé le 2 janvier 2027) : importer les identifiants et mots de passe dans Brave**, avec les favoris, depuis Chrome, Firefox, Opera, Brave, Edge, Floorp, Zen et Safari, classés par type. Détail dans `SUIVI.md`, « Mots de passe ». Attendre l'accord du président sur la méthode avant de coder.
 - Ensuite : 1. mesurer la lenteur sur le PC concerné ; 2. essais sur vrai matériel (Pixstyle, carte d'identité, Windows) ; 3. clé des mises à jour signées, créée par le président seul.
 
 ## Déjà fait, à ne pas refaire
