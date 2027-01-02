@@ -6,6 +6,7 @@
 
 **Contenu**
 
+- [Pixel OS 1.0](#pixel-os-10)
 - [Pixel OS 0.9.8.3](#pixel-os-0983)
 - [Pixel OS 0.9.8.2](#pixel-os-0982)
 - [Pixel OS 0.9.8.1](#pixel-os-0981)
@@ -36,6 +37,16 @@
 - [Problèmes connus](#problèmes-connus)
 
 Ce qui change d'une version à l'autre. Les fichiers sont sur la [page des versions](https://github.com/asblPixels/Pixel-OS-/releases).
+
+## Pixel OS 1.0
+
+Type : nouveautés
+
+- **La première version finale** : elle réunit tout ce qui est paru depuis la 0.9.1. Déjà installé ? Rien à réinstaller, cette mise à jour suffit.
+- **Pix est le bouton du menu** : sa pastille aux deux yeux, dans les sept apparences.
+- **Une clé USB neuve** : elle contient d'emblée les sept apparences, les trois styles d'icônes, la fiche « À propos », les alertes avant la panne et le clavier à l'écran à notre style.
+
+Le détail est juste en dessous, version par version.
 
 ## Pixel OS 0.9.8.3
 

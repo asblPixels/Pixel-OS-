@@ -1,15 +1,15 @@
 # Suivi de Pixel OS
 
-État au **2 janvier 2027**, version 0.9.8.3 en préparation, **Release Candidate**. Le détail des essais et des décisions ; pour reprendre, lire [REPRISE.md](REPRISE.md). À tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
+État au **2 janvier 2027**, version 0.9.8.3 publiée, **1.0** prête sur sa branche. Le détail des essais et des décisions ; pour reprendre, lire [REPRISE.md](REPRISE.md). À tenir à jour avec chaque travail ([consignes](CLAUDE.md)).
 
 ## Où en est-on
 
 | | |
 |---|---|
-| Dernière version | **0.9.8.2**, publiée le 2 janvier 2027 |
+| Dernière version | **0.9.8.3**, publiée le 2 janvier 2027 |
 | Dernière clé prête | 0.9.8, essayée sur huit PC virtuels (`essais/pc.sh`) ; la dernière avant la 1.0 |
-| Prochaine étape | Publier la 0.9.8.3, puis confirmer sur un vrai PC que les clics et la vitesse vont bien |
-| Objectif | 1.0, une fois l'interface corrigée |
+| Prochaine étape | Voir la 0.9.8.3 et confirmer sur un vrai PC que les clics et la vitesse vont bien |
+| Objectif | 1.0, une fois la 0.9.8.3 validée par le président sur son PC (branche `version-1.0`) |
 
 ## À faire
 
@@ -66,6 +66,8 @@ En attente de sa décision : activer les mises à jour signées ([trois gestes](
 | Grille « Applications » complète, pages des Réglages, scripts, liens | ✅ `essais/controle.sh`, en quelques secondes, lancé par GitHub à chaque envoi | 0.9.8.2 | tout |
 | Page « À propos » des Réglages : fiche du PC, numéro de série, aide | ⚠️ vue dans les quatre styles de Réglages, avec un matériel d'exemple ; textes vérifiés par `essais/infos.py`, sans lire les pilotes de la machine d'essai ; numéro de série essayé avec un faux service. Pas essayé : vrai PC | 0.9.8.3 | `bureau/ecrans/infos.py`, `reglages.py` |
 | Clavier à l'écran (Onboard) à notre style | ✅ en session, touches belges : six apparences, clair, sombre, couleur, changement en direct, frappe. Pas essayé : écran tactile, Prisme | 0.9.8.3 | `bureau/clavier/`, `bureau/pixel-os` (`clavier`), `bureau/gnome.override` |
+| Clé 1.0 (branche `essai-1.0`), huit PC virtuels | ✅ installée et démarrée partout : disque vide en BIOS et avec Secure Boot, chiffré, à côté de Windows et d'Ubuntu, 2 Go de mémoire. Bouton Pix et icônes vus sur le vrai Debian. Façon Windows 11, Givre, Obsidienne et Prisme pas encore vus là | 1.0 | `essais/pc.sh` |
+| Saut direct vers la 1.0 depuis chaque version, anciennes versions effacées | ⚠️ le vrai `pixel-os-maj` des 19 versions 0.9.6 à 0.9.8.3, face à un faux GitHub qui n'a que la 1.0 : toutes la préparent, aucune ne demande une vieille version. Contenu des 25 étiquettes inclus dans la 1.0. Pas essayé : la pose au démarrage depuis chacune ; 0.9.1 à 0.9.5, qui passent par le fichier à télécharger | 1.0 | `maj/pixel-os-maj`, `maj/lanceur.sh` |
 | Bouton Pix, barre flottante de Windows 11 et de Prisme, accueils fidèles aux maquettes | ⚠️ vus en session, sept apparences, 1366 × 768, clair et un passage en sombre, effets légers ; l'ancien fond Prisme est bien remplacé. Pas essayé : vrai PC, effets riches, Qt 6 de Debian | 0.9.8.3 | `bureau/apparences/`, `bureau/ecrans/scene.py`, `bureau/installer.sh` |
 | Clics sur la barre : Applications et panneau rapide | ✅ 12 doubles-clics et 16 clics simples en session ; avant, 12 doubles-clics sur 12 refermaient l'écran | 0.9.8.2 | `bureau/ecrans/ecran.py`, `menus.py`, `centre.py` |
 | Réglages des quatre habillages | ⚠️ pages vues sur LXQt 2.1 d'Ubuntu ; Wi-Fi, son et luminosité pas essayés là | 0.9.6.4 | `bureau/ecrans/reglages.py` |
@@ -138,6 +140,7 @@ Sans accélération matérielle, compter 25 s pour le menu et 4 minutes pour le 
 - **Mises à jour signées** : tout est prêt, rien ne change tant que `maj/cle-publique.pem` n'existe pas. Seul le président crée la clé (`maj/creer-cle.sh`), sur son ordinateur.
 - **Une mise à jour ne demande pas de redémarrage** : demandée par la personne, elle se pose bureau ouvert ; faite toute seule, elle attend un clic ou le prochain allumage.
 - **Ajouts et corrections passent par de petites mises à jour**, jamais par une réinstallation : version à quatre nombres (0.9.6.1). La clé ne se refait que pour une version à trois nombres, ou à la demande.
+- **Les anciennes versions et les branches restent en ligne**, décidé le 2 janvier 2027 : on n'efface rien, même après la 1.0.
 - **Pas de nouvelle clé USB avant la 1.0**, décidé le 1er janvier 2027 : celle de la 0.9.8 est la dernière. D'ici là, uniquement des versions à quatre nombres (0.9.8.1, 0.9.8.2…) : trois nombres, comme 0.9.9, referaient la clé. Un défaut de l'installateur ne se corrige donc pas par une mise à jour : le signaler au président, qui décide.
 - **Jamais de ligne de commande pour les utilisateurs** : une fenêtre, un bouton ou un fichier à ouvrir.
 - **Un clic dans les Réglages et les menus, double-clic sur le bureau et dans les fichiers**, pour ne pas changer les habitudes.

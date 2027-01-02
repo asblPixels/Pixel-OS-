@@ -48,7 +48,7 @@ Pixel OS est installé. Ce chapitre vous accompagne ensuite : trouver ses repèr
 
 | Où | Quoi |
 |---|---|
-| En haut à gauche, « Activités » | Toutes les applications, avec une recherche. La touche Windows fait la même chose |
+| En haut à gauche, Pix et « Applications » | Toutes les applications, avec une recherche. La touche Windows fait la même chose |
 | En haut au milieu | La date et l'heure |
 | En haut à droite | Le réseau, le son et le bouton pour éteindre |
 | En bas, le dock | Vos applications préférées, et celles qui sont ouvertes |
@@ -311,7 +311,7 @@ Pour une version plus ancienne, ou pour un ordinateur sans Internet. Vos fichier
 
 Attendez « C'est fait ! ». Les suivantes viendront sans vous.
 
-**Sans Internet.** À partir de la 0.9.4, avec un fichier de 8 Mo que vous pouvez apporter sur une clé USB :
+**Sans Internet.** À partir de la 0.9.4, avec un fichier de 33 Mo que vous pouvez apporter sur une clé USB :
 
 1. Depuis n'importe quel ordinateur, [téléchargez Pixel-OS-mise-a-jour.deb](https://github.com/asblPixels/Pixel-OS-/releases/latest/download/Pixel-OS-mise-a-jour.deb).
 2. Sur Pixel OS, clic droit sur le fichier, « Ouvrir avec », puis « Logithèque ».
