@@ -40,6 +40,8 @@ ferme() { pkill -u "$(id -u)" -x "$1" || return 0; attend parti "$1"; }
 
 dock() {
   ferme plank
+  # Le clavier à l'écran se range au-dessus du dock : il se ferme et revient après lui.
+  if vivant onboard; then ferme onboard; { sleep 1; allume_aide onboard; } >/dev/null 2>&1 </dev/null & fi
   case $style in windows* | prisme) return 0 ;; esac
   theme_dock
   if [ ! -d "$config/plank/dock1/launchers" ]; then
@@ -144,7 +146,7 @@ a_soi() {
 allume_aide() {
   vivant "$1" && return 0
   # Latitude et longitude de la Belgique, pour suivre les heures du soleil
-  case $1 in redshift) set -- redshift -l 50.5:4.5 -t 6500:3900 ;; esac
+  case $1 in redshift) set -- redshift -l 50.5:4.5 -t 6500:3900 ;; onboard) noms; clavier ;; esac
   setsid -f "$@" >/dev/null 2>&1
 }
 aide() { # aide, oui ou non
@@ -341,6 +343,21 @@ pose_icones() {
 nos_polices() { case $1 in '' | *"Exo 2"* | *Geist*) ;; *) return 1 ;; esac; }
 
 # Habille la barre, les menus et les fenêtres selon l'apparence, le thème et la couleur choisis.
+# Le clavier à l'écran suit l'apparence, la couleur et le thème. Un thème choisi par la personne dans Onboard reste le sien.
+clavier() {
+  actuel_clavier=$(gsettings get org.onboard theme 2>/dev/null) || return 0  # Onboard n'est pas installé
+  case $actuel_clavier in "''" | *Pixel-OS*) ;; *) return 0 ;; esac
+  case $style in windows) rayon=0 ;; windows11) rayon=18 ;; mac) rayon=24 ;; *) rayon=34 ;; esac
+  nom=Pixel-OS-$style-$teinte-$couleur  # un nom par mélange : Onboard, ouvert, ne relit que si le nom change
+  la=$chez/onboard/themes
+  mkdir -p "$la"
+  rm -f "$la"/Pixel-OS*
+  sed "s/@NOM@/$nom/;s/@RAYON@/$rayon/;s/@POLICE@/$police/" "$nous/clavier/Pixel-OS.theme" > "$la/$nom.theme"
+  { if [ "$teinte" = sombre ]; then sed 's/#F1F4F6/#1B2129/;s/#D5DCE2/#39434F/;s/#CFEDE6/#17493F/;s/#1F2730/#EEF2F5/;s/#E3E8EC/#252D37/;s/#FDFEFE/#39434F/' "$nous/clavier/Pixel-OS.colors"; else cat "$nous/clavier/Pixel-OS.colors"; fi; } |
+    sed "s/@NOM@/$nom/" | sed -f "$nous/couleurs/$couleur.sed" > "$la/$nom.colors"
+  gsettings set org.onboard theme "$la/$nom.theme"
+}
+
 habille() {
   noms
   teint_themes
@@ -393,6 +410,7 @@ habille() {
   xfconf-query -c xfwm4 -p /general/title_alignment -n -t string -s "$titre"
   [ -z "${dock%-clair}" ] || regle_dock theme "$dock"
   range_themes
+  clavier
 }
 
 apparence() {

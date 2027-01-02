@@ -10,3 +10,15 @@ theme='Pixel-OS-clair'
 hide-mode='none'
 icon-size=44
 dock-items=['applis.dockitem', 'fichiers.dockitem', 'internet.dockitem', 'courriel.dockitem', 'plume.dockitem', 'tableur.dockitem', 'vlc.dockitem', 'logitheque.dockitem', 'reglages.dockitem']
+
+[org.onboard]
+use-system-defaults=false
+system-theme-tracking-enabled=false
+show-status-icon=false
+
+[org.onboard.window]
+docking-enabled=true
+background-transparency=0.0
+
+[org.onboard.window.landscape]
+dock-height=260
