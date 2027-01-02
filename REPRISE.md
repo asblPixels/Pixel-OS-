@@ -4,8 +4,8 @@
 
 ## Maintenant (2 janvier 2027)
 
-- Publiée : 0.9.8.3, le 2 janvier 2027. Dans `main`, à publier : la **1.0** (README et captures refaits, notes, numéro).
-- Attendu du président : publier la 1.0 (la 0.9.8.3 est validée sur son PC). Ensuite, vérifier en ligne la mise à jour, puis la clé, prête environ une heure après. Ne rien effacer : ni anciennes versions, ni branches (décidé le 2 janvier 2027).
+- Publiée : **1.0**, le 2 janvier 2027, mise à jour et clé USB vérifiées en ligne. Rien en attente de publication.
+- Attendu du président : la 1.0 vue sur de vrais PC (mise à jour et clé). Ne rien effacer : ni anciennes versions, ni branches (décidé le 2 janvier 2027).
 - Ensuite : 1. mesurer la lenteur sur le PC concerné ; 2. essais sur vrai matériel (Pixstyle, carte d'identité, Windows) ; 3. clé des mises à jour signées, créée par le président seul.
 
 ## Déjà fait, à ne pas refaire
